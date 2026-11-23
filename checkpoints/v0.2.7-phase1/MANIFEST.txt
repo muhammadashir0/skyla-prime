@@ -1,0 +1,4 @@
+v0.2.7 Phase 1 checkpoint. HEAD 98022298811de3915a6192c4807c0a47866831e8
+Baseline cc24bb1. Patches: phase 0 (2 commits) + phase 1 (1 commit).
+Restore:  tar -xzf skyla-prime-v027-phase1-tree.tar.gz -C <target>
+     or:  git am 00*.patch   against a repo already at cc24bb1
