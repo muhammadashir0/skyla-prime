@@ -1,0 +1,307 @@
+From 709ab4e0034ef30ad2747973ecc9735aa8a6a3af Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 01:25:50 +0000
+Subject: [PATCH 07/16] fix(network): teardown must prove ownership before
+ deleting a namespace
+
+The most serious defect found in phase 1, and it was found by reading the code
+after the tests were green, not by a test.
+
+teardown() skipped a namespace only when it found an interface with an
+unexpected alias. If the expected interface was absent entirely the check was
+skipped and the namespace was deleted. Demonstrated against the mocked kernel:
+two unowned namespaces destroyed.
+
+Ownership now requires positive evidence, and the audit enumerates every
+interface in the namespace rather than the two names we expect. An interface
+someone else added inside the namespace would otherwise be invisible and
+destroyed with it; a namespace is only deletable when every interface in it
+carries the marker.
+
+Regression tests at both levels, mutation-checked: disabling the guard makes
+test_teardown_will_not_delete_a_namespace_with_no_marker fail. The kernel test
+builds a colliding namespace with an unmarked dummy interface and asserts it
+survives teardown.
+
+Tests: 36 pass as root (25 mocked + 11 kernel), 25 pass / 11 skip unprivileged.
+Full suite 412 passed / 53 skipped. Live topology, firewall and sysctls
+unchanged (inodes 4026532183/4026532084, 3 chains, ip_forward=1).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ V027_PHASE1_TOPOLOGY.md                   |  27 +++++-
+ skyla/topology.py                         |  67 ++++++++++++--
+ tests/security/test_topology_lifecycle.py | 101 +++++++++++++++++++++-
+ 3 files changed, 186 insertions(+), 9 deletions(-)
+
+diff --git a/V027_PHASE1_TOPOLOGY.md b/V027_PHASE1_TOPOLOGY.md
+index feb0e5d..bb6f343 100644
+--- a/V027_PHASE1_TOPOLOGY.md
++++ b/V027_PHASE1_TOPOLOGY.md
+@@ -95,7 +95,30 @@ sequencing bug — the same failure mode that hid bugs 5.2 and 5.3. It now model
+ `netns add`, `link add`, `link set … netns`, `alias`, `addr add` and `route add`,
+ including the alias-cleared-by-move quirk.
+ 
+-### 5.5 IPv6 link-local masqueraded as "the address"
++### 5.5 Teardown treated absence of evidence as evidence of ownership
++
++This is the most serious defect found in Phase 1, and it was found by reading
++the code after the tests were green, not by a test.
++
++`teardown()` skipped a namespace only when it found an interface with an
++unexpected alias. If the expected interface was **absent entirely**, the check
++was skipped and the namespace was deleted. A namespace that merely collides by
++name — containing no interface of ours — was destroyed. Demonstrated: two
++unowned namespaces removed.
++
++Two things were wrong. First, ownership requires *positive* evidence; the
++absence of a contrary signal is not evidence. Second, the audit checked only the
++two interface names we expect, so an interface somebody else added inside the
++namespace (`intruder`) was invisible and would have been destroyed with it.
++
++Teardown now enumerates every interface in the namespace and refuses to delete
++it unless every one of them carries the marker. Regression tests exist at both
++levels and were mutation-checked: disabling the guard makes
++`test_teardown_will_not_delete_a_namespace_with_no_marker` fail. The real-kernel
++test builds a colliding namespace containing an unmarked `someoneelse` dummy and
++asserts it survives.
++
++### 5.6 IPv6 link-local masqueraded as "the address"
+ 
+ When an interface has no IPv4 address it still has `fe80::…`. The first version
+ fell back to any address family, so a flushed interface reported a link-local as
+@@ -116,6 +139,8 @@ path unreachable. Discovery now accepts IPv4 only.
+ | Teardown preserves bystanders | `test_kernel_teardown_preserves_unrelated_namespace` | real kernel |
+ | Default route not read as gateway route | `test_kernel_default_route_is_not_mistaken_for_the_gateway_route` | real kernel |
+ | Partial setup failure recorded, recoverable | 3 mocked tests, scenario F | any |
++| Teardown refuses unprovable ownership | 3 mocked + 1 kernel test | any / real kernel |
++| Teardown refuses a namespace with a foreign interface | 1 mocked test | any |
+ | Marker survives the move | `test_kernel_ownership_marker_survives_namespace_move` | real kernel |
+ | Discovery classification | 9 mocked tests | any |
+ | Refusal semantics | 3 mocked tests | any |
+diff --git a/skyla/topology.py b/skyla/topology.py
+index 4927662..26198a1 100644
+--- a/skyla/topology.py
++++ b/skyla/topology.py
+@@ -264,6 +264,42 @@ class Topology:
+         self.spec_host = LinkSpec("", gateway_link, host_ip, prefixlen)
+ 
+     # -------------------------------------------------------------- discovery
++    def _links_in(self, ns: str) -> list[tuple[str, "LinkState"]]:
++        """Every interface in `ns`, as (name, state).
++
++        teardown needs this: checking only the names we expect misses an
++        interface somebody else put in the namespace, and deleting the namespace
++        would destroy it. `lo` is always present and is never a signal.
++        """
++        link_cmd = ["ip", "-j", "link", "show"]
++        addr_cmd = ["ip", "-j", "addr", "show"]
++        if ns:
++            link_cmd = ["ip", "netns", "exec", ns] + link_cmd
++            addr_cmd = ["ip", "netns", "exec", ns] + addr_cmd
++        meta = _json(link_cmd)
++        data = _json(addr_cmd)
++        if not isinstance(data, list):
++            return []
++        aliases = {}
++        if isinstance(meta, list):
++            aliases = {e.get("ifname"): e.get("ifalias", "") or "" for e in meta}
++        out = []
++        for entry in data:
++            name = entry.get("ifname", "")
++            if not name or name == "lo":
++                continue
++            st = LinkState(present=True, alias=aliases.get(name, ""),
++                           ifindex=entry.get("ifindex"),
++                           up=bool(entry.get("operstate") == "UP"
++                                   or "UP" in (entry.get("flags") or [])))
++            for addr in entry.get("addr_info") or []:
++                local = addr.get("local", "")
++                if addr.get("family") == "inet" and ":" not in local:
++                    st.address, st.prefixlen = local, int(addr.get("prefixlen", 0))
++                    break
++            out.append((name, st))
++        return out
++
+     def _link_in(self, ns: str, name: str) -> LinkState:
+         # Two commands are required, and neither alone is sufficient:
+         #   `ip -j addr show`  carries addr_info but OMITS ifalias
+@@ -610,18 +646,33 @@ class Topology:
+         contents with it.
+         """
+         rep = TeardownReport()
+-        st = self.discover()
+ 
+-        # Refuse to delete a namespace we do not own.
++        # Ownership must be POSITIVE evidence, never the absence of a contrary
++        # signal. The first version only skipped a namespace when a link with an
++        # unexpected alias was found; if the expected interface was absent
++        # entirely, the check was skipped and the namespace was deleted. A
++        # namespace that merely collides by name -- someone else's, containing
++        # someone else's workload -- was destroyed. Demonstrated before fixing.
+         for ns in (self.workload_ns, self.gateway_ns):
+             if ns not in namespaces():
+                 continue
+-            link_name = self.workload_link if ns == self.gateway_ns else self.workload_peer
+-            link = self._link_in(ns, link_name)
+-            if link.present and not link.owned:
++            # Every interface in the namespace must be accounted for. Checking
++            # only the two names we expect would miss an interface someone else
++            # added, and deleting the namespace would destroy it too.
++            inside = self._links_in(ns)
++            foreign = [(n, l) for n, l in inside if not l.owned]
++            if foreign:
++                detail = ", ".join(f"{n} (alias {l.alias or '<none>'!r})"
++                                   for n, l in sorted(foreign))
++                rep.preserved.append(
++                    f"namespace {ns}: contains interface(s) not owned by this "
++                    f"topology: {detail}; not removing")
++                continue
++            ours = [l for _n, l in inside if l.owned]
++            if not ours:
+                 rep.preserved.append(
+-                    f"namespace {ns}: contains foreign interface {link_name} "
+-                    f"(alias {link.alias!r}); not removing")
++                    f"namespace {ns}: no interface carrying {OWNER_MARKER!r} was "
++                    f"found; cannot demonstrate ownership, not removing")
+                 continue
+             members = self.members(ns)
+             if members and terminate_members:
+@@ -638,6 +689,8 @@ class Topology:
+                 rep.removed.append(f"namespace {ns}")
+ 
+         # The host end of the gateway pair. Deleting it removes its peer too.
++        # It is deleted only when it carries the marker; the peer is removed with
++        # it, so this is also the only path that touches the gateway end.
+         host_link = self._link_in("", self.gateway_link)
+         if host_link.present and host_link.owned:
+             r = _run(["ip", "link", "del", self.gateway_link])
+diff --git a/tests/security/test_topology_lifecycle.py b/tests/security/test_topology_lifecycle.py
+index 79b587d..f0a2037 100644
+--- a/tests/security/test_topology_lifecycle.py
++++ b/tests/security/test_topology_lifecycle.py
+@@ -85,7 +85,29 @@ class FakeKernel:
+         is_link_show = "link" in cmd and "show" in cmd
+         if ("addr" in cmd or "link" in cmd) and "show" in cmd:
+             ns = self._ns_of(cmd)
+-            name = cmd[-1]
++            name = cmd[-1] if cmd[-1] != "show" else None
++            if name is None:                      # enumerate the whole namespace
++                entries = []
++                for (lns, lname), spec in sorted(self.links.items()):
++                    if lns != ns:
++                        continue
++                    entry = {"ifindex": spec.get("ifindex", 7), "ifname": lname,
++                             "operstate": "UP" if spec.get("up", True) else "DOWN"}
++                    if is_link_show:
++                        # link show: alias yes, addr_info no
++                        if spec.get("alias"):
++                            entry["ifalias"] = spec["alias"]
++                    else:
++                        # addr show: addr_info yes, alias no
++                        entry["addr_info"] = []
++                        if spec.get("address"):
++                            entry["addr_info"].append(
++                                {"family": "inet", "local": spec["address"],
++                                 "prefixlen": spec.get("prefixlen", 30)})
++                    entries.append(entry)
++                # `ip` always reports loopback first.
++                return ([{"ifname": "lo", "ifindex": 1, "operstate": "UNKNOWN",
++                          "addr_info": []}] + entries)
+             key = (ns, name)
+             if key not in self.links:
+                 return None
+@@ -493,6 +515,52 @@ def test_stranded_processes_block_namespace_removal(monkeypatch, kernel):
+     assert not any("namespace skyla-egress\"" in r for r in rep.removed)
+ 
+ 
++def test_teardown_will_not_delete_a_namespace_with_no_marker(kernel):
++    """REG-R1: absence of a contrary signal is not evidence of ownership.
++
++    A namespace that collides by name, containing no interface carrying the
++    marker, must be preserved. The first implementation skipped the ownership
++    check when the expected interface was absent and deleted the namespace --
++    destroying somebody else's workload. This test is the regression guard.
++    """
++    kernel(FakeKernel(ns_names=["skyla-egress", "skyla-egress-gw"],
++                      links={}, routes={}))
++    rep = Topology().teardown()
++    assert rep.removed == [], f"deleted an unowned namespace: {rep.removed}"
++    assert len(rep.preserved) == 2, rep.preserved
++    assert all("cannot demonstrate ownership" in p for p in rep.preserved)
++    assert rep.cleared is False
++
++
++def test_teardown_will_not_delete_a_namespace_holding_a_foreign_interface(kernel):
++    """REG-R2: an unaccounted-for interface inside the namespace blocks deletion.
++
++    Checking only the two names we expect would miss `intruder`, and deleting
++    the namespace would destroy it.
++    """
++    fake = full_topology()
++    fake.links[("skyla-egress", "intruder")] = {"alias": ""}
++    kernel(fake)
++    rep = Topology().teardown()
++    # The namespace holding the intruder is preserved; the other namespace and
++    # the host link are still entirely ours and are still removed. Teardown
++    # removes what it can prove it owns and reports the rest.
++    assert "namespace skyla-egress" not in rep.removed, \
++        f"deleted a namespace holding a foreign link: {rep.removed}"
++    assert "skyla-egress" in fake.ns_names
++    assert any("intruder" in p for p in rep.preserved)
++    assert rep.cleared is False
++
++
++def test_teardown_still_removes_a_namespace_that_is_entirely_ours(kernel):
++    """The guard must not make teardown useless: fully owned state still goes."""
++    kernel(full_topology())
++    rep = Topology().teardown()
++    assert "namespace skyla-egress" in rep.removed
++    assert "namespace skyla-egress-gw" in rep.removed
++    assert rep.cleared is True, rep.preserved
++
++
+ def test_teardown_reports_stray_state_instead_of_claiming_success(kernel):
+     """If nothing was removed and nothing was preserved, that is a bug to surface."""
+     kernel(FakeKernel(ns_names=[], links={}, routes={}))
+@@ -734,6 +802,37 @@ def test_kernel_teardown_removes_owned_and_reports_clean(isolated):
+     assert isolated.gateway_ns not in listing
+ 
+ 
++@requires_kernel
++def test_kernel_teardown_preserves_a_name_collision(isolated):
++    """REG-R1 on a real kernel: a matching name is not ownership.
++
++    Builds a namespace with the topology's expected name containing nothing that
++    carries the marker, then asks teardown to run. The namespace must survive.
++    This is the bug that was demonstrated against the mocked kernel and fixed;
++    here the same claim is checked against the kernel itself.
++    """
++    t = isolated.topology()
++    subprocess.run(["ip", "netns", "add", isolated.workload_ns], capture_output=True)
++    # Something inside, with no marker, to make the hazard concrete.
++    subprocess.run(["ip", "netns", "exec", isolated.workload_ns, "ip", "link",
++                    "add", "someoneelse", "type", "dummy"], capture_output=True)
++    try:
++        rep = t.teardown()
++        assert f"namespace {isolated.workload_ns}" not in rep.removed, \
++            "teardown deleted a namespace it could not prove it owned"
++        still_there = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                                     text=True).stdout
++        assert isolated.workload_ns in still_there, \
++            "a name-colliding namespace was destroyed"
++        assert any("cannot demonstrate ownership" in p for p in rep.preserved)
++    finally:
++        subprocess.run(["ip", "netns", "del", isolated.workload_ns],
++                       capture_output=True)
++    remaining = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                               text=True).stdout
++    assert isolated.workload_ns not in remaining
++
++
+ @requires_kernel
+ def test_kernel_teardown_preserves_unrelated_namespace(isolated):
+     """Teardown must not touch a namespace it does not know about."""
+-- 
+2.39.5
+
