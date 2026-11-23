@@ -125,7 +125,7 @@ qualification.
 Provisioning a billable VM requires explicit user authorization, and the
 directive requires the provider, size, storage, cost and duration to be presented
 for approval first. I have **not** created any resource and have not incurred any
-cost. See §6 for what I need from you.
+cost. See §7 for what I need from you.
 
 ---
 
@@ -141,11 +141,97 @@ host v4 filter : 0b8dadb558a35af0f88e8935da0313aeeba4811194f7f1678a6168c0c4b6ac4
 ```
 
 No unit installed, no service started, no sysctl changed, no firewall rule
-written, no reboot. `git status` is clean; nothing was committed this turn.
+written, no reboot. `git status` is clean.
+
+The pre-existing `skyla-firewall.service` described in §5 was **read only**: I did
+not disable it, edit it, or run `systemctl daemon-reload`. It remains enabled and
+inactive, exactly as found.
 
 ---
 
-## 5. PASS / FAIL / NOT VERIFIED matrix
+## 5. Latent defect found while checking for conflicting units
+
+The directive requires noticing conflicting units. Doing so uncovered a
+**pre-existing, unmanaged unit on this host that is enabled but inactive**:
+
+```
+/etc/systemd/system/skyla-firewall.service        (344 bytes, root:root, 0644)
+Description=SKYLA PRIME host egress firewall (default deny)
+ExecStart=/usr/sbin/iptables-restore /etc/skyla-firewall.v4
+ExecStart=/usr/sbin/ip6tables-restore /etc/skyla-firewall.v6
+WantedBy=multi-user.target
+enabled   (systemd reports: enabled)
+inactive  (has not run since boot)
+```
+
+It loads a saved ruleset generated on **2026-11-22 22:37:21**, which is an
+**older generation** than the live state.
+
+### What it would do on the next boot
+
+`iptables-restore` **replaces the entire table** unless `--noflush` is passed, and
+this unit passes no `--noflush`. Its payload declares `INPUT`, `FORWARD` and
+`OUTPUT` all with policy `ACCEPT`, and defines only `SKYLA-EGRESS`.
+
+| Live state now | After that unit runs |
+|---|---|
+| `FORWARD` policy **DROP** | `FORWARD` policy **ACCEPT** — **fail-open** |
+| `SKYLA-EGRESS` 14 rules | `SKYLA-EGRESS` 11 rules (older, drops the 3 approved egress destinations) |
+| `SKYLA-FWD` **54 rules** | **deleted** (absent from the payload) |
+| `SKYLA-GW-IN` **3 rules** | **deleted** |
+| `SKYLA-GW-NAT` **2 rules** (nat) | **deleted**; nat table untouched by the payload |
+
+So the single act of rebooting this host would destroy the forwarding boundary and
+the gateway ingress/nat chains, and open the host's forward path to `ACCEPT`.
+
+**This is exactly the class of failure Phase 4B exists to catch**, and it is why
+"a service that appears active is not enough" is in the directive. It has not
+manifested because the unit has never run — the host has not rebooted since it
+was written.
+
+### Why the installer would not have caught it
+
+`deploy/install.py` refuses pre-existing units **whose names match its own**
+(`check_no_conflicting_units` scans its `UNITS` list). `skyla-firewall.service`
+is not in that list, so the check reports "no unmanaged units with our names" and
+proceeds. The names genuinely differ; the *ownership claim* does not.
+
+That is a real gap: a host can carry an older, unmanaged SKYLA firewall unit that
+silently overwrites the ruleset the new deployment depends on, and every existing
+detection path passes.
+
+### Classification
+
+* **FAIL** — for the host's own claim that its firewall is managed and durable.
+  The live ruleset is correct, but the persisted boot unit contradicts it and
+  would fail open on reboot.
+* **NOT VERIFIED** — for Phase 4B, because the destructive effect is deduced from
+  the payload and documented `iptables-restore` behaviour, not observed. I will
+  not reboot this host to observe it.
+
+### Not acted upon, deliberately
+
+I did **not** disable, edit or remove that unit, and did not run
+`systemctl daemon-reload`. It belongs to the existing host configuration, the
+directive forbids changing host firewall configuration, and disabling an enabled
+unit is a host-wide change that needs your decision. It is also possibly load
+bearing for whatever set the ruleset up.
+
+**Recommended correction** (separate change, needs your approval):
+
+1. Do not reboot this host until the unit is reconciled — a reboot is currently
+   destructive to the firewall state.
+2. Either remove `skyla-firewall.service` and `Wants=` it from nothing, or
+   regenerate `/etc/skyla-firewall.v4`/`.v6` from the *current* live ruleset with
+   `iptables-save`, and add `--noflush` so it cannot replace unrelated tables and
+   chains.
+3. Extend `check_no_conflicting_units` to refuse any pre-existing unit whose name
+   or `ExecStart` references SKYLA firewall state, not just exact name matches.
+
+
+---
+
+## 6. PASS / FAIL / NOT VERIFIED matrix
 
 Every Phase 4B item is **NOT VERIFIED**. None is a pass, and no static check is
 being counted as runtime evidence.
@@ -170,6 +256,11 @@ being counted as runtime evidence.
 | 16 | Rollback and cleanup demonstrated | **NOT VERIFIED** | no VM |
 | 17 | Durable evidence export for 4B | **NOT VERIFIED** | no test evidence exists |
 
+Additional finding (see §5): a pre-existing enabled `skyla-firewall.service`
+would replace the whole filter table on next boot and set `FORWARD` to `ACCEPT`.
+Classified **FAIL** against the host's durability claim, **NOT VERIFIED** as a
+reboot effect (not observed, and not observed deliberately).
+
 Deliberately **not** claimed:
 
 * `systemd-analyze verify` is static analysis, not runtime verification.
@@ -180,7 +271,7 @@ Deliberately **not** claimed:
 
 ---
 
-## 6. What I need to proceed
+## 7. What I need to proceed
 
 Any **one** of the following unblocks Phase 4B:
 
@@ -204,7 +295,7 @@ options 1 and 2 are the only ones that can complete Phase 4B.
 
 ---
 
-## 7. Release status
+## 8. Release status
 
 * **Phase 4A:** accepted, verified, checkpoint intact.
 * **Phase 4B:** **BLOCKED — NOT VERIFIED.**
