@@ -14,6 +14,7 @@ A skip is NOT VERIFIED. It is never reported as a pass.
 """
 import json
 import os
+import itertools
 import subprocess
 import sys
 
@@ -73,6 +74,7 @@ class FakeKernel:
         self.ns_names = list(ns_names)
         self.links = links or {}
         self.routes = routes or {}
+        self._ifindex_counter = itertools.count(100)
 
     def __call__(self, cmd):
         joined = " ".join(cmd)
@@ -133,18 +135,14 @@ def kernel(monkeypatch):
                         lambda ns: (hash(ns) & 0xFFFFFF)
                         if ns in state["fake"].ns_names else None)
     def _run(cmd, timeout=20):
-        # Fragmented text matching is safe here: these are the only commands the
-        # topology issues that remove things, and the fake must actually forget
-        # the resource or teardown's post-condition check is untestable.
+        # The fake must model creation as well as removal. An earlier version of
+        # this fixture only honoured deletions, which let a convergence report
+        # success while building nothing -- the mocked tests then agreed with any
+        # sequencing bug. `fail_at` lets a test inject a transient fault without
+        # replacing this function (replacing it also removed the modelling).
         fake = state["fake"]
-        if cmd[:3] == ["ip", "netns", "del"]:
-            if cmd[3] in fake.ns_names:
-                fake.ns_names.remove(cmd[3])
-            for key in [k for k in fake.links if k[0] == cmd[3]]:
-                del fake.links[key]
-        elif cmd[:4] == ["ip", "link", "del", "sk999dg"]:
-            fake.links.pop(("", "sk999dg"), None)
-        return subprocess.CompletedProcess(cmd, 0, "", "")
+        return _modelling_run(fake, state.get("fail_at"),
+                              state.get("failures"))(cmd, timeout)
 
     monkeypatch.setattr("skyla.topology._run", _run)
     monkeypatch.setattr("skyla.topology.shutil.which", lambda _n: "/usr/sbin/ip")
@@ -231,6 +229,166 @@ def test_discovery_detects_missing_gateway_route(kernel):
     st = Topology().discover()
     assert not st.complete
     assert any("default route upstream" in p for p in st.problems)
+
+
+def test_default_route_does_not_satisfy_the_gateway_route(kernel):
+    """A workload default route is a leak, and must not read as 'route present'.
+
+    Matching the gateway address anywhere in the entry would accept
+    `default via <gateway>`, which is precisely the unconfined egress the
+    topology exists to prevent.
+    """
+    fake = full_topology()
+    fake.routes["skyla-egress"] = ["default via 10.200.0.1 dev sk999dwp"]
+    kernel(fake)
+    st = Topology().discover()
+    assert st.workload_default_route is True
+    assert st.workload_gateway_route is False
+    assert not st.complete
+    assert any("egress is not confined" in p for p in st.problems)
+    assert any("no route to" in p for p in st.problems)
+
+
+def test_default_route_in_workload_is_reported_as_leak(kernel):
+    fake = full_topology()
+    fake.routes["skyla-egress"] = ["default dev sk999dwp",
+                                   "10.200.0.1 dev sk999dwp"]
+    kernel(fake)
+    st = Topology().discover()
+    assert st.workload_default_route is True
+    assert st.workload_gateway_route is True  # the specific route is also there
+    assert not st.complete
+    assert any("egress is not confined" in p for p in st.problems)
+
+
+# ------------------------------------------------------- partial setup failure
+
+def _modelling_run(fake, fail_at=None, failure_seen=None):
+    """`_run` that models creation as well as removal.
+
+    The first mocked kernel only honoured deletions. That was enough for
+    teardown tests and useless for convergence: a converge could "succeed" while
+    creating nothing, so the mocked layer agreed with any sequencing bug. This
+    one mutates the fake kernel the way `ip` would, so a converge is only
+    reported as ok when the state it claims to have built actually exists.
+    """
+    seen = failure_seen if failure_seen is not None else []
+
+    def _run(cmd, timeout=20):
+        label = " ".join(cmd)
+        if fail_at and fail_at in label:
+            seen.append(label)
+            return subprocess.CompletedProcess(cmd, 2, "", "simulated failure")
+
+        ns = cmd[cmd.index("exec") + 1] if "exec" in cmd else ""
+        # Strip the `ip netns exec <ns>` prefix to inspect the real verb.
+        rest = cmd[cmd.index("exec") + 2:] if "exec" in cmd else cmd[1:]
+
+        if rest[:2] == ["netns", "add"]:
+            fake.ns_names.append(rest[2])
+        elif rest[:2] == ["netns", "del"]:
+            if rest[2] in fake.ns_names:
+                fake.ns_names.remove(rest[2])
+            for key in [k for k in fake.links if k[0] == rest[2]]:
+                del fake.links[key]
+        elif rest[:2] == ["link", "add"]:
+            # ip link add <name> type veth peer name <peer>
+            name, peer = rest[2], rest[rest.index("peer") + 2]
+            for end in (name, peer):
+                fake.links[(ns, end)] = {"alias": "", "ifindex":
+                                         next(fake._ifindex_counter)}
+        elif rest[:2] == ["link", "set"]:
+            target = rest[2]
+            if "netns" in rest:
+                # A move clears the alias (measured on the real kernel).
+                key = (ns, target)
+                entry = fake.links.pop(key, None) or {"alias": "", "ifindex":
+                                                      next(fake._ifindex_counter)}
+                entry["alias"] = ""
+                fake.links[(rest[rest.index("netns") + 1], target)] = entry
+            elif "alias" in rest:
+                key = (ns, target)
+                fake.links.setdefault(key, {})["alias"] = rest[rest.index("alias") + 1]
+            elif rest[-1] in ("up", "down"):
+                fake.links.setdefault((ns, target), {"alias": "", "ifindex":
+                    next(fake._ifindex_counter)})["up"] = rest[-1] == "up"
+        elif rest[:2] == ["link", "del"]:
+            for key in [k for k in fake.links if k[1] == rest[2]]:
+                del fake.links[key]
+        elif rest[:2] == ["addr", "add"]:
+            addr = rest[2].split("/")[0]
+            prefix = int(rest[2].split("/")[1])
+            fake.links.setdefault((ns, rest[-1]), {})["address"] = addr
+            fake.links[(ns, rest[-1])]["prefixlen"] = prefix
+            fake.routes.setdefault(ns, [])
+        elif rest[:2] == ["addr", "del"] or rest[:2] == ["addr", "flush"]:
+            for key in fake.links:
+                if key[0] == ns and key[1] == rest[-1]:
+                    fake.links[key].pop("address", None)
+        elif rest[:2] == ["route", "add"]:
+            dst = rest[2]
+            if "via" in rest:
+                via = rest[rest.index("via") + 1]
+                fake.routes.setdefault(ns, []).append(f"{dst} via {via}")
+            else:
+                fake.routes.setdefault(ns, []).append(f"{dst} dev {rest[-1]}")
+        elif rest[:2] == ["route", "del"]:
+            dst = rest[2]
+            fake.routes[ns] = [r for r in fake.routes.get(ns, [])
+                               if not r.startswith(dst)]
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    _run.seen = seen
+    return _run
+
+
+def test_partial_setup_failure_is_recorded_not_swallowed(kernel):
+    """A failure mid-converge must be reported, and the state re-read."""
+    fake = full_topology()
+    fake.ns_names = []
+    kernel(fake)
+    seen = []
+    # Fail the second namespace creation, leaving a half-built topology.
+    kernel.state["fail_at"] = "netns add skyla-egress-gw"
+    kernel.state["failures"] = seen
+    rep = Topology().converge()
+    assert seen, "the simulated failure never fired"
+    assert rep.changed is True
+    assert rep.ok is False
+    assert "simulated failure" in rep.error
+    # The state is recorded from the kernel, not assumed: one namespace exists
+    # and the topology is correctly described as incomplete.
+    assert rep.state is not None
+    assert not rep.state.complete
+    assert "skyla-egress" in fake.ns_names
+
+
+def test_recovery_after_partial_setup_failure_converges_cleanly(kernel):
+    """The half-built state left by a failure must be recoverable, not fatal."""
+    fake = full_topology()
+    fake.ns_names = []
+    kernel(fake)
+    kernel.state["fail_at"] = "netns add skyla-egress-gw"
+    first = Topology().converge()
+    assert first.ok is False
+    # The transient fault clears; nothing tells the topology what was built.
+    kernel.state["fail_at"] = None
+    # Now the transient fault is gone; convergence must finish the job without
+    # being told what was already done.
+    second = Topology().converge()
+    assert second.ok is True, second.error
+    assert second.refused is False
+
+
+def test_failed_step_does_not_mark_topology_as_changed_falsely(kernel):
+    """A failure must not be reported as a successful change."""
+    fake = full_topology()
+    fake.ns_names = []
+    kernel(fake)
+    kernel.state["fail_at"] = "netns add skyla-egress"
+    rep = Topology().converge()
+    assert rep.ok is False
+    assert rep.error
 
 
 # ------------------------------------------------------------------ ownership
@@ -434,6 +592,41 @@ def test_kernel_cold_build_from_empty(isolated):
                            "ip", "-j", "addr", "show", isolated.wl_peer],
                           capture_output=True, text=True).stdout
     assert "10.202.0.2" in addr
+
+
+@requires_kernel
+def test_kernel_default_route_is_not_mistaken_for_the_gateway_route(isolated):
+    """A workload default route must be reported as a leak, on a real kernel.
+
+    This is verified against the kernel rather than a fake because the claim is
+    about what `ip route` actually prints, and because the first version of the
+    check matched the gateway address anywhere in the entry -- which accepted
+    `default via <gateway>` and reported a leaking namespace as healthy.
+    """
+    t = isolated.topology()
+    rep = t.converge()
+    assert rep.ok, f"{rep.error} | {rep.steps}"
+
+    # Replace the specific route with a default route through the same gateway.
+    subprocess.run(["ip", "netns", "exec", isolated.workload_ns, "ip", "route",
+                    "del", "10.202.0.1/32", "dev", isolated.wl_peer],
+                   capture_output=True)
+    subprocess.run(["ip", "netns", "exec", isolated.workload_ns, "ip", "route",
+                    "add", "default", "via", "10.202.0.1", "dev", isolated.wl_peer],
+                   capture_output=True)
+
+    st = t.discover()
+    assert st.workload_default_route is True, "default route not detected"
+    assert st.workload_gateway_route is False, \
+        "a default route was mistaken for the gateway route"
+    assert not st.complete
+    assert any("egress is not confined" in p for p in st.problems)
+
+    # Convergence must repair it: restore the specific route, drop the default.
+    rep2 = t.converge()
+    assert rep2.ok, f"{rep2.error} | {rep2.steps}"
+    after = t.discover()
+    assert after.workload_default_route is False
 
 
 @requires_kernel

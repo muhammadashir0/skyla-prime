@@ -80,7 +80,22 @@ which were namespace names. The workload peer was moved into the *gateway*
 namespace. The signature was changed to `(peer, peer_ns, link, link_ns)` so a
 call reads as "peer into peer_ns" and the transposition is no longer expressible.
 
-### 5.4 IPv6 link-local masqueraded as "the address"
+### 5.4 A default route satisfied the "route to the gateway" check
+
+The check was `any(gateway_address in route)`. That accepts
+`default via <gateway>`, which is the opposite of what the topology enforces: a
+workload default route sends *all* traffic to the gateway, not just its subnet.
+A leaking namespace was reported healthy. The check now requires the route's
+*destination* to be the gateway address, and a default route is reported
+separately as a leak. Any `via <gateway>` route is excluded by construction.
+
+Conversely, the mocked fixture only modelled `ip ... del`. Convergence could
+report success while building nothing, so the mocked layer agreed with any
+sequencing bug — the same failure mode that hid bugs 5.2 and 5.3. It now models
+`netns add`, `link add`, `link set … netns`, `alias`, `addr add` and `route add`,
+including the alias-cleared-by-move quirk.
+
+### 5.5 IPv6 link-local masqueraded as "the address"
 
 When an interface has no IPv4 address it still has `fe80::…`. The first version
 fell back to any address family, so a flushed interface reported a link-local as
@@ -99,9 +114,12 @@ path unreachable. Discovery now accepts IPv4 only.
 | Default route removed | `test_kernel_default_route_is_removed_and_reported` | real kernel |
 | Teardown clears owned topology | `test_kernel_teardown_removes_owned_and_reports_clean` | real kernel |
 | Teardown preserves bystanders | `test_kernel_teardown_preserves_unrelated_namespace` | real kernel |
+| Default route not read as gateway route | `test_kernel_default_route_is_not_mistaken_for_the_gateway_route` | real kernel |
+| Partial setup failure recorded, recoverable | 3 mocked tests, scenario F | any |
 | Marker survives the move | `test_kernel_ownership_marker_survives_namespace_move` | real kernel |
 | Discovery classification | 9 mocked tests | any |
 | Refusal semantics | 3 mocked tests | any |
+| Default route is a leak | 2 mocked + 1 kernel test | any / real kernel |
 
 Verification does not rely on exit codes alone: `complete` is computed from parsed
 kernel state, and the teardown post-condition re-reads the kernel rather than

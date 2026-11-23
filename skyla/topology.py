@@ -333,8 +333,15 @@ class Topology:
             st.workload_routes = self._routes_in(self.workload_ns)
             st.workload_default_route = any(r.startswith("default")
                                             for r in st.workload_routes)
-            st.workload_gateway_route = any(self.spec_gateway_wl.address in r
-                                            for r in st.workload_routes)
+            # Only a route whose *next hop* is the gateway counts. Matching on
+            # the address anywhere in the entry would accept `default via
+            # <gateway>`, which is exactly the confinement the topology exists
+            # to enforce -- a default route in the workload namespace sends
+            # everything to the gateway, not just the gateway's own subnet.
+            st.workload_gateway_route = any(
+                r.split()[0].split("/")[0] == self.spec_gateway_wl.address
+                and self.spec_gateway_wl.address not in r.split()[1:]
+                for r in st.workload_routes)
 
         self._classify(st)
         return st
