@@ -290,6 +290,19 @@ def _split_quoted(line: str) -> list[str]:
     return out
 
 
+def namespace_identity(ns: str) -> str:
+    """A stable, uid-independent key for a network namespace.
+
+    Returns ``inode:<n>`` when the namespace exists, ``name:<ns>`` otherwise.
+    The prefix keeps the two forms from ever colliding.
+    """
+    try:
+        st = os.stat(f"/var/run/netns/{ns}")
+        return f"inode:{st.st_ino}"
+    except OSError:
+        return f"name:{ns}"
+
+
 def _run(cmd: list[str], timeout: int = 20) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True,
                           timeout=timeout, check=False)
@@ -758,6 +771,35 @@ class FirewallPolicy:
         return rep
 
     # ------------------------------------------------------------------ lock
+    def _lock_path(self) -> str:
+        """Lock file keyed on *namespace identity*, not on the caller's uid.
+
+        The previous version used ``/tmp/skyla-fwpol-<ns>-<euid>.lock``. That was
+        wrong, and the reason was wrong too. It was introduced to stop a
+        root-run test leaving a root-owned file that an unprivileged run could
+        not open; but the "fix" made the lock per-user, and two different users
+        then held two *different* locks for the *same* namespace and could mutate
+        it concurrently. Demonstrated with a multiprocess test: root held the
+        lock and uid 1001 acquired its own and proceeded.
+
+        The namespace inode is the identity that cannot disagree with itself.
+        It is what ``egress_client.is_namespaced`` and Phase 1's topology already
+        use for the same purpose. Reading ``/var/run/netns/<ns>`` needs no
+        CAP_NET_ADMIN on this host (directory is 0755), so an unprivileged
+        caller can compute the same key as root -- which is the whole point.
+
+        Falls back to the name only when the inode is unreadable (the namespace
+        does not exist yet), and that fallback is recorded in the filename so a
+        lock taken for a missing namespace can never collide with a real one.
+        """
+        base = "/tmp/skyla-locks"
+        try:
+            os.makedirs(base, exist_ok=True)
+            os.chmod(base, 0o1777)
+        except (PermissionError, FileExistsError):
+            pass
+        path = os.path.join(base, f"ns-{namespace_identity(self.ns)}.lock")
+        return path
     @contextmanager
     def _lock(self):
         """Serialise policy operations.
@@ -767,13 +809,27 @@ class FirewallPolicy:
         chain that was just created. Both are prevented by one lock per
         namespace, held for the whole operation.
         """
-        # The lock filename includes the effective uid. A shared path in /tmp
-        # meant a root-run test left a root-owned file that an unprivileged run
-        # then could not open, so the same suite passed as one user and failed as
-        # the other. Two uids cannot both be manipulating one namespace's policy
-        # anyway -- they cannot both be authorised to.
-        path = f"/tmp/skyla-fwpol-{self.ns}-{os.geteuid()}.lock"
-        fh = open(path, "w")
+        path = self._lock_path()
+        # The lock file must be usable by every uid that can legitimately try to
+        # mutate this namespace, whichever uid happened to create it first. The
+        # mode is applied at creation (0o666, subject to umask below) and then
+        # forced, so a root-created lock does not lock out an unprivileged
+        # caller with PermissionError instead of blocking it. That failure mode
+        # was observed: a root test run left 0644 lock files and the next
+        # unprivileged run raised instead of serialising.
+        old_umask = os.umask(0)
+        try:
+            fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+        finally:
+            os.umask(old_umask)
+        try:
+            os.fchmod(fd, 0o666)
+        except PermissionError:
+            # Not the owner: the file already exists with whatever mode its
+            # creator gave it. Openability is the creator's responsibility and
+            # is handled by the umask change above.
+            pass
+        fh = os.fdopen(fd, "r+")
         try:
             try:
                 fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)

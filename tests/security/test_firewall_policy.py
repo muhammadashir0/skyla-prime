@@ -21,6 +21,7 @@ import itertools
 import os
 import socket
 import subprocess
+import sys
 import time
 
 import pytest
@@ -315,10 +316,10 @@ def test_verify_flags_a_foreign_accept_in_the_parent_hook(monkeypatch):
 
 # --------------------------------------------------------------- serialisation
 
-def test_concurrent_policy_operation_is_refused(tmp_path):
+def test_concurrent_policy_operation_is_refused():
     """Two applies interleaving -F and -A can leave a half-populated chain."""
     p = _policy(ns="lockns")
-    lock_path = f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock"
+    lock_path = p._lock_path()
     holder = open(lock_path, "w")
     try:
         fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -328,7 +329,6 @@ def test_concurrent_policy_operation_is_refused(tmp_path):
     finally:
         fcntl.flock(holder, fcntl.LOCK_UN)
         holder.close()
-        os.unlink(lock_path)
 
 
 def test_lock_is_released_after_use():
@@ -337,7 +337,97 @@ def test_lock_is_released_after_use():
         pass
     with p._lock():          # must be acquirable again
         pass
-    os.unlink(f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock")
+
+
+def test_lock_key_is_independent_of_the_caller_uid():
+    """REG-P2-C: the lock must key on namespace identity, not on euid.
+
+    The previous scheme was ``/tmp/skyla-fwpol-<ns>-<euid>.lock``. Two different
+    users therefore took two different locks for the same namespace and could
+    mutate it concurrently -- demonstrated with a multiprocess test where root
+    held its lock and uid 1001 acquired its own and proceeded. The key is now
+    the namespace inode, which cannot disagree with itself between users.
+    """
+    from skyla.firewall_policy import namespace_identity
+    p = _policy(ns="skyla-egress-gw")
+    path = p._lock_path()
+    # Exact expected form, not a substring heuristic. The first version checked
+    # for "-<euid>-" which never matched "-<euid>.lock", so the assertion passed
+    # even with the euid back in the key -- a mutation test that could not fail.
+    expected = f"/tmp/skyla-locks/ns-{namespace_identity('skyla-egress-gw')}.lock"
+    assert path == expected, f"lock key is not namespace identity: {path}"
+    assert str(os.geteuid()) not in os.path.basename(path) or \
+        str(os.geteuid()) in namespace_identity('skyla-egress-gw'), \
+        f"lock path embeds the euid: {path}"
+    # Two instances for the same namespace must agree, whatever the euid.
+    assert _policy(ns="skyla-egress-gw")._lock_path() == path
+
+
+def test_lock_key_distinguishes_different_namespaces():
+    a = _policy(ns="skyla-egress-gw")._lock_path()
+    b = _policy(ns="skyla-egress")._lock_path()
+    assert a != b, "two namespaces share a lock key"
+
+
+_MULTIPROC = """
+import os, sys, time
+sys.path.insert(0, {root!r})
+from skyla.firewall_policy import FirewallPolicy, LockedOut
+
+# Use the module's own lock rather than reimplementing the flock call. The first
+# version of this harness opened the file itself and created it 0644 (its umask
+# was not reset), which then locked out a later unprivileged run -- the harness
+# reproducing the very bug it was meant to test for. Going through _lock() means
+# the test exercises the real code path end to end.
+p = FirewallPolicy({ns!r})
+try:
+    with p._lock():
+        print("HELD", flush=True)
+        time.sleep({hold_s})
+except LockedOut:
+    print("BLOCKED", flush=True)
+"""
+
+
+def _run_proc(root, ns, mode, hold_s=2.5):
+    """Start a real second process taking the lock, or trying to."""
+    return subprocess.Popen(
+        [sys.executable, "-c", _MULTIPROC.format(root=root, ns=ns, mode=mode,
+                                                 hold_s=hold_s)],
+        stdout=subprocess.PIPE, text=True)
+
+
+def test_multiprocess_lock_serialises_same_namespace():
+    """A real second process must not be able to acquire the same lock."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    ns = "skyla-egress-gw"
+    holder = _run_proc(root, ns, "hold")
+    try:
+        assert holder.stdout.readline().strip() == "HELD"
+        waiter = _run_proc(root, ns, "try")
+        out, _ = waiter.communicate(timeout=20)
+        assert out.strip() == "BLOCKED", \
+            f"a second process acquired the lock concurrently: {out!r}"
+    finally:
+        holder.kill()
+        holder.wait(timeout=10)
+
+
+def test_multiprocess_lock_allows_a_different_namespace():
+    """The lock must not be a global mutex across unrelated namespaces."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    holder = _run_proc(root, "skyla-egress-gw", "hold")
+    try:
+        assert holder.stdout.readline().strip() == "HELD"
+        other = _run_proc(root, "skyla-egress", "try")
+        out, _ = other.communicate(timeout=20)
+        assert out.strip() == "HELD", \
+            f"an unrelated namespace was blocked: {out!r}"
+    finally:
+        holder.kill()
+        holder.wait(timeout=10)
 
 
 # ------------------------------------------------------------ desired policy
