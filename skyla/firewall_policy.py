@@ -272,6 +272,18 @@ def _normalise_addr(val: str) -> str:
     return val
 
 
+def split_rule(line: str) -> list[str]:
+    """Split an `iptables -S` rule line, honouring the quotes around comments.
+
+    Public because every consumer needs it and `str.split()` silently corrupts a
+    commented rule: splitting on whitespace leaves the quotes attached, so
+    re-adding the rule embeds a literal `"` into the comment value. That exact
+    bug made every restored rule differ from its snapshot while looking correct
+    in a rule listing.
+    """
+    return _split_quoted(line)
+
+
 def _split_quoted(line: str) -> list[str]:
     """Split an `iptables -S` line, honouring double quotes around comments."""
     out, cur, in_q = [], [], False
