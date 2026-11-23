@@ -34,6 +34,20 @@ from skyla.firewall_policy import (
 
 # --------------------------------------------------------------------- helpers
 
+@pytest.fixture(autouse=True)
+def _private_lock_dir(tmp_path, monkeypatch):
+    """Keep every test out of /run/skyla/locks.
+
+    The production lock directory is root-owned 0750; a test run as an ordinary
+    user must not try to create files there, and must not depend on the host
+    having provisioned it.
+    """
+    d = tmp_path / "locks"
+    d.mkdir()
+    monkeypatch.setenv("SKYLA_LOCK_DIR", str(d))
+    return d
+
+
 def _can_netns() -> tuple[bool, str]:
     name = f"skyla-fwprobe-{os.getpid()}"
     r = subprocess.run(["ip", "netns", "add", name], capture_output=True, text=True)
@@ -354,7 +368,8 @@ def test_lock_key_is_independent_of_the_caller_uid():
     # Exact expected form, not a substring heuristic. The first version checked
     # for "-<euid>-" which never matched "-<euid>.lock", so the assertion passed
     # even with the euid back in the key -- a mutation test that could not fail.
-    expected = f"/tmp/skyla-locks/ns-{namespace_identity('skyla-egress-gw')}.lock"
+    expected = os.path.join(p.lock_dir(),
+                            f"ns-{namespace_identity('skyla-egress-gw')}.lock")
     assert path == expected, f"lock key is not namespace identity: {path}"
     assert str(os.geteuid()) not in os.path.basename(path) or \
         str(os.geteuid()) in namespace_identity('skyla-egress-gw'), \
@@ -371,6 +386,7 @@ def test_lock_key_distinguishes_different_namespaces():
 
 _MULTIPROC = """
 import os, sys, time
+os.environ["SKYLA_LOCK_DIR"] = {lockdir!r}
 sys.path.insert(0, {root!r})
 from skyla.firewall_policy import FirewallPolicy, LockedOut
 
@@ -389,11 +405,12 @@ except LockedOut:
 """
 
 
-def _run_proc(root, ns, mode, hold_s=2.5):
+def _run_proc(root, ns, mode, hold_s=2.5, lockdir=None):
     """Start a real second process taking the lock, or trying to."""
+    lockdir = lockdir or os.environ.get("SKYLA_LOCK_DIR", "")
     return subprocess.Popen(
         [sys.executable, "-c", _MULTIPROC.format(root=root, ns=ns, mode=mode,
-                                                 hold_s=hold_s)],
+                                                 hold_s=hold_s, lockdir=lockdir)],
         stdout=subprocess.PIPE, text=True)
 
 
@@ -813,3 +830,50 @@ def test_kernel_live_topology_is_classified_foreign_not_adopted():
     rep = FirewallPolicy(live).verify()
     assert not rep.ok, "the unmarked live ruleset was reported as correctly managed"
     assert rep.problems or rep.foreign
+
+
+def test_lock_dir_is_not_dot_tmp_and_not_world_writable():
+    """REG-P4-A: the lock must not live in a shared, world-writable directory.
+
+    Two defects shipped before this one. Per-uid names meant two users held two
+    different locks for one namespace. Then a world-writable file in a 1777
+    directory serialised correctly but let any local user hold the lock and deny
+    the service -- demonstrated: uid 1001 held it and the root service could not
+    even open the file.
+    """
+    from skyla.firewall_policy import FirewallPolicy
+    assert FirewallPolicy.LOCK_DIR == "/run/skyla/locks"
+    assert not FirewallPolicy.LOCK_DIR.startswith("/tmp")
+    assert FirewallPolicy.LOCK_GROUP == "skyla"
+
+
+def test_lock_file_is_not_world_accessible(_private_lock_dir):
+    from skyla.firewall_policy import FirewallPolicy
+    p = _policy(ns="skyla-egress-gw")
+    with p._lock():
+        path = p._lock_path()
+        mode = os.stat(path).st_mode & 0o777
+        assert not (mode & 0o004), f"lock file is world-readable: {oct(mode)}"
+        assert not (mode & 0o002), f"lock file is world-writable: {oct(mode)}"
+
+
+def test_unrelated_user_cannot_acquire_the_production_lock():
+    """A local user must not be able to deny the service its lock.
+
+    Exercised against the real directory when it exists and is root-owned;
+    skipped with a reason otherwise, never silently counted as a pass.
+    """
+    real = "/run/skyla/locks"
+    if not os.path.isdir(real):
+        pytest.skip("production lock directory not provisioned on this host")
+    st = os.stat(real)
+    if os.geteuid() == 0:
+        pytest.skip("running as root, which is authorised by definition")
+    if st.st_uid != 0:
+        pytest.skip("lock directory is not root-owned on this host")
+    from skyla.firewall_policy import FirewallPolicy, LockedOut
+    os.environ.pop("SKYLA_LOCK_DIR", None)
+    p = FirewallPolicy("skyla-egress-gw")
+    with pytest.raises((PermissionError, LockedOut)):
+        with p._lock():
+            pytest.fail("an unrelated user acquired the service lock")

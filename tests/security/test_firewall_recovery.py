@@ -572,11 +572,13 @@ class _RecordingRestorer:
 def test_watchdog_rolls_back_an_expired_transaction(tmp_path):
     clock = FrozenClock()
     _RecordingRestorer.calls = []
-    store, dog = _watchdog(tmp_path, clock,
-                           restorer=lambda ns: _RecordingRestorer(ns))
+    key = new_key()
+    store = TransactionStore(str(tmp_path), clock)
+    dog = Watchdog(store, key=key,
+                   restore_factory=lambda ns: _RecordingRestorer(ns))
     snap = make_snapshot(chains=[chain()])
     path = str(tmp_path / "s.json")
-    save(snap, path)
+    save(snap, path, key=key)
 
     txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
                       namespace_inode=1, backend="nf_tables", ttl_seconds=10)
@@ -621,9 +623,11 @@ def test_duplicate_watchdog_runs_do_not_double_roll_back(tmp_path):
             calls.append(1)
             return RestoreReport()
 
-    store, dog = _watchdog(tmp_path, clock, restorer=CountingRestorer)
+    key = new_key()
+    store = TransactionStore(str(tmp_path), clock)
+    dog = Watchdog(store, key=key, restore_factory=CountingRestorer)
     path = str(tmp_path / "s.json")
-    save(make_snapshot(chains=[chain()]), path)
+    save(make_snapshot(chains=[chain()]), path, key=key)
     store.begin(snapshot_path=path, scope="netns", namespace="n",
                 namespace_inode=1, backend="nf_tables", ttl_seconds=10)
     clock.advance(60)
@@ -930,7 +934,10 @@ def test_kernel_rollback_restores_exact_policy(lab, tmp_path):
                    managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
                    owner_marker="skyla:v027")
     path = str(tmp_path / "good.json")
-    save(snap, path)
+    # Authenticated: the watchdog requires HMAC by default, because it runs
+    # unattended. A digest-only snapshot is a failure, not a fallback.
+    key = new_key()
+    save(snap, path, key=key)
     before = lab.ipt("-S", CHAIN_FORWARD).stdout
 
     clock = FrozenClock()
@@ -944,7 +951,7 @@ def test_kernel_rollback_restores_exact_policy(lab, tmp_path):
     store.apply(txn.txn_id, "flushed")
     clock.advance(60)
 
-    dog = Watchdog(store, restore_factory=lambda ns: Restorer(ns))
+    dog = Watchdog(store, key=key, restore_factory=lambda ns: Restorer(ns))
     rep = dog.run()
     assert rep.rolled_back == [txn.txn_id], f"{rep.failed}"
     assert lab.ipt("-S", CHAIN_FORWARD).stdout == before, \
@@ -1115,3 +1122,122 @@ def test_mutation_seal_is_called_by_save(snapdir, monkeypatch):
     monkeypatch.setattr(fr.Snapshot, "seal", tracking)
     save(make_snapshot(chains=[chain()]), os.path.join(snapdir, "s.json"))
     assert called, "save() did not seal the snapshot"
+
+
+# ===================================================================
+# Snapshot authentication in production
+# ===================================================================
+
+def test_production_refuses_a_digest_only_snapshot(tmp_path):
+    """REG-P4-B: production recovery must not silently accept weaker integrity."""
+    from skyla.firewall_recovery import require_authenticated
+    path = str(tmp_path / "d.json")
+    save(make_snapshot(chains=[chain()]), path)
+    snap = load(path)
+    assert snap.integrity == "digest"
+    with pytest.raises(SnapshotCorrupt, match="requires 'hmac-sha256'"):
+        require_authenticated(snap, None)
+
+
+def test_production_refuses_an_hmac_snapshot_without_a_key(tmp_path):
+    from skyla.firewall_recovery import require_authenticated
+    key = new_key()
+    path = str(tmp_path / "h.json")
+    save(make_snapshot(chains=[chain()]), path, key=key)
+    with pytest.raises(SnapshotCorrupt, match="none was supplied"):
+        require_authenticated(load(path, key=key), None)
+
+
+def test_wrong_key_is_distinguishable_from_tampering(tmp_path):
+    """A rotation mistake and an attack need different operator responses."""
+    key, other = new_key(), new_key()
+    path = str(tmp_path / "h.json")
+    save(make_snapshot(chains=[chain()]), path, key=key)
+    with pytest.raises(SnapshotCorrupt, match="wrong key"):
+        load(path, key=other)
+
+
+def test_key_identifier_does_not_reveal_the_key(tmp_path):
+    key = new_key()
+    snap = make_snapshot(chains=[chain()])
+    snap.seal(key)
+    assert snap.key_id
+    assert snap.key_id not in key.hex()
+    assert len(snap.key_id) == 16
+
+
+def test_key_rotation_produces_a_new_identifier(tmp_path):
+    k1, k2 = new_key(), new_key()
+    a = make_snapshot(chains=[chain()]); a.seal(k1)
+    b = make_snapshot(chains=[chain()]); b.seal(k2)
+    assert a.key_id != b.key_id
+    # And a snapshot made under the old key still verifies under the old key.
+    path = str(tmp_path / "old.json")
+    save(a, path, key=k1)
+    assert load(path, key=k1).key_id == a.key_id
+
+
+def test_watchdog_defaults_to_requiring_hmac(tmp_path):
+    store = TransactionStore(str(tmp_path), FrozenClock())
+    assert Watchdog(store).require_hmac is True
+
+
+def test_watchdog_rolls_back_with_an_authenticated_snapshot(tmp_path):
+    clock = FrozenClock()
+    from skyla.firewall_recovery import RestoreReport
+    calls = []
+
+    class R:
+        def __init__(self, ns): pass
+        def restore(self, snap, key=None):
+            calls.append(snap.key_id)
+            return RestoreReport()
+
+    key = new_key()
+    store = TransactionStore(str(tmp_path), clock)
+    dog = Watchdog(store, key=key, restore_factory=R)
+    path = str(tmp_path / "s.json")
+    save(make_snapshot(chains=[chain()]), path, key=key)
+    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
+                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
+    clock.advance(60)
+    rep = dog.run()
+    assert rep.rolled_back == [txn.txn_id]
+    assert calls and calls[0]
+
+
+def test_watchdog_refuses_an_unauthenticated_snapshot(tmp_path):
+    """Under strict mode a digest-only snapshot must not be rolled back to."""
+    clock = FrozenClock()
+    from skyla.firewall_recovery import RestoreReport
+
+    class R:
+        def __init__(self, ns): pass
+        def restore(self, snap, key=None):
+            return RestoreReport()
+
+    store = TransactionStore(str(tmp_path), clock)
+    dog = Watchdog(store, key=new_key(), restore_factory=R)
+    path = str(tmp_path / "plain.json")
+    save(make_snapshot(chains=[chain()]), path)     # digest only
+    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
+                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
+    clock.advance(60)
+    rep = dog.run()
+    assert rep.rolled_back == []
+    assert rep.failed, "an unauthenticated snapshot was silently accepted"
+    assert store.get(txn.txn_id).status == FAILED
+
+
+def test_key_is_never_read_from_the_environment():
+    """The key must not arrive via env: env leaks into core dumps and /proc."""
+    import inspect
+    import skyla.firewall_recovery as fr
+    src = inspect.getsource(fr.watchdog_main)
+    src += inspect.getsource(fr.load_key)
+    assert "SKYLA_FW_SNAPSHOT_KEY" not in src
+    # Comments legitimately mention the environment; what must not appear is an
+    # actual read of it. Checking for `os.environ` / `getenv` avoids a test that
+    # fails on prose.
+    assert "os.environ" not in src and "getenv" not in src, \
+        "the key must come from a key file, not the environment"

@@ -783,35 +783,70 @@ class FirewallPolicy:
         return rep
 
     # ------------------------------------------------------------------ lock
-    def _lock_path(self) -> str:
-        """Lock file keyed on *namespace identity*, not on the caller's uid.
+    # The lock lives in a root-owned directory that only the SKYLA group may
+    # write. NOT /tmp, and NOT world-writable.
+    #
+    # History, because both wrong answers were shipped first:
+    #   v1  /tmp/skyla-fwpol-<ns>-<euid>.lock  -- per-uid, so two users held two
+    #       different locks for one namespace and did not serialise at all.
+    #   v2  /tmp/skyla-locks/ns-<inode>.lock at 0666 in a 1777 directory -- did
+    #       serialise, but any local user could open and flock the file, denying
+    #       the real service (demonstrated: uid 1001 held the lock and the root
+    #       service could not even open it, raising PermissionError rather than
+    #       LockedOut).
+    #
+    # v3 (this): a dedicated directory, mode 0750, owned root:<group>, where
+    # <group> is the SKYLA service group. Only members of that group can create
+    # or open a lock, so an unrelated local user cannot take one. Files are
+    # created 0640 group-writable, enough for every authorised process and not
+    # for anyone else.
+    LOCK_DIR = "/run/skyla/locks"
+    LOCK_GROUP = "skyla"
 
-        The previous version used ``/tmp/skyla-fwpol-<ns>-<euid>.lock``. That was
-        wrong, and the reason was wrong too. It was introduced to stop a
-        root-run test leaving a root-owned file that an unprivileged run could
-        not open; but the "fix" made the lock per-user, and two different users
-        then held two *different* locks for the *same* namespace and could mutate
-        it concurrently. Demonstrated with a multiprocess test: root held the
-        lock and uid 1001 acquired its own and proceeded.
+    @classmethod
+    def lock_dir(cls) -> str:
+        """Resolve the lock directory, honouring an explicit override.
 
-        The namespace inode is the identity that cannot disagree with itself.
-        It is what ``egress_client.is_namespaced`` and Phase 1's topology already
-        use for the same purpose. Reading ``/var/run/netns/<ns>`` needs no
-        CAP_NET_ADMIN on this host (directory is 0755), so an unprivileged
-        caller can compute the same key as root -- which is the whole point.
-
-        Falls back to the name only when the inode is unreadable (the namespace
-        does not exist yet), and that fallback is recorded in the filename so a
-        lock taken for a missing namespace can never collide with a real one.
+        SKYLA_LOCK_DIR exists so tests and non-systemd runs use a private
+        directory instead of competing for the production one. It is not a
+        security boundary: whoever can set the environment of the service can
+        already run its code.
         """
-        base = "/tmp/skyla-locks"
-        try:
-            os.makedirs(base, exist_ok=True)
-            os.chmod(base, 0o1777)
-        except (PermissionError, FileExistsError):
-            pass
-        path = os.path.join(base, f"ns-{namespace_identity(self.ns)}.lock")
-        return path
+        return os.environ.get("SKYLA_LOCK_DIR", cls.LOCK_DIR)
+
+    def _lock_path(self) -> str:
+        """Lock file keyed on namespace identity (the inode).
+
+        The identity must not depend on the caller: uid-keyed names were the
+        original defect. The inode is the same identity `egress_client` and
+        `topology` already use for the same purpose.
+        """
+        base = self.lock_dir()
+        os.makedirs(base, exist_ok=True)
+        self._ensure_lock_dir(base)
+        return os.path.join(base, f"ns-{namespace_identity(self.ns)}.lock")
+
+    @staticmethod
+    def _ensure_lock_dir(base: str) -> None:
+        """Make the directory usable without making it usable by everyone.
+
+        Only a process with the privileges to *manage* the directory tightens
+        it; a service user that cannot chmod simply proceeds, because the
+        installer is responsible for creating it correctly and refusing to run
+        if it is not.
+        """
+        if base == FirewallPolicy.LOCK_DIR:
+            try:
+                os.chmod(base, 0o750)
+            except PermissionError:
+                pass
+            try:
+                import grp
+                gid = grp.getgrnam(FirewallPolicy.LOCK_GROUP).gr_gid
+                os.chown(base, 0, gid)
+            except (KeyError, PermissionError):
+                pass
+
     @contextmanager
     def _lock(self):
         """Serialise policy operations.
@@ -822,24 +857,21 @@ class FirewallPolicy:
         namespace, held for the whole operation.
         """
         path = self._lock_path()
-        # The lock file must be usable by every uid that can legitimately try to
-        # mutate this namespace, whichever uid happened to create it first. The
-        # mode is applied at creation (0o666, subject to umask below) and then
-        # forced, so a root-created lock does not lock out an unprivileged
-        # caller with PermissionError instead of blocking it. That failure mode
-        # was observed: a root test run left 0644 lock files and the next
-        # unprivileged run raised instead of serialising.
-        old_umask = os.umask(0)
+        # 0640 and group-owned: writable by every authorised process in the
+        # SKYLA group, by nobody else. A pre-existing file is not re-chmod'd --
+        # if it has the wrong mode, the correct response is to notice, not to
+        # silently widen it.
+        old_umask = os.umask(0o027)
         try:
-            fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+            fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o640)
         finally:
             os.umask(old_umask)
         try:
-            os.fchmod(fd, 0o666)
-        except PermissionError:
-            # Not the owner: the file already exists with whatever mode its
-            # creator gave it. Openability is the creator's responsibility and
-            # is handled by the umask change above.
+            import grp
+            gid = grp.getgrnam(self.LOCK_GROUP).gr_gid
+            if os.stat(path).st_gid != gid:
+                os.fchown(fd, -1, gid)
+        except (KeyError, PermissionError, OSError):
             pass
         fh = os.fdopen(fd, "r+")
         try:

@@ -154,6 +154,12 @@ class Snapshot:
     integrity: str = "digest"     # "digest" | "hmac-sha256"
     digest: str = ""
     mac: str = ""
+    # Identifier of the key that produced `mac`. Without it a wrong key and a
+    # tampered snapshot are indistinguishable at the point of failure, which
+    # makes key rotation impossible to diagnose. It is a *label*, not a secret:
+    # it must not let anyone derive the key, so it is a truncated hash of the
+    # key material itself.
+    key_id: str = ""
 
     # ------------------------------------------------------------- validation
     def validate(self) -> None:
@@ -218,6 +224,11 @@ class Snapshot:
         return "hmac-sha256:" + hmac.new(key, self.canonical_bytes(),
                                          hashlib.sha256).hexdigest()
 
+    @staticmethod
+    def key_identifier(key: bytes) -> str:
+        """A public label for a key. Never reversible into the key."""
+        return hashlib.sha256(b"skyla-fw-key-id:" + key).hexdigest()[:16]
+
     def seal(self, key: bytes | None = None) -> "Snapshot":
         """Compute digests, refusing to seal a snapshot that is not safe.
 
@@ -231,9 +242,11 @@ class Snapshot:
         if key:
             self.mac = self.compute_mac(key)
             self.integrity = "hmac-sha256"
+            self.key_id = self.key_identifier(key)
         else:
             self.mac = ""
             self.integrity = "digest"
+            self.key_id = ""
         return self
 
     def to_dict(self) -> dict:
@@ -241,6 +254,7 @@ class Snapshot:
         d["integrity"] = self.integrity
         d["digest"] = self.digest
         d["mac"] = self.mac
+        d["key_id"] = self.key_id
         return d
 
     @classmethod
@@ -261,6 +275,7 @@ class Snapshot:
             policy_version=d.get("policy_version", ""),
             integrity=d.get("integrity", "digest"),
             digest=d["digest"], mac=d.get("mac", ""),
+            key_id=d.get("key_id", ""),
         )
         snap.validate()
         return snap
@@ -282,9 +297,16 @@ class Snapshot:
                     "snapshot is HMAC-protected but no key was supplied")
             if not self.mac:
                 raise SnapshotCorrupt("snapshot has no MAC")
+            expected_id = self.key_identifier(key)
+            if self.key_id and expected_id != self.key_id:
+                # Distinguishable from tampering on purpose: a rotation mistake
+                # and an attack need different responses from an operator.
+                raise SnapshotCorrupt(
+                    f"wrong key: snapshot was signed with key "
+                    f"{self.key_id!r}, supplied key is {expected_id!r}")
             if not hmac.compare_digest(self.compute_mac(key), self.mac):
                 raise SnapshotCorrupt(
-                    "MAC mismatch: the snapshot was modified, or the key is wrong")
+                    "MAC mismatch: the snapshot was modified after signing")
 
     def check_compatible(self, *, backend: str, scope: str,
                          namespace_inode: int | None = None) -> None:
@@ -487,7 +509,26 @@ def save(snapshot: Snapshot, path: str, *, key: bytes | None = None) -> str:
     return snapshot.digest
 
 
-def load(path: str, *, key: bytes | None = None) -> Snapshot:
+def require_authenticated(snap: Snapshot, key: bytes | None) -> None:
+    """Production entry point: refuse anything not HMAC-authenticated.
+
+    Phase 3 allowed digest-only snapshots so they could be produced and tested
+    without a key. That is not acceptable for a restore that runs unattended at
+    boot: a digest-only snapshot is only protected against accident, and an
+    attacker who can write it can recompute the digest. Production recovery
+    calls this first and stays restricted if it raises.
+    """
+    if snap.integrity != "hmac-sha256":
+        raise SnapshotCorrupt(
+            f"snapshot integrity is {snap.integrity!r}; production recovery "
+            f"requires 'hmac-sha256' and will not silently accept a weaker one")
+    if key is None:
+        raise SnapshotCorrupt(
+            "production recovery requires an HMAC key and none was supplied")
+    snap.verify(key)
+
+
+def load(path: str, *, key: bytes | None = None, require_hmac: bool = False) -> Snapshot:
     """Read and fully validate. Raises on any defect; never returns a partial."""
     try:
         with open(path) as fh:
@@ -503,7 +544,10 @@ def load(path: str, *, key: bytes | None = None) -> Snapshot:
     if not isinstance(d, dict):
         raise SnapshotInvalid(f"snapshot {path} is not an object")
     snap = Snapshot.from_dict(d)
-    snap.verify(key)
+    if require_hmac:
+        require_authenticated(snap, key)
+    else:
+        snap.verify(key)
     # The sidecar, when present, must agree. It is not trusted on its own.
     side = _digest_path(path)
     if os.path.exists(side):
@@ -661,12 +705,14 @@ class TransactionStore:
         # FileNotFoundError instead of a clear refusal.
         self._path(txn_id)
         os.makedirs(self.dir, exist_ok=True)
-        # Same lesson as the Phase 2 lock: key on identity, and make the file
-        # usable by whoever created it first.
+        # Same lesson as the Phase 2 lock, including the correction: a
+        # world-writable file in a shared directory lets any local user hold the
+        # lock and deny the service. 0640 group-writable is enough for every
+        # authorised process and for nobody else.
         lock = os.path.join(self.dir, f".{txn_id}.lock")
-        old = os.umask(0)
+        old = os.umask(0o027)
         try:
-            fd = os.open(lock, os.O_RDWR | os.O_CREAT, 0o666)
+            fd = os.open(lock, os.O_RDWR | os.O_CREAT, 0o640)
         finally:
             os.umask(old)
         fh = os.fdopen(fd, "r+")
@@ -1143,9 +1189,13 @@ class Watchdog:
     """
 
     def __init__(self, store: TransactionStore, *, key: bytes | None = None,
-                 restore_factory=None):
+                 restore_factory=None, require_hmac: bool = True):
         self.store = store
         self.key = key
+        # Default True: the watchdog runs unattended, so an unauthenticated
+        # snapshot must not be trusted. Callers that are verifying a
+        # digest-only snapshot explicitly have to say so.
+        self.require_hmac = require_hmac
         self._restore_factory = restore_factory or self._default_restorer
 
     @staticmethod
@@ -1169,7 +1219,8 @@ class Watchdog:
                 f"{txn.txn_id}: snapshot missing, manual intervention required")
             return
         try:
-            snap = load(txn.snapshot_path, key=self.key)
+            snap = load(txn.snapshot_path, key=self.key,
+                        require_hmac=self.require_hmac)
             restorer = self._restore_factory(txn.namespace
                                              if txn.scope == "netns" else "")
             result = restorer.restore(snap, key=self.key)
@@ -1207,11 +1258,17 @@ def watchdog_main(argv: list[str] | None = None) -> int:
     import sys
     ap = argparse.ArgumentParser(prog="skyla-firewall-watchdog")
     ap.add_argument("--txn-dir", default=TXN_DIR)
-    ap.add_argument("--key", default=os.environ.get("SKYLA_FW_SNAPSHOT_KEY", ""))
+    # The key is supplied as a *file path*, never as raw key material on the
+    # command line or in the environment: argv is world-readable via /proc, and
+    # environment variables leak into core dumps and crash reporters. A file
+    # with mode 0600 in a root-only directory is the smallest safe surface.
+    ap.add_argument("--key-file", default="",
+                    help="path to the HMAC key file (mode 0600, outside the "
+                         "snapshot directory)")
     ap.add_argument("--status", action="store_true",
                     help="report state without acting")
     args = ap.parse_args(argv)
-    key = load_key(args.key) if args.key else None
+    key = load_key(args.key_file) if args.key_file else None
     store = TransactionStore(args.txn_dir, Clock())
     dog = Watchdog(store, key=key)
     if args.status:
