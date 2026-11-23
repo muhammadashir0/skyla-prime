@@ -57,10 +57,47 @@ resolved before API traffic is permitted") more strictly than its suggested
 ordering does.
 
 **Second deviation:** the directive's step 6 is "API perimeter validation".
-That is not a separate long-running service — `perimeter.verify()` is a probe.
-It runs as an `ExecStartPre=` on `skyla-api.service` so that a failed perimeter
-prevents the API from starting at all, rather than being a service that can be
-"up" while the API is also up.
+That is not a separate long-running service — it is a check. It runs as an
+`ExecStartPre=` on `skyla-api.service` so that a failed boundary prevents the API
+from starting at all, rather than being a service that can be "up" while the API
+is also up.
+
+### The startup gate, measured
+
+`skyla-deploy perimeter` checks five conditions and reports each by name:
+
+| Condition | Source |
+|---|---|
+| `namespace_present` | `Topology.discover()` |
+| `namespace_identity` | recorded inodes vs live `/var/run/netns/<ns>` inode |
+| `gateway_policy` | `FirewallPolicy.verify()` |
+| `perimeter` | `EgressPerimeter.verify()` |
+| `direct_bypass_blocked` | a real connection attempt from inside the namespace |
+
+It contains no policy logic of its own; it composes the existing checks so there
+is no second, weaker definition of "the boundary is intact".
+
+Run against the live host with correct recorded inodes:
+
+```
+exit=1
+direct_bypass_blocked      ok=True
+gateway_policy             ok=False     <- policy not converged; gate refuses
+namespace_identity         ok=True
+namespace_present          ok=True
+perimeter                  ok=True
+```
+
+and with a deliberately wrong inode (namespace substitution):
+
+```
+identity ok: False   expected 999999   actual 4026532183
+exit=1
+```
+
+The identity check matters because a namespace can be destroyed and recreated
+under the same name with a different inode; a gate that only checks the name
+would accept a substitute.
 
 ---
 
@@ -357,3 +394,13 @@ Therefore:
 
 `systemd-analyze verify` parses and checks units; it does not prove they start,
 and it is not treated as runtime evidence.
+
+### What static verification actually caught
+
+| Finding | Consequence if shipped |
+|---|---|
+| `StartLimitIntervalSec`/`StartLimitBurst` in `[Service]` | systemd ignores them there; the restart limits documented here would not have existed |
+| `SKYLA-GW-NAT` missed by a filter-only scan | the chain lives in the nat table; it was reported "absent" and a modified chain would have passed |
+| `proxy` subcommand unregistered | the egress-proxy unit would have failed to start with an argparse error |
+
+All three were found by the checks, not by reading the files.
