@@ -1,7 +1,7 @@
 From 98022298811de3915a6192c4807c0a47866831e8 Mon Sep 17 00:00:00 2001
 From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
 Date: Mon, 23 Nov 2026 01:17:49 +0000
-Subject: [PATCH 3/3] feat(network): add idempotent topology lifecycle
+Subject: [PATCH 3/5] feat(network): add idempotent topology lifecycle
 
 Adds skyla/topology.py, which converges the egress topology instead of
 rebuilding it. perimeter.py:203 calls destroy() on entry, so it cannot be used
