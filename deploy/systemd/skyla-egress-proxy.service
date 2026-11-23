@@ -1,0 +1,58 @@
+[Unit]
+Description=SKYLA egress proxy (allowlisting relay, inside the gateway namespace)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+After=skyla-gateway-policy.service skyla-recovery.service
+Requires=skyla-gateway-policy.service skyla-recovery.service
+# If the topology disappears the proxy is inside a namespace that no longer
+# exists; BindsTo makes that stop the proxy rather than leave it orphaned.
+BindsTo=skyla-topology.service
+After=skyla-topology.service
+ConditionPathExists=/etc/skyla/skyla.conf
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+# Namespace entry needs CAP_SYS_ADMIN in the *entering* process, so systemd must
+# not drop to User= first. skyla-nsentry performs `ip netns exec` and then
+# execs setpriv, so the main PID ends up being the unprivileged proxy.
+User=root
+Group=skyla
+ExecStart=/usr/local/lib/skyla/bin/skyla-nsentry --netns skyla-egress-gw \
+          --uid skyla --gid skyla -- \
+          /opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf proxy
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=45s
+TimeoutStopSec=30s
+KillMode=control-group
+
+# After the drop there are no capabilities at all. AmbientCapabilities is empty on
+# purpose: the proxy must not inherit what the helper needed.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=1G
+TasksMax=256
+ReadOnlyPaths=/etc/skyla /opt/skyla
+ReadWritePaths=/run/skyla /var/lib/skyla
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=SKYLA firewall recovery watchdog schedule
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+
+[Timer]
+# First sweep shortly after boot (the one-shot skyla-recovery.service already ran
+# before workloads), then periodically.
+OnBootSec=2min
+OnUnitActiveSec=60s
+AccuracySec=5s
+# Persistent= is deliberately NOT used. It fires missed runs after downtime,
+# which would mean the first action after a reboot is an unverified catch-up
+# sweep. Boot-time recovery is a separate, ordered unit; a missed tick must not
+# be reinterpreted as a rollback that happened.
+Unit=skyla-recovery-watchdog.service
+
+[Install]
+WantedBy=timers.target

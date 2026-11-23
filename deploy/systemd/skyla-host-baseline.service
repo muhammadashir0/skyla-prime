@@ -1,0 +1,44 @@
+[Unit]
+Description=SKYLA host firewall baseline verification (read-only)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+# Runs before anything that builds on the host ruleset. It never writes them:
+# the chains in scope have ambiguous provenance and are not adopted here.
+Before=skyla-topology.service
+ConditionPathExists=/etc/skyla/skyla.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=root
+ExecStart=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf host-baseline
+TimeoutStartSec=60s
+
+# Verification only needs to read the ruleset and its own signature file.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=256M
+TasksMax=64
+KillMode=control-group
+ReadOnlyPaths=/etc/skyla
+ReadWritePaths=/var/lib/skyla
+
+[Install]
+WantedBy=multi-user.target

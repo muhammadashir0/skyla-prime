@@ -1,0 +1,71 @@
+[Unit]
+Description=SKYLA PRIME API (unprivileged, inside the workload namespace)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+After=skyla-egress-proxy.service skyla-recovery.service
+Requires=skyla-egress-proxy.service skyla-recovery.service
+# BindsTo is stronger than Requires: if the topology or the gateway policy
+# enters a failed state or is stopped, the API must stop. The API running without
+# its boundary is the failure this whole deployment exists to prevent, so stopping
+# the policy must not leave the API up.
+BindsTo=skyla-topology.service skyla-gateway-policy.service
+After=skyla-topology.service skyla-gateway-policy.service
+ConditionPathExists=/etc/skyla/skyla.conf
+Wants=skyla-recovery-watchdog.timer
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+# User=root here does NOT mean the API runs as root. skyla-nsentry enters the
+# namespace (which needs CAP_SYS_ADMIN) and then execs setpriv, so systemd's main
+# PID is the unprivileged API. Setting User=skyla here would drop the capability
+# before the namespace could be entered -- that ordering was measured to fail with
+# "Operation not permitted".
+User=root
+Group=skyla
+Environment=SKYLA_CONFIG=/etc/skyla/skyla.conf
+Environment=SKYLA_DB_PATH=/var/lib/skyla/data/skyla.db
+# Startup gate: the namespace must exist and its identity must match the approved
+# topology, the gateway policy must verify, and the proxy path must be the only
+# egress. Any failure here prevents the API from starting at all.
+ExecStartPre=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf perimeter
+ExecStartPre=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf policy-verify
+ExecStart=/usr/local/lib/skyla/bin/skyla-nsentry --netns skyla-egress \
+          --uid skyla --gid skyla -- \
+          /opt/skyla/venv/bin/uvicorn skyla.api.app:app \
+          --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=120s
+TimeoutStopSec=60s
+KillMode=control-group
+
+# No capabilities survive the drop, and none are requested. The API must not
+# inherit CAP_NET_ADMIN merely because a helper needed CAP_SYS_ADMIN.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=2G
+TasksMax=512
+ReadOnlyPaths=/etc/skyla /opt/skyla
+ReadWritePaths=/var/lib/skyla/data
+
+[Install]
+WantedBy=multi-user.target

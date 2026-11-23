@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Narrow network-namespace entry helper: enter, drop privileges, exec.
+
+Why this exists
+---------------
+`ip netns exec` needs `CAP_SYS_ADMIN`. If systemd applies `User=skyla` before
+`ExecStart`, the capability is gone and namespace entry fails with
+`Operation not permitted`. If `ExecStartPre` enters the namespace instead, only
+that short-lived process is inside it — the API would still start in the host
+namespace.
+
+So the entry must happen *in the process that becomes the API*, before the
+privilege drop. This helper is that process. It does the minimum:
+
+    1. exec `ip netns exec <ns> setpriv --reuid ... -- <argv>`
+
+`exec` (not fork) is essential. With `exec`, systemd's main PID becomes the
+unprivileged program, so there is no lingering root supervisor, and cgroup
+accounting, `KillMode=control-group` and signal handling all apply to the real
+process. A fork/daemonise would leave a privileged parent holding the capability
+for the lifetime of the service — the exact outcome to avoid.
+
+The privilege drop is done by `setpriv`, not by this script, so the ordering that
+was measured on the host is the ordering that runs in production:
+
+    ip netns exec <ns> setpriv --reuid=... --regid=... --clear-groups \\
+        --inh-caps=-all --bounding-set=-all --no-new-privs <cmd>
+
+Measured behaviour of that sequence: uid drops to the target, the process still
+reports the namespace's `net:[inode]`, every capability set is empty, and the
+process cannot create a namespace or read the firewall.
+
+This helper intentionally has no option to skip the drop, and no option to keep
+capabilities. There is no code path that yields a privileged API.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+
+DEFAULT_NETNS = "/var/run/netns"
+
+
+def _find(name: str) -> str:
+    p = shutil.which(name)
+    if not p:
+        # Failing here is important: falling back to a bare `exec` would run the
+        # target in the host namespace while appearing to succeed.
+        sys.stderr.write(f"skyla-nsentry: required program {name!r} not found in PATH\n")
+        raise SystemExit(3)
+    return p
+
+
+def build_command(ns: str, uid: str, gid: str, argv: list[str],
+                  *, setpriv: str, ip: str, keep_caps: bool = False) -> list[str]:
+    """The exact argv, exposed separately so a test can assert the order."""
+    if not ns:
+        raise ValueError("a namespace name is required")
+    if not argv:
+        raise ValueError("a command is required")
+    drop = [setpriv,
+            f"--reuid={uid}", f"--regid={gid}", "--clear-groups",
+            "--inh-caps=-all", "--bounding-set=-all", "--no-new-privs"]
+    if keep_caps:
+        # Deliberately unreachable from the CLI. Present only so a test can prove
+        # that the hardened form is what `main` builds.
+        drop = [setpriv, f"--reuid={uid}", f"--regid={gid}", "--clear-groups"]
+    # Order is the whole point: `ip netns exec` first, then setpriv.
+    return [ip, "netns", "exec", ns] + drop + ["--"] + list(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="skyla-nsentry",
+                                 description="enter a netns, drop privileges, exec")
+    ap.add_argument("--netns", default=DEFAULT_NETNS,
+                    help="namespace name (not a path)")
+    ap.add_argument("--uid", required=True)
+    ap.add_argument("--gid", required=True)
+    ap.add_argument("command", nargs=argparse.REMAINDER,
+                    help="-- command and arguments")
+    args = ap.parse_args(argv)
+
+    cmd = list(args.command)
+    if cmd and cmd[0] == "--":
+        cmd = cmd[1:]
+    if not cmd:
+        sys.stderr.write("skyla-nsentry: no command given\n")
+        return 3
+
+    ns = args.netns
+    if "/" in ns:
+        sys.stderr.write("skyla-nsentry: --netns takes a name, not a path\n")
+        return 3
+    if not os.path.exists(os.path.join(DEFAULT_NETNS, ns)):
+        # The startup gate's first condition: the expected namespace must exist.
+        sys.stderr.write(f"skyla-nsentry: namespace {ns!r} is not present in "
+                         f"{DEFAULT_NETNS}\n")
+        return 3
+
+    try:
+        full = build_command(ns, args.uid, args.gid, cmd,
+                             setpriv=_find("setpriv"), ip=_find("ip"))
+    except (ValueError, SystemExit) as exc:
+        if isinstance(exc, SystemExit):
+            raise
+        sys.stderr.write(f"skyla-nsentry: {exc}\n")
+        return 3
+
+    # exec, never fork: the dropping happens in this very process image.
+    os.execv(full[0], full)
+    return 3  # unreachable
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
