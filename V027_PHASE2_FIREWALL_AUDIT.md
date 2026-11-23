@@ -201,3 +201,78 @@ evidence: the same three tests report reachability *and* kernel counters.
 - IPv4-mapped IPv6 behaviour (no v6 stack inside either namespace).
 - Behaviour on a host whose active backend is legacy.
 - Any host other than this one.
+
+---
+
+# Implementation notes (added with the implementation commit)
+
+## Ownership model as built
+
+| Concern | Mechanism |
+|---|---|
+| Chain identity | Every rule in an owned chain carries `skyla:v027:<role>:<hook>:v027` |
+| Hook identity | Exactly one commented jump per hook; duplicates detected by marker |
+| Proof of ownership | Marker on rules; **or** marker on the jump when the chain is empty |
+| Ambiguity | A chain with our name but no marker, or a foreign marker, is `ambiguous` → refuse |
+| Foreign rules | Never deleted; reported; an ACCEPT in the parent hook fails verification |
+
+The "jump as secondary proof" rule exists for recoverability, and it was added
+because the opposite behaviour was measured: after `iptables -F SKYLA2-GW-FWD`,
+ownership read `ambiguous` forever, so the policy could never be restored. A
+fail-closed design that cannot recover is a different outage, not a safer one.
+
+## Rule order is the policy
+
+Ordering is not incidental. Two orderings were wrong in the first draft and both
+were caught by real packet tests, not by inspection:
+
+1. **Private-space DROP before the relay permit.** Production's relay
+   destination is `10.201.0.1`, inside `10.0.0.0/8`. The relay was silently
+   killed while the policy "verified" clean. Permits now precede the private
+   drops, and the relay rule can be pinned to its exact destination.
+2. **Private-space DROP before the return path.** Replies to the workload
+   (`10.200.0.2`) also match `-d 10.0.0.0/8`. The connection appeared accepted
+   and carried nothing. An explicit per-address ACCEPT now precedes the drops;
+   `iptables` cannot express "10.0.0.0/8 except this address" in one rule
+   (measured: `multiple -d flags not allowed`).
+
+Both were invisible to a mocked test and to a rule listing. Only sending a real
+packet and watching it fail exposed them.
+
+## Fail-closed behaviour after each partial application
+
+`-P <hook> DROP` is applied first, before any chain exists or any ACCEPT is
+installed. Therefore:
+
+| Interruption point | Resulting state | Traffic |
+|---|---|---|
+| Before step 1 | policy as found | **unchanged** — nothing was done |
+| After step 1 (DROP set) | restrictive, no chains | denied |
+| After chain creation, before populate | empty chain, jump absent | denied by policy |
+| After populate, before jump | rules present, unreachable | denied by policy |
+| After jump | complete | permitted exactly as declared |
+| Flush of an owned chain | empty chain, jump intact | denied by policy |
+| Deletion of the terminal DROP | rules truncated | denied by policy |
+| Policy set back to ACCEPT | permissive *unless* the chain terminates in DROP | denied by chain |
+
+The last two rows are the point of two independent mechanisms: neither the
+policy nor the chain's terminal rule alone is sufficient, and losing either one
+still denies. The old design had only the terminal rule.
+
+## IPv6 — option B, verified
+
+`disable_ipv6=1` inside the managed namespace, **and** `verify()` fails when it
+is not set. The audit's objection was that the previous design relied on a sysctl
+while treating the absence of v6 rules as safety; the module now treats an
+unset sysctl as a verification failure rather than a green result.
+
+## Concurrency
+
+One lock per (namespace, uid), held across discovery, baseline, population, jump
+installation and verification. `LockedOut` is raised rather than waiting, so a
+second applier fails loudly instead of interleaving `-F` with `-A`.
+
+Per-uid rather than a global path: a root-run test previously left a root-owned
+lock file that an unprivileged run could not open, making the same suite pass as
+one user and fail as the other. Two uids cannot both be authorised to manage one
+namespace's policy anyway.
