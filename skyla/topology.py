@@ -264,6 +264,42 @@ class Topology:
         self.spec_host = LinkSpec("", gateway_link, host_ip, prefixlen)
 
     # -------------------------------------------------------------- discovery
+    def _links_in(self, ns: str) -> list[tuple[str, "LinkState"]]:
+        """Every interface in `ns`, as (name, state).
+
+        teardown needs this: checking only the names we expect misses an
+        interface somebody else put in the namespace, and deleting the namespace
+        would destroy it. `lo` is always present and is never a signal.
+        """
+        link_cmd = ["ip", "-j", "link", "show"]
+        addr_cmd = ["ip", "-j", "addr", "show"]
+        if ns:
+            link_cmd = ["ip", "netns", "exec", ns] + link_cmd
+            addr_cmd = ["ip", "netns", "exec", ns] + addr_cmd
+        meta = _json(link_cmd)
+        data = _json(addr_cmd)
+        if not isinstance(data, list):
+            return []
+        aliases = {}
+        if isinstance(meta, list):
+            aliases = {e.get("ifname"): e.get("ifalias", "") or "" for e in meta}
+        out = []
+        for entry in data:
+            name = entry.get("ifname", "")
+            if not name or name == "lo":
+                continue
+            st = LinkState(present=True, alias=aliases.get(name, ""),
+                           ifindex=entry.get("ifindex"),
+                           up=bool(entry.get("operstate") == "UP"
+                                   or "UP" in (entry.get("flags") or [])))
+            for addr in entry.get("addr_info") or []:
+                local = addr.get("local", "")
+                if addr.get("family") == "inet" and ":" not in local:
+                    st.address, st.prefixlen = local, int(addr.get("prefixlen", 0))
+                    break
+            out.append((name, st))
+        return out
+
     def _link_in(self, ns: str, name: str) -> LinkState:
         # Two commands are required, and neither alone is sufficient:
         #   `ip -j addr show`  carries addr_info but OMITS ifalias
@@ -610,18 +646,33 @@ class Topology:
         contents with it.
         """
         rep = TeardownReport()
-        st = self.discover()
 
-        # Refuse to delete a namespace we do not own.
+        # Ownership must be POSITIVE evidence, never the absence of a contrary
+        # signal. The first version only skipped a namespace when a link with an
+        # unexpected alias was found; if the expected interface was absent
+        # entirely, the check was skipped and the namespace was deleted. A
+        # namespace that merely collides by name -- someone else's, containing
+        # someone else's workload -- was destroyed. Demonstrated before fixing.
         for ns in (self.workload_ns, self.gateway_ns):
             if ns not in namespaces():
                 continue
-            link_name = self.workload_link if ns == self.gateway_ns else self.workload_peer
-            link = self._link_in(ns, link_name)
-            if link.present and not link.owned:
+            # Every interface in the namespace must be accounted for. Checking
+            # only the two names we expect would miss an interface someone else
+            # added, and deleting the namespace would destroy it too.
+            inside = self._links_in(ns)
+            foreign = [(n, l) for n, l in inside if not l.owned]
+            if foreign:
+                detail = ", ".join(f"{n} (alias {l.alias or '<none>'!r})"
+                                   for n, l in sorted(foreign))
                 rep.preserved.append(
-                    f"namespace {ns}: contains foreign interface {link_name} "
-                    f"(alias {link.alias!r}); not removing")
+                    f"namespace {ns}: contains interface(s) not owned by this "
+                    f"topology: {detail}; not removing")
+                continue
+            ours = [l for _n, l in inside if l.owned]
+            if not ours:
+                rep.preserved.append(
+                    f"namespace {ns}: no interface carrying {OWNER_MARKER!r} was "
+                    f"found; cannot demonstrate ownership, not removing")
                 continue
             members = self.members(ns)
             if members and terminate_members:
@@ -638,6 +689,8 @@ class Topology:
                 rep.removed.append(f"namespace {ns}")
 
         # The host end of the gateway pair. Deleting it removes its peer too.
+        # It is deleted only when it carries the marker; the peer is removed with
+        # it, so this is also the only path that touches the gateway end.
         host_link = self._link_in("", self.gateway_link)
         if host_link.present and host_link.owned:
             r = _run(["ip", "link", "del", self.gateway_link])

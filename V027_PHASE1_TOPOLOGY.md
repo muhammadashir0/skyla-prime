@@ -95,7 +95,30 @@ sequencing bug — the same failure mode that hid bugs 5.2 and 5.3. It now model
 `netns add`, `link add`, `link set … netns`, `alias`, `addr add` and `route add`,
 including the alias-cleared-by-move quirk.
 
-### 5.5 IPv6 link-local masqueraded as "the address"
+### 5.5 Teardown treated absence of evidence as evidence of ownership
+
+This is the most serious defect found in Phase 1, and it was found by reading
+the code after the tests were green, not by a test.
+
+`teardown()` skipped a namespace only when it found an interface with an
+unexpected alias. If the expected interface was **absent entirely**, the check
+was skipped and the namespace was deleted. A namespace that merely collides by
+name — containing no interface of ours — was destroyed. Demonstrated: two
+unowned namespaces removed.
+
+Two things were wrong. First, ownership requires *positive* evidence; the
+absence of a contrary signal is not evidence. Second, the audit checked only the
+two interface names we expect, so an interface somebody else added inside the
+namespace (`intruder`) was invisible and would have been destroyed with it.
+
+Teardown now enumerates every interface in the namespace and refuses to delete
+it unless every one of them carries the marker. Regression tests exist at both
+levels and were mutation-checked: disabling the guard makes
+`test_teardown_will_not_delete_a_namespace_with_no_marker` fail. The real-kernel
+test builds a colliding namespace containing an unmarked `someoneelse` dummy and
+asserts it survives.
+
+### 5.6 IPv6 link-local masqueraded as "the address"
 
 When an interface has no IPv4 address it still has `fe80::…`. The first version
 fell back to any address family, so a flushed interface reported a link-local as
@@ -116,6 +139,8 @@ path unreachable. Discovery now accepts IPv4 only.
 | Teardown preserves bystanders | `test_kernel_teardown_preserves_unrelated_namespace` | real kernel |
 | Default route not read as gateway route | `test_kernel_default_route_is_not_mistaken_for_the_gateway_route` | real kernel |
 | Partial setup failure recorded, recoverable | 3 mocked tests, scenario F | any |
+| Teardown refuses unprovable ownership | 3 mocked + 1 kernel test | any / real kernel |
+| Teardown refuses a namespace with a foreign interface | 1 mocked test | any |
 | Marker survives the move | `test_kernel_ownership_marker_survives_namespace_move` | real kernel |
 | Discovery classification | 9 mocked tests | any |
 | Refusal semantics | 3 mocked tests | any |
