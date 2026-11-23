@@ -1,7 +1,7 @@
 From 20365d8225c7000e7e3a3b65ab8ff1d1726f980a Mon Sep 17 00:00:00 2001
 From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
 Date: Mon, 23 Nov 2026 00:31:44 +0000
-Subject: [PATCH 1/5] v0.2.7 phase 0: architecture audit and rewrite design
+Subject: [PATCH 1/7] v0.2.7 phase 0: architecture audit and rewrite design
 
 Baseline verified independently rather than assumed: HEAD cc24bb1, remote
 matching, clean tree, suite 387 passed / 42 skipped.

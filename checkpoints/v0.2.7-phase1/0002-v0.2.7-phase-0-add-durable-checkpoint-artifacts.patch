@@ -1,7 +1,7 @@
 From a56b7a4e1befcedf35e67d822d60ca9404c93c7f Mon Sep 17 00:00:00 2001
 From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
 Date: Mon, 23 Nov 2026 00:34:30 +0000
-Subject: [PATCH 2/5] v0.2.7 phase 0: add durable checkpoint artifacts
+Subject: [PATCH 2/7] v0.2.7 phase 0: add durable checkpoint artifacts
 
 The repository is a shallow clone, so 'git bundle' cannot produce a
 self-contained artifact: the phase-0 bundle requires parent cc24bb1, whose own
