@@ -59,8 +59,15 @@ _READONLY_FLAGS = {"-S", "--list", "-L", "-C", "--check", "--wait", "-w"}
 
 # Scripts whose name suggests firewall work; a readable script is also scanned
 # for the mutators above, so the name list is a cheap first pass only.
-_SUSPECT_SCRIPT = re.compile(r"(firewall|iptables|ip6tables|nft|netfilter|"
-                             r"ufw|net-?policy)", re.IGNORECASE)
+# `fw` is the common abbreviation for firewall and was missing; an unreadable
+# `fw-setup.sh` would otherwise have been assumed harmless. Anchored loosely so
+# it matches `fw.sh`, `fw-setup`, `fwsetup`, `configure-fw` but not words that
+# merely contain the letters (e.g. `fwrite`), by requiring a boundary.
+_SUSPECT_SCRIPT = re.compile(
+    r"(firewall|iptables|ip6tables|nft|netfilter|ufw|net-?policy)"
+    # `fw` alone or as a prefix of a concatenated word (`fwsetup`, `fwrules`),
+    # but not embedded inside an unrelated word (`fwrite`, `envd`).
+    r"|(^|[^a-z0-9])fw(?![a-z]*(?:rite|ork))", re.IGNORECASE)
 
 
 @dataclass
@@ -173,6 +180,10 @@ def analyse_command(cmd: str, *, base_dir: Path | None = None,
     writer and a harmless script look identical from the outside.
     """
     findings: list[tuple[str, str]] = []
+    if cmd.lstrip().startswith("#"):
+        # A commented-out line is not executed. Returning early here keeps
+        # `analyse_command` usable directly in tests without a pre-filter.
+        return findings
     if depth > 2:
         findings.append(("recursion-limit",
                          "script chain deeper than 2 levels; refusing to guess"))
@@ -186,6 +197,25 @@ def analyse_command(cmd: str, *, base_dir: Path | None = None,
         return findings
 
     exe = _basename(parts[0])
+
+    # Privilege/eval wrappers first: the real command is the argument, and it may
+    # itself be a mutator. Checking mutators before unwrapping missed
+    # `sudo iptables -F` entirely.
+    if exe in ("sudo", "doas", "env", "systemd-run", "exec"):
+        # Skip only the *wrapper's own* leading flags. Filtering every token
+        # that starts with "-" also deleted the wrapped command's flags, turning
+        # `sudo iptables -F` into a bare `iptables` — read-only by default, so
+        # the mutation went unreported.
+        rest = parts[1:]
+        while rest and rest[0].startswith("-"):
+            rest = rest[1:]
+        if exe == "env":
+            while rest and "=" in rest[0]:
+                rest = rest[1:]
+        if rest:
+            return findings + analyse_command(" ".join(rest),
+                                              base_dir=base_dir, depth=depth + 1)
+        return findings
 
     if exe in _RESTORE_TOOLS:
         noflush = any(p in ("--noflush", "-n") for p in parts[1:])
@@ -230,7 +260,7 @@ def analyse_command(cmd: str, *, base_dir: Path | None = None,
                          f"{exe} manages firewall state"))
         return findings
 
-    if exe in ("sh", "bash", "dash", "zsh", "systemd-run", "env", "sudo"):
+    if exe in ("sh", "bash", "dash", "zsh", "ksh", "ash"):
         # Three distinct shapes, and conflating them is what produced a false
         # positive on this host's `envd.service`: it runs
         #   /bin/bash -l -c "/usr/bin/envd"
@@ -241,17 +271,8 @@ def analyse_command(cmd: str, *, base_dir: Path | None = None,
             # `sh -c '<command string>'`: analyse the string as a command.
             return findings + analyse_command(inline, base_dir=base_dir,
                                               depth=depth + 1)
-        if exe == "sudo":
-            rest = [p for p in parts[1:] if not p.startswith("-")]
-            if rest:
-                return findings + analyse_command(" ".join(rest),
-                                                  base_dir=base_dir,
-                                                  depth=depth + 1)
-            return findings
-        # Otherwise the first non-flag token is the program to run (which may be
-        # a script worth reading) — not an argument to be parsed blindly.
-        target = next((p for p in parts[1:] if not p.startswith("-")), "")
-        if target:
+        # Otherwise every non-flag token may be a script to read.
+        for target in [t for t in parts[1:] if not t.startswith("-")]:
             findings.extend(_inspect_script(Path(target), depth, base_dir))
         return findings
 
