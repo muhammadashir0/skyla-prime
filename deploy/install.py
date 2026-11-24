@@ -147,24 +147,56 @@ def check_service_identity(rep: Report, apply: bool) -> bool:
 
 
 def check_no_conflicting_units(rep: Report, apply: bool) -> bool:
-    """Refuse if a unit with one of our names already exists and is not ours."""
-    conflicts = []
-    for unit in UNITS:
-        p = UNIT_DIR / unit
-        if p.exists():
-            recorded = _load_manifest().get("units", {})
-            ours = recorded.get(unit)
-            if ours:
-                continue
-            conflicts.append(unit)
+    """Refuse on name collisions AND on any unit that writes the firewall.
+
+    The name check alone is not enough. This host carries
+    `skyla-firewall.service`, which does not collide with any name we own but
+    runs `iptables-restore` without `--noflush`; applying that payload in a
+    disposable netns flipped FORWARD to ACCEPT and deleted two chains. So the
+    real question is not "is there a unit with my name" but "is there a unit that
+    will overwrite the ruleset I depend on".
+    """
+    from skyla.deploy.conflicts import scan_unit_dir
+
+    ok = True
+    recorded = _load_manifest().get("units", {})
+
+    # (1) name collisions with units we did not install
+    conflicts = [u for u in UNITS if (UNIT_DIR / u).exists() and u not in recorded]
     if conflicts:
         rep.add("conflicting-units", "refused",
                 "units already exist and were not installed by this tool: "
                 + ", ".join(conflicts)
                 + " — remove them deliberately or choose a different host")
+        ok = False
+
+    # (2) behavioural scan for firewall writers, whatever they are called
+    have_systemctl = shutil.which("systemctl") is not None
+    if not have_systemctl:
+        # Without systemd we cannot tell whether a writer is enabled, so we
+        # cannot clear the install. Refusing is the conservative reading.
+        rep.add("firewall-writers", "refused",
+                "systemctl is unavailable, so unit enablement cannot be "
+                "determined; refusing rather than assuming no firewall writer "
+                "is active")
         return False
-    rep.add("conflicting-units", "done", "no unmanaged units with our names")
-    return True
+
+    result = scan_unit_dir(UNIT_DIR, have_systemctl=have_systemctl, skip=set(recorded))
+    if not result.ok:
+        lines = []
+        for f in result.blocking:
+            lines.append(f"{f.unit} [{f.enabled}] ({f.reason}): {f.detail}")
+        rep.add("firewall-writers", "refused",
+                "units on this host write the firewall or their behaviour "
+                "cannot be determined:\n    " + "\n    ".join(lines)
+                + "\n  The installer will not adopt a firewall it did not "
+                  "write. Reconcile these units deliberately first.")
+        ok = False
+    else:
+        rep.add("firewall-writers", "done",
+                f"{result.scanned_units} units scanned; no unmanaged firewall "
+                f"writers found")
+    return ok
 
 
 def check_host_firewall(rep: Report, apply: bool) -> bool:
