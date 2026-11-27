@@ -3,7 +3,7 @@
 **Run:** 2026-11-21, corpus `v2-535af6290086` (129 documents, 1,175,401 chars)
 **Steps:** 60 per arm · **Batch:** 2 · **Seed:** 1337
 **Train:** 537,075 tokens · **Val scored:** 7,999 tokens / 15,625 bytes
-**Raw data:** `skyla/prime/artifacts/experiments/screening.json`
+**Raw data:** `experiments/screening.json`
 
 ---
 
@@ -153,8 +153,8 @@ In priority order:
 ## 6. Reproducing this run
 
 ```bash
-python /tmp/run_experiments.py 60
-# -> skyla/prime/artifacts/experiments/screening.json
+python experiments/run_screening.py 60
+# -> experiments/screening.json
 ```
 
 Each row in that file carries: the `Variant` fingerprint (config + LR + warmup +
