@@ -85,15 +85,28 @@ independent of filesystem ordering.
 | Test | 32 | 267,550 |
 | **Excluded** | **18** | — |
 
-Dataset fingerprint: `f541aa287e5508e504b317151001e915b5088e993bc8d3e609d12298d6d8ba4d`.
-Earlier intermediate runs of this same tool reported 208 documents and a
-different fingerprint, because PRIME EVAL's own source files entered the corpus
-when they were committed to the working tree. That is expected and it is worth
-stating: **the evaluation code is part of the corpus it evaluates.** A model
-trained on this data has read the harness. This run's numbers are from one
-consistent dataset snapshot, identified by the fingerprint above; the full-split
-baseline figures quoted in §5 come from that same snapshot and are not mixed
-with the earlier run.
+**Dataset snapshot at run time:** `f541aa287e5508e504b317151001e915b5088e993bc8d3e609d12298d6d8ba4d`
+(219 documents). Every number in this document comes from that snapshot.
+
+**A self-reference worth stating plainly.** The corpus is built from the
+repository, so **PRIME EVAL is evaluating text that includes its own source
+code.** Writing this document into the tree changes the corpus again: rebuilding
+the dataset on the committed tree yields fingerprint
+`9a3021735e4896a25544ed95…` and 220 documents, one more than at run time,
+because `PRIME_MODEL_EVALUATION.md` did not exist when the run started. This is
+not a defect to hide — it is a real property of an evaluation harness that lives
+inside the thing it measures, and it has two consequences:
+
+1. Numbers must always be quoted with the dataset fingerprint they came from, or
+   they cannot be reproduced. That is why the fingerprint is in the context
+   table of every generated report.
+2. Future training runs on this corpus will train on the evaluation code and on
+   this document. A model that has read its own rubric is not a clean evaluation
+   subject. Before any future model is trained, `skyla/evaluation/` and
+   `PRIME_MODEL_EVALUATION.md` should be excluded from the training corpus —
+   `datasets._EXCLUDED_DIRS` is the place to do it. **This was not changed
+   here**, because changing the exclusion set would change the dataset under
+   this already-completed run.
 
 Excluded: 4 files containing credential patterns, 14 empty files. The credential
 scanner caught three real cases:
