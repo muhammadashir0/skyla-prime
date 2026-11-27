@@ -56,7 +56,7 @@ def test_credential_scan_detects_a_private_key():
 
 
 def test_credential_scan_detects_a_literal_password():
-    hits = scan_for_credentials("password = 'Staging-Accept-2026'\n")
+    hits = scan_for_credentials("password = 'Synthetic-Test-Value-1234'\n")
     assert "literal_password" in hits
 
 

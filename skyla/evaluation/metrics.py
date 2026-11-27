@@ -388,3 +388,162 @@ def measure(fn, *args, **kwargs) -> tuple[object, dict]:
         "peak_rss_mb": after.ru_maxrss / 1024.0,  # ru_maxrss is KiB on Linux
         "peak_rss_is_process_wide": True,
     }
+
+
+# ---------------------------------------------------------------------------
+# exact byte accounting (shared by PRIME EVAL and the prime training CLI)
+# ---------------------------------------------------------------------------
+#
+# This section exists because of a real defect. `cmd_eval` in skyla/prime/cli.py
+# computed the bits/byte denominator as `len(text[split:].encode())` where
+# `split` is a *token* index used as a *character* offset. On the v0.1 corpus
+# that returned 990,264 bytes for a region whose scored tokens cover 198,426,
+# inflating the denominator by 4.99x and understating bits/byte by the same
+# factor.
+#
+# The rules enforced here:
+#   * bytes are summed over tokens, never over characters or slices of the text
+#   * each scored position contributes exactly once, so overlapping windows
+#     cannot double-count the token shared between neighbours
+#   * multibyte characters are handled by summing per-token byte lengths, which
+#     is exact for a byte-level tokenizer and correct for a character split
+#     across two tokens
+#   * numerator and denominator are validated together, so a mismatch raises
+#     instead of producing a plausible wrong number
+
+class ByteAccounting:
+    """Accumulate the UTF-8 bytes covered by scored token positions, once each.
+
+    Usage:
+        acc = ByteAccounting(tokenizer)
+        for start, window in plan:
+            ... score window ...
+            acc.add_scored(start + 1, end)      # target positions
+        acc.n_bytes
+
+    `add_scored` records positions rather than summing a substring, which is
+    what makes overlapping windows safe.
+    """
+
+    __slots__ = ("tokenizer", "_positions", "_n_tokens", "_nll_nats")
+
+    def __init__(self, tokenizer):
+        self.tokenizer = tokenizer
+        self._positions: set[int] = set()
+        self._n_tokens = 0
+        self._nll_nats = 0.0
+
+    def add_scored(self, start: int, end: int) -> None:
+        """Record target positions [start, end) as scored, and count them."""
+        if end < start:
+            raise ValueError(f"invalid scored range [{start}, {end})")
+        self._positions.update(range(start, end))
+        self._n_tokens += end - start
+
+    def add_nll(self, nll_nats: float) -> None:
+        if not math.isfinite(nll_nats) or nll_nats < 0:
+            raise ValueError(f"nonsensical NLL contribution: {nll_nats!r}")
+        self._nll_nats += nll_nats
+
+    def add_likelihood(self, ids: list[int], start: int, end: int,
+                       nll_nats: float) -> None:
+        """Convenience: record a scored range and its NLL together."""
+        self.validate_positions(len(ids))
+        self.add_scored(start, end)
+        self.add_nll(nll_nats)
+
+    def validate_positions(self, n_ids: int) -> None:
+        """Raise if any recorded position falls outside the token sequence."""
+        bad = [p for p in self._positions if p < 0 or p >= n_ids]
+        if bad:
+            raise ValueError(
+                f"scored positions outside the token sequence of length "
+                f"{n_ids}: min={min(bad)} max={max(bad)}"
+            )
+
+    def bytes_for(self, ids: list[int]) -> int:
+        """Byte length of exactly the scored tokens, each counted once.
+
+        Uses the tokenizer's byte table directly. Decoding a slice and
+        re-encoding it would be equivalent for well-formed UTF-8 but costs far
+        more, and summing per-token lengths is what makes a character split
+        across two tokens correct: its bytes are split across two entries and
+        still total the right amount.
+        """
+        self.validate_positions(len(ids))
+        table = getattr(self.tokenizer, "_table", None)
+        if table is None:
+            raise TypeError("tokenizer exposes no byte table; cannot account bytes")
+        return sum(len(table[ids[p]]) for p in self._positions)
+
+    @property
+    def n_tokens(self) -> int:
+        return self._n_tokens
+
+    @property
+    def n_positions(self) -> int:
+        return len(self._positions)
+
+    @property
+    def nll_nats(self) -> float:
+        return self._nll_nats
+
+    def finish(self, ids: list[int]) -> dict:
+        """Resolve totals. Returns exactly the four numbers a metric needs.
+
+        Validation order matters for diagnostics: overlap is checked before
+        bounds, because an overlapping plan usually also runs off the end and
+        the overlap is the more useful message.
+        """
+        if self._n_tokens == 0:
+            raise ValueError("no scored tokens; refusing to compute a metric")
+        if self._n_tokens != len(self._positions):
+            raise ValueError(
+                f"overlapping scoring: {self._n_tokens} window positions but "
+                f"{len(self._positions)} distinct; the NLL sum would be "
+                f"weighted differently from the byte denominator"
+            )
+        self.validate_positions(len(ids))
+        n_bytes = self.bytes_for(ids)
+        if n_bytes <= 0:
+            raise ValueError("zero scored bytes; refusing to compute a metric")
+        return {"nll_nats": self._nll_nats, "n_tokens": self._n_tokens,
+                "n_bytes": n_bytes}
+
+
+def assert_consistent(nll_nats: float, n_tokens: int, n_bytes: int, *,
+                      max_bytes: int | None = None) -> None:
+    """Reject numerator/denominator combinations that cannot both be right.
+
+    Called before any bits/byte is reported. `max_bytes` is the UTF-8 length of
+    the whole text region the tokens came from: the scored bytes can never
+    exceed it, and that single bound is what would have caught the 4.99x error
+    immediately, since it produced 990,264 scored bytes from a region of
+    198,426.
+    """
+    if not math.isfinite(nll_nats):
+        raise ValueError(f"NLL is not finite: {nll_nats!r}")
+    if nll_nats < 0:
+        raise ValueError(f"NLL cannot be negative: {nll_nats!r}")
+    if n_tokens <= 0:
+        raise ValueError(f"n_tokens must be positive, got {n_tokens}")
+    if n_bytes <= 0:
+        raise ValueError(f"n_bytes must be positive, got {n_bytes}")
+    if max_bytes is not None and n_bytes > max_bytes:
+        raise ValueError(
+            f"scored {n_bytes:,} bytes but the source region is only "
+            f"{max_bytes:,} bytes; the denominator is inconsistent with the "
+            f"numerator. This is the signature of a token index used as a "
+            f"character offset."
+        )
+
+
+def exact_bits_per_byte(nll_nats: float, n_tokens: int, n_bytes: int, *,
+                        max_bytes: int | None = None) -> float:
+    """The only sanctioned entry point for reporting bits/byte.
+
+    Validates first, then divides. Anything that reports bits/byte through a
+    different path is a bug waiting to be found by the next reader.
+    """
+    assert_consistent(nll_nats, n_tokens, n_bytes, max_bytes=max_bytes)
+    return nll_nats / (n_bytes * LN2)

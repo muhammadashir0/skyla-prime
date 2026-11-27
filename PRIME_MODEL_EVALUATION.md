@@ -1,5 +1,34 @@
 # SKYLA PRIME — Model Evaluation (PRIME EVAL, Milestone 2)
 
+> ## ⚠ SUPERSEDED — SEE `CORRECTED_EVALUATION.md`
+>
+> This report's *methodology* stands and its *measurements of the defect* stand,
+> but two numbers in it are **wrong** and must not be quoted:
+>
+> | Field | Value here | Status |
+> |---|---|---|
+> | Original published bits/byte | 0.6422 | **invalid** — defect is real |
+> | "Corrected" bits/byte | 3.2050 | **also unreproducible** |
+> | Nats/token | 4.4110 | **unreproducible** |
+> | Perplexity | 82.4 | **unreproducible** |
+>
+> Re-measured against the live checkpoint `14ee6821…` (112,560 params, 500
+> steps) with byte accounting applied, the honest figures are:
+>
+> | Region | Scored tokens | Scored bytes | Nats/token | Perplexity | bits/byte |
+> |---|---|---|---|---|---|
+> | val tail 10% | 99,933 | 198,425 | 5.2772 | 195.82 | **3.8343** |
+> | test tail 5% | 49,966 | 100,067 | 5.2941 | 199.15 | **3.8137** |
+>
+> **v0.1 is worse than this report claims.** The correct figure is 3.8343, not
+> 3.2050. The relationship between the defect and the correction (a ~5× inflation
+> in the denominator) is real and unchanged; the specific nats figure this report
+> attributes to the defect is not reproducible from any preserved artifact.
+>
+> The text below is preserved unmodified as historical evidence. Nothing in it
+> has been edited to look better.
+
+
 **Status:** built, tested, run. Complete.
 **Branch:** `arena/2a497c0e-skyla-prime`
 **Base commit:** `8fd3623` (Stage 1/2 model preserved)

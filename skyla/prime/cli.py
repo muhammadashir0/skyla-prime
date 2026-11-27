@@ -27,13 +27,21 @@ from skyla.prime.corpus import REPO_ROOT, build_corpus
 from skyla.prime.model import (
     PrimeConfig,
     count_params,
+    cross_entropy,
     forward,
     load_params,
     params_fingerprint,
     save_params,
 )
 from skyla.prime.tokenizer import Tokenizer, train_bpe
-from skyla.prime.train import TrainConfig, bits_per_byte, evaluate, train
+from skyla.prime.train import TrainConfig, train
+
+# The byte-accounted scoring lives in the evaluation package so that the CLI and
+# PRIME EVAL share one implementation. This is deliberate: the v0.1 defect
+# existed because two code paths computed the same metric and only one was
+# corrected. See skyla/evaluation/token_scoring.py.
+from skyla.evaluation.metrics import exact_bits_per_byte
+from skyla.evaluation.token_scoring import score_documents
 
 DEFAULT_DIR = REPO_ROOT / "skyla" / "prime" / "artifacts"
 
@@ -117,17 +125,29 @@ def cmd_train(args) -> int:
 
     result = train(cfg, train_ids, val_ids, tc, out_dir=ckpt_dir, verbose=True)
 
-    # The honest end-to-end metric: nats/token scaled to the raw byte count.
-    # Only the validation region counts, so this reflects held-out text.
-    val_bytes = len(text[split:].encode()) if args.val_frac > 0 else 0
+    # Report bits/byte through the shared, byte-accounted path. The validation
+    # region is re-scored over its full length rather than reusing the training
+    # loop's sampled estimate, so the number describes the whole held-out region.
     final = result["history"][-1]
-    if val_bytes and "val_loss" in final:
-        n_val = result["history"][-1].get("val_tokens", len(val_ids) - 1)
-        bpb = bits_per_byte(final["val_loss"], n_val, val_bytes)
+    if args.val_frac > 0 and len(val_ids) > 1:
+        _cfg, trained_params, _meta = load_params(ckpt_dir / "params.json")
+        val_text = tok.decode(val_ids)
+        source_bytes = len(val_text.encode())
+        scored = score_documents(
+            tokenizer=tok, texts=[val_text], block_size=cfg.block_size,
+            forward_fn=lambda prefix: forward(_cfg, trained_params, prefix)[0],
+            loss_fn=cross_entropy,
+        )
+        bpb = exact_bits_per_byte(scored["nll_nats"], scored["n_tokens"],
+                                  scored["n_bytes"], max_bytes=source_bytes)
         result["val_bits_per_byte"] = bpb
-        print(f"\nval: loss {final['val_loss']:.4f} nats/token, "
-              f"{bpb:.4f} bits/byte, "
-              f"perplexity {math.exp(min(final['val_loss'], 700)):.1f}")
+        result["val_source_bytes"] = source_bytes
+        result["val_scored_bytes"] = scored["n_bytes"]
+        print(f"\nval: loss {scored['nll_nats']/scored['n_tokens']:.4f} "
+              f"nats/token, {bpb:.4f} bits/byte, "
+              f"perplexity {math.exp(min(scored['nll_nats']/scored['n_tokens'], 700)):.1f}")
+        print(f"  scored {scored['n_tokens']:,} tokens / {scored['n_bytes']:,} "
+              f"of {source_bytes:,} held-out bytes")
 
     print(f"elapsed: {result['elapsed_s']}s  "
           f"({result['tokens_per_s']} tok/s, {result['tokens_seen']:,} seen)")
@@ -137,23 +157,59 @@ def cmd_train(args) -> int:
 
 
 def cmd_eval(args) -> int:
+    """Evaluate a checkpoint on the held-out tail of the corpus.
+
+    Byte accounting is delegated to skyla.evaluation.token_scoring, which sums
+    the UTF-8 bytes of exactly the scored token positions. The previous version
+    of this command computed the denominator as `len(text[split:])`, using a
+    token index as a character offset; that overstated the byte count by 4.99x
+    on the v0.1 corpus and understated bits/byte by the same factor. See
+    CORRECTED_EVALUATION.md.
+    """
     out = Path(args.out)
     ckpt = Path(args.ckpt) if args.ckpt else out / "checkpoint"
     cfg, params, meta = load_params(ckpt / "params.json")
     text = (out / "corpus.txt").read_text(encoding="utf-8")
     tok = Tokenizer.load(out / "tokenizer.json")
     ids = tok.encode(text)
-    split = int(len(ids) * (1.0 - args.val_frac))
-    val_ids = ids[split:]
-    ev = evaluate(cfg, params, val_ids, val_ids[1:])
-    val_bytes = len(text[split:].encode())
-    bpb = bits_per_byte(ev["loss_nats_per_token"], ev["tokens"], val_bytes)
+
+    # The split is a token index; `text` is a character string. Keeping the two
+    # in separate namespaces is what prevents the original confusion.
+    split_token_index = int(len(ids) * (1.0 - args.val_frac))
+    val_ids = ids[split_token_index:]
+    # The character offset of that boundary has to be derived by decoding, not
+    # assumed equal to the token index.
+    val_text = tok.decode(val_ids)
+    source_bytes = len(val_text.encode())
+
+    scored = score_documents(
+        tokenizer=tok, texts=[val_text], block_size=cfg.block_size,
+        forward_fn=lambda prefix: forward(cfg, params, prefix)[0],
+        loss_fn=cross_entropy,
+    )
+    bpb = exact_bits_per_byte(scored["nll_nats"], scored["n_tokens"],
+                              scored["n_bytes"], max_bytes=source_bytes)
+
     print(f"checkpoint: {ckpt}")
     print(f"params: {count_params(cfg):,}  fingerprint: {meta.get('fingerprint','?')}")
-    print(f"val tokens: {ev['tokens']:,}  val bytes: {val_bytes:,}")
-    print(f"loss: {ev['loss_nats_per_token']:.4f} nats/token")
-    print(f"perplexity: {ev['perplexity']:.2f}")
+    print(f"held-out region: {source_bytes:,} bytes "
+          f"({len(val_ids):,} tokens)")
+    print(f"scored: {scored['n_tokens']:,} tokens, {scored['n_bytes']:,} bytes")
+    print(f"loss: {scored['nll_nats']/scored['n_tokens']:.4f} nats/token")
+    print(f"perplexity: {math.exp(min(scored['nll_nats']/scored['n_tokens'],700)):.2f}")
     print(f"bits/byte: {bpb:.4f}")
+    print("  (bits/byte = nats / (scored UTF-8 bytes * ln 2); every scored "
+          "position counted once)")
+
+    if args.json:
+        import json as _json
+        (out / "eval_result.json").write_text(_json.dumps({
+            "checkpoint": str(ckpt), "fingerprint": meta.get("fingerprint"),
+            "source_bytes": source_bytes, "val_tokens": len(val_ids),
+            "nll_nats": scored["nll_nats"], "n_tokens": scored["n_tokens"],
+            "n_bytes": scored["n_bytes"], "bits_per_byte": bpb,
+            "cross_entropy": scored["nll_nats"] / scored["n_tokens"],
+        }, indent=2) + "\n")
     return 0
 
 
@@ -227,6 +283,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("eval", help="evaluate a checkpoint on held-out text")
     p.add_argument("--ckpt", default=None)
     p.add_argument("--val-frac", type=float, default=0.1)
+    p.add_argument("--json", action="store_true",
+                   help="also write eval_result.json next to the checkpoint")
     p.add_argument("--out", default=argparse.SUPPRESS)
 
     p = sub.add_parser("sample", help="generate text from a checkpoint")
