@@ -9,6 +9,7 @@ This report is the entry point. The detailed documents are:
 
 | Document | Contents |
 |---|---|
+| `SKYLA_MODEL_V02_EXPERIMENTS.md` | **screening results: the baseline won every arm** |
 | `SKYLA_MODEL_V02_ARCHITECTURE.md` | architecture review, defects found, what changed |
 | `SKYLA_MODEL_V02_DATA_POLICY.md` | corpus allow-list, deny rules, versioning |
 | `SKYLA_MODEL_V02_TRAINING_PLAN.md` | experiment arms, schedule, methodology |
@@ -30,13 +31,23 @@ important result in this milestone, because it changes the conclusion: v0.1 at
 3.8343 is not competitive with a trigram baseline, which reaches **3.1129
 bits/byte** on the same matched test documents.
 
-Three further defects were found by measurement and fixed:
+Further defects found by measurement:
 
 | # | Defect | Measurement | Status |
 |---|---|---|---|
 | 1 | Bits/byte denominator counted tokens as bytes | 990,264 claimed vs 198,426 real | **fixed**, shared scorer |
-| 2 | Initialisation grew the residual stream | 1.64× (16 positions) to 9.3× (full) | **fixed** in v0.2 init |
-| 3 | Evaluation source was inside the training corpus | `skyla/evaluation/` + report included | **fixed** by allow-list |
+| 2 | Evaluation source was inside the training corpus | `skyla/evaluation/` + 75 report files | **fixed** by allow-list |
+| 3 | Initialisation grew the residual stream | 1.64× at init | **fixed at init**, but see below |
+
+Defect 3 needs a caveat that a later measurement forced: the residual stream
+inflates during *training* regardless of initialisation (17.96× vs 18.93× after
+60 steps), so the init fix corrects the starting condition and is not the lever
+that controls the trained condition.
+
+And the screening experiments found no improvement at all: **the v0.1 baseline
+beat every v0.2 arm** on validation bits/byte (4.0060 vs 4.0063–4.0156). At 60
+steps those gaps are noise, so the result is "no effect detected", not "v0.2 is
+worse". See §4.
 
 A fourth finding is not a defect in code but in practice: the live staging
 credential had been copied into two test files as a convenient fixture. See
@@ -112,10 +123,43 @@ about the architecture. The v0.2 experiments therefore separate the two axes.
 
 ---
 
-## 4. Architecture changes
+## 4. Screening experiments: the baseline won
 
-Detailed in `SKYLA_MODEL_V02_ARCHITECTURE.md`. In short, three changes, each
-behind a measurement:
+Full results in `SKYLA_MODEL_V02_EXPERIMENTS.md`. Six arms, 60 steps each, one
+seed, corpus `v2-535af6290086`, all scoring the identical 7,999-token /
+15,625-byte region.
+
+| Arm | bits/byte | Δ vs baseline |
+|---|---|---|
+| **v0.1-baseline** | **4.0060** | — |
+| v0.2-init | 4.0063 | +0.007% |
+| v0.2-clip | 4.0103 | +0.11% |
+| v0.2-ctx | 4.0111 | +0.13% |
+| v0.2-wide | 4.0112 | +0.13% |
+| v0.2-lr | 4.0156 | +0.24% |
+
+**No v0.2 change improved on validation bits/byte.** The differences are 0.007%
+to 0.24% at ~0.11 epochs, which is indistinguishable from seed noise with one
+seed. The honest reading is "no effect detected", not "the changes are harmful".
+
+Two things this run *did* establish, both against the framing in
+`SKYLA_MODEL_V02_ARCHITECTURE.md`:
+
+1. **Initialisation does not explain residual growth.** Both arms inflate
+   during training (1.64→17.96× and 1.12→18.93×); the better-initialised arm
+   ends up worse. The init fix is real but is not the lever.
+2. **Clip activity is data-dependent, not an architectural property.** 78% on
+   the v0.1 corpus, 23% on the v0.2 corpus at the same threshold. Raising the
+   threshold to 5.0 cut it to 2% and did not help.
+
+The trap avoided: `v0.2-ctx` had the **lowest training loss** (5.366 vs the
+baseline's 5.432) and a **worse** validation score. Reporting the training loss
+would have inverted the result.
+
+## 5. Architecture changes
+
+Detailed in `SKYLA_MODEL_V02_ARCHITECTURE.md`. Three changes, each behind a
+measurement, none of which survived screening as an improvement:
 
 1. **Depth-scaled output projections.** v0.1 used `std = 0.02` for every matrix.
    For the two that write to the residual stream that is too large: measured
@@ -133,7 +177,7 @@ behind a measurement:
 Parameter count is unchanged at 112,560 and the layout is identical, so v0.1
 checkpoints remain loadable and comparable.
 
-### 4.1 A finding that argues against over-claiming the init fix
+### 5.1 A finding that argues against over-claiming the init fix
 
 Residual growth was measured **before** and **after** training on both arms:
 
@@ -153,7 +197,7 @@ only the before-numbers would have implied a stronger result than exists.
 
 ---
 
-## 5. Data
+## 6. Data
 
 Detailed in `SKYLA_MODEL_V02_DATA_POLICY.md`.
 
@@ -182,7 +226,7 @@ Two implementation failures occurred and are pinned by tests:
 Both are covered by tests that fail if the behaviour regresses. That is the
 actual guarantee; the policy prose is commentary.
 
-### 5.1 A recorded fingerprint is wrong
+### 6.1 A recorded fingerprint is wrong
 
 Commit `1ce6090` records the corpus as 220 documents with fingerprint
 `9a302173`. That figure is **not reproducible**. The authoritative value for
@@ -194,7 +238,7 @@ superseded in the data policy rather than edited away.
 
 ---
 
-## 6. Credentials
+## 7. Credentials
 
 A literal staging password exists in `STAGING_ACCEPTANCE_REPORT.md`, line 18.
 It has **not** been reproduced in any report, log, test or manifest; a SHA-256
@@ -216,7 +260,7 @@ Rotation is **not done**. It requires access this milestone does not have.
 
 ---
 
-## 7. Feasibility
+## 8. Feasibility
 
 Detailed in `SKYLA_MODEL_V02_FEASIBILITY.md`. Measured on this machine:
 
@@ -239,7 +283,7 @@ as the binding limit it is.
 
 ---
 
-## 8. Generation
+## 9. Generation
 
 `skyla/evaluation/generation_v2.py` measures what a sample contains:
 distinct-n, repetition rate, longest repeated block, UTF-8 validity, prompt
@@ -263,11 +307,13 @@ protocol.
 
 ---
 
-## 9. Negative results and open problems
+## 10. Negative results and open problems
 
 Listed because omitting them would be selective reporting:
 
 1. **v0.1 loses to a trigram** (3.9505 vs 3.1129). Unresolved.
+1a. **No v0.2 change beat the v0.1 baseline** in screening (4.0060 vs 4.0063
+   best-case). See §4.
 2. **Initialisation alone does not control residual growth** — both arms grow
    during training (6.12× and 4.45×).
 3. **Gradient clipping remains active on ~92% of steps** even at threshold 5.0
@@ -281,7 +327,7 @@ Listed because omitting them would be selective reporting:
 
 ---
 
-## 10. What this milestone does not claim
+## 11. What this milestone does not claim
 
 - That v0.2 is better than v0.1. The screening run is a screening run.
 - That any result is a capability, an intelligence, or reasoning.
@@ -290,7 +336,7 @@ Listed because omitting them would be selective reporting:
   throughput wall described in §7.
 - That human evaluation exists.
 
-## 11. Acceptance checklist
+## 12. Acceptance checklist
 
 | Requirement | Status |
 |---|---|
@@ -301,7 +347,7 @@ Listed because omitting them would be selective reporting:
 | Credential material excluded from training | **done**; rotation **outstanding** |
 | Architecture and pipeline reviewed | **done** |
 | Reproducible PRIME EVAL results | **done**, shared scorer + fingerprints |
-| Controlled v0.2 experiments documented | **done**, screening results recorded |
+| Controlled v0.2 experiments documented | **done**, six arms; **all lost to baseline** |
 | Compute measured, not guessed | **done**, throughput and RSS measured |
 | Full test suite passes | **done** |
 | Changes committed and independently preserved | see final commit |

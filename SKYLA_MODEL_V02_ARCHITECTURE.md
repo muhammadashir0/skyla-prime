@@ -83,8 +83,28 @@ unscaled   growth 1.64x   per-layer RMS 0.028 0.035 0.041 0.046
 scaled     growth 1.12x   per-layer RMS 0.028 0.029 0.030 0.031
 ```
 
-The residual stream now stays flat. Input-side matrices (`wte`, `wqkv`, `wfc`)
-keep `std = 0.02`; only the two that write to the residual are rescaled.
+The residual stream now stays flat **at initialisation**. Input-side matrices
+(`wte`, `wqkv`, `wfc`) keep `std = 0.02`; only the two that write to the residual
+are rescaled.
+
+#### The fix is weaker than it first appeared
+
+This section was written before the screening run. That run measured growth
+**after** 60 training steps:
+
+| Arm | at init | after 60 steps |
+|---|---|---|
+| baseline | 1.64× | **17.96×** |
+| v0.2-init | 1.12× | **18.93×** |
+
+The arm with the better initialisation ends up with the *more* inflated residual
+stream. Initialisation explains the starting scale and essentially nothing about
+the scale reached by training.
+
+So the correct statement is: **the initialisation defect is real and fixed, but
+it is not why the residual stream inflates.** Whatever drives the growth lives in
+the optimisation loop. Reporting only the init figures would have implied a fix
+that does not exist. See `SKYLA_MODEL_V02_EXPERIMENTS.md` §2.1.
 
 ### 2.2 Gradient clipping was mostly active
 
@@ -92,6 +112,13 @@ v0.1 clipped gradients at norm 1.0. On the 500-step run the clip fired on the
 majority of steps — 78% in the logged run. When clipping is active on most
 steps, the nominal learning rate is not the effective one, and a learning-rate
 schedule is partly fiction.
+
+**Update after the screening run:** at the same threshold of 1.0, the clip was
+active on only **23%** of steps on the v0.2 corpus. The clip fraction is highly
+data-dependent, so the 78% figure describes one corpus and does not generalise.
+Raising the threshold to 5.0 reduced activity to 2% and did **not** improve
+validation loss (+0.11%). The premise that clipping was materially distorting
+the learning rate is therefore not supported on this data.
 
 v0.2 makes the clip threshold a swept parameter and **records the clip
 fraction** in every experiment result, so a run whose LR was fictional is

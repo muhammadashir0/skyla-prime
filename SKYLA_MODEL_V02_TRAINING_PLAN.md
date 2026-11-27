@@ -1,8 +1,16 @@
 # SKYLA MODEL v0.2 — Training Plan
 
-**Status:** plan and harness only. No v0.2 run has been executed at the time of
-writing. Every figure marked *estimated* is derived from a measurement named in
+**Status:** plan and harness; the Stage 2 screening run **has now been executed**
+and is reported in `SKYLA_MODEL_V02_EXPERIMENTS.md`. Every figure marked
+*estimated* is derived from a measurement named in
 `SKYLA_MODEL_V02_FEASIBILITY.md`.
+
+> **Outcome note.** Stage 2 ran: six arms, 60 steps, one seed. **The baseline
+> won** (4.0060 bits/byte; best v0.2 arm 4.0063). Stages 3–5 have **not** been
+> run. The plan below is unchanged because it was written before the result and
+> is the thing that produced it; the result is recorded in the experiments
+> document rather than retrofitted into this plan. Two assumptions in §4 and §5
+> are contradicted by the data and are flagged inline.
 
 ---
 
@@ -52,8 +60,9 @@ Every arm records, without exception:
 - validation bits/byte at each checkpoint
 - final parameter count
 
-The clip fraction is not optional. It is the measurement that revealed v0.1's
-learning rate was nominal rather than effective.
+The clip fraction is not optional. It is the measurement that showed the clip
+fraction is data-dependent (78% on one corpus, 23% on another) and therefore not
+a property of the architecture alone.
 
 ---
 
@@ -84,6 +93,12 @@ from noise.
 ## 4. Learning-rate schedule
 
 - **Warmup:** linear, 10% of total steps. At 500 steps that is 50 steps.
+
+> **Contradicted by screening:** the plan assumed clipping was materially
+> distorting the effective rate. Measured clip activity was 23% at threshold 1.0
+> (not the 78% seen on the v0.1 corpus), and raising the threshold to 5.0 cut it
+> to 2% without improving validation loss. The assumption is kept visible rather
+> than deleted so the reasoning that produced the experiment stays auditable.
 - **Decay:** cosine to 10% of peak.
 - **Peak:** swept across 2e-3 and 3e-3, not assumed.
 
@@ -143,6 +158,10 @@ denominator used 990,264 byte positions where the scored region contained
   Decaying a LayerNorm gain pulls it away from 1.0 for no reason.
 - **Dropout:** off. At 0.11 epochs the failure mode is underfitting, not
   overfitting. Turning dropout on would slow the only process that is working.
+
+> **Reinforced by screening:** the widest arm (`n_embd` 64, ~1.7× parameters)
+> scored *worse* than the baseline at 60 steps. Capacity without steps is a
+> liability here, which supports keeping regularisation off and the model small.
 - **Gradient clipping:** swept (1.0 vs 5.0), with the fired fraction logged.
 
 ---
