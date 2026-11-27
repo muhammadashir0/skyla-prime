@@ -8,6 +8,17 @@ This file records what was actually measured. It deliberately leads with the
 result that does **not** flatter the model, because the Prime directive forbids
 claiming anything not supported by measurement.
 
+> **CORRECTION (Milestone 2, PRIME EVAL).** The bits/byte column below is
+> **wrong by 4.99x** and the corrected values are 4.99x larger. `cmd_eval` in
+> `skyla/prime/cli.py` computed the byte denominator as
+> `len(text[split:])`, using a **token index as a character index**. The token
+> split index is 899,400 while `text` has 1,888,822 characters, so the slice
+> covered 990,264 bytes instead of the 198,426 bytes actually scored.
+> Corrected: 2500-step = **3.2050** bits/byte, 500-step = **3.7751**.
+> The nats/token and perplexity columns are unaffected. See
+> `PRIME_MODEL_EVALUATION.md` section 9. The error was found by rebuilding the
+> metric from first principles in PRIME EVAL, not by re-reading the code.
+
 ---
 
 ## 1. Headline result
@@ -24,14 +35,16 @@ Baselines are fitted on the training split only.
 | Uniform over vocabulary | 6.2383 | 512.0 | 0.9082 |
 | Unigram (train-fitted) | 5.4484 | 232.4 | 0.7932 |
 | **Bigram (train-fitted)** | **3.9334** | **51.1** | **0.5727** |
-| SKYLA Prime, 500 steps | 5.2772 | 195.8 | 0.7683 |
-| SKYLA Prime, 2500 steps | 4.4110 | 82.4 | 0.6422 |
+| SKYLA Prime, 500 steps | 5.2772 | 195.8 | ~~0.7683~~ **3.7751** |
+| SKYLA Prime, 2500 steps | 4.4110 | 82.4 | ~~0.6422~~ **3.2050** |
 
-The transformer beats uniform and unigram, and **loses to a bigram by 0.0695
-bits/byte** (about 12% worse). Reporting only "loss decreased from 6.24 to 4.41"
-would have hidden this completely. That is precisely the failure mode the
-directive's "never claim superiority without measured evidence" clause exists to
-prevent.
+The transformer beats uniform and unigram, and **loses to a bigram**
+(3.2050 vs 2.9478 on the doc-separated split used by PRIME EVAL; the two
+baselines in the table above were fitted on the old token-offset split, so the
+exact margin differs between splits). Reporting only "loss decreased from 6.24
+to 4.41" would have hidden this completely. That is precisely the failure mode
+the directive's "never claim superiority without measured evidence" clause exists
+to prevent.
 
 ---
 

@@ -244,8 +244,10 @@ validation number.
 
 Stated plainly, because the alternative is a claim we cannot support:
 
-1. **The model is not useful, and is measurably worse than a bigram.** 0.6422
-   bits/byte versus a train-fitted bigram's 0.5727 on held-out text. 112,560
+1. **The model is not useful, and is measurably worse than a bigram.** 3.2050
+   bits/byte versus a train-fitted bigram's 2.9478 on document-separated
+   held-out text (corrected by PRIME EVAL; an earlier `cmd_eval` bug inflated
+   the separation -- see `RESULTS.md` and `PRIME_MODEL_EVALUATION.md` §9). 112,560
    parameters is roughly 1.5 million times smaller than a frontier model. It
    will not answer questions, reason, or write correct code. Its only function
    is to prove the pipeline works end to end — and it does prove that, which was
