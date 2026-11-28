@@ -1,0 +1,147 @@
+{
+  "corpus_sha256": "16c279d10dea09e0d3378d4d7ac2f2ea4d908e6a936231d6899e86494d0d28d3",
+  "corpus_version": "v2-790d32e5d31f",
+  "results": [
+    {
+      "all_finite": true,
+      "clip_events": 12,
+      "diverged": false,
+      "grad_clip": 1.0,
+      "grad_norm_final": 0.6946892229548104,
+      "growth_final": 38.06301681981339,
+      "label": "lr3e-3_clip1_baseline",
+      "logit_rms_final": 1.8952241115065074,
+      "lr": 0.003,
+      "per_layer_final": [
+        8.212908462434621,
+        2.417360528914778,
+        1.9171884232410843
+      ],
+      "resid_final": 1.5960879741138976,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.380746009542197,
+      "train_loss_first": 5.8146168968367835,
+      "val_loss_final": 5.4833807997758655,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.01
+    },
+    {
+      "all_finite": true,
+      "clip_events": 11,
+      "diverged": false,
+      "grad_clip": 1.0,
+      "grad_norm_final": 0.5897947706124285,
+      "growth_final": 165.29849778521526,
+      "label": "lr1e-2_clip1",
+      "logit_rms_final": 2.321329663385654,
+      "lr": 0.01,
+      "per_layer_final": [
+        60.70680194484989,
+        1.699085353549325,
+        1.6025675917149265
+      ],
+      "resid_final": 14.258270678143152,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.355530842572692,
+      "train_loss_first": 5.546277018945984,
+      "val_loss_final": 5.466623733981109,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.01
+    },
+    {
+      "all_finite": true,
+      "clip_events": 20,
+      "diverged": false,
+      "grad_clip": 1.0,
+      "grad_norm_final": 0.4480560740184097,
+      "growth_final": 499.578349699706,
+      "label": "lr3e-2_clip1",
+      "logit_rms_final": 2.3956836956705234,
+      "lr": 0.03,
+      "per_layer_final": [
+        250.6820347377488,
+        1.3902050833945516,
+        1.4335126366963338
+      ],
+      "resid_final": 97.98738646886716,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.361217405810681,
+      "train_loss_first": 5.619449595715744,
+      "val_loss_final": 5.458954516191522,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.01
+    },
+    {
+      "all_finite": true,
+      "clip_events": 14,
+      "diverged": true,
+      "grad_clip": 1.0,
+      "grad_norm_final": 0.4089520186316402,
+      "growth_final": 3305.8225418662696,
+      "label": "lr1e-1_clip1",
+      "logit_rms_final": 2.665525899779521,
+      "lr": 0.1,
+      "per_layer_final": [
+        1386.0332286016426,
+        1.8501611531620776,
+        1.2891288759580353
+      ],
+      "resid_final": 1922.2658744465912,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.349828939068292,
+      "train_loss_first": 5.706577298827867,
+      "val_loss_final": 5.486523878988353,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.01
+    },
+    {
+      "all_finite": true,
+      "clip_events": 0,
+      "diverged": false,
+      "grad_clip": 0.0,
+      "grad_norm_final": 0.6922353776475002,
+      "growth_final": 33.86473730637929,
+      "label": "lr3e-3_clip0_none",
+      "logit_rms_final": 1.905658030836914,
+      "lr": 0.003,
+      "per_layer_final": [
+        6.909777207371502,
+        2.547249005408062,
+        1.9240318861282433
+      ],
+      "resid_final": 1.405973175508588,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.376773829713843,
+      "train_loss_first": 5.8241122435319435,
+      "val_loss_final": 5.478855276107772,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.01
+    },
+    {
+      "all_finite": true,
+      "clip_events": 12,
+      "diverged": false,
+      "grad_clip": 1.0,
+      "grad_norm_final": 0.6946881789437979,
+      "growth_final": 38.06644505038884,
+      "label": "lr3e-3_wd0",
+      "logit_rms_final": 1.8952447854252295,
+      "lr": 0.003,
+      "per_layer_final": [
+        8.214331071450047,
+        2.417283700103827,
+        1.917089967717647
+      ],
+      "resid_final": 1.5964168984056135,
+      "resid_init": 0.04582862510426341,
+      "train_loss_final": 5.380751486353951,
+      "train_loss_first": 5.8146140826854396,
+      "val_loss_final": 5.483383925247592,
+      "val_loss_first": 6.2257334272131235,
+      "weight_decay": 0.0
+    }
+  ],
+  "schema": "skyla-stability-sweep/1",
+  "seed": 1337,
+  "steps": 60
+}
