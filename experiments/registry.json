@@ -185,6 +185,54 @@
       "result": "mean -0.0057 but sign flips on seed 7",
       "verdict": "NOT ESTABLISHED",
       "data": "multiseed.json"
+    },
+    {
+      "id": "M4-CANON-05",
+      "milestone": "4",
+      "question": "Is the canonical result reproducible?",
+      "result": "two independent runs: identical NLL to the last digit and identical identity_sha256",
+      "verdict": "CONFIRMED (after fixing an identity design flaw)",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-CANON-06",
+      "milestone": "4",
+      "question": "Does scoring_commit belong in the identity?",
+      "result": "No. A docs-only commit made identical results look incomparable. Commit moved to provenance; scoring_module_sha256 decides comparability.",
+      "verdict": "DESIGN FLAW FOUND AND FIXED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-BASE-01",
+      "milestone": "4",
+      "question": "Where does v0.1 stand against n-gram baselines?",
+      "result": "skyla 4.0192; bigram 3.8519; trigram 2.9564 on 5 held-out docs (4,214 B)",
+      "verdict": "v0.1 LOSES TO A TRIGRAM BY 1.06 BITS/BYTE",
+      "data": "baseline_comparison.json"
+    },
+    {
+      "id": "M4-CRED-01",
+      "milestone": "4",
+      "question": "Was the credential in v0.1 training data?",
+      "result": "yes, once, at 29.83% of skyla/prime/artifacts/corpus.txt",
+      "verdict": "EXPOSURE CONFIRMED (earlier claim of exclusion was false for v0.1)",
+      "data": "CREDENTIAL_INVESTIGATION.md"
+    },
+    {
+      "id": "M4-CRED-02",
+      "milestone": "4",
+      "question": "Did v0.1 memorise the credential?",
+      "result": "P=0.01442 vs 0.00195 uniform = 7.38x, rank 12/512; not reproduced by sampling",
+      "verdict": "WEAK MEMORISATION SIGNAL",
+      "data": "CREDENTIAL_INVESTIGATION.md"
+    },
+    {
+      "id": "M4-DATA-01",
+      "milestone": "4",
+      "question": "Do the dataset controls hold?",
+      "result": "4 failures found on first run: 2 reports trainable, experiments/ only incidentally excluded, credential in a code comment",
+      "verdict": "FOUND AND FIXED, now 12/12 PASS",
+      "data": "corpus_snapshot.json"
     }
   ]
 }

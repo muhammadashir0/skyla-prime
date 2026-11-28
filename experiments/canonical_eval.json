@@ -29,7 +29,7 @@
         "max_windows": null
       },
       "formula": "bits_per_byte = total_nll_nats / (n_scored_bytes * ln 2), where total_nll_nats is the sum over scored positions of -ln p(target|prefix), and n_scored_bytes is the number of UTF-8 bytes in exactly those target positions. Each position is scored once. Overlapping windows are refused.",
-      "identity_sha256": "c2ffb557e15ad8eec0c6e0687fe221af1d3b9490c59ca1d002c39dedea75c5ab",
+      "identity_sha256": "9f9eb6cfcaf5c8a35b0525357c311c6636258b2b619ac4f62552c9932a1710be",
       "model_config": {
         "block_size": 64,
         "dropout": 0.0,
@@ -50,7 +50,7 @@
       "region_name": "test_tail_5pct",
       "region_start_token": 573698,
       "schema": "skyla-canonical-eval/1",
-      "scoring_commit": "22e26834d90eb6831f752f588765468991715d70",
+      "scoring_commit": "805a5ab574532e1fcacef2f40a647dae30419e13",
       "scoring_module_sha256": "18a24bf91fbf9df7c0cf68862c626b187e01177c58887a653712390844ec0c10",
       "seed": 1337,
       "source_bytes": 59714,
@@ -76,7 +76,7 @@
         "max_windows": null
       },
       "formula": "bits_per_byte = total_nll_nats / (n_scored_bytes * ln 2), where total_nll_nats is the sum over scored positions of -ln p(target|prefix), and n_scored_bytes is the number of UTF-8 bytes in exactly those target positions. Each position is scored once. Overlapping windows are refused.",
-      "identity_sha256": "55a6af02ddbbb4b6af54fb684ef26826be7ed4bdac25c5c29eafeaec16d3b60e",
+      "identity_sha256": "bcffc2340ab17021b3203bd51212473adccee9efcea0ba62f82b9d9b67388ada",
       "model_config": {
         "block_size": 64,
         "dropout": 0.0,
@@ -97,7 +97,7 @@
       "region_name": "val_tail_10pct",
       "region_start_token": 543503,
       "schema": "skyla-canonical-eval/1",
-      "scoring_commit": "22e26834d90eb6831f752f588765468991715d70",
+      "scoring_commit": "805a5ab574532e1fcacef2f40a647dae30419e13",
       "scoring_module_sha256": "18a24bf91fbf9df7c0cf68862c626b187e01177c58887a653712390844ec0c10",
       "seed": 1337,
       "source_bytes": 120481,

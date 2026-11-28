@@ -189,3 +189,48 @@ def test_manifest_round_trips_with_its_identity(tmp_path):
     assert data["identity_sha256"] == m.identity_sha256()
     assert data["schema"] == "skyla-canonical-eval/1"
     assert data["formula"] == FORMULA_TEXT
+
+
+# ---------------------------------------------------------------------------
+# regression: provenance must not masquerade as incomparability
+# ---------------------------------------------------------------------------
+
+def test_a_commit_change_alone_does_not_break_comparability():
+    """Regression: the first reproducibility check failed on a docs commit.
+
+    Two runs of the canonical evaluation produced NLL values identical to the
+    last digit, but their identities differed because a report had been
+    committed between them. The commit records provenance; the scoring module
+    hash is what guards the arithmetic.
+    """
+    a = _manifest(scoring_commit="aaaa1111", bits_per_byte=3.8201)
+    b = _manifest(scoring_commit="bbbb2222", bits_per_byte=3.8201)
+    assert a.identity_sha256() == b.identity_sha256()
+    r = compare_manifests(a, b)
+    assert r["comparable"] is True
+    assert r["same_result"] is True
+
+
+def test_a_scoring_module_change_does_break_comparability():
+    """The field that actually guards the arithmetic must still bite."""
+    a = _manifest(scoring_module_sha256="a" * 64)
+    b = _manifest(scoring_module_sha256="b" * 64)
+    assert a.identity_sha256() != b.identity_sha256()
+    r = compare_manifests(a, b)
+    assert r["comparable"] is False
+    assert "scoring_module_sha256" in r["differing_fields"]
+
+
+def test_provenance_is_recorded_even_though_it_is_not_compared():
+    m = _manifest(scoring_commit="deadbeef")
+    p = m.provenance()
+    assert p["scoring_commit"] == "deadbeef"
+    assert "scoring_module_sha256" in p
+    assert "scoring_commit" not in m.identity()
+
+
+def test_written_manifest_carries_provenance(tmp_path):
+    m = _manifest()
+    data = json.loads(m.write(tmp_path / "m.json").read_text())
+    assert data["provenance"]["scoring_commit"] == m.scoring_commit
+    assert data["identity_sha256"] == m.identity_sha256()

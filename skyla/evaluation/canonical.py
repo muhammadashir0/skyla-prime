@@ -153,20 +153,41 @@ class CanonicalManifest:
 
         Results are excluded: two evaluations with the same identity *must*
         produce the same number, and if they do not, one of them is wrong.
+
+        `scoring_commit` is also excluded, and that exclusion is deliberate. The
+        commit records *provenance* -- which tree produced the number -- but it
+        does not decide comparability. A commit that only touches documentation
+        leaves the arithmetic identical, and including the commit in the
+        identity then reports "different inputs" for two runs whose results
+        match bit for bit. That happened on the first reproducibility check of
+        this module: the NLL agreed exactly while the identity diverged, purely
+        because a report had been committed between the two runs.
+
+        What guards the *code* is `scoring_module_sha256`, which hashes the
+        scoring source itself. That is the field that must match, and it changes
+        only when the arithmetic changes. `provenance()` carries the commit for
+        the audit trail without conflating it with comparability.
         """
         skip = {"total_nll_nats", "bits_per_byte", "bits_per_token",
-                "cross_entropy", "perplexity"}
+                "cross_entropy", "perplexity", "scoring_commit"}
         return {k: v for k, v in self.__dict__.items() if k not in skip}
 
     def identity_sha256(self) -> str:
         return hashlib.sha256(
             json.dumps(self.identity(), sort_keys=True).encode()).hexdigest()
 
+    def provenance(self) -> dict:
+        """Where the number came from. Recorded, not used for comparability."""
+        return {"scoring_commit": self.scoring_commit,
+                "scoring_module_sha256": self.scoring_module_sha256,
+                "checkpoint_steps": self.checkpoint_steps}
+
     def write(self, path: str | Path) -> Path:
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
         payload = self.as_dict()
         payload["identity_sha256"] = self.identity_sha256()
+        payload["provenance"] = self.provenance()
         p.write_text(json.dumps(payload, indent=2, sort_keys=True))
         return p
 
@@ -182,6 +203,12 @@ def compare_manifests(a: CanonicalManifest, b: CanonicalManifest) -> dict:
     for k in sorted(set(ia) | set(ib)):
         if ia.get(k) != ib.get(k):
             differing[k] = {"a": ia.get(k), "b": ib.get(k)}
+
+    # A commit difference is provenance, not incomparability. (With
+    # scoring_commit excluded from identity this can no longer trigger, but the
+    # flag is kept so a future re-inclusion of that field cannot silently
+    # re-break the check.)
+    provenance_only = set(differing) <= {"scoring_commit"}
 
     same_identity = not differing
     same_result = (abs(a.bits_per_byte - b.bits_per_byte) < 1e-12)
@@ -201,6 +228,7 @@ def compare_manifests(a: CanonicalManifest, b: CanonicalManifest) -> dict:
         "comparable": same_identity,
         "same_result": same_result,
         "differing_fields": differing,
+        "provenance_only_difference": provenance_only,
         "delta_bits_per_byte": b.bits_per_byte - a.bits_per_byte,
         "verdict": verdict,
     }

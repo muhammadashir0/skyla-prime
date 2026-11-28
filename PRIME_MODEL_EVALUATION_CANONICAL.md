@@ -183,10 +183,28 @@ python experiments/canonical_eval.py
 ```
 
 The second command prints both regions and writes `experiments/canonical_eval.json`.
-A re-run must produce the same `identity_sha256`
-(`55a6af02ddbbb4b6af54fb684ef26826be7ed4bdac25c5c29eafeaec16d3b60e` for
-`val_tail_10pct`). If it does not, one of the manifest fields has changed and
-the run is not a reproduction.
+A re-run must produce the same `identity_sha256`:
+
+| Region | `identity_sha256` |
+|---|---|
+| `val_tail_10pct` | `bcffc2340ab17021b3203bd51212473adccee9efcea0ba62f82b9d9b67388ada` |
+| `test_tail_5pct` | `9f9eb6cfcaf5c8a35b0525357c311c6636258b2b619ac4f62552c9932a1710be` |
+
+If it does not, one of the manifest fields has changed and the run is not a
+reproduction.
+
+**Verified.** Two independent runs produced identical NLL values to the last
+floating-point digit (318,966.6 nats and 160,279.1 nats) and identical
+`identity_sha256` values.
+
+An earlier version of this section quoted a different identity hash, and the
+first reproducibility check failed because of it. The cause was a design flaw
+rather than a numerical one: `scoring_commit` was part of the identity, so
+committing a documentation change between two runs made identical results look
+incomparable. The commit is now recorded as `provenance` and excluded from
+identity; `scoring_module_sha256`, which hashes the scoring source itself, is
+what decides comparability. Pinned by
+`test_a_commit_change_alone_does_not_break_comparability`.
 
 Verification performed:
 
