@@ -13,11 +13,11 @@ figure for this checkpoint, including those in `PRIME_MODEL_EVALUATION.md` and
 
 | Region | Scored tokens | Scored bytes | Cross-entropy (nats/token) | Perplexity | **bits/byte** |
 |---|---|---|---|---|---|
-| `val_tail_10pct` | 60,389 | 120,480 | 5.2827 | 196.91 | **3.8201** |
-| `test_tail_5pct` | 30,194 | 59,713 | 5.3081 | 201.97 | **3.8723** |
+| `val_tail_10pct` | 60,910 | 121,350 | 5.2811 | 196.58 | **3.8242** |
+| `test_tail_5pct` | 30,455 | 60,265 | 5.3104 | 202.43 | **3.8716** |
 
-**Headline: SKYLA v0.1 = 3.8201 bits/byte** on the 10% held-out tail of
-corpus `v2-790d32e5d31f`.
+**Headline: SKYLA v0.1 = 3.8242 bits/byte** on the 10% held-out tail of
+corpus `v2-65079d9e8791`.
 
 ---
 
@@ -47,11 +47,11 @@ manifest records all of them and hashes the set into `identity_sha256`.
 
 | Field | Value |
 |---|---|
-| Version | `v2-790d32e5d31f` |
-| Fingerprint | `790d32e5d31f…` (full value in the manifest) |
-| Snapshot text SHA-256 | `16c279d10dea09e0d3378d4d7ac2f2ea4d908e6a936231d6899e86494d0d28d3` |
-| Documents | 131 |
-| Tokens | 603,893 |
+| Version | `v2-65079d9e8791` |
+| Fingerprint | `65079d9e8791…` (full value in the manifest) |
+| Snapshot text SHA-256 | `a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31` |
+| Documents | 132 |
+| Tokens | 609,102 |
 | Source | `experiments/corpus_snapshot.txt` — **frozen**, not the live tree |
 
 The corpus is read from a frozen snapshot rather than the repository. This is
@@ -85,14 +85,14 @@ The formula is implemented in exactly one place,
 
 | Field | `val_tail_10pct` | `test_tail_5pct` |
 |---|---|---|
-| Region start (token index) | 543,503 | 573,698 |
-| Region end | 603,893 | 603,893 |
-| Scored tokens | 60,389 | 30,194 |
-| Scored bytes | 120,480 | 59,713 |
-| Source bytes | 120,481 | 59,714 |
+| Region start (token index) | 548,191 | 578,646 |
+| Region end | 609,102 | 609,102 |
+| Scored tokens | 60,910 | 30,455 |
+| Scored bytes | 121,350 | 60,265 |
+| Source bytes | 121,351 | 60,268 |
 | Block size | 64 | 64 |
 | Seed | 1337 | 1337 |
-| Total NLL (nats) | 318,966.6 | 160,279.1 |
+| Total NLL (nats) | 321,670.3 | 161,728.0 |
 
 Exactly one token per region is unscored (the final token, which has no
 next-token target). Scored bytes are one fewer than source bytes for the same
@@ -145,8 +145,8 @@ conditions:
 
 | Condition | Then | Canonical | Effect |
 |---|---|---|---|
-| Corpus | `v2-535af6290086` (129 docs, 1,175,401 chars) | `v2-790d32e5d31f` (131 docs, 1,195,366 chars) | different text scored |
-| Val region start | token 543,503 of 603,893 — same index, different text | same index | different documents |
+| Corpus | `v2-535af6290086` (129 docs, 1,175,401 chars) | 65079d9e8791 (131 docs, 1,195,366 chars) | different text scored |
+| Val region | token 543,503 of the older corpus — same index, different text | different index and text | different documents |
 | Tokens in region | 99,934 (10% of a different corpus) | 60,389 | smaller region |
 
 **The key lesson:** a bits/byte number is meaningless without the corpus version
@@ -162,16 +162,16 @@ trigram baselines on identical text.
 
 **Status: valid, but measures something else.** It is a model-versus-baseline
 comparison on a small document set chosen for comparability, not a
-whole-partition evaluation. It must never be quoted alongside 3.8201 as though
+whole-partition evaluation. It must never be quoted alongside 3.8242 as though
 the two were the same measurement.
 
-| Figure | What it measures | Comparable to 3.8201? |
+| Figure | What it measures | Comparable to 3.8242? |
 |---|---|---|
 | 0.6422 | nothing valid | no |
 | 3.2050 | invalid numerator | no |
 | 3.8343 | same checkpoint, now-superseded corpus | no (corpus changed) |
 | 3.9505 | 5 matched documents, 29,202 bytes | no (different region intent) |
-| **3.8201** | **10% tail, frozen corpus v2-790d32e5d31f** | **canonical** |
+| **3.8242** | **10% tail, frozen corpus v2-65079d9e8791** | **canonical** |
 
 ---
 
@@ -187,14 +187,14 @@ A re-run must produce the same `identity_sha256`:
 
 | Region | `identity_sha256` |
 |---|---|
-| `val_tail_10pct` | `bcffc2340ab17021b3203bd51212473adccee9efcea0ba62f82b9d9b67388ada` |
-| `test_tail_5pct` | `9f9eb6cfcaf5c8a35b0525357c311c6636258b2b619ac4f62552c9932a1710be` |
+| `val_tail_10pct` | `c17d2eec8d675d0468aad70f092fe0864509876f9fb4628574c465a5f675383a` |
+| `test_tail_5pct` | `801f8736311a390389e4c124b8a422e14bd9b7c938a014d319910dc3af75b413` |
 
 If it does not, one of the manifest fields has changed and the run is not a
 reproduction.
 
 **Verified.** Two independent runs produced identical NLL values to the last
-floating-point digit (318,966.6 nats and 160,279.1 nats) and identical
+floating-point digit (321,670.3 nats and 161,728.0 nats) and identical
 `identity_sha256` values.
 
 An earlier version of this section quoted a different identity hash, and the

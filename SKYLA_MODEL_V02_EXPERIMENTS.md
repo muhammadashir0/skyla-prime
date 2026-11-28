@@ -248,8 +248,20 @@ Two further limits on the claim:
 
 The milestone requires comparison against uniform, unigram, bigram, trigram and
 v0.1 on identical held-out documents. The canonical evaluation puts v0.1 at
-**3.8201** bits/byte; a trigram reaches **3.1129**. A 0.0022 improvement does
-not close a 0.71 gap.
+**3.8242** bits/byte; on 5 held-out documents (4,214 bytes) the measured
+comparison is (`baseline_comparison.json`):
+
+| Model | bits/byte |
+|---|---|
+| trigram | **2.9564** |
+| bigram | 3.8519 |
+| **skyla v0.1** | **4.0192** |
+| unigram | 4.9280 |
+| uniform | 7.0768 |
+
+v0.1 loses to a trigram by **1.06 bits/byte**. A 0.0022 improvement does not
+close that gap — it is 480× too small, and it moves in the right direction only
+in the sense that any nonzero negative delta does.
 
 **SKYLA v0.2 is therefore not successful by the milestone's own definition**
 (a reproducible improvement over v0.1 on held-out data, in any sense that

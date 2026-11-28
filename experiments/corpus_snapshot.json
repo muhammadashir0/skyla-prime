@@ -1,6 +1,6 @@
 {
-  "corpus_fingerprint": "790d32e5d31f91139ae1da91cd0c4a091f728dc81bd630cdcb1d0be4d27c1757",
-  "corpus_version": "v2-790d32e5d31f",
+  "corpus_fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+  "corpus_version": "v2-65079d9e8791",
   "included": [
     {
       "path": "README.md",
@@ -379,7 +379,7 @@
     },
     {
       "path": "skyla/prime/corpus_policy.py",
-      "sha256": "27c4dc1d1abf8ddaeb69dc87ae1782418b1950d55997d69317391def095fea29",
+      "sha256": "ee3c6e76aeb47fa8c88230ba5054c25dd174430e3f43a4ad274f0a06f805cf5a",
       "source": "source_code"
     },
     {
@@ -465,6 +465,11 @@
     {
       "path": "tests/deploy/test_hostfw_remediation.py",
       "sha256": "21e129216dc548218feeb8247f3670c1b74a9fd24ad240f08077b8497e194707",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_diagnostics.py",
+      "sha256": "e815982dc371aa1f81a47039d4957d2b263f3950e257906b1a469688938de64d",
       "source": "tests"
     },
     {
@@ -658,11 +663,11 @@
       "source": "tests"
     }
   ],
-  "n_bytes": 1204686,
-  "n_chars": 1195366,
-  "n_docs": 131,
+  "n_bytes": 1215162,
+  "n_chars": 1205788,
+  "n_docs": 132,
   "note": "Frozen snapshot. Experiments load this file, not the live tree, so a later edit cannot change a past result.",
-  "root_commit": "22e26834d90eb6831f752f588765468991715d70",
+  "root_commit": "63b984e115077d75cb4d57314438bdc920fd3e81",
   "schema": "skyla-corpus-snapshot/1",
-  "text_sha256": "16c279d10dea09e0d3378d4d7ac2f2ea4d908e6a936231d6899e86494d0d28d3"
+  "text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31"
 }
