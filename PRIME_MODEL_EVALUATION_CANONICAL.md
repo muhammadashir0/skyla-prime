@@ -1,0 +1,227 @@
+# PRIME MODEL EVALUATION — CANONICAL
+
+**Status:** authoritative for SKYLA v0.1. Supersedes every earlier bits/byte
+figure for this checkpoint, including those in `PRIME_MODEL_EVALUATION.md` and
+`CORRECTED_EVALUATION.md`.
+**Manifest:** `experiments/canonical_eval.json`
+**Producer:** `experiments/canonical_eval.py`
+**Run date:** 2026-11-28
+
+---
+
+## 1. The canonical result
+
+| Region | Scored tokens | Scored bytes | Cross-entropy (nats/token) | Perplexity | **bits/byte** |
+|---|---|---|---|---|---|
+| `val_tail_10pct` | 60,389 | 120,480 | 5.2827 | 196.91 | **3.8201** |
+| `test_tail_5pct` | 30,194 | 59,713 | 5.3081 | 201.97 | **3.8723** |
+
+**Headline: SKYLA v0.1 = 3.8201 bits/byte** on the 10% held-out tail of
+corpus `v2-790d32e5d31f`.
+
+---
+
+## 2. Experimental conditions (the manifest)
+
+Two evaluations are the same evaluation only if every one of these matches. The
+manifest records all of them and hashes the set into `identity_sha256`.
+
+### 2.1 Model
+
+| Field | Value |
+|---|---|
+| Checkpoint file SHA-256 | `1ab02ffbf1b1dbfb7c2dce111f71a634673018f1db595648c40f06ee07907577` |
+| Parameter fingerprint | `14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5` |
+| Training steps | 500 |
+| Parameters | 112,560 |
+| Configuration | L=3, H=4, C=48, block=64, vocab=512, tied embeddings |
+
+### 2.2 Tokenizer
+
+| Field | Value |
+|---|---|
+| File SHA-256 | `11f8126bee130ec620a4df22934deab1af7e1faa300caaea1244e2f2860dab91` |
+| Vocabulary | 512 (byte-level BPE) |
+
+### 2.3 Corpus
+
+| Field | Value |
+|---|---|
+| Version | `v2-790d32e5d31f` |
+| Fingerprint | `790d32e5d31f…` (full value in the manifest) |
+| Snapshot text SHA-256 | `16c279d10dea09e0d3378d4d7ac2f2ea4d908e6a936231d6899e86494d0d28d3` |
+| Documents | 131 |
+| Tokens | 603,893 |
+| Source | `experiments/corpus_snapshot.txt` — **frozen**, not the live tree |
+
+The corpus is read from a frozen snapshot rather than the repository. This is
+required for reproducibility: the corpus fingerprint is computed over the
+repository tree, so committing a source file changes it. Without freezing, a
+re-run after any edit would silently score different text.
+
+### 2.4 Scoring code
+
+| Field | Value |
+|---|---|
+| Repository commit | `22e26834d90eb6831f752f588765468991715d70` |
+| `token_scoring.py` SHA-256 | `18a24bf91fbf9df7c0cf68862c626b187e01177c58887a653712390844ec0c10` |
+
+### 2.5 Formula
+
+```
+bits_per_byte = total_nll_nats / (n_scored_bytes * ln 2)
+```
+
+where `total_nll_nats` is the sum over scored positions of `-ln p(target|prefix)`,
+and `n_scored_bytes` is the number of UTF-8 bytes in exactly those target
+positions. Each position is scored once. Overlapping windows are refused rather
+than re-weighted.
+
+The formula is implemented in exactly one place,
+`skyla/evaluation/canonical.py::bits_per_byte`, and is shared with
+`token_scoring.py` and the CLI.
+
+### 2.6 Region and evaluation parameters
+
+| Field | `val_tail_10pct` | `test_tail_5pct` |
+|---|---|---|
+| Region start (token index) | 543,503 | 573,698 |
+| Region end | 603,893 | 603,893 |
+| Scored tokens | 60,389 | 30,194 |
+| Scored bytes | 120,480 | 59,713 |
+| Source bytes | 120,481 | 59,714 |
+| Block size | 64 | 64 |
+| Seed | 1337 | 1337 |
+| Total NLL (nats) | 318,966.6 | 160,279.1 |
+
+Exactly one token per region is unscored (the final token, which has no
+next-token target). Scored bytes are one fewer than source bytes for the same
+reason. **The invariant `n_scored_bytes <= source_bytes` holds**, and it is
+asserted in code.
+
+---
+
+## 3. Why the earlier figures differ
+
+Four figures were in circulation. Each is now accounted for.
+
+### 3.1 0.6422 — wrong formula, and never reproducible
+
+**Cause:** the denominator used a token-position count where a UTF-8 byte count
+belongs.
+
+Reproducing it exactly: `440,708 / (990,264 × ln2) = 0.6421`. That is 0.6422 to
+the published precision, and the derivation is confirmed by the
+`test_the_original_defect_is_reproduced_by_the_wrong_denominator` test.
+
+**But:** 440,708 nats is not the NLL of this checkpoint on the region it
+claims. The live checkpoint scores 318,967 nats over 60,389 tokens on the 10%
+tail. So the published figure is consistent with a *wrong formula* applied to a
+*different parameter state*, and cannot be reconstructed from any preserved
+artifact.
+
+**Status: invalid.** Both the formula and the underlying run are wrong.
+
+### 3.2 3.2050 — right formula, wrong numerator
+
+**Cause:** the denominator was corrected (198,426 bytes) but the numerator
+(440,708 nats) was carried over from the invalid run.
+
+**Status: superseded, not reproducible.** The formula in it is correct, which is
+why it is closer to the truth than 0.6422, but the nats figure it divides does
+not belong to the checkpoint it names.
+
+### 3.3 3.8343 and 3.8137 — this project's own earlier corrections
+
+`CORRECTED_EVALUATION.md` reported 3.8343 (val) and 3.8137 (test), computed
+from the preserved checkpoint with byte accounting applied. Those numbers were
+**mechanically correct** for the corpus and tokenizer in use at that time:
+`527,367 nats / (198,425 × ln2) = 3.8343`.
+
+**Status: superseded by region and corpus change, not by error.**
+
+The differences from the canonical result are fully explained by two changed
+conditions:
+
+| Condition | Then | Canonical | Effect |
+|---|---|---|---|
+| Corpus | `v2-535af6290086` (129 docs, 1,175,401 chars) | `v2-790d32e5d31f` (131 docs, 1,195,366 chars) | different text scored |
+| Val region start | token 543,503 of 603,893 — same index, different text | same index | different documents |
+| Tokens in region | 99,934 (10% of a different corpus) | 60,389 | smaller region |
+
+**The key lesson:** a bits/byte number is meaningless without the corpus version
+attached. 3.8343 was not wrong; it described a corpus that no longer exists in
+that form. This is exactly why the canonical manifest hashes the corpus text
+rather than naming it.
+
+### 3.4 3.9505 — a different evaluation entirely
+
+The PRIME EVAL figure of 3.9505 is a **matched-document** comparison: five
+documents totalling 29,202 bytes, scored by v0.1 and by uniform/unigram/bigram/
+trigram baselines on identical text.
+
+**Status: valid, but measures something else.** It is a model-versus-baseline
+comparison on a small document set chosen for comparability, not a
+whole-partition evaluation. It must never be quoted alongside 3.8201 as though
+the two were the same measurement.
+
+| Figure | What it measures | Comparable to 3.8201? |
+|---|---|---|
+| 0.6422 | nothing valid | no |
+| 3.2050 | invalid numerator | no |
+| 3.8343 | same checkpoint, now-superseded corpus | no (corpus changed) |
+| 3.9505 | 5 matched documents, 29,202 bytes | no (different region intent) |
+| **3.8201** | **10% tail, frozen corpus v2-790d32e5d31f** | **canonical** |
+
+---
+
+## 4. Reproducing the canonical result
+
+```bash
+python experiments/freeze_corpus.py     # only if the snapshot is absent
+python experiments/canonical_eval.py
+```
+
+The second command prints both regions and writes `experiments/canonical_eval.json`.
+A re-run must produce the same `identity_sha256`
+(`55a6af02ddbbb4b6af54fb684ef26826be7ed4bdac25c5c29eafeaec16d3b60e` for
+`val_tail_10pct`). If it does not, one of the manifest fields has changed and
+the run is not a reproduction.
+
+Verification performed:
+
+- The formula reproduces the historical 0.6421 and 3.2043 to three decimals
+  from their own stated inputs, confirming it is the same arithmetic.
+- The checkpoint's parameter fingerprint recomputes to `14ee6821…` from the file.
+- The corpus snapshot's SHA-256 is verified on load and raises on mismatch.
+- Scored bytes never exceed source bytes, checked in code.
+
+---
+
+## 5. What this establishes, and what it does not
+
+**Establishes:** a single, fully specified number for SKYLA v0.1 that any third
+party can re-derive from the repository contents, and a complete account of why
+four earlier figures disagreed.
+
+**Does not establish:**
+
+- That v0.1 is good. At 3.82 bits/byte it remains worse than a trigram baseline
+  (3.11) on matched documents. The canonical evaluation makes the number
+  trustworthy; it does not make the model better.
+- That the model generalises. Both regions are in-domain repository text.
+- Any capability, reasoning or intelligence claim.
+
+---
+
+## 6. Historical documents
+
+| Document | Status after this one |
+|---|---|
+| `PRIME_MODEL_EVALUATION.md` | **superseded**, already carries a banner |
+| `CORRECTED_EVALUATION.md` | **superseded**; its arithmetic is correct, its corpus is not current |
+| `experiments/screening.json` | valid; a different experiment |
+| `experiments/canonical_eval.json` | **canonical** |
+
+None of the earlier documents has been edited to match this one. They remain as
+the record of what was believed and why.
