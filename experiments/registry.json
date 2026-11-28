@@ -1,0 +1,190 @@
+{
+  "schema": "skyla-experiment-registry/1",
+  "note": "Every experiment run in Milestones 3 and 4, including negative results. A registry that lists only successes is not a registry.",
+  "rows": [
+    {
+      "id": "M3-SCREEN-01",
+      "milestone": "3",
+      "question": "Does depth-scaled init help?",
+      "result": "4.0063 vs 4.00598 baseline (+0.007%)",
+      "verdict": "NEGATIVE (within noise)",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-02",
+      "milestone": "3",
+      "question": "Does clip 5.0 help?",
+      "result": "4.0103 vs 4.0060 (+0.11%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-03",
+      "milestone": "3",
+      "question": "Does lr 2e-3 help?",
+      "result": "4.0156 vs 4.0060 (+0.24%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-04",
+      "milestone": "3",
+      "question": "Does block 128 help?",
+      "result": "4.0111 vs 4.0060 (+0.13%), 2x cost",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-05",
+      "milestone": "3",
+      "question": "Does n_embd 64 help?",
+      "result": "4.0112 vs 4.0060 (+0.13%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-06",
+      "milestone": "3",
+      "question": "Does lower training loss imply better validation?",
+      "result": "ctx arm had lowest train loss (5.366) and worse val",
+      "verdict": "TRAP AVOIDED",
+      "data": "screening.json"
+    },
+    {
+      "id": "M4-EVAL-01",
+      "milestone": "4",
+      "question": "Is the canonical v0.1 figure reproducible?",
+      "result": "3.8201 bpb, manifest identity hashed",
+      "verdict": "CONFIRMED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-02",
+      "milestone": "4",
+      "question": "Can 0.6422 be explained?",
+      "result": "440708/(990264*ln2)=0.6421 reproduces the arithmetic; numerator belongs to no preserved run",
+      "verdict": "EXPLAINED, INVALID",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-03",
+      "milestone": "4",
+      "question": "Can 3.2050 be explained?",
+      "result": "right formula over the stale 440708 nats",
+      "verdict": "EXPLAINED, SUPERSEDED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-04",
+      "milestone": "4",
+      "question": "Why does 3.8343 differ from 3.8201?",
+      "result": "different corpus (v2-535af... vs v2-790d3...)",
+      "verdict": "EXPLAINED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-TRACE-01",
+      "milestone": "4",
+      "question": "Why does residual RMS grow 38x?",
+      "result": "blocks learn to write more than they receive; layer 0 amplification 8.2x",
+      "verdict": "DIAGNOSED",
+      "data": "residual_trace.json"
+    },
+    {
+      "id": "M4-TRACE-02",
+      "milestone": "4",
+      "question": "Is the growth decelerating?",
+      "result": "per-interval 4.71, 3.00, 2.26, 1.05",
+      "verdict": "YES, plateauing",
+      "data": "residual_trace.json"
+    },
+    {
+      "id": "M4-TRACE-03",
+      "milestone": "4",
+      "question": "Is growth convergence to a fixed point?",
+      "result": "25x larger init ends at 11.61, still rising",
+      "verdict": "REJECTED",
+      "data": "residual_fixpoint.json"
+    },
+    {
+      "id": "M4-TRACE-04",
+      "milestone": "4",
+      "question": "Does residual magnitude track model quality?",
+      "result": "1200x magnitude spread -> 0.06% loss spread",
+      "verdict": "NO, functionally inert",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-01",
+      "milestone": "4",
+      "question": "Where is the stability envelope?",
+      "result": "diverges between lr 3e-2 (98) and 1e-1 (1922)",
+      "verdict": "LOCATED",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-02",
+      "milestone": "4",
+      "question": "Is clipping correcting instability?",
+      "result": "disabling it: val 5.4790 vs 5.4834 (-0.08%), growth 34x vs 38x",
+      "verdict": "NO",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-03",
+      "milestone": "4",
+      "question": "Is clip frequency a stable diagnostic?",
+      "result": "20%/18%/33%/23% across lr, non-monotone",
+      "verdict": "NO (Milestone 3 corrected)",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-04",
+      "milestone": "4",
+      "question": "Does weight decay matter at this scale?",
+      "result": "wd=0 identical trajectory (1.60, 38.1x, 5.4834)",
+      "verdict": "NO, no measurable effect",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-IMPL-01",
+      "milestone": "4",
+      "question": "Is backward correct across all families?",
+      "result": "2368 params, 16 families, 0 failures",
+      "verdict": "CONFIRMED",
+      "data": "-"
+    },
+    {
+      "id": "M4-IMPL-02",
+      "milestone": "4",
+      "question": "Was the gradient norm measurement correct?",
+      "result": "flat_norm(dict) returned 0.0 always",
+      "verdict": "BUG FOUND AND FIXED",
+      "data": "-"
+    },
+    {
+      "id": "M4-SEED-01",
+      "milestone": "4",
+      "question": "How large is seed variance?",
+      "result": "baseline range 0.0250 across 3 seeds",
+      "verdict": "LARGER THAN EVERY ARM EFFECT",
+      "data": "multiseed.json"
+    },
+    {
+      "id": "M4-SEED-02",
+      "milestone": "4",
+      "question": "Does v0.2 init+clip5 beat baseline?",
+      "result": "-0.0022 bpb, all 3 seeds, t=-37.7",
+      "verdict": "REAL BUT NEGLIGIBLE (0.054%)",
+      "data": "multiseed.json"
+    },
+    {
+      "id": "M4-SEED-03",
+      "milestone": "4",
+      "question": "Does lr 1e-2 beat baseline?",
+      "result": "mean -0.0057 but sign flips on seed 7",
+      "verdict": "NOT ESTABLISHED",
+      "data": "multiseed.json"
+    }
+  ]
+}

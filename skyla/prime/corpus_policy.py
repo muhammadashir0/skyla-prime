@@ -126,6 +126,13 @@ DENY_PATTERNS: list[tuple[str, str]] = [
     (r"^SKYLA_MODEL_V[0-9].*\.md$", "model milestone report"),
     (r"^CREDENTIAL_INVESTIGATION\.md$",
      "credential investigation: quotes a credential-generating command"),
+    # Milestone reports about training stability, feasibility and configuration.
+    # Found by running the control check, not by reviewing the rule list: the
+    # first version of these rules missed PRIME_TRAINING_STABILITY.md and
+    # PRIME_TRAINING_FEASIBILITY.md, so two reports describing the evaluation
+    # apparatus were eligible for training.
+    (r"^PRIME_[A-Z0-9_]*\.md$", "PRIME milestone report"),
+    (r"^SKYLA_MODEL_[A-Z0-9_]*\.md$", "SKYLA milestone report"),
     (r"^SKYLA_MODEL_V[0-9].*\.md$", "milestone report on the model"),
     (r"^PRIME_EVAL.*\.md$", "PRIME EVAL artefact"),
     # Logs, temporaries, data dumps
@@ -134,6 +141,10 @@ DENY_PATTERNS: list[tuple[str, str]] = [
     (r"(^|/)tmp/", "temporary files"),
     (r".*\.(tmp|bak|swp|orig)$", "temporary or backup file"),
     (r"^data/", "generated data"),
+    # Experiment outputs. These are not under an approved root, so they are
+    # already excluded, but an explicit rule means a future change to the
+    # allow-list cannot quietly pull measured results into training data.
+    (r"^experiments/", "experiment outputs and frozen corpus snapshot"),
     # Credentials and secrets, by kind
     (r".*\.(pem|key|crt|p12|pfx)$", "key material"),
     (r".*\.env(\..*)?$", "environment file"),
@@ -387,3 +398,38 @@ def verify_immutability(manifest: dict, current: CorpusVersion) -> None:
         f"corpus version mismatch: manifest says {manifest.get('version')}, "
         f"tree is {current.version}"
     )
+
+
+# ---------------------------------------------------------------------------
+# known-secret matching
+# ---------------------------------------------------------------------------
+
+def known_secret_scan(text: str, known_values: list[str]) -> list[int]:
+    """Line numbers where any *known* secret value appears verbatim.
+
+    Complements `scan_credentials`. Shape-based scanning finds secrets it has a
+    pattern for; this finds a specific value anywhere, including in prose or a
+    comment where there is no `key =` prefix for the shape rules to key on.
+
+    That gap is not hypothetical. The staging credential sat in a comment in
+    `skyla/evaluation/datasets.py` for several milestones, in a file the
+    shape scanner passed cleanly, because the sentence was "a real assignment
+    like '<value>'" with nothing for the pattern to anchor to.
+
+    Values are supplied by the caller and are never stored, logged or returned;
+    only line numbers come back.
+    """
+    if not known_values:
+        return []
+    lines: set[int] = set()
+    for value in known_values:
+        if not value:
+            continue
+        start = 0
+        while True:
+            idx = text.find(value, start)
+            if idx < 0:
+                break
+            lines.add(text.count("\n", 0, idx) + 1)
+            start = idx + len(value)
+    return sorted(lines)

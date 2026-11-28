@@ -174,3 +174,88 @@ training is large (5.75× to 18.93×) and is not controlled by initialisation.
 
 No v0.2 model is claimed to be better than v0.1. No capability is claimed from
 these numbers. Human evaluation remains NOT EVALUATED.
+
+---
+
+## 8. Multi-seed comparison (Milestone 4)
+
+Milestone 3's screening used one seed and found differences of 0.007%–0.24%.
+Without seed variance those figures could not be interpreted. This run measures
+it.
+
+**Protocol:** corpus `v2-790d32e5d31f` (frozen snapshot), identical train/val
+splits, tokenizer, evaluation method, 80 steps, batch 2. Seeds 1337, 2024, 7
+held in common so arms are paired. Validation scored on a fixed 6,000-token
+region. **The test split was not touched.**
+
+**Selection rule, fixed before the run:** a difference is called real only if its
+sign is consistent across every seed **and** the paired mean exceeds the paired
+standard deviation.
+
+### 8.1 Results
+
+| Arm | Seed 1337 | Seed 2024 | Seed 7 | Mean | SD | Range |
+|---|---|---|---|---|---|---|
+| v0.1-baseline | 4.0722 | 4.0855 | 4.0605 | 4.0727 | 0.0102 | 0.0250 |
+| v0.2-init-clip5 | 4.0699 | 4.0834 | 4.0583 | 4.0705 | 0.0102 | 0.0251 |
+| v0.2-lr1e-2 | 4.0689 | 4.0716 | 4.0606 | 4.0670 | 0.0047 | 0.0109 |
+
+### 8.2 The headline: seed variance dominates
+
+**The baseline's own spread across three seeds (0.0250 bits/byte) is 7 to 11
+times larger than any difference between arms.** Milestone 3 ranked six arms on
+differences of 0.0026–0.0097. Those rankings were noise.
+
+This is the most useful result in the milestone. It retroactively invalidates
+the screening ranking and it sets the bar for any future claim: an effect must
+be larger than ~0.025 bits/byte before a single-seed run can detect it at all.
+
+### 8.3 Paired analysis
+
+| Comparison | Paired deltas | Mean | SD | Sign consistent | Established? |
+|---|---|---|---|---|---|
+| init+clip5 vs baseline | −0.0023, −0.0021, −0.0022 | **−0.0022** | 0.0001 | **yes** | **yes** (t = −37.7, df 2) |
+| lr1e-2 vs baseline | −0.0033, −0.0139, **+0.0001** | −0.0057 | 0.0073 | **no** | **no** |
+
+The `lr1e-2` arm flipped sign on seed 7. Its mean looks better than the
+init+clip arm but it fails the consistency test, so it is not established.
+
+The `init+clip5` arm passes: all three deltas are negative and tightly
+clustered (SD 0.0001), giving t = −37.7 against a 95% critical value of ~4.3 at
+df = 2.
+
+### 8.4 What the established result does and does not mean
+
+**Does mean:** at 80 steps, on this corpus, the v0.2 configuration is reliably
+better by **0.0022 bits/byte**.
+
+**Does not mean:** that this matters. 0.0022 is **0.054%** of the metric. For
+scale, the trigram baseline beats v0.1 by 0.84 bits/byte — 380 times this
+effect. An improvement that is real and statistically detectable is still
+negligible.
+
+Two further limits on the claim:
+
+1. **It is not a single-factor change.** The arm differs from the baseline in
+   *both* output-projection init scale *and* clip threshold (1.0 → 5.0). Clip
+   fired on 11–17% of baseline steps and 0% of candidate steps. **The 0.0022
+   cannot be attributed to initialisation alone**, and Milestone 3's
+   single-factor arm that isolated initialisation showed +0.0003 (a loss).
+2. **Three seeds is not many.** t = −37.7 is convincing for *this* corpus and
+   configuration, not a general law.
+
+### 8.5 Consequence for the model objective
+
+The milestone requires comparison against uniform, unigram, bigram, trigram and
+v0.1 on identical held-out documents. The canonical evaluation puts v0.1 at
+**3.8201** bits/byte; a trigram reaches **3.1129**. A 0.0022 improvement does
+not close a 0.71 gap.
+
+**SKYLA v0.2 is therefore not successful by the milestone's own definition**
+(a reproducible improvement over v0.1 on held-out data, in any sense that
+matters). It shows a statistically real but operationally negligible gain at a
+training budget of 0.12 epochs. The gap to a trigram is a data-volume and
+capacity problem, not a configuration problem, and this milestone does not
+close it.
+
+That conclusion is recorded as the milestone outcome.

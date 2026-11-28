@@ -74,7 +74,7 @@ _CREDENTIAL_PATTERNS = {
     "slack_token": r"xox[baprs]-[A-Za-z0-9-]{10,}",
     # A literal credential value, not a documented placeholder. Requiring a
     # digit or dash makes it skip "choose-a-strong-password" style examples
-    # while still catching a real assignment like 'Staging-Accept-2026'.
+    # while still catching a real assignment like 'Synthetic-Test-Value-1234'.
     "literal_password": (
         r"(?i)(?:password|passwd|secret|token)\s*[:=]\s*['\"]"
         r"(?=[^'\"]*\d)[^'\"]{8,}['\"]"

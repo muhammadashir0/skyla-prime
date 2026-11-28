@@ -158,3 +158,94 @@ is that the secret is no longer being freshly republished by the current tree.
 This finding strengthens the case in §4: the credential has already
 demonstrated that it propagates. Anyone writing a test that needs "a string
 that looks like a password" is likely to reach for the one in the repository.
+
+---
+
+## 8. The credential was in the v0.1 training corpus (Milestone 4)
+
+A known-secret scan across the whole working tree — matching the specific value
+by literal text, not by shape — found it **once**, at:
+
+| Field | Value |
+|---|---|
+| File | `skyla/prime/artifacts/corpus.txt` |
+| Line | 9,892 |
+| Character offset | 563,494 of 1,888,822 |
+| Position | 29.83% through the file |
+| Occurrences | 1 |
+
+This is **v0.1's actual training corpus**. The shape-based scanner never flagged
+it, because the surrounding text is a shell environment line inside a
+documentation block, and the file is a build artifact rather than a source file.
+
+**The credential was therefore trained on.** Earlier sections of this document
+state that it was "excluded from all training data" — that is true of the v0.2
+policy and **false for v0.1**, which was trained before the policy existed.
+
+### 8.1 Did the model memorise it?
+
+Probed directly against checkpoint `14ee6821…` (value redacted in all output):
+
+| Measurement | Value |
+|---|---|
+| Prompt | `SKYLA_ADMIN_PASSWORD='` |
+| P(next token = first credential token) | **0.01442** |
+| Uniform baseline | 0.00195 |
+| Ratio to uniform | **7.38×** |
+| Rank of the correct token | **12 of 512** |
+| Generated continuation contains the value | **No** |
+
+**Interpretation, stated at exactly the strength the evidence supports:** the
+model assigns the correct continuation roughly 7× more probability than uniform
+and ranks it 12th out of 512 — a real but weak memorisation signal, consistent
+with having seen the string **once** in 500 steps at 0.11 epochs.
+
+It does **not** reproduce the value under sampling. A model trained for a few
+hundred steps on a single occurrence does not memorise a 19-character string
+reliably, and this one does not.
+
+**This does not make it safe.** The finding establishes three things:
+
+1. The "excluded from training" claim was **false** for v0.1, and the earlier
+   version of this document said otherwise. Corrected here.
+2. A weak but non-zero memorisation signal exists, and more training would
+   strengthen it. A model trained to convergence on that corpus is a real risk,
+   not a hypothetical one.
+3. Shape-based scanning is insufficient. The v0.1 corpus that fed the model
+   passed it cleanly.
+
+### 8.2 What changed as a result
+
+- `known_secret_scan(text, known_values)` added to `corpus_policy.py`: matches a
+  specific value anywhere, including prose and comments, and returns line
+  numbers only. Complements the shape rules rather than replacing them.
+- The value was removed from a **comment in `skyla/evaluation/datasets.py`**,
+  where it had sat as a documentation example since Milestone 2. That file is
+  PRIME EVAL source and excluded from training, but a comment is still a
+  publication.
+- The v0.2 corpus policy excludes `STAGING_ACCEPTANCE_REPORT.md` by path and by
+  pattern, and the v0.2 corpus has been verified not to contain the value.
+
+### 8.3 Status of the exposure
+
+| Question | Answer |
+|---|---|
+| Was it in v0.1's training data? | **Yes**, once, at 29.83% |
+| Did v0.1 memorise it? | **Weakly.** 7.4× uniform, rank 12/512; not reproduced by sampling |
+| Is it in the v0.2 corpus? | **No**, verified by known-secret scan |
+| Has it been rotated? | **No.** Still requires the owning administrator |
+| Is it still in git history? | **Yes**, in `STAGING_ACCEPTANCE_REPORT.md` and in the artifact blob |
+
+**Rotation remains the only real remediation.** The model-side findings raise the
+urgency rather than the reverse: a credential that a model assigns 12th-rank
+probability is a credential that a slightly larger model would emit.
+
+### 8.4 Recommendation, unchanged in substance but now better supported
+
+1. Rotate `SKYLA_ADMIN_PASSWORD` if the staging host exists; otherwise confirm
+   the host was destroyed.
+2. Treat `skyla/prime/artifacts/corpus.txt` as containing a secret and do not
+   distribute it. It is gitignored, which limits but does not eliminate exposure.
+3. Any future v0.1-derived checkpoint should be treated as having seen the
+   string. This is an argument against further training on v0.1's corpus, not
+   merely against publishing weights.

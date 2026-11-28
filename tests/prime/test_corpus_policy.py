@@ -386,3 +386,87 @@ def test_secret_generating_commands_do_not_trip_the_scanner():
 
 def test_a_literal_assignment_is_still_caught():
     assert scan_credentials('SKYLA_ADMIN_PASSWORD="Hunter2-Local-Only"\n')
+
+
+# ---------------------------------------------------------------------------
+# regression: milestone reports and experiment outputs
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("path", [
+    "PRIME_TRAINING_STABILITY.md",
+    "PRIME_TRAINING_FEASIBILITY.md",
+    "PRIME_MODEL_EVALUATION_CANONICAL.md",
+    "SKYLA_MODEL_V02_CONFIGURATION.md",
+    "SKYLA_MODEL_V02_EXPERIMENTS.md",
+    "experiments/canonical_eval.json",
+    "experiments/corpus_snapshot.txt",
+])
+def test_milestone_reports_and_experiment_outputs_are_denied(path):
+    """Found by running the control check, not by reviewing the rule list.
+
+    The first deny rules covered `*evaluation*` and `*milestone*` filenames, so
+    PRIME_TRAINING_STABILITY.md and PRIME_TRAINING_FEASIBILITY.md were eligible
+    for training even though both describe the evaluation apparatus.
+    """
+    assert deny_reason(path) is not None, f"{path} would enter the corpus"
+
+
+def test_documentation_still_survives_the_wider_report_rules():
+    for path in ("README.md", "SECURITY.md", "docs/API_REFERENCE.md"):
+        assert deny_reason(path) is None, f"{path} should still be included"
+
+
+def test_the_scanner_cannot_detect_a_bare_secret_in_prose():
+    """A documented limitation, asserted so it is not mistaken for coverage.
+
+    Regression context: the staging credential sat in a comment in
+    `skyla/evaluation/datasets.py` as
+        `# while still catching a real assignment like '<value>'.`
+    with no `key =` prefix. A shape-based scanner cannot see that, and it did
+    not: the value survived several milestones in a file the scanner passes.
+
+    This test records the gap rather than pretending it is closed. The
+    complement is `known_secret_scan`, which matches a *specific* value by
+    fingerprint and does catch it.
+    """
+    assert scan_credentials("# a real assignment like 'Hunter2-Local-Only' would match\n") == {}
+    # but the same value in an assignment shape is caught
+    assert "literal_password" in scan_credentials("password = 'Hunter2-Local-Only'\n")
+
+
+def test_known_secret_scan_finds_a_value_in_prose():
+    """Fingerprint matching complements shape matching for known secrets."""
+    from skyla.prime.corpus_policy import known_secret_scan
+
+    text = "# a real assignment like 'Hunter2-Local-Only' would match\n"
+    found = known_secret_scan(text, ["Hunter2-Local-Only"])
+    assert found == [1]
+    assert "Hunter2-Local-Only" not in str(found), "must report lines, never values"
+
+
+def test_known_secret_scan_reports_nothing_when_absent():
+    from skyla.prime.corpus_policy import known_secret_scan
+    assert known_secret_scan("clean text\n", ["Hunter2-Local-Only"]) == []
+
+
+def test_no_credential_value_appears_anywhere_under_tests_or_skyla():
+    """The broader version of the earlier guard: not just tests/ but all first-party code."""
+    import pathlib
+    import re
+
+    root = pathlib.Path(__file__).resolve().parents[2]
+    source = root / "STAGING_ACCEPTANCE_REPORT.md"
+    if not source.is_file():
+        pytest.skip("source credential file not present")
+    m = re.search(r"(?i)password\s*[:=]\s*['\"]([^'\"]+)['\"]",
+                  source.read_text(encoding="utf-8"))
+    if not m:
+        pytest.skip("no credential on the expected line")
+    real = m.group(1)
+
+    offenders = []
+    for sub in ("skyla", "tests"):
+        for path in (root / sub).rglob("*.py"):
+            if real in path.read_text(encoding="utf-8", errors="replace"):
+                offenders.append(path.relative_to(root).as_posix())
+    assert not offenders, f"real credential republished in: {offenders}"
