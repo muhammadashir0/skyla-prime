@@ -1,0 +1,24 @@
+{
+  "schema": "skyla-holdout-check/1",
+  "corpus_version": "v2-65079d9e8791",
+  "window_chars": 500,
+  "regions": {
+    "val_tail_10pct": {
+      "hits": 241,
+      "windows": 242,
+      "percent": 99.6
+    },
+    "test_tail_5pct": {
+      "hits": 119,
+      "windows": 120,
+      "percent": 99.2
+    },
+    "baseline_comparison_docs": {
+      "hits": 7,
+      "windows": 7,
+      "percent": 100.0,
+      "documents_fully_present": 5,
+      "documents": 5
+    }
+  }
+}

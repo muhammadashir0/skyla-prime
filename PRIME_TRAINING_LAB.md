@@ -59,6 +59,46 @@ pinned by a regression test.
 
 ---
 
+## 2a. The canonical number is canonical, but it is not held out
+
+Added last, because it is the check the rest of the work never performed.
+
+`3.8242` is reproducible to the last digit, has a hashed manifest, and survives
+an independent re-examination of every input. What was never asked is whether
+the scored text had been withheld from training. It had not:
+
+| Region | Bytes | 500-char windows present verbatim in v0.1's training corpus |
+|---|---|---|
+| `val_tail_10pct` | 121,351 | **241 / 242 = 99.6%** |
+| `test_tail_5pct` | 60,268 | **119 / 120 = 99.2%** |
+
+v0.1 trained on 1,888,822 characters harvested from the same tree the frozen
+corpus samples. The "tail" is a position in a concatenation, so the same files
+sit on both sides of it. **3.8242 is closer to a training-set loss than a
+held-out one** and must not be quoted as a generalisation estimate.
+
+It remains valid for what it is: a reproducible measurement, comparable between
+checkpoints scored on the same text. Every skyla number in this milestone
+inherits the same leak, so skyla-vs-skyla comparisons stand.
+
+### 2a.1 The trigram gap is understated, not overstated
+
+All 5 documents in `baseline_comparison.json` (4,214 B) are 100% present in
+v0.1's training text. The trigram has no prior exposure to anything — it is fit
+and scored on those documents at comparison time. So v0.1 was given every
+advantage and still lost by 1.06 bits/byte. **That gap is a lower bound on its
+real disadvantage.**
+
+This is the rare case where the honest correction moves the result against the
+project's own interest, which is why it is recorded here rather than in a
+footnote.
+
+`experiments/verify_holdout.py` is the committed check. It exists because the
+failure mode was not carelessness with arithmetic — it was that nobody had
+written the question down.
+
+---
+
 ## 3. Residual instability: diagnosed
 
 The 17.96× growth flagged in Milestone 3 is **real and is not instability**.
@@ -239,28 +279,33 @@ remains the only real remediation.
 | Historical discrepancies explained | **PASS** — all four figures |
 | Measured diagnosis of residual growth | **PASS** — mechanism, inertness, envelope |
 | Training stability demonstrated | **PASS** — with a located boundary |
-| Multiple controlled experiments documented | **PASS** — 32 in the registry |
+| Multiple controlled experiments documented | **PASS** — 35 in the registry |
 | Results reproducible | **PASS** — frozen corpus, hashed manifests |
 | Dataset integrity verified | **PASS** — 132 docs, deterministic, 12/12 controls |
 | Fingerprints independently re-derived | **PASS** — `experiments/verify_fingerprints.py` |
+| Holdout validity checked | **FAIL — regions are 99%+ present in training data** |
 | Optimizer update count proven | **PASS** — `experiments/verify_updates.py`, 60/60 and 80/80 |
 | Credential remediation status documented | **PASS** — contained, **not rotated**, checkpoint marked |
-| Sanitized checkpoint retrained | **PASS** — `checkpoints/v0.2-sanitized/` |
+| Sanitized checkpoint retrained | **PASS** — correct split, see §9 |
 | Full regression suite passes | **PASS** — 1,038 passed, 85 skipped |
 | Changes committed and preserved | **PASS** |
 | **v0.2 demonstrates improvement over v0.1** | **FAIL — and not claimed** |
 
-Ten of eleven criteria pass. The eleventh is the one that matters for the model,
-and it fails on the milestone's own terms. The honest form of the failure is
-stronger than "the gain is too small":
+Thirteen of fifteen criteria pass. The two failures are the ones that decide
+whether any of it counts.
 
-> There is no reproducible gain. Both v0.2 arms are statistically
-> indistinguishable from v0.1 at 80 steps on this corpus, against a trigram gap
-> of 1.06 bits/byte.
+**Failure 1 — no reproducible improvement.** Both v0.2 arms are statistically
+indistinguishable from v0.1 at 80 steps, and the milestone's previously claimed
+0.0022 win was withdrawn after the schedule fix removed it.
+
+**Failure 2 — the evaluation text was not held out.** The canonical regions are
+99%+ present in v0.1's training corpus. The number is reproducible and internally
+comparable; it is not a generalisation estimate.
 
 **SKYLA v0.2 is not successful.** It is stable, reproducible and correctly
 measured — and it is no better than v0.1 at this budget, and much worse than
-counting three token sequences.
+counting three token sequences, by at least the 1.06 bits/byte measured on a
+comparison that favoured it.
 
 ---
 

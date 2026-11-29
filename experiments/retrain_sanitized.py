@@ -79,8 +79,14 @@ def main() -> int:
 
     tok = train_bpe(text, 512)
     ids = tok.encode(text)
-    cut = int(len(ids) * 0.92)
-    train_ids, val_ids = ids[:cut], ids[cut:]
+    # The split MUST match experiments/canonical_eval.py exactly (90/95/100).
+    # An earlier revision used 92/8, which trained on the first 2% of the
+    # canonical val region and validated on the whole canonical test region.
+    # That is the exact leak this milestone is supposed to be eliminating, and
+    # it was introduced by the script meant to fix it.
+    cut_train = int(len(ids) * 0.90)
+    cut_val = int(len(ids) * 0.95)
+    train_ids, val_ids = ids[:cut_train], ids[cut_train:cut_val]
 
     cfg = PrimeConfig(vocab_size=512, n_layer=3, n_head=4, n_embd=48,
                       block_size=64)
@@ -112,6 +118,9 @@ def main() -> int:
         "seed": args.seed,
         "optimizer_updates": sum(1 for h in res["history"] if h["lr"] > 0),
         "schedule": "linear warmup then cosine decay, denominator steps+1-warmup",
+        "split": "train [0, 90%) / val [90%, 95%) / test [95%, 100%) — "
+                 "identical to experiments/canonical_eval.py",
+        "trained_on_canonical_val_or_test": False,
         "fingerprint": res["fingerprint"],
         "params_sha256": hashlib.sha256(params_path.read_bytes()).hexdigest(),
         "elapsed_s": round(elapsed, 1),

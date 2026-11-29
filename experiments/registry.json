@@ -257,6 +257,30 @@
       "result": "Yes. The checkpoint file re-derives to parameter fingerprint 14ee6821... from its contents alone, independent of git. Canonical evaluation reproduces NLL to the last digit across independent runs and is unchanged by the schedule fix, because it scores a preserved checkpoint and never trains. A full git bundle is preserved alongside the checkpoints and result JSON.",
       "verdict": "CONFIRMED",
       "data": "experiments/canonical_eval.json"
+    },
+    {
+      "id": "M4-DATA-02",
+      "milestone": 4,
+      "question": "Is the canonical 'held-out' region actually held out?",
+      "result": "No. 241 of 242 500-character windows (99.6%) of val_tail_10pct and 119 of 120 (99.2%) of test_tail_5pct appear verbatim in v0.1's training corpus. The canonical split is a position in a concatenation, not a disjoint document set, so 3.8242 is a training-set-like loss. It remains reproducible and internally comparable, but it is not a held-out estimate.",
+      "verdict": "LEAK FOUND \u2014 number valid, interpretation wrong",
+      "data": "holdout_check.json"
+    },
+    {
+      "id": "M4-DATA-03",
+      "milestone": 4,
+      "question": "Does the holdout leak flatter the trigram comparison?",
+      "result": "No, it makes skyla look BETTER than it is. All 5 documents in baseline_comparison.json (4,214 B) are 100% present in v0.1's training text, while the n-gram baselines have no prior exposure. The measured 1.06 bits/byte gap is therefore a lower bound on v0.1's real disadvantage.",
+      "verdict": "CONFIRMED \u2014 gap understated, not overstated",
+      "data": "holdout_check.json"
+    },
+    {
+      "id": "M4-IMPL-04",
+      "milestone": 4,
+      "question": "Did the sanitized-retrain script leak the evaluation split?",
+      "result": "Yes, on its first two attempts. It used a 92/8 split instead of canonical's 90/95/100, so it trained on the first 2% of the canonical val region and validated on the whole canonical test region \u2014 the exact defect it existed to remove. Both checkpoints are marked WITHDRAWN and kept as records. Fixed; the guard that now refuses to overwrite an existing checkpoint directory caught the third attempt.",
+      "verdict": "OWN ERROR FOUND, RECORDED, FIXED",
+      "data": "checkpoints/WITHDRAWN-leaked-split-500steps-s1337/PROVENANCE.json"
     }
   ]
 }

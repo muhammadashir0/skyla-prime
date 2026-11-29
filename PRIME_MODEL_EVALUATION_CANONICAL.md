@@ -21,6 +21,63 @@ corpus `v2-65079d9e8791`.
 
 ---
 
+## 1a. The number is canonical but it is not held out
+
+This section was added after the rest of the document, because a check the
+document had never performed turned out to fail.
+
+The split is canonical: region boundaries, token and byte counts, and the
+identity hash all reproduce exactly across runs. What was never checked is
+whether the scored text had actually been withheld from training. It had not.
+
+| Region | Bytes | 500-char windows found verbatim in v0.1's training corpus |
+|---|---|---|
+| `val_tail_10pct` | 121,351 | **241 of 242 (99.6%)** |
+| `test_tail_5pct` | 60,268 | **119 of 120 (99.2%)** |
+
+v0.1 was trained on a corpus of 1,888,822 characters harvested from the same
+tree that the frozen corpus samples. The 10% "tail" is a position in a
+concatenation, not a disjoint set of documents — the same files appear in both.
+The model was scored on text it had already read.
+
+**What this means:**
+
+- `3.8242` is a valid, reproducible measurement of v0.1's loss on that text.
+- It is **not** an estimate of held-out performance, and must not be quoted as
+  one. It is closer to a training-set loss.
+- Comparisons *between models scored on the same text* remain valid, because
+  the leak applies equally to every skyla checkpoint. Comparisons against
+  n-gram baselines do not, and are handled in §1b.
+
+Reproduce with `experiments/verify_holdout.py`, which writes
+`experiments/holdout_check.json`. It is a committed check precisely so this
+cannot be re-forgotten.
+
+## 1b. What it does to the trigram comparison, and why the gap is worse
+
+`baseline_comparison.json` scored v0.1 against n-gram baselines on 5 held-out
+documents (4,214 bytes, verified against the recorded set). Those documents
+are **100% present verbatim in v0.1's training corpus**; the trigram has never
+seen them, being fit on the same documents at scoring time with no pretraining.
+
+So the headline comparison —
+
+| Model | bits/byte |
+|---|---|
+| trigram | 2.9564 |
+| skyla v0.1 | 4.0192 |
+
+— hands v0.1 every advantage: it was scored on memorised text, against a
+baseline that had no prior exposure to anything. **The measured gap of 1.06
+bits/byte is therefore a lower bound on v0.1's real disadvantage, not an upper
+bound.**
+
+That is the unusual direction for this kind of error, and it is the one that
+matters here: the honest correction makes the model look *worse*, so there is no
+temptation to leave it undocumented.
+
+---
+
 ## 2. Experimental conditions (the manifest)
 
 Two evaluations are the same evaluation only if every one of these matches. The

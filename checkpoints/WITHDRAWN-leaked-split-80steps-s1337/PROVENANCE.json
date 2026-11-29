@@ -16,5 +16,8 @@
   "not_a_performance_claim": "Trained at 0.12 epochs. Expected held-out performance is indistinguishable from v0.1. Do not cite this as an improvement.",
   "val_bits_per_token": 7.832445074942066,
   "val_bits_per_token_note": "train.py names this field val_bpb but evaluates to bits per token. It is NOT comparable to the canonical bits/byte figure and must not be quoted as if it were.",
-  "val_loss_nats_per_token": 5.429037220586722
+  "val_loss_nats_per_token": 5.429037220586722,
+  "WITHDRAWN": true,
+  "withdrawn_because": "Trained with a 92/8 split instead of canonical's 90/95/100, so it saw the first 2% of canonical's val region and all of canonical's test region during training. Its scores are leaked. Kept as a record of the error.",
+  "do_not_quote": true
 }
