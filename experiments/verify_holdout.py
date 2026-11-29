@@ -103,6 +103,25 @@ def main() -> int:
             print("      while every baseline in that comparison had not. The")
             print("      measured gap therefore UNDERstates v0.1's disadvantage.")
 
+    # 3. The split the sanitized retrain used. If this is not disjoint, no
+    #    amount of care with the *positional* boundary makes the score held out.
+    from skyla.prime.tokenizer import train_bpe
+    tok2 = train_bpe(text, 512)
+    ids2 = tok2.encode(text)
+    cut = int(len(ids2) * 0.90)
+    train_region = tok2.decode(ids2[:cut])
+    val_region = tok2.decode(ids2[cut:int(len(ids2) * 0.95)])
+    h, t = overlap(val_region, train_region)
+    pct = 100.0 * h / t if t else 0.0
+    leaked["retrain_train_vs_val_internal"] = {
+        "hits": h, "windows": t, "percent": round(pct, 1)}
+    print(f"\n  retrain internal check: val-region windows also in the "
+          f"training region")
+    print(f"      {h}/{t} = {pct:5.1f}%")
+    print("      " + ("CLEAN — the positional split is genuinely disjoint"
+                      if pct <= 1 else "LEAKED — documents repeat across the "
+                      "positional boundary"))
+
     out = ROOT / "experiments" / "holdout_check.json"
     out.write_text(json.dumps({"schema": "skyla-holdout-check/1",
                                "corpus_version": meta["corpus_version"],

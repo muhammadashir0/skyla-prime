@@ -93,6 +93,27 @@ This is the rare case where the honest correction moves the result against the
 project's own interest, which is why it is recorded here rather than in a
 footnote.
 
+### 2a.2 What the leak is worth
+
+Rather than assert that memorisation must matter, measure it. The sanitized
+checkpoint is the same architecture, corpus, 500 steps, seed and tokenizer as
+v0.1, trained by a script whose split is verified disjoint from the scored
+regions (0 of 121 windows appear in its own training region).
+
+| Checkpoint | val_tail_10pct | test_tail_5pct | Trained on scored text? |
+|---|---|---|---|
+| v0.1 `14ee6821…` | **3.8242** | **3.8716** | yes — 99%+ |
+| v0.2-sanitized `eef73dd9…` | 4.0346 | 4.0722 | no |
+| Difference | **+0.2104** | **+0.2006** | |
+
+The leak is worth about **0.21 bits/byte** — ~5.5% of the measured loss, and 8×
+the multi-seed effect this milestone once claimed as real. **The best honest
+statement of v0.1's capability is 4.03, not 3.82.**
+
+It does not rescue or condemn v0.2: the sanitized checkpoint is worse on both
+regions, so every "no improvement over v0.1" conclusion survives. What changes
+is the interpretation of the canonical number, not the verdict.
+
 `experiments/verify_holdout.py` is the committed check. It exists because the
 failure mode was not carelessness with arithmetic — it was that nobody had
 written the question down.

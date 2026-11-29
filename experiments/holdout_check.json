@@ -19,6 +19,11 @@
       "percent": 100.0,
       "documents_fully_present": 5,
       "documents": 5
+    },
+    "retrain_train_vs_val_internal": {
+      "hits": 0,
+      "windows": 121,
+      "percent": 0.0
     }
   }
 }

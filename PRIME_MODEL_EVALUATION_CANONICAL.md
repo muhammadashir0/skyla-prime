@@ -3,6 +3,9 @@
 **Status:** authoritative for SKYLA v0.1. Supersedes every earlier bits/byte
 figure for this checkpoint, including those in `PRIME_MODEL_EVALUATION.md` and
 `CORRECTED_EVALUATION.md`.
+**Correction (later):** the figure is reproducible but **not held out** — the
+scored text is 99%+ present in v0.1's training corpus. See §1a–1c. The
+generalisation-equivalent figure is 4.0346 on a leak-free retrain.
 **Manifest:** `experiments/canonical_eval.json`
 **Producer:** `experiments/canonical_eval.py`
 **Run date:** 2026-11-28
@@ -75,6 +78,39 @@ bound.**
 That is the unusual direction for this kind of error, and it is the one that
 matters here: the honest correction makes the model look *worse*, so there is no
 temptation to leave it undocumented.
+
+## 1c. What the leak is worth, measured
+
+A leak is only worth quantifying if it can be quantified. The sanitized
+checkpoint (`checkpoints/v0.2-sanitized-500steps-s1337/`) is the same
+architecture, the same corpus, the same 500 steps, the same seed and the same
+tokenizer as v0.1 — trained by the corrected script, which splits 90/95/100
+exactly as this evaluation does, so it never saw the scored regions.
+
+| Checkpoint | val_tail_10pct | test_tail_5pct | Trained on scored text? |
+|---|---|---|---|
+| v0.1 `14ee6821…` | **3.8242** | **3.8716** | **yes — 99%+** |
+| v0.2-sanitized `eef73dd9…` | 4.0346 | 4.0722 | no |
+| Difference | +0.2104 | +0.2006 | |
+
+So the memorisation is worth about **0.21 bits/byte** on this corpus — roughly
+5.5% of the measured loss, and about **8× the entire multi-seed effect the
+milestone once claimed**.
+
+Two things follow.
+
+1. **It changes the headline interpretation.** 3.8242 is not "what the model can
+   do on new text". 4.03 is closer to that, and the honest statement of v0.1's
+   capability is the second row.
+2. **It does not change the milestone's conclusion.** The sanitized checkpoint
+   is *worse* on both regions. A model that generalises less well is still
+   worse than a trigram, and the leak was flattering skyla in the comparison
+   that mattered. Every conclusion drawn from "v0.2 does not improve on v0.1"
+   survives, because both are measured on the same text.
+
+What must not be done is subtracting 0.21 from the old number and calling it a
+correction. These are two different checkpoints; the comparison is a
+measurement of the leak's size, not an adjustment to a score.
 
 ---
 
