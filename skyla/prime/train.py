@@ -352,7 +352,13 @@ def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
         if step <= tc.warmup:
             lr = tc.lr * step / max(1, tc.warmup)
         else:
-            frac = (step - tc.warmup) / max(1, tc.steps - tc.warmup)
+            # The decay must reach zero *after* the last update, not on it.
+            # With the denominator `steps - warmup`, step == steps gives
+            # cos(pi) == -1 and lr == 0, so the final step was a forward and
+            # backward pass that changed nothing -- a 60-step run performed 59
+            # updates. The denominator is widened by one so the last step still
+            # takes a (small) real step.
+            frac = (step - tc.warmup) / max(1, tc.steps + 1 - tc.warmup)
             lr = tc.lr * 0.5 * (1.0 + math.cos(math.pi * min(1.0, frac)))
         opt.lr = lr
 

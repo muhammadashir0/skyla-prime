@@ -344,3 +344,45 @@ def test_evaluate_subsampling_reduces_work_not_correctness():
     assert full["tokens"] > part["tokens"]
     # both are estimates of the same quantity, so they must be in the same ballpark
     assert abs(full["loss_nats_per_token"] - part["loss_nats_per_token"]) < 0.5
+
+
+def test_the_last_step_still_takes_a_real_update():
+    """The final step must not be a zero-length update.
+
+    The cosine schedule used to be denominated by `steps - warmup`, which makes
+    `step == steps` land exactly on cos(pi) == -1 and therefore lr == 0. The run
+    then performed a full forward and backward pass that changed no parameter:
+    a 60-step run took 59 updates. Nothing failed, nothing warned, and every
+    reported number was for a model trained one step less than it claimed.
+    """
+    tok = train_bpe(SAMPLE, 300)
+    ids = tok.encode(SAMPLE)
+    from skyla.prime.model import PrimeConfig
+
+    cfg = PrimeConfig(vocab_size=len(tok), n_layer=1, n_head=2, n_embd=16,
+                      block_size=16)
+    tc = TrainConfig(steps=6, batch_size=1, lr=3e-3, warmup=1,
+                     eval_every=3, seed=99, log_every=100)
+    r = train(cfg, ids, ids[-200:], tc)
+    lrs = [h["lr"] for h in r["history"]]
+    assert lrs[-1] > 0.0, f"final step had lr={lrs[-1]}; the last update was a no-op"
+    # the schedule must still be decaying, not flat
+    assert lrs[-1] < lrs[-2]
+    # and the whole schedule must stay inside (0, lr]
+    assert all(0.0 < v <= tc.lr for v in lrs), lrs
+
+
+def test_trace_training_last_step_also_updates():
+    """Same defect, same fix, in the trace path used by the diagnostics."""
+    from skyla.prime.model import PrimeConfig, init_params
+    from skyla.prime.trace_training import trace_training
+
+    tok = train_bpe(SAMPLE, 300)
+    ids = tok.encode(SAMPLE)
+    cfg = PrimeConfig(vocab_size=len(tok), n_layer=1, n_head=2, n_embd=16,
+                      block_size=16)
+    val = ids[: cfg.block_size]
+    r = trace_training(cfg, init_params(cfg, seed=5), ids, val, steps=4,
+                       lr=3e-3, warmup=1, batch_size=1, checkpoints=(4,),
+                       trace_tokens=cfg.block_size, max_val_windows=1)
+    assert r["history"][-1]["lr"] > 0.0

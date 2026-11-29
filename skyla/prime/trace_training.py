@@ -181,7 +181,9 @@ def trace_training(cfg, params: dict, train_ids: list[int], val_ids: list[int],
         if step <= warmup:
             lr_now = lr * step / max(1, warmup)
         else:
-            frac = (step - warmup) / max(1, steps - warmup)
+            # Denominated by steps + 1 so the final step is not a zero-length
+            # update; see the note in skyla/prime/train.py.
+            frac = (step - warmup) / max(1, steps + 1 - warmup)
             lr_now = lr * 0.5 * (1.0 + math.cos(math.pi * min(1.0, frac)))
         opt.lr = lr_now
 
