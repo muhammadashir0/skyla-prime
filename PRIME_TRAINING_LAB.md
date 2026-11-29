@@ -1,8 +1,10 @@
 # PRIME TRAINING LAB — Milestone 4 Report
 
 **Scope:** training stability, evaluation integrity, reproducibility.
-**Result summary:** the evaluation is now canonical and reproducible; the
-residual instability was diagnosed as a misreading; the model was not improved.
+**Result summary:** the evaluation is canonical and reproducible; the residual
+instability was diagnosed as a misreading; the model was not improved. Two
+silent training bugs were found and fixed, and fixing the second one **retracted
+the milestone's only claimed model improvement** — see §5.1.
 
 ---
 
@@ -16,7 +18,7 @@ residual instability was diagnosed as a misreading; the model was not improved.
 | `SKYLA_MODEL_V02_EXPERIMENTS.md` | screening + multi-seed results, including all failures |
 | `PRIME_TRAINING_FEASIBILITY.md` | measured compute limits |
 | `CREDENTIAL_INVESTIGATION.md` | credential containment, and the exposure found this milestone |
-| `experiments/registry.json` | 29 experiments, 12 negative or exposing a problem |
+| `experiments/registry.json` | 32 experiments, 21 negative, exposing or retracted |
 
 ---
 
@@ -29,8 +31,9 @@ Verified reproducible: two independent runs produced identical NLL to the last
 floating-point digit, identical `identity_sha256`, identical bits/byte.
 
 The manifest pins checkpoint hash and parameter fingerprint, tokenizer hash,
-corpus version and text hash, split hashes, scoring commit, scoring module hash,
-formula, region boundaries, token and byte counts, config and seed.
+corpus version and text hash, split hashes, scoring module hash, formula, region
+boundaries, token and byte counts, config and seed. The scoring *commit* is
+recorded separately as provenance, not as part of the identity — see §2.2.
 
 ### 2.1 All four historical figures explained
 
@@ -62,17 +65,17 @@ The 17.96× growth flagged in Milestone 3 is **real and is not instability**.
 
 | Step | Resid RMS | Growth | Val loss | Grad norm | Logit RMS |
 |---|---|---|---|---|---|
-| 0 | 0.0458 | 1.61× | 6.2262 | — | 0.139 |
-| 5 | 0.2246 | 7.72× | 6.0917 | 1.005 | 0.244 |
-| 10 | 0.6742 | 21.12× | 5.8245 | 0.992 | 0.681 |
-| 25 | 1.5265 | 37.69× | 5.5164 | 0.782 | 1.718 |
-| 60 | 1.5961 | 38.06× | 5.4828 | 0.695 | 1.895 |
+| 0 | 0.0462 | 1.62× | 6.2318 | — | 0.139 |
+| 5 | 0.1861 | 6.51× | 6.0956 | 0.983 | 0.223 |
+| 10 | 0.6452 | 21.25× | 5.8182 | 0.867 | 0.644 |
+| 25 | 1.4988 | 39.58× | 5.5717 | 0.715 | 1.667 |
+| 60 | 1.4607 | 36.53× | 5.5311 | 0.713 | 1.902 |
 
 **Mechanism:** at initialisation every block writes less than its input (shares
-0.21–0.55). By step 60 layer 0 writes *more* than its input (0.86 and 0.77). The
-blocks learn to contribute, the contributions accumulate, and the sum grows
-until the writes stop growing. Per-interval growth is 4.71× → 3.00× → 2.26× →
-**1.05×**: decelerating, not compounding.
+0.21–0.55). By step 60 layer 0 writes *more* than its input (0.86 and 0.79). The
+blocks learn to contribute and the contributions accumulate — until they don't.
+Growth is 3.86× → 3.47× → 2.32× per interval, and then the stream *shrinks*
+over the last interval (0.97×). It peaks around step 25, not at the end.
 
 **Why it does not matter:** a pre-norm transformer normalises the residual before
 every block and before the output. Demonstrated directly by sweeping the
@@ -80,17 +83,19 @@ learning rate:
 
 | LR | Resid RMS final | Growth | Val loss |
 |---|---|---|---|
-| 3e-3 | 1.60 | 38× | 5.4834 |
-| 1e-2 | 14.26 | 165× | 5.4666 |
-| 3e-2 | 97.99 | 500× | 5.4590 |
-| **1e-1** | **1,922** | 3,306× | **5.4865** |
+| 3e-3 | 1.461 | 36.5× | 5.5711 |
+| 1e-2 | 16.10 | 209× | 5.5390 |
+| 3e-2 | 114.4 | 616× | 5.5422 |
+| **1e-1** | **2,090** | 3,723× | **5.5765** |
 
-A **1,200× spread in residual magnitude produced a 0.06% spread in validation
-loss.** The residual magnitude is the wrong instrument for detecting instability
-here, and the original concern was measured with the wrong instrument.
+A **1,430× spread in residual magnitude produced a 0.68% spread in validation
+loss**, and the run that blew up was only 0.10% worse than the baseline. The
+residual magnitude is the wrong instrument for detecting instability here, and
+the original concern was measured with the wrong instrument.
 
 The fixed-point hypothesis was tested and **rejected**: a 25× larger
-initialisation ends at 11.61 (still rising) rather than settling back.
+initialisation ends at 15.62 (still rising) rather than settling back, and the
+same holds when only the input embeddings are scaled (13.20).
 
 **Envelope located:** stable through lr 3e-2, diverging at 1e-1.
 
@@ -98,9 +103,9 @@ initialisation ends at 11.61 (still rising) rather than settling back.
 
 Milestone 3 compared clip frequencies of 78% and 23% and framed the baseline's
 learning rate as "nominal rather than effective". Measured across learning rates
-this milestone: **20%, 18%, 33%, 23%** — non-monotone, i.e. dependent on which
+this milestone: **20%, 7%, 10%, 28%** — non-monotone, i.e. dependent on which
 windows the fixed seed drew, not on the optimiser. Disabling clipping changes
-validation loss by −0.08%.
+validation loss by 0.32%, making it marginally *better* (5.5711 → 5.5533).
 
 Clip frequency is not a diagnostic. The comparison in Milestone 3 characterised
 the sampled windows, not the architecture.
@@ -125,28 +130,49 @@ test added.
 
 ---
 
-## 5. Experiments: the baseline still wins
+## 5. Experiments: no arm can be shown to win
 
 Multi-seed, paired, 3 arms × 3 seeds, 80 steps, frozen corpus:
 
-| Arm | Mean bits/byte | SD across seeds |
-|---|---|---|
-| v0.1-baseline | 4.0727 | 0.0102 |
-| v0.2-init-clip5 | 4.0705 | 0.0102 |
-| v0.2-lr1e-2 | 4.0670 | 0.0047 |
+| Arm | Mean bits/byte | SD across seeds | Range |
+|---|---|---|---|
+| v0.1-baseline | 4.0855 | 0.0060 | 0.0144 |
+| v0.2-init-clip5 | 4.0824 | 0.0061 | 0.0133 |
+| v0.2-lr1e-2 | 4.0783 | 0.0155 | 0.0380 |
 
-**Seed variance (range 0.0250) is 7–11× larger than any arm difference.**
-Milestone 3's six-arm ranking was noise.
+**Seed variance (range 0.0144) is larger than any arm difference.** Milestone 3's
+six-arm ranking was noise.
 
-One result is statistically established: `v0.2-init-clip5` beats the baseline by
-**0.0022 bits/byte** with consistent sign on all three seeds (t = −37.7, df 2).
-It is **0.054%** of the metric and the arm changes two factors, so it cannot be
-attributed to initialisation alone.
+**No result is established.** Both v0.2 arms flip sign across seeds:
 
-The `lr1e-2` arm has a better mean but flips sign on seed 7; it is **not
-established**, despite looking like the winner.
+| Arm | Paired deltas vs baseline (1337, 2024, 7) | Mean | Sign consistent |
+|---|---|---|---|
+| init-clip5 | −0.0096, −0.0007, **+0.0009** | −0.0031 | no |
+| lr1e-2 | −0.0081, **+0.0050**, −0.0186 | −0.0072 | no |
 
-### 5.1 Where v0.1 actually stands
+Neither mean advantage exceeds its own paired SD, let alone the baseline's seed
+range.
+
+### 5.1 A retracted claim, and why it is worth the space
+
+An earlier revision of this report stated that `init-clip5` beat the baseline by
+**0.0022 bits/byte on all three seeds, t = −37.7**. That was reported as
+established. **It does not reproduce, and the claim is withdrawn.**
+
+The corrected runs give a paired SD of 0.0056 where the old ones gave 0.0001 —
+a factor of 56 — and the sign flips on seed 7. Every run in the old experiment
+silently took 79 updates instead of 80, because the learning-rate schedule
+placed a zero on the final step. The defect was identical across arms, and it
+was tempting to assume it cancelled. It did not: pinning the last step to zero
+pins each run's endpoint to the previous step's parameters, and the size of that
+effect depends on the local curvature — which differs per run. It suppressed
+between-seed variation in the paired differences and manufactured consistency.
+
+The number that should have stopped the claim was not 0.0022. It was that the
+paired SD was three orders of magnitude below the marginal SD. That is not a
+precise measurement; it is a broken one.
+
+### 5.2 Where v0.1 actually stands
 
 5 held-out documents, 4,214 bytes, identical documents per model:
 
@@ -213,23 +239,28 @@ remains the only real remediation.
 | Historical discrepancies explained | **PASS** — all four figures |
 | Measured diagnosis of residual growth | **PASS** — mechanism, inertness, envelope |
 | Training stability demonstrated | **PASS** — with a located boundary |
-| Multiple controlled experiments documented | **PASS** — 29 in the registry |
+| Multiple controlled experiments documented | **PASS** — 32 in the registry |
 | Results reproducible | **PASS** — frozen corpus, hashed manifests |
 | Dataset integrity verified | **PASS** — 132 docs, deterministic, 12/12 controls |
-| Credential remediation status documented | **PASS** — contained, **not rotated** |
-| Full regression suite passes | **PASS** — 1,036 passed, 85 skipped |
+| Fingerprints independently re-derived | **PASS** — `experiments/verify_fingerprints.py` |
+| Optimizer update count proven | **PASS** — `experiments/verify_updates.py`, 60/60 and 80/80 |
+| Credential remediation status documented | **PASS** — contained, **not rotated**, checkpoint marked |
+| Sanitized checkpoint retrained | **PASS** — `checkpoints/v0.2-sanitized/` |
+| Full regression suite passes | **PASS** — 1,038 passed, 85 skipped |
 | Changes committed and preserved | **PASS** |
 | **v0.2 demonstrates improvement over v0.1** | **FAIL — and not claimed** |
 
 Ten of eleven criteria pass. The eleventh is the one that matters for the model,
-and it fails on the milestone's own terms:
+and it fails on the milestone's own terms. The honest form of the failure is
+stronger than "the gain is too small":
 
-> A 0.0022 bits/byte improvement, 0.054% of the metric, against a trigram gap of
-> 1.06 bits/byte, at a training budget of 0.12 epochs.
+> There is no reproducible gain. Both v0.2 arms are statistically
+> indistinguishable from v0.1 at 80 steps on this corpus, against a trigram gap
+> of 1.06 bits/byte.
 
 **SKYLA v0.2 is not successful.** It is stable, reproducible and correctly
-measured — and it is barely better than v0.1 and much worse than counting three
-token sequences.
+measured — and it is no better than v0.1 at this budget, and much worse than
+counting three token sequences.
 
 ---
 

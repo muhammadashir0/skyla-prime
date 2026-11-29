@@ -111,34 +111,42 @@ across three seeds, paired.
 
 | Arm | Mean bits/byte | SD across seeds | Range |
 |---|---|---|---|
-| v0.1-baseline | 4.0727 | 0.0102 | 0.0250 |
-| v0.2-init-clip5 | 4.0705 | 0.0102 | 0.0251 |
-| v0.2-lr1e-2 | 4.0670 | 0.0047 | 0.0109 |
+| v0.1-baseline | 4.0855 | 0.0060 | 0.0144 |
+| v0.2-init-clip5 | 4.0824 | 0.0061 | 0.0133 |
+| v0.2-lr1e-2 | 4.0783 | 0.0155 | 0.0380 |
 
-**Seed variance (0.0250) is 7–11× larger than any arm difference.** Milestone 3's
+**Seed variance (0.0144) is larger than any arm difference.** Milestone 3's
 six-arm ranking was built on differences of 0.0026–0.0097 and is therefore noise.
 
-The paired comparison establishes one thing:
+The paired comparison establishes nothing:
 
-> `v0.2-init-clip5` beats the baseline by **0.0022 bits/byte**, consistently on
-> all three seeds (t = −37.7, df 2).
+> Both v0.2 arms flip sign across seeds. `init-clip5` gives paired deltas of
+> −0.0096, −0.0007, **+0.0009**; `lr1e-2` gives −0.0081, **+0.0050**, −0.0186.
+> Neither mean advantage exceeds its own paired SD.
 
-It is real, and it is **0.054%** of the metric. The trigram baseline beats v0.1
-by 0.84 bits/byte, roughly 380× this effect.
+An earlier revision of this section claimed `init-clip5` was reliably better by
+0.0022 bits/byte on all three seeds (t = −37.7). **That result does not
+reproduce** and the claim is withdrawn. The cause is documented in
+`SKYLA_MODEL_V02_EXPERIMENTS.md` §8.4: a zero learning rate on the final step of
+every run suppressed between-seed variation in the paired differences.
 
 ### 5.2 The honest description of v0.2
 
-> v0.1 plus a defensible initialisation change, giving a statistically
-> detectable improvement too small to matter, at a training budget of 0.12
-> epochs. Not a demonstrated improvement over v0.1 "on held-out data" in any
-> operationally meaningful sense.
+> v0.1 plus a defensible initialisation change. At a training budget of 0.12
+> epochs it is **indistinguishable from v0.1 on held-out data**. Not a
+> demonstrated improvement in any sense, operational or statistical.
+
+Note this is a weaker claim than an earlier revision made. "No measurable
+difference" is not "a small difference that does not matter", and the two should
+not be reported as if they were the same.
 
 Two limits stated in the configuration rather than buried:
 
-1. The winning arm changes **two** things (init scale and clip threshold), so the
-   0.0022 cannot be attributed to initialisation alone. The arm that isolated
-   initialisation was *worse* (+0.0003).
-2. Three seeds is a small sample. The result holds for this corpus and budget.
+1. Neither arm is a single-factor change. `init-clip5` differs in **both** init
+   scale and clip threshold (1.0 → 5.0), so even a consistent effect could not
+   be attributed to initialisation alone.
+2. Three seeds is a small sample, and the paired SDs (0.0056, 0.0118) are
+   themselves estimated from three points.
 
 ### 5.3 What the configuration is therefore for
 

@@ -38,8 +38,11 @@ from skyla.prime.tokenizer import Tokenizer  # noqa: E402
 
 from freeze_corpus import load as load_corpus  # noqa: E402
 
-CKPT = ROOT / "skyla/prime/artifacts/checkpoint/params.json"
-TOK = ROOT / "skyla/prime/artifacts/tokenizer.json"
+DEFAULT_CKPT = ROOT / "skyla" / "prime" / "artifacts" / "checkpoint" / "params.json"
+DEFAULT_TOK = ROOT / "skyla" / "prime" / "artifacts" / "tokenizer.json"
+
+CKPT = DEFAULT_CKPT
+TOK = DEFAULT_TOK
 
 # Regions. The two that matter historically are val_tail_10pct (the region the
 # 3.8343 figure came from) and test_tail_5pct. Both are reported.
@@ -49,7 +52,17 @@ REGIONS = (
 )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global CKPT, TOK
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", default=str(DEFAULT_CKPT))
+    ap.add_argument("--out", default=str(ROOT / "experiments" / "canonical_eval.json"))
+    a = ap.parse_args(argv)
+    CKPT = Path(a.ckpt)
+    out_path = Path(a.out)
+
     text, corpus_meta = load_corpus()
     tok = Tokenizer.load(TOK)
     ids = tok.encode(text)
@@ -124,9 +137,8 @@ def main() -> int:
         "n_scored_bytes": out["regions"]["val_tail_10pct"]["n_scored_bytes"],
     }
 
-    path = ROOT / "experiments" / "canonical_eval.json"
-    path.write_text(json.dumps(out, indent=2, sort_keys=True))
-    print(f"\nwrote {path.relative_to(ROOT)}")
+    out_path.write_text(json.dumps(out, indent=2, sort_keys=True))
+    print(f"\nwrote {out_path}")
     return 0
 
 

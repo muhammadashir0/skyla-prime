@@ -1,6 +1,6 @@
 {
   "schema": "skyla-experiment-registry/1",
-  "note": "Every experiment run in Milestones 3 and 4, including negative results. A registry that lists only successes is not a registry.",
+  "note": "Every experiment run in Milestones 3 and 4, including negative results. A registry that lists only successes is not a registry. Rows backed by screening.json were run on corpus v2-535af6290086 under the pre-fix schedule (59 updates per 60-step run); they are historical records of that run, not measurements of the current corpus, and are not comparable to the canonical v0.1 figure.",
   "rows": [
     {
       "id": "M3-SCREEN-01",
@@ -233,6 +233,30 @@
       "result": "4 failures found on first run: 2 reports trainable, experiments/ only incidentally excluded, credential in a code comment",
       "verdict": "FOUND AND FIXED, now 12/12 PASS",
       "data": "corpus_snapshot.json"
+    },
+    {
+      "id": "M4-IMPL-03",
+      "milestone": 4,
+      "question": "Does every training step actually take an update?",
+      "result": "No. The cosine schedule was denominated by `steps - warmup`, so at step == steps cos(pi) = -1 and lr = 0 exactly. Every run performed one full forward/backward pass that changed no parameter: a 60-step run took 59 updates, an 80-step run took 79. No error, no warning. Found by asking why the final checkpoint reported all 40 update ratios as zero. Fixed by denominating with steps + 1 - warmup; two regression tests added.",
+      "verdict": "BUG FOUND AND FIXED",
+      "data": "experiments/residual_trace.json"
+    },
+    {
+      "id": "M4-SEED-04",
+      "milestone": 4,
+      "question": "Does the v0.2 init+clip5 win survive the schedule fix?",
+      "result": "No. Before the fix, paired deltas were -0.0023, -0.0021, -0.0022 (SD 0.0001, t = -37.7) and the arm was called established. On the corrected schedule the same three seeds give -0.0096, -0.0007, +0.0009 (SD 0.0056). The sign flips, the paired SD grows 56x, and the arm fails both selection tests. The lr1e-2 arm also fails. Neither arm is established; the earlier claim is withdrawn.",
+      "verdict": "PRIOR RESULT RETRACTED",
+      "data": "experiments/multiseed.json"
+    },
+    {
+      "id": "M4-REPRO-01",
+      "milestone": 4,
+      "question": "Can a third party verify the checkpoint and evaluation?",
+      "result": "Yes. The checkpoint file re-derives to parameter fingerprint 14ee6821... from its contents alone, independent of git. Canonical evaluation reproduces NLL to the last digit across independent runs and is unchanged by the schedule fix, because it scores a preserved checkpoint and never trains. A full git bundle is preserved alongside the checkpoints and result JSON.",
+      "verdict": "CONFIRMED",
+      "data": "experiments/canonical_eval.json"
     }
   ]
 }

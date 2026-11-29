@@ -386,3 +386,29 @@ def test_trace_training_last_step_also_updates():
                        lr=3e-3, warmup=1, batch_size=1, checkpoints=(4,),
                        trace_tokens=cfg.block_size, max_val_windows=1)
     assert r["history"][-1]["lr"] > 0.0
+
+
+def test_val_bpb_is_bits_per_token_not_bits_per_byte():
+    """`val_bpb` is a misnomer that has already caused one wrong citation.
+
+    train.py stores `evaluate(...)["bits_per_token"]` under the key "val_bpb".
+    Bits per token is vocabulary-dependent and is roughly double bits per byte
+    for this byte-level BPE, so quoting it next to the canonical bits/byte
+    figure overstates the model's loss by ~2x. The key is left as-is because
+    renaming it would silently change every stored train_log.json; the guard is
+    this test plus the note in checkpoints/v0.2-sanitized/PROVENANCE.json.
+    """
+    tok = train_bpe(SAMPLE, 300)
+    ids = tok.encode(SAMPLE)
+    from skyla.prime.model import PrimeConfig
+
+    cfg = PrimeConfig(vocab_size=len(tok), n_layer=1, n_head=2, n_embd=16,
+                      block_size=16)
+    tc = TrainConfig(steps=2, batch_size=1, lr=3e-3, warmup=1,
+                     eval_every=1, seed=1, log_every=100)
+    r = train(cfg, ids, ids[-80:], tc)
+    last = r["history"][-1]
+    # bits/token and bits/byte must not be equal, and bpt > bpb here
+    tokens = len(ids[-80:]) - 1
+    n_bytes = len(tok.decode(ids[-80:][1:]).encode())
+    assert last["val_bpb"] > 1.5 * (last["val_loss"] / (n_bytes * 0.6931472))

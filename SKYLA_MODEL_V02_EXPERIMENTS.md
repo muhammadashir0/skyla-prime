@@ -5,6 +5,30 @@
 **Train:** 537,075 tokens · **Val scored:** 7,999 tokens / 15,625 bytes
 **Raw data:** `experiments/screening.json`
 
+> ## Provenance warning — read before quoting anything in sections 1–6
+>
+> This screening campaign was run on corpus `v2-535af6290086`, which is **not**
+> the current corpus (`v2-65079d9e8791`), and under the training schedule that
+> put a zero learning rate on the final step, so **each arm took 59 updates
+> rather than 60**.
+>
+> It has been deliberately **left as recorded** rather than re-run or edited.
+> Overwriting a past experiment to match current conditions would destroy the
+> only evidence of what was actually measured, and the numbers below remain true
+> statements about *that* run on *that* corpus.
+>
+> What it therefore cannot do:
+>
+> - its bits/byte figures are **not comparable** to the canonical 3.8242, which
+>   uses a different corpus;
+> - its arm ranking is **not evidence** about the current corpus or schedule;
+> - combined with the multi-seed result in §8 (seed range 0.0144 against arm
+>   differences of 0.0026–0.0097), the ranking is **not distinguishable from
+>   noise** even within its own conditions.
+>
+> Section 7 onwards (multi-seed) *has* been re-run on the current corpus and the
+> corrected schedule. Those are the numbers to use.
+
 ---
 
 ## 1. Headline result: every v0.2 change lost to the baseline
@@ -194,57 +218,85 @@ standard deviation.
 
 ### 8.1 Results
 
+Corpus `v2-65079d9e8791`, 80 steps, 9 runs, all `status: ok`.
+
 | Arm | Seed 1337 | Seed 2024 | Seed 7 | Mean | SD | Range |
 |---|---|---|---|---|---|---|
-| v0.1-baseline | 4.0722 | 4.0855 | 4.0605 | 4.0727 | 0.0102 | 0.0250 |
-| v0.2-init-clip5 | 4.0699 | 4.0834 | 4.0583 | 4.0705 | 0.0102 | 0.0251 |
-| v0.2-lr1e-2 | 4.0689 | 4.0716 | 4.0606 | 4.0670 | 0.0047 | 0.0109 |
+| v0.1-baseline | 4.0873 | 4.0918 | 4.0774 | 4.0855 | 0.0060 | 0.0144 |
+| v0.2-init-clip5 | 4.0777 | 4.0911 | 4.0783 | 4.0824 | 0.0061 | 0.0133 |
+| v0.2-lr1e-2 | 4.0792 | 4.0969 | 4.0588 | 4.0783 | 0.0155 | 0.0380 |
+
+> These supersede an earlier table produced before the final-step bug fix
+> (§5.6 of `PRIME_TRAINING_STABILITY.md`). The fix changed the numbers and
+> **changed the conclusion**, which is why it is recorded here rather than
+> quietly overwritten.
 
 ### 8.2 The headline: seed variance dominates
 
-**The baseline's own spread across three seeds (0.0250 bits/byte) is 7 to 11
-times larger than any difference between arms.** Milestone 3 ranked six arms on
-differences of 0.0026–0.0097. Those rankings were noise.
+**The baseline's own spread across three seeds (0.0144 bits/byte) is larger
+than any difference between arms** — and roughly twice the best arm's mean
+advantage. Milestone 3 ranked six arms on differences of 0.0026–0.0097. Those
+rankings were noise.
 
 This is the most useful result in the milestone. It retroactively invalidates
 the screening ranking and it sets the bar for any future claim: an effect must
-be larger than ~0.025 bits/byte before a single-seed run can detect it at all.
+be larger than ~0.014 bits/byte before a single-seed run can detect it at all.
 
 ### 8.3 Paired analysis
 
-| Comparison | Paired deltas | Mean | SD | Sign consistent | Established? |
+| Comparison | Paired deltas (1337, 2024, 7) | Mean | SD | Sign consistent | Established? |
 |---|---|---|---|---|---|
-| init+clip5 vs baseline | −0.0023, −0.0021, −0.0022 | **−0.0022** | 0.0001 | **yes** | **yes** (t = −37.7, df 2) |
-| lr1e-2 vs baseline | −0.0033, −0.0139, **+0.0001** | −0.0057 | 0.0073 | **no** | **no** |
+| init+clip5 vs baseline | −0.0096, −0.0007, **+0.0009** | −0.0031 | 0.0056 | **no** | **no** |
+| lr1e-2 vs baseline | −0.0081, **+0.0050**, −0.0186 | −0.0072 | 0.0118 | **no** | **no** |
 
-The `lr1e-2` arm flipped sign on seed 7. Its mean looks better than the
-init+clip arm but it fails the consistency test, so it is not established.
+**Neither arm is established.** Both flip sign across seeds, both have a mean
+advantage smaller than their own paired SD, and both have a mean advantage
+smaller than the baseline's seed range.
 
-The `init+clip5` arm passes: all three deltas are negative and tightly
-clustered (SD 0.0001), giving t = −37.7 against a 95% critical value of ~4.3 at
-df = 2.
+### 8.4 The previous "established" win was an artifact
 
-### 8.4 What the established result does and does not mean
+An earlier revision of this section reported `init+clip5` as established, with
+paired deltas of −0.0023, −0.0021, −0.0022, a paired SD of 0.0001 and t = −37.7
+against a critical value of ~4.3. That result was reported as real.
 
-**Does mean:** at 80 steps, on this corpus, the v0.2 configuration is reliably
-better by **0.0022 bits/byte**.
+It is not reproducible. On the corrected schedule the same three seeds give
+−0.0096, −0.0007, **+0.0009**. The sign flips on seed 7 and the paired SD goes
+from 0.0001 to 0.0056 — a factor of 56.
 
-**Does not mean:** that this matters. 0.0022 is **0.054%** of the metric. For
-scale, the trigram baseline beats v0.1 by 0.84 bits/byte — 380 times this
-effect. An improvement that is real and statistically detectable is still
-negligible.
+The old numbers came from runs in which **every arm silently took 79 updates
+instead of 80**, because the cosine schedule put a zero learning rate on the
+final step. That defect was identical across arms, and it was tempting to
+assume an identical defect cancels in a paired comparison. It does not: pinning
+the last step to zero also pins each run's endpoint to the trajectory of the
+step before it, and how much that matters depends on the curvature at the
+endpoint — which differs from run to run. The effect was to suppress
+between-seed variation in the paired differences, manufacturing a consistency
+that the underlying training did not have.
 
-Two further limits on the claim:
+The lesson is not "the fix changed a number". It is that **a paired comparison
+over three seeds with a paired SD three orders of magnitude smaller than the
+marginal SD was a warning, not a result.** t = −37.7 should have prompted the
+question, not closed it.
 
-1. **It is not a single-factor change.** The arm differs from the baseline in
-   *both* output-projection init scale *and* clip threshold (1.0 → 5.0). Clip
-   fired on 11–17% of baseline steps and 0% of candidate steps. **The 0.0022
-   cannot be attributed to initialisation alone**, and Milestone 3's
-   single-factor arm that isolated initialisation showed +0.0003 (a loss).
-2. **Three seeds is not many.** t = −37.7 is convincing for *this* corpus and
-   configuration, not a general law.
+### 8.5 What the current result does and does not mean
 
-### 8.5 Consequence for the model objective
+**Does mean:** at 80 steps, on this corpus, neither v0.2 arm can be shown to
+beat the baseline. The best mean (lr1e-2, −0.0072) is roughly half the
+baseline's own seed spread and reverses sign on one seed.
+
+**Does not mean:** that the arms are worse. They are *indistinguishable* at this
+budget, which is a different and weaker statement.
+
+Two limits worth stating:
+
+1. **Neither arm is a single-factor change.** `init-clip5` differs from the
+   baseline in *both* output-projection init scale *and* clip threshold
+   (1.0 → 5.0), so even a consistent effect could not be attributed to
+   initialisation alone.
+2. **Three seeds is not many.** The paired SDs here (0.0056 and 0.0118) are
+   themselves estimated from three points and are not stable.
+
+### 8.6 Consequence for the model objective
 
 The milestone requires comparison against uniform, unigram, bigram, trigram and
 v0.1 on identical held-out documents. The canonical evaluation puts v0.1 at
@@ -259,13 +311,12 @@ comparison is (`baseline_comparison.json`):
 | unigram | 4.9280 |
 | uniform | 7.0768 |
 
-v0.1 loses to a trigram by **1.06 bits/byte**. A 0.0022 improvement does not
-close that gap — it is 480× too small, and it moves in the right direction only
-in the sense that any nonzero negative delta does.
+v0.1 loses to a trigram by **1.06 bits/byte**. Even the previous, now-retracted
+0.0022 gain would have closed 0.2% of that gap.
 
-**SKYLA v0.2 is therefore not successful by the milestone's own definition**
-(a reproducible improvement over v0.1 on held-out data, in any sense that
-matters). It shows a statistically real but operationally negligible gain at a
+**SKYLA v0.2 is therefore not successful by the milestone's own definition** —
+and on the corrected schedule the situation is simpler than "real but
+negligible": there is **no reproducible improvement to report at all** at a
 training budget of 0.12 epochs. The gap to a trigram is a data-volume and
 capacity problem, not a configuration problem, and this milestone does not
 close it.

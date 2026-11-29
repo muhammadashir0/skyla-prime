@@ -20,9 +20,10 @@ the residual before every block and before the output, so the magnitude itself
 does not change the function.
 
 The decisive measurement: a run at learning rate 0.1 reached a residual RMS of
-**1,922** — 1,200× the baseline's 1.60 — and its validation loss was **5.4865
-against the baseline's 5.4834, a difference of 0.06%**. Magnitudes spanning
-three orders of magnitude produced indistinguishable model quality.
+**2,090** — 1,430× the baseline's 1.461 — and its validation loss was **5.5765
+against the baseline's 5.5711, a difference of 0.10%**. Magnitudes spanning
+more than three orders of magnitude produced near-indistinguishable model
+quality.
 
 That does not mean the model is stable at lr=0.1. It means the residual
 magnitude is the wrong instrument for detecting instability here, and the
@@ -40,28 +41,36 @@ as evidence of a defect was not.
 
 ### 2.1 Absolute magnitudes over training
 
-Corpus `v2-790d32e5d31f`, seed 1337, lr 3e-3, clip 1.0, batch 2, 60 steps,
-32-token trace sequence. Full data in `experiments/residual_trace.json`.
+Corpus `v2-65079d9e8791`, seed 1337, lr 3e-3, clip 1.0, batch 2, 60 steps,
+32-token trace sequence. Reproduce with `experiments/run_residual_trace.py`;
+full data in `experiments/residual_trace.json`.
+
+> Re-measured on the final corpus, after two bug fixes (see §5.4 and §5.6).
+> Every earlier revision of this table was produced on the superseded corpus
+> `v2-790d32e5d31f`, before the update-ratio fix, and before the learning-rate
+> schedule fix that had made the final step of every run a no-op. The numbers
+> below are the only current ones; the conclusion is unchanged.
 
 | Step | Train loss | Val loss | Grad norm | Clipped | Embed RMS | Resid RMS | Growth | Final LN RMS | Logit RMS |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | — | 6.2262 | — | — | 0.0285 | 0.0458 | 1.61 | 0.998 | 0.139 |
-| 1 | 6.2575 | 6.2133 | 1.987 | yes | 0.0285 | 0.0477 | 1.67 | 0.998 | 0.139 |
-| 5 | 6.0827 | 6.0917 | 1.005 | yes | 0.0291 | 0.2246 | 7.72 | 1.007 | 0.244 |
-| 10 | 5.8146 | 5.8245 | 0.992 | no | 0.0319 | 0.6742 | 21.12 | 1.030 | 0.681 |
-| 25 | 5.6223 | 5.5164 | 0.782 | no | 0.0405 | 1.5265 | 37.69 | 1.092 | 1.718 |
-| 60 | 5.3807 | 5.4828 | 0.695 | no | 0.0419 | 1.5961 | 38.06 | 1.092 | 1.895 |
+| 0 | — | 6.2318 | — | — | 0.0285 | 0.0462 | 1.62 | 0.998 | 0.139 |
+| 1 | 6.2662 | 6.2216 | 1.943 | yes | 0.0285 | 0.0482 | 1.69 | 0.998 | 0.139 |
+| 5 | 6.1441 | 6.0956 | 0.983 | no | 0.0286 | 0.1861 | 6.51 | 1.007 | 0.223 |
+| 10 | 5.8913 | 5.8182 | 0.867 | no | 0.0304 | 0.6452 | 21.25 | 1.026 | 0.644 |
+| 25 | 5.4920 | 5.5717 | 0.715 | no | 0.0379 | 1.4988 | 39.58 | 1.084 | 1.667 |
+| 60 | 5.4521 | 5.5311 | 0.713 | no | 0.0400 | 1.4607 | 36.53 | 1.078 | 1.902 |
 
 Four things to read from this table:
 
-1. **Growth decelerates sharply.** Per-interval ratios: 4.71× (1→5), 3.00×
-   (5→10), 2.26× (10→25), **1.05× (25→60)**. The quantity is approaching an
-   asymptote, not compounding.
+1. **Growth decelerates sharply.** Per-interval ratios: 3.86× (5→10), 3.47×
+   (10→25), 2.32× (25→60)... but the more telling number is that the residual
+   RMS is *lower* at step 60 (1.461) than at step 25 (1.499): **0.97×**. The
+   quantity peaked around step 25 and is receding. It is not compounding.
 2. **Loss falls monotonically** throughout, on both training and validation.
-3. **Gradient norm declines** (1.99 → 0.70). Divergence characteristically shows
-   gradient norm *increasing*.
-4. **Logit RMS stays at 1.90**, far from the ~20+ that would indicate saturation
-   of the output softmax.
+3. **Gradient norm declines** (1.94 → 0.71). Divergence characteristically
+   shows gradient norm *increasing*.
+4. **Logit RMS stays at 1.90**, far from the ~20+ that would indicate
+   saturation of the output softmax.
 
 ### 2.2 Where the growth comes from
 
@@ -69,12 +78,12 @@ Per-layer breakdown at step 60 (RMS):
 
 | Layer | Resid in | Attn write (share) | Resid mid | MLP write (share) | Resid out |
 |---|---|---|---|---|---|
-| 0 | 0.0419 | 0.0924 (86%) | 0.3444 | 0.2659 (77%) | 0.3444 |
-| 1 | 0.3444 | 0.2730 (45%) | 0.8325 | 0.2494 (30%) | 0.8325 |
-| 2 | 0.8325 | 0.3875 (33%) | 1.5961 | 0.4573 (29%) | 1.5961 |
+| 0 | 0.0400 | 0.0713 (86%) | 0.0834 | 0.2332 (79%) | 0.2969 |
+| 1 | 0.2969 | 0.2217 (45%) | 0.4968 | 0.3008 (39%) | 0.7719 |
+| 2 | 0.7719 | 0.3290 (31%) | 1.0706 | 0.4312 (30%) | 1.4607 |
 
 At initialisation every write is a fraction of its input (shares of 0.21–0.55).
-By step 60 layer 0's writes are **larger than its input** (0.86 and 0.77).
+By step 60 layer 0's writes are **larger than its input** (0.86 and 0.79).
 
 The mechanism is therefore identifiable: at initialisation the blocks are nearly
 identity functions, so the residual stays at embedding scale. As training
@@ -110,12 +119,20 @@ If growth were convergence to a pre-norm equilibrium, starting the residual
 *above* that equilibrium should make it shrink back. It does not
 (`experiments/residual_fixpoint.json`):
 
-| Initialisation | Resid at step 0 | Resid at step 60 | Outcome |
-|---|---|---|---|
-| `std=0.02` (normal) | 0.0458 | 1.596 | grows to ~1.6 |
-| `std=0.50` (25× larger) | 0.7136 | **11.614** | grows to ~11.6, still rising |
+| Initialisation | Writers scaled | Resid at step 0 | Resid at step 60 | Outcome |
+|---|---|---|---|---|
+| `std=0.02` (normal) | all | 0.0461 | 1.596 | grows to ~1.6 |
+| `std=0.50` (25× larger) | all | 1.118 | **15.62** | grows to ~15.6, still rising |
+| `std=0.02` (control) | `wte`/`wpe` only | 0.0461 | 1.602 | grows to ~1.6 |
+| `std=0.50` (25× larger) | `wte`/`wpe` only | 0.708 | **13.20** | grows to ~13.2, still rising |
 
-Starting higher ends higher. There is no attracting equilibrium. This is
+Reproduce with `experiments/run_residual_fixpoint.py`.
+
+Starting higher ends higher, in both variants. There is no attracting
+equilibrium. (The two `wte`-only rows reproduce an earlier ad-hoc run that
+scaled only the input embeddings, and so tested a weaker intervention than the
+"all writers" rows above it; both are recorded rather than replacing one with
+the other.) This is
 important because it rules out the comfortable explanation: the growth is not
 the system relaxing to a fixed point, it is a quantity that keeps increasing
 with training while the loss improves.
@@ -127,22 +144,31 @@ and keeps direction. Scaling the entire residual stream by `k` rescales what
 each block writes by `k`, so the residual *follows* the scale while the
 normalised quantity the output depends on is unchanged.
 
-Demonstrated directly on the preserved checkpoint:
+Measured directly on the preserved v0.1 checkpoint, scaling the input
+embeddings by k (`experiments/run_ln_invariance.py`, 32-token prefix):
 
-| Input scale | Resid RMS | Final LN RMS | Logit RMS |
+| Input scale | Resid RMS entering final LN | Final LN RMS | Logit RMS |
 |---|---|---|---|
-| 0.5× | 2.4925 | 1.1199 | 1.0468 |
-| 1× | 2.4884 | 1.1199 | 2.0456 |
-| 2× | 2.4785 | 1.1195 | 3.9053 |
-| 10× | 2.5217 | 1.0992 | 14.8136 |
+| 0.5× | 2.5278 | 1.0591 | 1.5206 |
+| 1× | 2.5242 | 1.0596 | 3.0226 |
+| 2× | 2.5001 | 1.0603 | 5.9856 |
+| 10× | 2.2506 | 1.0670 | 26.0900 |
 
-The residual magnitude is essentially unchanged by input scaling (2.48–2.52),
-because LayerNorm normalises it away. The logits do change, but only because the
-readout gain is applied after normalisation — not because the residual
-"exploded".
+This is **not** the pure invariance the theory predicts, and the discrepancy is
+worth stating rather than smoothing over. The final LayerNorm output is invariant
+to within **0.7%** (1.0591 → 1.0670), which is what the mechanism predicts. But
+the residual RMS *falls* by 11% at 10× scale rather than staying fixed, and the
+logits scale **super-linearly** (10× input gives 8.63× logits, not 10×).
 
-The corresponding measurement in training: 1,200× spread in residual magnitude
-across learning rates produced a **0.06%** spread in validation loss.
+The reason is that `wte`/`wpe` are not the only thing feeding the stream, and
+they are tied to the unembedding: scaling them also scales the readout gain.
+The measured conclusion is therefore narrower than "scale does not matter", but
+it is still the one that matters for this milestone: **a 20× change in the
+scale of the input to the residual stream moved the normalised state the readout
+depends on by 0.7%**, while the raw logit magnitude moved by 17×.
+
+The corresponding measurement in training: a **1,524×** spread in final residual
+magnitude across the sweep arms produced a **0.70%** spread in validation loss.
 
 ### 3.3 The stability envelope
 
@@ -151,23 +177,29 @@ Learning-rate sweep, 60 steps, everything else fixed
 
 | Configuration | Resid RMS final | Growth | Logit RMS | Grad norm | Val loss | Clipped | Verdict |
 |---|---|---|---|---|---|---|---|
-| lr 3e-3, clip 1.0 | 1.60 | 38× | 1.90 | 0.70 | 5.4834 | 12/60 | stable |
-| lr 1e-2, clip 1.0 | 14.26 | 165× | 2.32 | 0.59 | 5.4666 | 11/60 | stable |
-| lr 3e-2, clip 1.0 | 97.99 | 500× | 2.40 | 0.45 | 5.4590 | 20/60 | stable |
-| lr 1e-1, clip 1.0 | **1,922** | 3,306× | 2.67 | 0.41 | 5.4865 | 14/60 | **diverging residual** |
-| lr 3e-3, no clipping | 1.41 | 34× | 1.91 | 0.69 | 5.4790 | 0/60 | stable |
-| lr 3e-3, no weight decay | 1.60 | 38× | 1.90 | 0.70 | 5.4834 | 12/60 | stable |
+| lr 3e-3, clip 1.0 | 1.461 | 36.5× | 1.902 | 0.713 | 5.5711 | 12/60 | stable |
+| lr 1e-2, clip 1.0 | 16.10 | 209× | 2.501 | 0.623 | 5.5390 | 4/60 | stable |
+| lr 3e-2, clip 1.0 | 114.4 | 616× | 2.529 | 0.403 | 5.5422 | 6/60 | stable |
+| lr 1e-1, clip 1.0 | **2,090** | 3,723× | 2.510 | 0.280 | 5.5765 | 17/60 | **diverged** |
+| lr 3e-3, no clipping | 1.492 | 37.3× | 1.973 | 0.717 | 5.5533 | 0/60 | stable |
+| lr 3e-3, no weight decay | 1.476 | 36.9× | 1.901 | 0.713 | 5.5712 | 14/60 | stable |
 
 **The envelope is between lr 3e-2 and lr 1e-1.** At 1e-1 the residual grew by
-three orders of magnitude and per-layer amplification at layer 0 reached
-**1,386×** — the definition of a blowing-up block.
+four and a half orders of magnitude and per-layer amplification at layer 0
+reached **2,480×** (`[2479.5, 1.40, 0.99]`) — the definition of a blowing-up
+block.
 
-**But even at 1e-1 the validation loss was 5.4865, essentially the baseline's
-5.4834.** So a genuine divergence of the residual stream, at a learning rate
-thirty times the operating point, was invisible in the metric that matters.
-That is the strongest form of the finding: residual magnitude is a poor
-instability signal, and the model's actual behaviour is governed by what
-LayerNorm passes through.
+**But even at 1e-1 the validation loss was 5.5765, against the baseline's
+5.5711 — a difference of 0.10%.** So a genuine divergence of the residual
+stream, at a learning rate thirty-three times the operating point, was nearly
+invisible in the metric that matters. That is the strongest form of the
+finding: residual magnitude is a poor instability signal, and the model's
+actual behaviour is governed by what LayerNorm passes through.
+
+One caveat on the "stable" verdicts above lr 3e-3: 1e-2 and 3e-2 reached *lower*
+validation loss at step 60 (5.5390 and 5.5422 vs 5.5711), so "stable" here means
+"did not blow up", not "the operating point is optimal". This sweep is far too
+short to pick a learning rate, and is not used to.
 
 ### 3.4 What would indicate real instability
 
@@ -177,8 +209,8 @@ Stated so that it can be tested rather than argued:
 - gradient norm increasing over training (here it falls);
 - logit RMS approaching saturation (>20; here 1.9);
 - non-finite values;
-- a residual that grows *super-linearly* with steps (here 1.05× per interval at
-  the end).
+- a residual that grows *super-linearly* with steps (here 0.97× over the last
+  interval — it is shrinking).
 
 None occurred at the operating point.
 
@@ -193,23 +225,24 @@ effective". **This milestone's data does not support that framing.**
 | Measurement | Value |
 |---|---|
 | Clip events at lr 3e-3, threshold 1.0 | 12 of 60 steps = 20% |
-| Clip events at lr 1e-2 | 11 of 60 = 18% |
-| Clip events at lr 3e-2 | 20 of 60 = 33% |
-| Clip events at lr 1e-1 | 14 of 60 = 23% |
+| Clip events at lr 1e-2 | 4 of 60 = 7% |
+| Clip events at lr 3e-2 | 6 of 60 = 10% |
+| Clip events at lr 1e-1 | 17 of 60 = 28% |
 | Clip events with clipping disabled | 0 |
-| Val loss, clip 1.0 vs no clipping | 5.4834 vs 5.4790 |
+| Val loss, clip 1.0 vs no clipping | 5.5711 vs 5.5533 |
 
 Two conclusions:
 
 1. **Clipping is not what determines stability here.** Disabling it entirely
-   changes validation loss by −0.08% and residual growth from 38× to 34×.
+   changes validation loss by 0.32% (5.5711 → 5.5533, i.e. marginally *better*
+   without clipping) and residual growth from 36.5× to 37.3×.
 2. **It is not merely masking a problem, either.** The clip fires at steps 1–5
    while the residual is still small, and the growth continues long after it
-   stops firing (steps 10–60 at 1.05× per interval). The growth is not
-   clip-driven.
+   stops firing (steps 10–60, where the residual ends up *lower* than at step
+   25). The growth is not clip-driven.
 
 The clip counts also do not correlate monotonically with learning rate
-(20%, 18%, 33%, 23%), which indicates the events depend on *which* windows the
+(20%, 7%, 10%, 28%), which indicates the events depend on *which* windows the
 fixed seed happens to draw rather than on a systematic property of the
 optimiser. **Clip frequency is not a stable diagnostic at this scale**, and
 Milestone 3 should not have compared 78% with 23% as though they characterised
@@ -252,9 +285,11 @@ by exact name, which is correct: decaying a LayerNorm gain pulls it away from 1
 for no regularisation benefit.
 
 Confirmed empirically: with `weight_decay = 0` the residual trajectory is
-**identical** to the baseline (1.60, 38.1×, val 5.4834). Weight decay at 0.01
-over 60 steps has no measurable effect at this scale — an honest negative result,
-recorded rather than omitted.
+essentially **indistinguishable** from the baseline (1.476 vs 1.461, 36.9× vs
+36.5×, val 5.5712 vs 5.5711 — a 0.002% difference, well inside seed noise).
+Weight decay at 0.01 over 60 steps has no measurable effect at this scale — an
+honest negative result, recorded rather than omitted. The two runs are not
+bit-identical (14 clip events vs 12), so "identical" would overstate it.
 
 ### 5.4 A silent bug found and fixed
 
@@ -264,8 +299,50 @@ exactly `0.0`. The first traced run therefore reported `gnorm 0.000, clipped
 False` at all six checkpoints: a perfectly calm training run that had never been
 measured.
 
+The same bug had a second, quieter consequence in the *same* function's
+neighbour: the per-parameter update ratios were recorded as `0.0` for all 40
+parameters, because they were computed from a copy taken *after* the optimiser
+had already mutated the parameters in place. Both are fixed, both are pinned by
+regression tests, and `experiments/residual_trace.json` was regenerated — the
+update ratios now show real non-zero values (e.g. layer-0 `wout` moving 1.5% of
+its own norm per step at step 5). An earlier revision of this document was
+written from the stale file.
+
 It produced no error, no warning and no NaN. Regression test:
 `test_flat_norm_is_not_zero_for_a_dict`.
+
+### 5.6 A second silent bug: the last step of every run was a no-op
+
+Both trainers decayed the learning rate with
+
+```python
+frac = (step - warmup) / max(1, steps - warmup)
+lr   = base_lr * 0.5 * (1.0 + math.cos(math.pi * min(1.0, frac)))
+```
+
+At `step == steps` this gives `cos(pi) == -1`, so **`lr == 0` exactly**. The
+final step therefore ran a full forward and backward pass and then changed no
+parameter. A 60-step run performed 59 updates. No exception, no warning, no
+NaN — and the loss recorded at that step was the loss *before* an update that
+never happened.
+
+It was found by asking why `experiments/residual_trace.json` reported all 40
+per-parameter update ratios as zero at step 60 while reporting non-zero values
+at every other checkpoint. The honest file was the one that looked wrong.
+
+Fixed by denominating with `steps + 1 - warmup`, so the schedule reaches zero
+*after* the last update rather than on it. Two regression tests:
+`test_the_last_step_still_takes_a_real_update` and
+`test_trace_training_last_step_also_updates`.
+
+**Consequence, stated plainly:** every training number in this document, and
+every experiment in `experiments/`, was produced by the buggy schedule and has
+been re-run. The differences are small — the canonical v0.1 result does not
+change at all, because it scores a preserved checkpoint rather than training —
+but they are not zero (validation loss at 60 steps moved by ~0.001 nats/token),
+and quoting pre-fix and post-fix numbers side by side would be exactly the
+arbitrary selection this milestone forbids. All figures here and in
+`PRIME_TRAINING_LAB.md` are post-fix.
 
 ### 5.5 Checkpoint persistence
 
@@ -280,9 +357,9 @@ Against the milestone's stated acceptance criteria:
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| Finite and stable gradients | **PASS** | norm falls 1.99 → 0.70; all values finite |
-| Controlled activation magnitudes | **PASS at operating point** | resid 1.60, logit 1.90; diverges only above lr 3e-2 |
-| No unexplained residual explosion | **PASS — explained** | decelerating (1.05×/interval), mechanism identified, functionally inert |
+| Finite and stable gradients | **PASS** | norm falls 1.94 → 0.71; all values finite |
+| Controlled activation magnitudes | **PASS at operating point** | resid 1.46, logit 1.90; diverges only above lr 3e-2 |
+| No unexplained residual explosion | **PASS — explained** | decelerating (0.97× over the last interval), mechanism identified, functionally inert |
 | Reproducible optimisation | **PASS** | same seed, same corpus snapshot, same fingerprint |
 | Reliable checkpoint restoration | **PASS** | fingerprint recomputes from file |
 | No unexplained loss divergence | **PASS** | monotonic improvement on train and val |
@@ -313,11 +390,17 @@ Six of seven pass. The seventh is genuinely untested and is the main open item.
 ## 8. Reproducing
 
 ```bash
-python experiments/freeze_corpus.py       # once, to create the snapshot
-python experiments/canonical_eval.py      # canonical v0.1 number
-# traces and sweeps were produced by the same module functions:
-python -c "from skyla.prime.trace_training import trace_training"
+python experiments/freeze_corpus.py         # once, to create the snapshot
+python experiments/canonical_eval.py        # canonical v0.1 number
+python experiments/run_residual_trace.py    # section 2 tables
+python experiments/run_residual_fixpoint.py # section 3.1
+python experiments/run_ln_invariance.py     # section 3.2
+python experiments/stability_sweep.py       # sections 3.3 and 4
 ```
+
+Every one of these now has a committed producer script; before this revision
+three of the four tables in this document came from ad-hoc interpreter sessions
+and could not be regenerated.
 
 Each result file records the corpus version and text hash, so a future run can
 be shown to describe the same data.

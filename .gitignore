@@ -30,3 +30,10 @@ skyla/prime/artifacts/
 # not tracked. Its hashes ARE tracked, in corpus_snapshot.json.
 experiments/corpus_snapshot.txt
 experiments/__pycache__/
+
+# Sanitized checkpoint weights: reproducible from a seed and the pinned corpus,
+# and ~2.5 MB each. The provenance records, hashes and evaluation results ARE
+# tracked, in checkpoints/*/PROVENANCE.json and experiments/. The same reasoning
+# as skyla/prime/artifacts/ above.
+checkpoints/*/params.json
+checkpoints/*/train_log.json
