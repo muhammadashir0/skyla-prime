@@ -216,6 +216,8 @@ Three separate places refuse to produce a number that does not exist:
 | Catalog | 12 candidates, 8 categories, 8 approvable, **0 collected**, **0 paid** |
 | Domain corpora | 3 frozen versions, all reload and re-verify |
 | Combined dataset | `skyla-combined-m6-9f4cf01a43e0`, 132 docs, 1,208,619 bytes |
+| Frozen check (`verify_frozen`) | **ok**, 4 versions re-read and re-hashed |
+| Clean-checkout reproduction | `ing-860279cf2379`, combined `9f4cf01a43e0`, certified |
 | Training selection | 86 of 99, 13 excluded on unreviewed quarantine |
 | Protected partition | 0 selected, 21 excluded — test is not readable |
 | Batching | 59,390 windows, coverage 0.9992, **spans verified** |

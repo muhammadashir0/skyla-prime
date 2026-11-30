@@ -200,7 +200,22 @@ disagree:
 The declared mix is unachievable without subsampling, and subsampling would make the
 dataset's contents differ from its constituents. So the mix is recorded as built and
 the gap is published. `verify_frozen()` re-reads every version and separates
-*changed*, *missing* and *unreadable*.
+*changed*, *missing* and *unreadable*; the rehearsal runs it over all four versions
+and records `ok: True`.
+
+**Reproducibility, verified from a clean checkout.** `git archive HEAD` into an empty
+directory (438 files, no `.git`, no stored versions), then one command:
+
+```
+ingest:    ing-860279cf2379        (identical run id)
+combined:  skyla-combined-m6-9f4cf01a43e0, 132 documents
+frozen:    True, 4 versions verified
+evaluation: certified
+```
+
+The combined dataset was initially built by an ad-hoc script and was *absent* from a
+clean checkout — a claimed result that existed on one machine. Folding it into
+`m6_rehearsal.run()` is what makes §7 reproducible rather than merely recorded.
 
 One defect: `combine()` deduplicated by document id, not content. Area corpora
 prefix ids by area precisely so ids differ while text does not, so one document

@@ -198,9 +198,11 @@ Writes `reports/data_governance/m6_rehearsal.json`, `m6_quality_v2.json`,
 checkpoint directory must not already exist; the run refuses rather than overwriting
 a recorded result.
 
-Expected values on this machine (2 CPU, 3.9 GB):
+Expected values on this machine (2 CPU, 3.9 GB), identical from a clean checkout:
 
 ```
+combined skyla-combined-m6-9f4cf01a43e0, 132 documents
+frozen check True over 4 versions
 ingest run ing-860279cf2379, promotable True
 selection 86 / 99, excluded {not_in_partition: 33, unreviewed_quarantine: 13}
 batching 59390 windows, coverage 0.9992, spans verified True
