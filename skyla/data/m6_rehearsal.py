@@ -109,6 +109,35 @@ def run(*, root: str | Path = ".", out: str | Path = "reports/data_governance",
         }
     record["domain_corpora"] = corpora
 
+    # -- 4b. the combined dataset and its mix manifest ----------------------
+    # Built inside the rehearsal rather than by an ad-hoc script, so that one
+    # command reproduces every version this milestone claims to have stored.
+    # A combined dataset assembled outside the reproducible path would be a
+    # result that exists on one machine and nowhere else.
+    stored_versions = [registry.load(base / "datasets" / v["version"].rsplit("-", 1)[0]
+                                     / v["version"])
+                       for v in corpora.values() if v.get("version")]
+    if len(stored_versions) >= 2:
+        combined = corpus_sets.combine(
+            stored_versions, dataset="skyla-combined-m6",
+            weights={"programming": 0.6, "language": 0.15,
+                     "instruction_following": 0.25},
+            src_registry=src_registry, seed=seed)
+        cpath = base / "datasets" / combined.dataset / combined.version
+        if not cpath.exists():
+            registry.store(combined, root=base / "datasets")
+        record["combined"] = {
+            "version": combined.version,
+            "fingerprint": combined.fingerprint,
+            "n_documents": combined.n_documents,
+            "n_bytes": combined.n_bytes,
+            "constituents": combined.quality["mix"]["constituents"],
+            "frozen_check": corpus_sets.verify_frozen(
+                stored_versions + [combined], root=base / "datasets"),
+        }
+        if verbose:
+            print(f"  combined: {combined.version} ({combined.n_documents} docs)")
+
     # -- 5. selection: quarantine and holdout enforced ----------------------
     sel = selection.select(dv, partition="train", holdouts=pruned, reviews=reviews)
     record["selection"] = sel.as_dict()
@@ -224,6 +253,10 @@ def run(*, root: str | Path = ".", out: str | Path = "reports/data_governance",
             caveats=[record["smoke_training"]["not_a_comparison"]])
         res.save(outdir / "m6_result.json")
         record["evaluation"] = res.as_dict()
+
+    # -- 8b. every stored version still hashes as recorded ------------------
+    all_versions = list(stored_versions) + ([combined] if "combined" in record else [])
+    record["frozen_check"] = corpus_sets.verify_frozen(all_versions, root=base / "datasets")
 
     # -- 9. catalog audit ---------------------------------------------------
     record["catalog_audit"] = catalog.audit()

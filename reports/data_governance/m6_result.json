@@ -37,9 +37,9 @@
   "caveats": [
     "The loss is from a fresh initialisation on this data at this step count. It is not evidence that this corpus is better than another: no baseline was trained on the same schedule, and one run with one seed cannot establish a difference."
   ],
-  "commit": "5cf81ca25f4f5e9d4eec9fcc557d610970f97835",
+  "commit": "59dfbec8fa2ebdc5685ccd641c226ad5d5d2aa44",
   "commit_dirty": true,
-  "created_at": "2026-11-30T03:10:43Z",
+  "created_at": "2026-11-30T03:28:06Z",
   "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
   "dataset_version": "skyla-corpus-dfa32f8b7cb6",
   "disjoint_from_training": true,
@@ -48,13 +48,13 @@
     "block_size": 16,
     "windows": 64
   },
-  "fingerprint": "e1930443f68d628ecbeea167e17f8a791d1fa345cf5eb004bdf9d5943a1bf630",
+  "fingerprint": "32d4efb8751f0619e3ea54b5e8d8bba2f0b8c79d702d2d4d518733221d20f836",
   "metric": "val_bpb",
   "missing_fields": [],
   "model_fingerprint": "a6e5cc8391749e9d2c45021706935676f24de609f84c74553ccff0c0ce74aede",
   "n_documents": 21,
   "n_tokens": 47418,
-  "result_id": "eval-e1930443f68d",
+  "result_id": "eval-32d4efb8751f",
   "schema": "skyla-eval-result/1",
   "scoring_fingerprint": "nats-per-byte/v1",
   "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",

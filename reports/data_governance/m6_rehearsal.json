@@ -58,6 +58,46 @@
     "schema": "skyla-source-catalog-audit/1",
     "total_cost_usd": 4900.0
   },
+  "combined": {
+    "constituents": [
+      {
+        "fingerprint": "4fef68217288950f8bca9063f90c88f6d323f7381b510f02a1525fe9653ac1c5",
+        "n_bytes": 1048353,
+        "n_documents": 122,
+        "realised_byte_share": 0.867397,
+        "version": "skyla-programming-4fef68217288",
+        "weight": 0.6
+      },
+      {
+        "fingerprint": "829dbba58fec2128731f2c68be151203bdc1189468fe1be4d0ca51840c028fd8",
+        "n_bytes": 33169,
+        "n_documents": 3,
+        "realised_byte_share": 0.027444,
+        "version": "skyla-language-829dbba58fec",
+        "weight": 0.15
+      },
+      {
+        "fingerprint": "c0fef2e6f1ebc4621f1d360b96989c078744d484dfea5c3d7b003c94790d8cf1",
+        "n_bytes": 127097,
+        "n_documents": 7,
+        "realised_byte_share": 0.105159,
+        "version": "skyla-instruction_following-c0fef2e6f1eb",
+        "weight": 0.25
+      }
+    ],
+    "fingerprint": "9f4cf01a43e0ac1aad93d3db48f888310100786911c122e8f2894c162ae42494",
+    "frozen_check": {
+      "changed": [],
+      "missing": [],
+      "n_versions": 4,
+      "ok": true,
+      "schema": "skyla-frozen-check/1",
+      "unreadable": []
+    },
+    "n_bytes": 1208619,
+    "n_documents": 132,
+    "version": "skyla-combined-m6-9f4cf01a43e0"
+  },
   "domain_corpora": {
     "instruction_following": {
       "counts": {
@@ -144,9 +184,9 @@
     "caveats": [
       "The loss is from a fresh initialisation on this data at this step count. It is not evidence that this corpus is better than another: no baseline was trained on the same schedule, and one run with one seed cannot establish a difference."
     ],
-    "commit": "5cf81ca25f4f5e9d4eec9fcc557d610970f97835",
+    "commit": "59dfbec8fa2ebdc5685ccd641c226ad5d5d2aa44",
     "commit_dirty": true,
-    "created_at": "2026-11-30T03:10:43Z",
+    "created_at": "2026-11-30T03:28:06Z",
     "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
     "dataset_version": "skyla-corpus-dfa32f8b7cb6",
     "disjoint_from_training": true,
@@ -155,13 +195,13 @@
       "block_size": 16,
       "windows": 64
     },
-    "fingerprint": "e1930443f68d628ecbeea167e17f8a791d1fa345cf5eb004bdf9d5943a1bf630",
+    "fingerprint": "32d4efb8751f0619e3ea54b5e8d8bba2f0b8c79d702d2d4d518733221d20f836",
     "metric": "val_bpb",
     "missing_fields": [],
     "model_fingerprint": "a6e5cc8391749e9d2c45021706935676f24de609f84c74553ccff0c0ce74aede",
     "n_documents": 21,
     "n_tokens": 47418,
-    "result_id": "eval-e1930443f68d",
+    "result_id": "eval-32d4efb8751f",
     "schema": "skyla-eval-result/1",
     "scoring_fingerprint": "nats-per-byte/v1",
     "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",
@@ -204,6 +244,14 @@
     "purpose": "evaluation",
     "schema": "skyla-data-admission/1",
     "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "frozen_check": {
+    "changed": [],
+    "missing": [],
+    "n_versions": 4,
+    "ok": true,
+    "schema": "skyla-frozen-check/1",
+    "unreadable": []
   },
   "ingest": {
     "dedupe": {
@@ -440,7 +488,7 @@
     "selection_id": "sel-e5e992a98d1e"
   },
   "smoke_training": {
-    "elapsed_s": 5.499,
+    "elapsed_s": 5.527,
     "expected_updates": 30,
     "first_val_bpb": 6.383249938244037,
     "last_val_bpb": 5.976478222205608,
