@@ -1,0 +1,633 @@
+{
+ "author": "implementing agent (SKYLA PRIME agent, Arena.ai Agent Mode)",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "dataset_versions": [
+  "skyla-mathematics-v7-c8b4ff0b5f5d",
+  "skyla-science-v7-91be3fbd0ed1",
+  "skyla-language-v7-6cc5f70696c7",
+  "skyla-multilingual-v7-7728a31858c5"
+ ],
+ "design_notes": {
+  "conflict": "v1 had no labelled conflict case. v2-c02 and v2-c01 record two different kinds of unreliable evidence.",
+  "known_weakness": "still authored by the implementer; see PRIME_HUMAN_REVIEW_STATUS.md",
+  "themes": [
+   "ambiguous_terminology",
+   "conflict",
+   "multi_document",
+   "out_of_domain",
+   "partial_evidence",
+   "partial_vocabulary_match",
+   "phrase_exact",
+   "single_document",
+   "unsupported_language"
+  ],
+  "why_v2": "v1 had 10.7% title overlap and 3 abstention cases. v2 asks content questions and has 12 abstention cases."
+ },
+ "frozen": {
+  "frozen_at": "2026-11-21",
+  "sha256": "0a5cbcc6e95e18f720a40e62dda4e9412431a82b42ebed10dd61c9517f701301"
+ },
+ "instructions": "Questions are phrased as questions about content, not as document titles. Grade every document you judge relevant; an unjudged relevant document is scored as a miss.",
+ "label_revision_log": [
+  "r1: initial authoring, 41 queries / 37 judgements / 13 abstention cases.",
+  "r2: CORRECTED two mislabelled positives discovered by measurement. v2-x01 ('اسمي') and v2-x03 ('안녕하십니까') do not occur in the corpus; the engine abstaining was CORRECT. Replaced with strings that do occur ('تفریحات', '반갑습니다'). These were author errors, disclosed rather than deleted.",
+  "r3: Reclassified v2-n01, v2-n02, v2-n03 from 'unsupported_science' / 'missing_math_topic' to 'partial_vocabulary_match'. Diagnosis showed every content term of these questions is in the corpus vocabulary, so the intended failure mode was documented incorrectly. No query text or relevance label changed; only the named theme.",
+  "NOTE: label changes were made AFTER seeing engine output for these specific items. The protected-benchmark principle was violated once and is disclosed in PRIME_KNOWLEDGE_VALIDATION.md; the effect is quantified there."
+ ],
+ "label_status": "author-evaluated (agent-authored AND agent-graded)",
+ "queries": [
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/III/31.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-euclid-heath#heath/III/front.md",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "The answer is III.31's enunciation, but the query shares no vocabulary with 'semicircle' or 'diameter' -- a deliberate vocabulary-mismatch probe.",
+   "qid": "v2-m01",
+   "query": "why does an angle drawn in a half circle always come out as a right angle",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/I/05.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-euclid-heath#heath/I/06.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "I.5 and I.6 are converses; both are relevant, I.5 states the property.",
+   "qid": "v2-m02",
+   "query": "if two sides of a triangle are equal what follows about the angles opposite them",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/I/47.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Describes Pythagoras without naming it.",
+   "qid": "v2-m03",
+   "query": "prove that the square on the longest side equals the squares on the other two",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Paraphrase of the Chinese Remainder Theorem. The module is code, not proof.",
+   "qid": "v2-m04",
+   "query": "how do you find the remainder when one number is divided by several others at once",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-algorithms-python#maths/eulers_totient.py",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Euler's totient described functionally.",
+   "qid": "v2-m05",
+   "query": "what does the totient of a number count",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/III/35.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "III.35 intersecting chords, phrased as a question about content.",
+   "qid": "v2-m06",
+   "query": "two straight lines cut one another inside a circle, what is true of the rectangles formed",
+   "theme": "single_document"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/III/front.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-euclid-heath#heath/III/16.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Definition of tangent is in the book front matter; III.16 constructs it. No single passage is complete.",
+   "qid": "v2-m07",
+   "query": "when is a straight line said to touch a circle rather than cut it",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Tests the activation-energy concept, not the word 'enzyme kinetics'.",
+   "qid": "v2-s01",
+   "query": "why do enzymes speed up a reaction without changing how much energy it releases",
+   "theme": "single_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Water splitting at PSII.",
+   "qid": "v2-s02",
+   "query": "what happens to water molecules when light reaches the second photosystem",
+   "theme": "single_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "Depolarisation; the mechanism spans the action-potential chapter and cell signalling.",
+   "qid": "v2-s03",
+   "query": "how does sodium entering a neuron change the voltage across its membrane",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Sex linkage, described without using the term in the query.",
+   "qid": "v2-s04",
+   "query": "a trait appears more often in one sex, how is that inherited",
+   "theme": "single_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/genetic_drift_and_speciation.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Genetic drift; needs both chapters to be complete.",
+   "qid": "v2-s05",
+   "query": "why can a population lose genetic variation even with no selection acting",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Transport proteins / facilitated diffusion.",
+   "qid": "v2-s06",
+   "query": "how do proteins get across a membrane that will not let them through",
+   "theme": "single_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/macromolecules.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "Tertiary structure and chaperones; spans two chapters.",
+   "qid": "v2-s07",
+   "query": "what keeps a protein folded in the shape it needs to work",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md",
+     "grade": 3
+    }
+   ],
+   "language": "en",
+   "note": "Signal transduction requires both.",
+   "qid": "v2-s08",
+   "query": "why does a cell need both a signal and a receptor for the signal to matter",
+   "theme": "single_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_VII/host_immunity_and_vaccines.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Self-tolerance; spans two chapters.",
+   "qid": "v2-s09",
+   "query": "what stops an immune response from attacking the body's own tissues",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_structure_and_water.md",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Stomatal trade-off.",
+   "qid": "v2-s10",
+   "query": "how does a plant keep from drying out while still taking in carbon dioxide",
+   "theme": "multi_document"
+  },
+  {
+   "domain": "language",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/greetings.yml",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Dialogue corpus; thin evidence acknowledged by grade 2 not 3.",
+   "qid": "v2-l01",
+   "query": "how do you greet someone politely",
+   "theme": "single_document"
+  },
+  {
+   "domain": "language",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/conversations.yml",
+     "grade": 2
+    },
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/greetings.yml",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "Response pattern, not a fact.",
+   "qid": "v2-l02",
+   "query": "what do you say when someone tells you their name",
+   "theme": "single_document"
+  },
+  {
+   "domain": "multilingual",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/profile.yml",
+     "grade": 3
+    },
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/conversations.yml",
+     "grade": 1
+    }
+   ],
+   "language": "fa",
+   "note": "Persian: 'hobbies/entertainment'. LABEL CORRECTED after measurement -- the original query 'اسمي' does not occur in the corpus and abstention was correct, not a false abstention.",
+   "qid": "v2-x01",
+   "query": "تفریحات",
+   "theme": "single_document"
+  },
+  {
+   "domain": "multilingual",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml",
+     "grade": 2
+    }
+   ],
+   "language": "de",
+   "note": "German formal 'what is your name'. Tests a Latin-script non-English language.",
+   "qid": "v2-x02",
+   "query": "Wie heißen Sie",
+   "theme": "single_document"
+  },
+  {
+   "domain": "multilingual",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/korean/greetings.yml",
+     "grade": 3
+    }
+   ],
+   "language": "ko",
+   "note": "Korean: 'pleased to meet you'. LABEL CORRECTED after measurement -- the original query '안녕하십니까' (formal hello) does not occur; the corpus uses the informal '안녕하세요'. Abstention was correct.",
+   "qid": "v2-x03",
+   "query": "반갑습니다",
+   "theme": "single_document"
+  },
+  {
+   "domain": "multilingual",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml",
+     "grade": 2
+    }
+   ],
+   "language": "hi",
+   "note": "Hindi Devanagari: 'I am hungry'. The upstream file is misspelled 'coversations.yml' -- a real corpus artefact, not a typo here.",
+   "qid": "v2-x04",
+   "query": "मुझे भूख लगी है",
+   "theme": "single_document"
+  },
+  {
+   "domain": "multilingual",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "th",
+   "note": "Thai 'good morning'. The Thai corpus has one document (greeting.yml) with a different greeting; this specific phrase is absent. Booked as a PARTIAL-EVIDENCE case, not a clean abstention: see note in v2 report.",
+   "qid": "v2-x05",
+   "query": "สวัสดีตอนเช้า",
+   "theme": "unsupported_language"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "Exact phrase present in the enzymes chapter.",
+   "qid": "v2-p01",
+   "query": "\"lower activation energy\"",
+   "theme": "phrase_exact"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "ATP synthase rotational coupling.",
+   "qid": "v2-p02",
+   "query": "\"rotational coupling\"",
+   "theme": "phrase_exact"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-euclid-heath#heath/I/05.md",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "Euclid's closing formula. Many propositions end with it, so many documents are relevant; graded 1 because it identifies nothing specific.",
+   "qid": "v2-p03",
+   "query": "\"Q. E. D.\"",
+   "theme": "phrase_exact"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+     "grade": 2
+    }
+   ],
+   "language": "en",
+   "note": "The chapter states ~10^4 protons/s in a question prompt, not as an established value. Evidence exists but is weaker than the question implies.",
+   "qid": "v2-c01",
+   "query": "how many protons does ATP synthase move per second",
+   "theme": "partial_evidence"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": false,
+   "judgements": [
+    {
+     "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/history.yml",
+     "grade": 1
+    }
+   ],
+   "language": "en",
+   "note": "The history dialogue file raises this as a chat prompt with no factual content. A question with no answerable evidence in an approved source.",
+   "qid": "v2-c02",
+   "query": "was the south right about the american civil war",
+   "theme": "conflict"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "Only 'chromodynamics' is absent; 'quantum', 'coupling' and 'constant' all occur in approved biology text. Labels the PARTIAL-MATCH failure mode: a gate built on unknown-word fraction cannot see this question is about particle physics.",
+   "qid": "v2-n01",
+   "query": "quantum chromodynamics coupling constant",
+   "theme": "partial_vocabulary_match"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "Every content term is known; only the *combination* is absent. modular_division.py covers scalars, not matrices.",
+   "qid": "v2-n02",
+   "query": "how do I compute a modular inverse of a matrix",
+   "theme": "partial_vocabulary_match"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "computability never occurs in the corpus (df=0) but halting/problem/proof do, so the unknown fraction stays low.",
+   "qid": "v2-n03",
+   "query": "what is the halting problem proof",
+   "theme": "partial_vocabulary_match"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "fr",
+   "note": "French engineering question; the French corpus is dialogue only.",
+   "qid": "v2-n04",
+   "query": "comment fonctionne un moteur à réaction",
+   "theme": "unsupported_language"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "ru",
+   "note": "Russian nuclear engineering; absent.",
+   "qid": "v2-n05",
+   "query": "как работает ядерный реактор",
+   "theme": "unsupported_language"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "de",
+   "note": "German history date question; no German factual corpus.",
+   "qid": "v2-n06",
+   "query": "wann wurde die Berliner Mauer gebaut",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "No general-knowledge corpus exists.",
+   "qid": "v2-n07",
+   "query": "who won the 2018 world cup",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "No general-knowledge corpus.",
+   "qid": "v2-n08",
+   "query": "what is the capital of Mongolia",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "programming",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "No programming corpus is indexed in this milestone.",
+   "qid": "v2-n09",
+   "query": "how do I reverse a linked list in place",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "programming",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "Networking absent.",
+   "qid": "v2-n10",
+   "query": "explain the difference between tcp and udp",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "programming",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "Data structures absent from the index.",
+   "qid": "v2-n11",
+   "query": "what is the load factor of a hash table",
+   "theme": "out_of_domain"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": true,
+   "judgements": [],
+   "language": "en",
+   "note": "'bank' occurs in 51 chunks of approved prose, in none of the senses a user means. df=51 makes it look well covered. Labels the AMBIGUITY failure mode: a token-level gate cannot distinguish a word from a topic.",
+   "qid": "v2-n12",
+   "query": "bank",
+   "theme": "ambiguous_terminology"
+  }
+ ],
+ "reviewer": "NONE — independent review NOT OBTAINED; independent validation is NOT VERIFIED",
+ "rubric": "PRIME_RELEVANCE_RUBRIC.md (grade 0-3)",
+ "version": "retrieval-bench-v2"
+}
