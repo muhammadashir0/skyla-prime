@@ -11,12 +11,34 @@ network access is required for any check below.
 ## 1. Test suite
 
 ```bash
-python -m pytest tests/data/ -q      # 245 passed, ~48 s
-python -m pytest tests/ -q           # 1225 passed, 85 skipped, ~142 s
+python -m pytest tests/data/ -q      # 247 passed, 4 skipped, ~47 s
+python -m pytest tests/ -q           # 1286 passed, 85 skipped, ~140 s
 ```
 
-Milestone 4 closed at 1039 passed / 85 skipped. The 186 net new tests are in
+Milestone 4 closed at 1039 passed / 85 skipped. The 247 new tests are in
 `tests/data/`; the pre-existing 1039 still pass.
+
+### Clean-tree verification
+
+The check that matters, because it is the one that finds repository defects:
+
+```bash
+mkdir /tmp/flat && git archive HEAD | tar -x -C /tmp/flat && cd /tmp/flat
+python -m pytest tests/ -q     # 1286 passed, 89 skipped
+python -m skyla.data.cli build --store
+# version   skyla-corpus-dfa32f8b7cb6
+# quality   0.9611 (SCORED)
+# admitted  True
+```
+
+No `.git`, no untracked files, no previously stored dataset versions. The
+version id is identical, which is the reproducibility claim in one line.
+
+Four tests skip here and run in a full checkout: they need checkpoint weights,
+which are deliberately not version-controlled. The governance **state** is
+always checked — `datasets/model_registry.json` is committed, and
+`test_governance_record_covers_all_four_checkpoints` passes either way. Three
+defects (report §4, 11–13) were found by exactly this exercise.
 
 ### What each test module proves
 

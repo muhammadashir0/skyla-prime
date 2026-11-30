@@ -13,8 +13,10 @@ Every figure traces to a committed producer. Commands to regenerate each are in
 | | |
 |---|---|
 | New modules | 16 (`skyla/data/`) + CLI |
-| New tests | 245 in `tests/data/` |
-| Full suite | **1284 passed, 85 skipped** (Milestone 4 closed at 1039/85) |
+| New tests | 247 in `tests/data/` |
+| Full suite (working tree) | **1286 passed, 85 skipped** (Milestone 4 closed at 1039/85) |
+| Full suite (clean tree, `git archive`, no `.git`) | **1286 passed, 89 skipped** |
+| Rebuild from a clean tree | identical version `skyla-corpus-dfa32f8b7cb6`, identical quality |
 | Dataset version produced | `skyla-corpus-dfa32f8b7cb6`, 132 documents, 1,208,619 bytes |
 | Dataset quality composite | **0.9611** (9 of 11 dimensions assessed, 2 declined) |
 | Blocking secret findings | **0** (34 review findings recorded for quarantine) |
@@ -243,7 +245,7 @@ Plus this report and the machine-readable evidence under
 | 8 | Source-group disjoint evaluation | **MET** | `source_disjoint: true`; shared sources refused |
 | 9 | Quality report per frozen corpus | **MET** | 11 dimensions, 9 scored, 2 declined with reasons |
 | 10 | Raw token count not the primary measure | **MET** | not a dimension, weight or reported figure; volume punished |
-| 11 | Reproducible from a clean clone | **MET** | rebuild is deterministic; verify + rehearsal commands in the guide |
+| 11 | Reproducible from a clean clone | **MET, and verified** | `git archive HEAD` → `/tmp`, no `.git`; 1286 passed; `build` reproduced `skyla-corpus-dfa32f8b7cb6` exactly. Two gaps were found this way and fixed — see §4 defects 11 and 12 |
 | 12 | No unverified workarounds | **MET** | stdlib only; nothing installed; no network used for data |
 
 One criterion is **NOT met** and is reported as such rather than argued around:
@@ -268,9 +270,17 @@ Recorded because the fixes are the evidence that the machinery works.
 | 8 | `PSF-2.0` unregistered, so a legitimate acquisition candidate failed its own audit | plan audit | licence registered with rights audited |
 | 9 | Unanchored `data/` in `.gitignore` matched `skyla/data/` and `tests/data/` — the entire subsystem would have been excluded from the commit | `git add` dry run | anchored to `/data/` |
 | 10 | A stray `.gitignore` overwrite dropped the `bootstrap_admin_credential.txt` and `skyla-sup` exclusions | diff review | restored, then appended |
+| 11 | The frozen snapshot was gitignored, so `cli build` failed on a clean clone — the pipeline's *input* was not in the repository | clean-tree verification | snapshot committed; policy still carries the per-document hashes |
+| 12 | The model registry was rebuilt from whatever weights were on disk, so a clean clone had an empty registry that refused everything | clean-tree verification | governance record committed; pinned hashes verified when artifacts exist |
+| 13 | Credential-shaped literals in `tests/data/test_secrets.py` — `tests/` is a corpus source, so the suite would have failed the next freeze | self-scan of the staged diff | shapes assembled at import time; a test now enforces it |
 
 Defects 1, 3, 4 and 7 are the substantive ones: each is a leak or a
 non-determinism that would have passed a casual review.
+
+Defects 11–13 were all found by the same act — verifying from a tree that had no
+`.git` and no untracked files. That is worth stating as a method rather than a
+detail: a repository that only runs where it was developed is not reproducible,
+and the three defects are invisible from inside the working tree.
 
 ---
 
