@@ -1,0 +1,5 @@
+{
+ "schema": "skyla-review-disagreements/2",
+ "instructions": "Record every case where your grade differs from what you expect a careful reader would give, or where a passage shares the query's words without supporting it. Disagreements are kept as data: they are never averaged away.",
+ "entries": []
+}

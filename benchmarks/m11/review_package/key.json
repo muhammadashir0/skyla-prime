@@ -1,0 +1,1061 @@
+{
+ "candidates": {
+  "C-0000": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/thai/greeting.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/thai/greeting.yml",
+   "method": "A",
+   "qid": "v2-x05"
+  },
+  "C-0001": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/money.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/money.yml",
+   "method": "D",
+   "qid": "v2-n12"
+  },
+  "C-0002": {
+   "chunk_id": "src7-euclid-heath#heath/III/31.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/31.md",
+   "method": "D",
+   "qid": "v2-m01"
+  },
+  "C-0003": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md#c008",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md",
+   "method": "A",
+   "qid": "v2-s04"
+  },
+  "C-0004": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md#c212",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md",
+   "method": "A",
+   "qid": "v2-s10"
+  },
+  "C-0005": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/emotion.yml#c004",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/emotion.yml",
+   "method": "D",
+   "qid": "v2-s06"
+  },
+  "C-0006": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md#c043",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md",
+   "method": "A",
+   "qid": "v2-s07"
+  },
+  "C-0007": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md#c095",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md",
+   "method": "A",
+   "qid": "v2-s09"
+  },
+  "C-0008": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/epigenetic_inheritance_and_disease.md#c093",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IV/epigenetic_inheritance_and_disease.md",
+   "method": "D",
+   "qid": "v2-n03"
+  },
+  "C-0009": {
+   "chunk_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py#c000",
+   "doc_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py",
+   "method": "A",
+   "qid": "v2-m04"
+  },
+  "C-0010": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/botprofile.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/botprofile.yml",
+   "method": "A",
+   "qid": "v2-n04"
+  },
+  "C-0011": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml#c006",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml",
+   "method": "A",
+   "qid": "v2-n08"
+  },
+  "C-0012": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/atoms_molecules.md#c015",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/atoms_molecules.md",
+   "method": "A",
+   "qid": "v2-m05"
+  },
+  "C-0013": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/botprofile.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/botprofile.yml",
+   "method": "CONTROL",
+   "qid": "v2-m01"
+  },
+  "C-0014": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c126",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "D",
+   "qid": "v2-s02"
+  },
+  "C-0015": {
+   "chunk_id": "src7-euclid-heath#heath/I/13.md#c008",
+   "doc_id": "src7-euclid-heath#heath/I/13.md",
+   "method": "A",
+   "qid": "v2-p03"
+  },
+  "C-0016": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c013",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-m04"
+  },
+  "C-0017": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/history.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/history.yml",
+   "method": "A",
+   "qid": "v2-c02"
+  },
+  "C-0018": {
+   "chunk_id": "src7-algorithms-python#maths/prime_numbers.py#c000",
+   "doc_id": "src7-algorithms-python#maths/prime_numbers.py",
+   "method": "A",
+   "qid": "v2-n09"
+  },
+  "C-0019": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c003",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-n09"
+  },
+  "C-0020": {
+   "chunk_id": "src7-algorithms-python#physics/orbital_transfer_work.py#c000",
+   "doc_id": "src7-algorithms-python#physics/orbital_transfer_work.py",
+   "method": "D",
+   "qid": "v2-s07"
+  },
+  "C-0021": {
+   "chunk_id": "src7-algorithms-python#maths/matrix_exponentiation.py#c004",
+   "doc_id": "src7-algorithms-python#maths/matrix_exponentiation.py",
+   "method": "A",
+   "qid": "v2-n02"
+  },
+  "C-0022": {
+   "chunk_id": "src7-algorithms-python#physics/lens_formulae.py#c000",
+   "doc_id": "src7-algorithms-python#physics/lens_formulae.py",
+   "method": "C",
+   "qid": "v2-s10"
+  },
+  "C-0023": {
+   "chunk_id": "src7-euclid-heath#heath/III/37.md#c007",
+   "doc_id": "src7-euclid-heath#heath/III/37.md",
+   "method": "A",
+   "qid": "v2-m01"
+  },
+  "C-0024": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md#c044",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md",
+   "method": "C",
+   "qid": "v2-s09"
+  },
+  "C-0025": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md#c015",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+   "method": "C",
+   "qid": "v2-s06"
+  },
+  "C-0026": {
+   "chunk_id": "src7-euclid-heath#heath/I/32.md#c000",
+   "doc_id": "src7-euclid-heath#heath/I/32.md",
+   "method": "A",
+   "qid": "v2-m02"
+  },
+  "C-0027": {
+   "chunk_id": "src7-algorithms-python#maths/modular_division.py#c000",
+   "doc_id": "src7-algorithms-python#maths/modular_division.py",
+   "method": "A",
+   "qid": "v2-n02"
+  },
+  "C-0028": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/systems_science.md#c155",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/systems_science.md",
+   "method": "C",
+   "qid": "v2-s08"
+  },
+  "C-0029": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c007",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-n11"
+  },
+  "C-0030": {
+   "chunk_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py#c005",
+   "doc_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py",
+   "method": "D",
+   "qid": "v2-l02"
+  },
+  "C-0031": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/greetings.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/greetings.yml",
+   "method": "D",
+   "qid": "v2-m01"
+  },
+  "C-0032": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c011",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "A",
+   "qid": "v2-n12"
+  },
+  "C-0033": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c018",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "A",
+   "qid": "v2-c02"
+  },
+  "C-0034": {
+   "chunk_id": "src7-algorithms-python#physics/hubble_parameter.py#c002",
+   "doc_id": "src7-algorithms-python#physics/hubble_parameter.py",
+   "method": "D",
+   "qid": "v2-s08"
+  },
+  "C-0035": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md#c010",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md",
+   "method": "C",
+   "qid": "v2-s06"
+  },
+  "C-0036": {
+   "chunk_id": "src7-euclid-heath#heath/III/36.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/36.md",
+   "method": "C",
+   "qid": "v2-m07"
+  },
+  "C-0037": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md#c234",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+   "method": "C",
+   "qid": "v2-s02"
+  },
+  "C-0038": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c013",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-m05"
+  },
+  "C-0039": {
+   "chunk_id": "src7-euclid-heath#heath/III/27.md#c007",
+   "doc_id": "src7-euclid-heath#heath/III/27.md",
+   "method": "D",
+   "qid": "v2-p03"
+  },
+  "C-0040": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md#c234",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+   "method": "C",
+   "qid": "v2-s01"
+  },
+  "C-0041": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md#c185",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+   "method": "A",
+   "qid": "v2-s01"
+  },
+  "C-0042": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md#c034",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md",
+   "method": "A",
+   "qid": "v2-s09"
+  },
+  "C-0043": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md#c213",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+   "method": "C",
+   "qid": "v2-n06"
+  },
+  "C-0044": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/ai.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/ai.yml",
+   "method": "C",
+   "qid": "v2-l02"
+  },
+  "C-0045": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml",
+   "method": "A",
+   "qid": "v2-x04"
+  },
+  "C-0046": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md#c107",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md",
+   "method": "C",
+   "qid": "v2-c01"
+  },
+  "C-0047": {
+   "chunk_id": "src7-algorithms-python#physics/hubble_parameter.py#c002",
+   "doc_id": "src7-algorithms-python#physics/hubble_parameter.py",
+   "method": "C",
+   "qid": "v2-n01"
+  },
+  "C-0048": {
+   "chunk_id": "src7-algorithms-python#maths/perfect_square.py#c001",
+   "doc_id": "src7-algorithms-python#maths/perfect_square.py",
+   "method": "D",
+   "qid": "v2-m03"
+  },
+  "C-0049": {
+   "chunk_id": "src7-euclid-heath#heath/I/05.md#c013",
+   "doc_id": "src7-euclid-heath#heath/I/05.md",
+   "method": "C",
+   "qid": "v2-p03"
+  },
+  "C-0050": {
+   "chunk_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py#c000",
+   "doc_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py",
+   "method": "C",
+   "qid": "v2-n11"
+  },
+  "C-0051": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/trivia.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/trivia.yml",
+   "method": "C",
+   "qid": "v2-n04"
+  },
+  "C-0052": {
+   "chunk_id": "src7-algorithms-python#physics/orbital_transfer_work.py#c001",
+   "doc_id": "src7-algorithms-python#physics/orbital_transfer_work.py",
+   "method": "D",
+   "qid": "v2-s07"
+  },
+  "C-0053": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md#c024",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+   "method": "A",
+   "qid": "v2-n01"
+  },
+  "C-0054": {
+   "chunk_id": "src7-algorithms-python#maths/modular_division.py#c006",
+   "doc_id": "src7-algorithms-python#maths/modular_division.py",
+   "method": "D",
+   "qid": "v2-l02"
+  },
+  "C-0055": {
+   "chunk_id": "src7-euclid-heath#heath/II/10.md#c009",
+   "doc_id": "src7-euclid-heath#heath/II/10.md",
+   "method": "A",
+   "qid": "v2-m01"
+  },
+  "C-0056": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_principles.md#c010",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_principles.md",
+   "method": "A",
+   "qid": "v2-l01"
+  },
+  "C-0057": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md#c021",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md",
+   "method": "A",
+   "qid": "v2-s03"
+  },
+  "C-0058": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/genetic_drift_and_speciation.md#c204",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/genetic_drift_and_speciation.md",
+   "method": "D",
+   "qid": "v2-s05"
+  },
+  "C-0059": {
+   "chunk_id": "src7-algorithms-python#maths/matrix_exponentiation.py#c005",
+   "doc_id": "src7-algorithms-python#maths/matrix_exponentiation.py",
+   "method": "C",
+   "qid": "v2-n02"
+  },
+  "C-0060": {
+   "chunk_id": "src7-algorithms-python#maths/average_mode.py#c001",
+   "doc_id": "src7-algorithms-python#maths/average_mode.py",
+   "method": "D",
+   "qid": "v2-n09"
+  },
+  "C-0061": {
+   "chunk_id": "src7-algorithms-python#physics/hubble_parameter.py#c002",
+   "doc_id": "src7-algorithms-python#physics/hubble_parameter.py",
+   "method": "D",
+   "qid": "v2-s01"
+  },
+  "C-0062": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c006",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-n11"
+  },
+  "C-0063": {
+   "chunk_id": "src7-euclid-heath#heath/I/26.md#c000",
+   "doc_id": "src7-euclid-heath#heath/I/26.md",
+   "method": "D",
+   "qid": "v2-m02"
+  },
+  "C-0064": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c175",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "A",
+   "qid": "v2-s02"
+  },
+  "C-0065": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml",
+   "method": "A",
+   "qid": "v2-n06"
+  },
+  "C-0066": {
+   "chunk_id": "src7-euclid-heath#heath/III/35.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/35.md",
+   "method": "C",
+   "qid": "v2-m06"
+  },
+  "C-0067": {
+   "chunk_id": "src7-euclid-heath#heath/I/04.md#c000",
+   "doc_id": "src7-euclid-heath#heath/I/04.md",
+   "method": "A",
+   "qid": "v2-m02"
+  },
+  "C-0068": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c091",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "C",
+   "qid": "v2-s04"
+  },
+  "C-0069": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md#c202",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/circulation_respiration_homeostasis.md",
+   "method": "A",
+   "qid": "v2-n10"
+  },
+  "C-0070": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c043",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "D",
+   "qid": "v2-s02"
+  },
+  "C-0071": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c144",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "C",
+   "qid": "v2-s08"
+  },
+  "C-0072": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/conversations.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/conversations.yml",
+   "method": "A",
+   "qid": "v2-x01"
+  },
+  "C-0073": {
+   "chunk_id": "src7-euclid-heath#heath/I/06.md#c005",
+   "doc_id": "src7-euclid-heath#heath/I/06.md",
+   "method": "C",
+   "qid": "v2-p03"
+  },
+  "C-0074": {
+   "chunk_id": "src7-euclid-heath#heath/III/front.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/front.md",
+   "method": "A",
+   "qid": "v2-m07"
+  },
+  "C-0075": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md#c048",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md",
+   "method": "D",
+   "qid": "v2-s03"
+  },
+  "C-0076": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/chromatin_and_epigenetic_mechanisms.md#c050",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IV/chromatin_and_epigenetic_mechanisms.md",
+   "method": "C",
+   "qid": "v2-n09"
+  },
+  "C-0077": {
+   "chunk_id": "src7-euclid-heath#heath/I/47.md#c000",
+   "doc_id": "src7-euclid-heath#heath/I/47.md",
+   "method": "A",
+   "qid": "v2-m03"
+  },
+  "C-0078": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/greetings.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/greetings.yml",
+   "method": "A",
+   "qid": "v2-x02"
+  },
+  "C-0079": {
+   "chunk_id": "src7-euclid-heath#heath/I/15.md#c000",
+   "doc_id": "src7-euclid-heath#heath/I/15.md",
+   "method": "B",
+   "qid": "v2-m06"
+  },
+  "C-0080": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/movies.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/movies.yml",
+   "method": "CONTROL",
+   "qid": "v2-m02"
+  },
+  "C-0081": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/mutations_and_genomics.md#c063",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IV/mutations_and_genomics.md",
+   "method": "A",
+   "qid": "v2-n11"
+  },
+  "C-0082": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml#c002",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml",
+   "method": "B",
+   "qid": "v2-n07"
+  },
+  "C-0083": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c122",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "C",
+   "qid": "v2-s09"
+  },
+  "C-0084": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/food.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/food.yml",
+   "method": "CONTROL",
+   "qid": "v2-m03"
+  },
+  "C-0085": {
+   "chunk_id": "src7-euclid-heath#heath/I/47.md#c008",
+   "doc_id": "src7-euclid-heath#heath/I/47.md",
+   "method": "A",
+   "qid": "v2-m03"
+  },
+  "C-0086": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c020",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "A",
+   "qid": "v2-s02"
+  },
+  "C-0087": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_X/biomes_and_conservation.md#c173",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_X/biomes_and_conservation.md",
+   "method": "A",
+   "qid": "v2-s10"
+  },
+  "C-0088": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md#c158",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md",
+   "method": "A",
+   "qid": "v2-s06"
+  },
+  "C-0089": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md#c026",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md",
+   "method": "A",
+   "qid": "v2-n01"
+  },
+  "C-0090": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c115",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "A",
+   "qid": "v2-p02"
+  },
+  "C-0091": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/unit_intro.md#c014",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/unit_intro.md",
+   "method": "D",
+   "qid": "v2-c01"
+  },
+  "C-0092": {
+   "chunk_id": "src7-algorithms-python#maths/find_max.py#c002",
+   "doc_id": "src7-algorithms-python#maths/find_max.py",
+   "method": "D",
+   "qid": "v2-m04"
+  },
+  "C-0093": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md#c024",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md",
+   "method": "A",
+   "qid": "v2-n03"
+  },
+  "C-0094": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md#c010",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md",
+   "method": "C",
+   "qid": "v2-n12"
+  },
+  "C-0095": {
+   "chunk_id": "src7-euclid-heath#heath/III/37.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/37.md",
+   "method": "D",
+   "qid": "v2-m06"
+  },
+  "C-0096": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md#c167",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md",
+   "method": "A",
+   "qid": "v2-l01"
+  },
+  "C-0097": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c251",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "D",
+   "qid": "v2-s05"
+  },
+  "C-0098": {
+   "chunk_id": "src7-euclid-heath#heath/III/04.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/04.md",
+   "method": "A",
+   "qid": "v2-m06"
+  },
+  "C-0099": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/greetings.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/greetings.yml",
+   "method": "C",
+   "qid": "v2-x04"
+  },
+  "C-0100": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_theory.md#c152",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_theory.md",
+   "method": "A",
+   "qid": "v2-s06"
+  },
+  "C-0101": {
+   "chunk_id": "src7-algorithms-python#maths/hardy_ramanujanalgo.py#c000",
+   "doc_id": "src7-algorithms-python#maths/hardy_ramanujanalgo.py",
+   "method": "C",
+   "qid": "v2-m05"
+  },
+  "C-0102": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md#c009",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md",
+   "method": "C",
+   "qid": "v2-s03"
+  },
+  "C-0103": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/ai.yml#c003",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/ai.yml",
+   "method": "D",
+   "qid": "v2-n06"
+  },
+  "C-0104": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md#c172",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+   "method": "D",
+   "qid": "v2-s09"
+  },
+  "C-0105": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/profile.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/profile.yml",
+   "method": "A",
+   "qid": "v2-x01"
+  },
+  "C-0106": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md#c001",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+   "method": "A",
+   "qid": "v2-s01"
+  },
+  "C-0107": {
+   "chunk_id": "src7-algorithms-python#maths/perfect_square.py#c002",
+   "doc_id": "src7-algorithms-python#maths/perfect_square.py",
+   "method": "D",
+   "qid": "v2-m03"
+  },
+  "C-0108": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md#c145",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+   "method": "A",
+   "qid": "v2-c01"
+  },
+  "C-0109": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c138",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "C",
+   "qid": "v2-n10"
+  },
+  "C-0110": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/computers.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/computers.yml",
+   "method": "C",
+   "qid": "v2-m04"
+  },
+  "C-0111": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/science.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/science.yml",
+   "method": "CONTROL",
+   "qid": "v2-m04"
+  },
+  "C-0112": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_theory.md#c148",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_theory.md",
+   "method": "D",
+   "qid": "v2-s10"
+  },
+  "C-0113": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_reproduction.md#c086",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_reproduction.md",
+   "method": "A",
+   "qid": "v2-n03"
+  },
+  "C-0114": {
+   "chunk_id": "src7-euclid-heath#heath/II/01.md#c000",
+   "doc_id": "src7-euclid-heath#heath/II/01.md",
+   "method": "A",
+   "qid": "v2-m06"
+  },
+  "C-0115": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c077",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "A",
+   "qid": "v2-s04"
+  },
+  "C-0116": {
+   "chunk_id": "src7-euclid-heath#heath/III/16.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/16.md",
+   "method": "C",
+   "qid": "v2-m01"
+  },
+  "C-0117": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml#c006",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml",
+   "method": "C",
+   "qid": "v2-n07"
+  },
+  "C-0118": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md#c055",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md",
+   "method": "D",
+   "qid": "v2-s04"
+  },
+  "C-0119": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/greetings.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/greetings.yml",
+   "method": "A",
+   "qid": "v2-n04"
+  },
+  "C-0120": {
+   "chunk_id": "src7-algorithms-python#maths/find_max.py#c002",
+   "doc_id": "src7-algorithms-python#maths/find_max.py",
+   "method": "D",
+   "qid": "v2-c02"
+  },
+  "C-0121": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml",
+   "method": "C",
+   "qid": "v2-x02"
+  },
+  "C-0122": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/phylogenetics.md#c048",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/phylogenetics.md",
+   "method": "A",
+   "qid": "v2-l02"
+  },
+  "C-0123": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VII/antimicrobial_resistance_and_epidemiology.md#c077",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VII/antimicrobial_resistance_and_epidemiology.md",
+   "method": "A",
+   "qid": "v2-n09"
+  },
+  "C-0124": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/unit_intro.md#c008",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/unit_intro.md",
+   "method": "A",
+   "qid": "v2-p01"
+  },
+  "C-0125": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md#c163",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+   "method": "D",
+   "qid": "v2-n10"
+  },
+  "C-0126": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/humor.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/humor.yml",
+   "method": "D",
+   "qid": "v2-n04"
+  },
+  "C-0127": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/russian/money.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/russian/money.yml",
+   "method": "A",
+   "qid": "v2-n05"
+  },
+  "C-0128": {
+   "chunk_id": "src7-euclid-heath#heath/III/37.md#c000",
+   "doc_id": "src7-euclid-heath#heath/III/37.md",
+   "method": "D",
+   "qid": "v2-m07"
+  },
+  "C-0129": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/health.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/health.yml",
+   "method": "A",
+   "qid": "v2-x04"
+  },
+  "C-0130": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md#c170",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+   "method": "D",
+   "qid": "v2-s09"
+  },
+  "C-0131": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/mutations_and_genomics.md#c070",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IV/mutations_and_genomics.md",
+   "method": "D",
+   "qid": "v2-n10"
+  },
+  "C-0132": {
+   "chunk_id": "src7-algorithms-python#maths/eulers_totient.py#c000",
+   "doc_id": "src7-algorithms-python#maths/eulers_totient.py",
+   "method": "A",
+   "qid": "v2-m05"
+  },
+  "C-0133": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml#c002",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml",
+   "method": "A",
+   "qid": "v2-n06"
+  },
+  "C-0134": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c075",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "A",
+   "qid": "v2-s05"
+  },
+  "C-0135": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md#c001",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md",
+   "method": "A",
+   "qid": "v2-p01"
+  },
+  "C-0136": {
+   "chunk_id": "src7-euclid-heath#heath/III/front.md#c001",
+   "doc_id": "src7-euclid-heath#heath/III/front.md",
+   "method": "A",
+   "qid": "v2-m07"
+  },
+  "C-0137": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/russian/conversations.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/russian/conversations.yml",
+   "method": "A",
+   "qid": "v2-n05"
+  },
+  "C-0138": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c023",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "A",
+   "qid": "v2-n07"
+  },
+  "C-0139": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c122",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+   "method": "C",
+   "qid": "v2-n10"
+  },
+  "C-0140": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/dna_replication_and_cell_cycle.md#c011",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IV/dna_replication_and_cell_cycle.md",
+   "method": "A",
+   "qid": "v2-n12"
+  },
+  "C-0141": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md#c085",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/nervous_system.md",
+   "method": "A",
+   "qid": "v2-s03"
+  },
+  "C-0142": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/unit_intro.md#c008",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/unit_intro.md",
+   "method": "C",
+   "qid": "v2-s03"
+  },
+  "C-0143": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c183",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md",
+   "method": "A",
+   "qid": "v2-c01"
+  },
+  "C-0144": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_X/ecosystem_ecology.md#c053",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_X/ecosystem_ecology.md",
+   "method": "D",
+   "qid": "v2-s10"
+  },
+  "C-0145": {
+   "chunk_id": "src7-euclid-heath#heath/III/09.md#c007",
+   "doc_id": "src7-euclid-heath#heath/III/09.md",
+   "method": "D",
+   "qid": "v2-p03"
+  },
+  "C-0146": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c015",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-m05"
+  },
+  "C-0147": {
+   "chunk_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py#c003",
+   "doc_id": "src7-algorithms-python#maths/chinese_remainder_theorem.py",
+   "method": "A",
+   "qid": "v2-m04"
+  },
+  "C-0148": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md#c168",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md",
+   "method": "A",
+   "qid": "v2-s07"
+  },
+  "C-0149": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/korean/greetings.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/korean/greetings.yml",
+   "method": "A",
+   "qid": "v2-x03"
+  },
+  "C-0150": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md#c046",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md",
+   "method": "D",
+   "qid": "v2-s04"
+  },
+  "C-0151": {
+   "chunk_id": "src7-algorithms-python#physics/hubble_parameter.py#c000",
+   "doc_id": "src7-algorithms-python#physics/hubble_parameter.py",
+   "method": "C",
+   "qid": "v2-n01"
+  },
+  "C-0152": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c240",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md",
+   "method": "A",
+   "qid": "v2-s05"
+  },
+  "C-0153": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VII/microbial_ecology.md#c057",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_VII/microbial_ecology.md",
+   "method": "A",
+   "qid": "v2-n07"
+  },
+  "C-0154": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md#c211",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md",
+   "method": "A",
+   "qid": "v2-s08"
+  },
+  "C-0155": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/computers.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/italian/computers.yml",
+   "method": "D",
+   "qid": "v2-n04"
+  },
+  "C-0156": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md#c031",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md",
+   "method": "C",
+   "qid": "v2-s05"
+  },
+  "C-0157": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/spanish/trivia.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/spanish/trivia.yml",
+   "method": "A",
+   "qid": "v2-n08"
+  },
+  "C-0158": {
+   "chunk_id": "src7-euclid-heath#heath/I/08.md#c008",
+   "doc_id": "src7-euclid-heath#heath/I/08.md",
+   "method": "A",
+   "qid": "v2-p03"
+  },
+  "C-0159": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml#c007",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/trivia.yml",
+   "method": "C",
+   "qid": "v2-n08"
+  },
+  "C-0160": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/gossip.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/gossip.yml",
+   "method": "C",
+   "qid": "v2-l02"
+  },
+  "C-0161": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/endocrine_signaling.md#c093",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/endocrine_signaling.md",
+   "method": "A",
+   "qid": "v2-n11"
+  },
+  "C-0162": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml",
+   "method": "A",
+   "qid": "v2-x02"
+  },
+  "C-0163": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/gossip.yml#c000",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/gossip.yml",
+   "method": "D",
+   "qid": "v2-m07"
+  },
+  "C-0164": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/history_philosophy_biology.md#c027",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/history_philosophy_biology.md",
+   "method": "C",
+   "qid": "v2-s10"
+  },
+  "C-0165": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md#c027",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md",
+   "method": "A",
+   "qid": "v2-s08"
+  },
+  "C-0166": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md#c223",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+   "method": "D",
+   "qid": "v2-c01"
+  },
+  "C-0167": {
+   "chunk_id": "src7-algorithms-python#maths/modular_division.py#c001",
+   "doc_id": "src7-algorithms-python#maths/modular_division.py",
+   "method": "D",
+   "qid": "v2-n02"
+  },
+  "C-0168": {
+   "chunk_id": "src7-algorithms-python#maths/primelib.py#c013",
+   "doc_id": "src7-algorithms-python#maths/primelib.py",
+   "method": "D",
+   "qid": "v2-s06"
+  },
+  "C-0169": {
+   "chunk_id": "src7-algorithms-python#maths/recursive_digit_sum.py#c000",
+   "doc_id": "src7-algorithms-python#maths/recursive_digit_sum.py",
+   "method": "C",
+   "qid": "v2-n03"
+  },
+  "C-0170": {
+   "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml#c001",
+   "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml",
+   "method": "C",
+   "qid": "v2-x02"
+  },
+  "C-0171": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md#c023",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_II/cell_structure.md",
+   "method": "D",
+   "qid": "v2-s08"
+  },
+  "C-0172": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md#c027",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+   "method": "A",
+   "qid": "v2-l02"
+  },
+  "C-0173": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md#c162",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+   "method": "A",
+   "qid": "v2-n10"
+  },
+  "C-0174": {
+   "chunk_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md#c123",
+   "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md",
+   "method": "C",
+   "qid": "v2-s05"
+  }
+ },
+ "method_labels": {
+  "A": "bm25",
+  "B": "phrase",
+  "C": "exact",
+  "D": "tfidf"
+ },
+ "warning": "REVIEWER MUST NOT OPEN THIS FILE BEFORE SUBMITTING ALL GRADES. It maps every candidate to its method, and opening it invalidates the blindness of the assessment."
+}
