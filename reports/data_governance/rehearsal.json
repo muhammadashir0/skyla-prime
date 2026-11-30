@@ -1,0 +1,223 @@
+{
+  "batching": {
+    "coverage": 0.9984,
+    "document_aware": true,
+    "documents": 99,
+    "fingerprint": "a11cb3a280bccff961d030c175361ff9568e58bce829016ed5920b60ed9abb10",
+    "skipped_short_documents": 0,
+    "windows": 33718
+  },
+  "checkpoint_provenance": {
+    "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+    "holdout_fingerprint": "6bd59fa6660e98ced815f1090ff194d495a1811f159f427fc0b9ca41077bcfd3",
+    "manifest_file": "reports/data_governance/rehearsal-checkpoint/training_manifest.json",
+    "manifest_id": "tm-e0cbc86b1e61",
+    "split_id": "split-b67f04816489",
+    "updates": 40
+  },
+  "dataset": {
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "n_bytes": 1208619,
+    "n_documents": 132,
+    "path": "datasets/skyla-corpus/skyla-corpus-dfa32f8b7cb6",
+    "split_id": "split-b67f04816489",
+    "strategy": "source_group",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "evaluation": {
+    "admission": {
+      "admitted": true,
+      "checks": [
+        {
+          "check": "licence",
+          "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+          "passed": true
+        },
+        {
+          "check": "provenance",
+          "detail": "4 source(s) with complete provenance",
+          "passed": true
+        },
+        {
+          "check": "split",
+          "detail": "split-b67f04816489: test=21, train=99, val=12",
+          "passed": true
+        },
+        {
+          "check": "not_a_training_set",
+          "detail": "distinct from every supplied training dataset",
+          "passed": true
+        },
+        {
+          "check": "source_disjoint",
+          "detail": "2 evaluation source group(s), none shared with training",
+          "passed": true
+        }
+      ],
+      "dataset": "skyla-corpus",
+      "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+      "purpose": "evaluation",
+      "schema": "skyla-data-admission/1",
+      "version": "skyla-corpus-dfa32f8b7cb6"
+    },
+    "caveats": [
+      "Rehearsal-scale run: one layer, 16 embedding dims, 40 steps, byte-level tokenizer. The loss is a check that the data path works, not a model quality claim."
+    ],
+    "commit": "22813a6d3ef9e85cc4faccd756f3da172637c699",
+    "commit_dirty": true,
+    "created_at": "2026-11-30T02:34:36Z",
+    "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+    "disjoint_from_training": true,
+    "eval_config": {
+      "batch_size": 4,
+      "block_size": 32,
+      "windows": 64
+    },
+    "fingerprint": "19d8b2204575223c07a69735ff3dc3f0c84f02ebb854ba84342ca00d3f814611",
+    "metric": "val_bpb",
+    "missing_fields": [],
+    "model_fingerprint": "3cd2b33c01a9581d6d3d91c07f6b9916778033775b85f3a9f468509755441a24",
+    "n_documents": 21,
+    "n_tokens": 47418,
+    "result_id": "eval-19d8b2204575",
+    "schema": "skyla-eval-result/1",
+    "scoring_fingerprint": "nats-per-byte/v1",
+    "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",
+    "split_id": "split-b67f04816489",
+    "status": "certified",
+    "tokenizer_fingerprint": "byte-level/v1",
+    "value": 5.948532673164389
+  },
+  "evaluation_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      },
+      {
+        "check": "not_a_training_set",
+        "detail": "distinct from every supplied training dataset",
+        "passed": true
+      },
+      {
+        "check": "source_disjoint",
+        "detail": "2 evaluation source group(s), none shared with training",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "evaluation",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "holdout": {
+    "fingerprint": "6bd59fa6660e98ced815f1090ff194d495a1811f159f427fc0b9ca41077bcfd3",
+    "n_sets": 1,
+    "schema": "skyla-holdout-summary/1",
+    "sets": [
+      {
+        "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+        "holdout_id": "hold-9be44e87d369",
+        "n_documents": 21,
+        "name": "skyla-corpus-test-partition"
+      }
+    ]
+  },
+  "schema": "skyla-rehearsal/1",
+  "training": {
+    "config": {
+      "block_size": 32,
+      "dropout": 0.0,
+      "n_embd": 16,
+      "n_head": 2,
+      "n_layer": 1,
+      "vocab_size": 256
+    },
+    "elapsed_s": 16.468,
+    "expected_updates": 40,
+    "first_val_bpb": 6.191455486992563,
+    "last_val_bpb": 5.948532673164389,
+    "manifest_fingerprint": "e0cbc86b1e61a1403801ddb5aa2359c48e3c07e4a17858ec6281174a2ff6d4b6",
+    "manifest_id": "tm-e0cbc86b1e61",
+    "manifested": true,
+    "model_fingerprint": "3cd2b33c01a9581d6d3d91c07f6b9916778033775b85f3a9f468509755441a24",
+    "steps": 40,
+    "tokens_seen": 5120,
+    "train_config": {
+      "batch_size": 4,
+      "eval_every": 10,
+      "eval_windows": 64,
+      "grad_clip": 1.0,
+      "log_every": 25,
+      "lr": 0.01,
+      "seed": 1337,
+      "steps": 40,
+      "warmup": 4,
+      "weight_decay": 0.01
+    },
+    "train_tokens": 5280,
+    "updates": 40,
+    "val_tokens": 47418
+  },
+  "training_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "approval",
+        "detail": "fingerprint dfa32f8b7cb661a0 is approved",
+        "passed": true
+      },
+      {
+        "check": "not_a_benchmark",
+        "detail": "dataset is not a registered benchmark",
+        "passed": true
+      },
+      {
+        "check": "holdout",
+        "detail": "the train partition has no overlap with 1 protected set(s)",
+        "passed": true
+      },
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "training",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "training_on_test_partition": {
+    "admitted": false,
+    "why": [
+      "dataset skyla-corpus-dfa32f8b7cb6 is entirely registered as a protected evaluation set, so no partition of it is trainable",
+      "the test partition contains protected evaluation material from ['skyla-corpus-test-partition']: 21 id hit(s), 21 content hit(s)"
+    ]
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "approval",
+        "detail": "fingerprint dfa32f8b7cb661a0 is approved",
+        "passed": true
+      },
+      {
+        "check": "not_a_benchmark",
+        "detail": "dataset is not a registered benchmark",
+        "passed": true
+      },
+      {
+        "check": "holdout",
+        "detail": "no overlap with 0 protected set(s)",
+        "passed": true
+      },
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "training",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "dataset": "skyla-corpus",
+  "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+  "licence_manifest": {
+    "fingerprint": "7bc2c7f46e6def9796c3018da1e9b61c62cd7111f2b3c7a0f6a75ce0aaba63ff",
+    "licences_used": [
+      "MIT"
+    ],
+    "registry_id": "lic-7bc2c7f46e6d"
+  },
+  "n_bytes": 1208619,
+  "n_documents": 132,
+  "quality": {
+    "composite": {
+      "assessed": [
+        "language",
+        "diversity",
+        "document",
+        "duplication",
+        "formatting",
+        "completeness",
+        "source",
+        "licence",
+        "contamination"
+      ],
+      "method": "weighted geometric mean over assessed dimensions",
+      "not_assessed": [
+        "technical_accuracy",
+        "domain_expertise"
+      ],
+      "score": 0.9611,
+      "status": "SCORED",
+      "weights": {
+        "completeness": 0.08,
+        "contamination": 0.15,
+        "diversity": 0.12,
+        "document": 0.12,
+        "duplication": 0.16,
+        "formatting": 0.06,
+        "language": 0.08,
+        "licence": 0.15,
+        "source": 0.08
+      }
+    },
+    "dataset": "skyla-corpus",
+    "dimensions": [
+      {
+        "detail": {
+          "documents_checked": 132,
+          "expected_scripts": [
+            "latin"
+          ],
+          "off_profile": 0
+        },
+        "dimension": "language",
+        "method": "dominant Unicode script per document; documents must be >=85% one expected script",
+        "score": 1.0,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "domain_entropy": 3.6034,
+          "n_domains": 65,
+          "n_sources": 4,
+          "source_entropy": 1.2396
+        },
+        "dimension": "diversity",
+        "method": "normalised Shannon entropy over source distribution, optionally blended with domain distribution",
+        "score": 0.8787,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "documents": 132,
+          "flagged": {
+            "too_short": 2
+          }
+        },
+        "dimension": "document",
+        "method": "documents with >= 30 words, <= 50% boilerplate, no replacement chars",
+        "score": 0.9848,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "largest_cluster": 1,
+          "n_clusters": 132,
+          "n_clusters_multi": 0,
+          "n_documents": 132,
+          "num_perm": 128,
+          "redundant_documents": 0,
+          "redundant_fraction": 0.0,
+          "schema": "skyla-duplication/1",
+          "shingle_k": 5,
+          "threshold_jaccard": 0.8
+        },
+        "dimension": "duplication",
+        "method": "1 - redundant_fraction from near-duplicate clustering",
+        "score": 1.0,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "documents": 132,
+          "issues": {}
+        },
+        "dimension": "formatting",
+        "method": "UTF-8 encodable, no NUL bytes, longest line <= 2000 chars",
+        "score": 1.0,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "documents": 132,
+          "suspected_truncation": 27
+        },
+        "dimension": "completeness",
+        "method": "declared byte length satisfied and text does not end mid-token",
+        "score": 0.7955,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "sources": 4
+        },
+        "dimension": "source",
+        "method": "every required provenance field present and licence confidence >= 0.8",
+        "score": 1.0,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "documents": 132,
+          "unclear": 0
+        },
+        "dimension": "licence",
+        "method": "documents whose licence is training-eligible and not flagged for review",
+        "score": 1.0,
+        "status": "assessed"
+      },
+      {
+        "detail": {
+          "blocked": 0,
+          "documents": 132,
+          "protected_hits": 0,
+          "review": 14
+        },
+        "dimension": "contamination",
+        "method": "1 - blocked_fraction - 0.25*review_fraction; any protected-set hit forces zero",
+        "score": 0.9735,
+        "status": "assessed"
+      },
+      {
+        "detail": {},
+        "dimension": "technical_accuracy",
+        "method": "requires an executable oracle or human review; not inferred",
+        "score": null,
+        "status": "NOT_ASSESSED"
+      },
+      {
+        "detail": {},
+        "dimension": "domain_expertise",
+        "method": "requires labelled domain data; not inferred",
+        "score": null,
+        "status": "NOT_ASSESSED"
+      }
+    ],
+    "duplication": {
+      "largest_cluster": 1,
+      "n_clusters": 132,
+      "n_clusters_multi": 0,
+      "n_documents": 132,
+      "num_perm": 128,
+      "redundant_documents": 0,
+      "redundant_fraction": 0.0,
+      "schema": "skyla-duplication/1",
+      "shingle_k": 5,
+      "threshold_jaccard": 0.8
+    },
+    "schema": "skyla-data-quality/1",
+    "secrets": {
+      "blocked_files": [],
+      "by_rule": {
+        "assignment_unquoted": 20,
+        "basic_auth_url": 1,
+        "email_address": 5,
+        "env_example_value": 1,
+        "http_header_auth": 4,
+        "ini_secret": 5,
+        "json_secret": 3
+      },
+      "by_severity": {
+        "block": 0,
+        "info": 5,
+        "review": 34
+      },
+      "files_scanned": 132,
+      "note": "Findings report rule ids, paths and line numbers only. Matched values are never captured, stored or returned.",
+      "review_files": [
+        "docs/API_REFERENCE.md",
+        "skyla/api/app.py",
+        "skyla/auth.py",
+        "skyla/egress.py",
+        "skyla/integrations/telegram.py",
+        "skyla/security.py",
+        "tests/conftest.py",
+        "tests/security/test_api_egress.py",
+        "tests/security/test_connector_reliability.py",
+        "tests/security/test_memory_tenant.py",
+        "tests/security/test_ssrf.py",
+        "tests/security/test_trust_boundary.py",
+        "tests/unit/test_auth.py",
+        "tests/unit/test_observability_providers.py"
+      ],
+      "schema": "skyla-secret-scan/1"
+    },
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "schema": "skyla-data-build-report/1",
+  "source_manifest": {
+    "fingerprint": "02bc9e25c339094ac1ef5fa77fcdad82ccf90bbc9dd3c500f09c1993cbfbb606",
+    "ineligible": [],
+    "n_sources": 4,
+    "registry_id": "srcreg-02bc9e25c339",
+    "schema": "skyla-source-registry/1",
+    "sources": [
+      {
+        "attribution": "Copyright (c) 2026 Muhammad Ashir (MIT License)",
+        "category": "internal_repository",
+        "collected_on": "2026-11-21",
+        "collection_method": "read from the git working tree at a recorded commit",
+        "commercial_target": true,
+        "licence_id": "MIT",
+        "licence_name": "MIT License",
+        "name": "skyla-docs",
+        "notes": "",
+        "origin": "docs/",
+        "provenance_hash": "eb0a7e243d33239addc194c9493a282fefb13dbe79782333edc78e02c49ee5fc",
+        "restrictions": [],
+        "reviewed_by": "milestone-5 data foundation review",
+        "reviewed_on": "2026-11-21",
+        "rights": {
+          "attribution_required": true,
+          "commercial_use": true,
+          "modification": true,
+          "redistribution": true,
+          "training_use": true
+        },
+        "source_id": "src-12e018631c76"
+      },
+      {
+        "attribution": "Copyright (c) 2026 Muhammad Ashir (MIT License)",
+        "category": "internal_repository",
+        "collected_on": "2026-11-21",
+        "collection_method": "read from the git working tree at a recorded commit",
+        "commercial_target": true,
+        "licence_id": "MIT",
+        "licence_name": "MIT License",
+        "name": "skyla-scripts",
+        "notes": "",
+        "origin": "scripts/, deploy/",
+        "provenance_hash": "4b391f09db7e64df8d8b90f5f580dcf4738ac34babcfb22518f6f239f9ffdef7",
+        "restrictions": [],
+        "reviewed_by": "milestone-5 data foundation review",
+        "reviewed_on": "2026-11-21",
+        "rights": {
+          "attribution_required": true,
+          "commercial_use": true,
+          "modification": true,
+          "redistribution": true,
+          "training_use": true
+        },
+        "source_id": "src-8d9246f9587f"
+      },
+      {
+        "attribution": "Copyright (c) 2026 Muhammad Ashir (MIT License)",
+        "category": "internal_repository",
+        "collected_on": "2026-11-21",
+        "collection_method": "read from the git working tree at a recorded commit",
+        "commercial_target": true,
+        "licence_id": "MIT",
+        "licence_name": "MIT License",
+        "name": "skyla-tests",
+        "notes": "",
+        "origin": "tests/",
+        "provenance_hash": "899e7b6bd6ee6b805e6b93f65b568ab9edc86a8eb8ab3e726acb9873c93727c2",
+        "restrictions": [],
+        "reviewed_by": "milestone-5 data foundation review",
+        "reviewed_on": "2026-11-21",
+        "rights": {
+          "attribution_required": true,
+          "commercial_use": true,
+          "modification": true,
+          "redistribution": true,
+          "training_use": true
+        },
+        "source_id": "src-91fcf79d5b07"
+      },
+      {
+        "attribution": "Copyright (c) 2026 Muhammad Ashir (MIT License)",
+        "category": "internal_repository",
+        "collected_on": "2026-11-21",
+        "collection_method": "read from the git working tree at a recorded commit",
+        "commercial_target": true,
+        "licence_id": "MIT",
+        "licence_name": "MIT License",
+        "name": "skyla-source",
+        "notes": "",
+        "origin": "skyla/",
+        "provenance_hash": "a8999f966616af82bbc31e2caa8663634d829c73f7e485173a283160b99140c2",
+        "restrictions": [],
+        "reviewed_by": "milestone-5 data foundation review",
+        "reviewed_on": "2026-11-21",
+        "rights": {
+          "attribution_required": true,
+          "commercial_use": true,
+          "modification": true,
+          "redistribution": true,
+          "training_use": true
+        },
+        "source_id": "src-a9a90f3d4333"
+      }
+    ]
+  },
+  "stages": {
+    "admit": {
+      "admitted": true,
+      "checks": [
+        {
+          "check": "approval",
+          "passed": true
+        },
+        {
+          "check": "not_a_benchmark",
+          "passed": true
+        },
+        {
+          "check": "holdout",
+          "passed": true
+        },
+        {
+          "check": "licence",
+          "passed": true
+        },
+        {
+          "check": "provenance",
+          "passed": true
+        },
+        {
+          "check": "split",
+          "passed": true
+        }
+      ]
+    },
+    "attribute": {
+      "by_source": {
+        "skyla-docs": 21,
+        "skyla-scripts": 12,
+        "skyla-source": 56,
+        "skyla-tests": 43
+      },
+      "documents": 132,
+      "licences": "lic-7bc2c7f46e6d",
+      "sources": "srcreg-02bc9e25c339"
+    },
+    "cluster": {
+      "clusters": 132,
+      "largest_cluster": 1,
+      "near_duplicate_threshold": 0.8,
+      "redundant_fraction": 0.0
+    },
+    "elapsed_s": 21.55,
+    "parse": {
+      "documents": 132,
+      "snapshot_text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+      "snapshot_version": "v2-65079d9e8791"
+    },
+    "partition": {
+      "audit_ok": true,
+      "counts": {
+        "protected": 0,
+        "test": 21,
+        "train": 99,
+        "val": 12
+      },
+      "notes": [
+        "protected partition is empty although it was budgeted 13.2 documents: the corpus is too small or too clustered to supply one",
+        "source-group disjoint: whole origins are assigned to single partitions, so evaluation shares no origin with training (4 groups)"
+      ],
+      "source_groups": {
+        "test": 5,
+        "train": 5,
+        "val": 5
+      },
+      "split_id": "split-b67f04816489"
+    },
+    "quality": {
+      "composite": {
+        "assessed": [
+          "language",
+          "diversity",
+          "document",
+          "duplication",
+          "formatting",
+          "completeness",
+          "source",
+          "licence",
+          "contamination"
+        ],
+        "method": "weighted geometric mean over assessed dimensions",
+        "not_assessed": [
+          "technical_accuracy",
+          "domain_expertise"
+        ],
+        "score": 0.9611,
+        "status": "SCORED",
+        "weights": {
+          "completeness": 0.08,
+          "contamination": 0.15,
+          "diversity": 0.12,
+          "document": 0.12,
+          "duplication": 0.16,
+          "formatting": 0.06,
+          "language": 0.08,
+          "licence": 0.15,
+          "source": 0.08
+        }
+      },
+      "dimensions": [
+        {
+          "dimension": "language",
+          "score": 1.0,
+          "status": "assessed"
+        },
+        {
+          "dimension": "diversity",
+          "score": 0.8787,
+          "status": "assessed"
+        },
+        {
+          "dimension": "document",
+          "score": 0.9848,
+          "status": "assessed"
+        },
+        {
+          "dimension": "duplication",
+          "score": 1.0,
+          "status": "assessed"
+        },
+        {
+          "dimension": "formatting",
+          "score": 1.0,
+          "status": "assessed"
+        },
+        {
+          "dimension": "completeness",
+          "score": 0.7955,
+          "status": "assessed"
+        },
+        {
+          "dimension": "source",
+          "score": 1.0,
+          "status": "assessed"
+        },
+        {
+          "dimension": "licence",
+          "score": 1.0,
+          "status": "assessed"
+        },
+        {
+          "dimension": "contamination",
+          "score": 0.9735,
+          "status": "assessed"
+        },
+        {
+          "dimension": "technical_accuracy",
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "dimension": "domain_expertise",
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    "scan": {
+      "blocked_documents": 0,
+      "findings": {
+        "block": 0,
+        "info": 5,
+        "review": 34
+      },
+      "review_rules": {
+        "assignment_unquoted": 20,
+        "basic_auth_url": 1,
+        "env_example_value": 1,
+        "http_header_auth": 4,
+        "ini_secret": 5,
+        "json_secret": 3
+      }
+    }
+  },
+  "stages_fingerprint": "16c843b68de6758a3fa8fc35e4035b54d966c6b433d6f6cf189692a9c4f06a04",
+  "version": "skyla-corpus-dfa32f8b7cb6"
+}

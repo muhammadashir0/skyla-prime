@@ -88,15 +88,42 @@ class Bounded:
 # SKYLA model scoring
 # ---------------------------------------------------------------------------
 
-def load_skyla(path: str | Path):
+def load_skyla(path: str | Path, *, purpose: str = "evaluation",
+               model_registry=None, admit: bool = True):
     """Load a checkpoint, rejecting anything that is not a valid SKYLA model.
 
     A checkpoint is a JSON file of floats with a declared config. Loading an
     arbitrary JSON as if it were weights would produce a model that runs and
     scores nonsense, so the shape and format are validated here rather than
     trusted.
+
+    Two governance checks run before any weight is read:
+
+    1. **Model quarantine.** If a `skyla.data.guardian.ModelRegistry` is
+       supplied, the file's SHA-256 must resolve to a record whose state
+       permits this purpose. The repository registry marks v0.1 CONTAMINATED,
+       so scoring it for a report is refused -- the numbers are still on disk
+       and in the evaluation records, but recomputing them is not a routine
+       operation. Pass `purpose="inspection"` to read a contaminated artifact
+       deliberately; that is an audit action, not a measurement.
+
+    2. **Checkpoint provenance.** A checkpoint written by a manifested training
+       run embeds its dataset version, split id and manifest fingerprint. Those
+       are returned in `meta` so a result can cite them. A checkpoint with
+       `manifested: False` is reported as unmanifested rather than assumed
+       clean.
+
+    Set `admit=False` only in tests that construct synthetic checkpoints and
+    never persist them.
     """
     from skyla.prime.model import PrimeConfig, count_params, load_params
+
+    if admit:
+        registry = model_registry
+        if registry is None:
+            from skyla.data.guardian import repository_registry
+            registry = repository_registry(Path(__file__).resolve().parents[2])
+        registry.admit(path, purpose=purpose)
 
     try:
         cfg, params, meta = load_params(path)

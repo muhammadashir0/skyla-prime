@@ -96,7 +96,8 @@ def run_arm(variant: Variant, *, train_ids: list[int], val_ids: list[int],
 
         # `train` mutates the supplied params in place and returns metrics,
         # not the parameters, so the trained weights stay in `params`.
-        result = train(cfg, train_ids, val_ids, tc, params=params, verbose=False)
+        result = train(cfg, train_ids, val_ids, tc, params=params, verbose=False,
+                       require_manifest=False)  # ablation harness, synthetic data
         secs = time.perf_counter() - t0
 
         hist = result.get("history", [])

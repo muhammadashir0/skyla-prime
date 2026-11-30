@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+# Runtime data directory at the repo root only. Anchored deliberately: an
+# unanchored `data/` also matches skyla/data/ and tests/data/ and would exclude
+# the data subsystem from version control.
+/data/
 .env
 node_modules/
 dist/
@@ -37,3 +40,14 @@ experiments/__pycache__/
 # as skyla/prime/artifacts/ above.
 checkpoints/*/params.json
 checkpoints/*/train_log.json
+
+# --- Milestone 5: data foundation -------------------------------------------
+# Stored dataset versions are reproducible from the frozen snapshot and the
+# rehearsal checkpoint is reproducible from a seed, so neither is committed.
+# Datasets are ignored by pattern rather than as a whole directory so that the
+# holdout registry -- governance metadata, 5.8 KB, and required for verification
+# from a clean clone -- stays tracked. The manifests, quality reports and
+# evidence records under reports/data_governance/ are committed.
+datasets/*/*/
+!datasets/*.json
+reports/data_governance/rehearsal-checkpoint/

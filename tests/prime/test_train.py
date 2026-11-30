@@ -241,8 +241,8 @@ def test_training_loss_decreases_and_rerun_is_bit_identical():
     tc = TrainConfig(steps=6, batch_size=1, lr=3e-3, warmup=1,
                      eval_every=3, seed=99, log_every=100)
 
-    r1 = train(cfg, ids, ids[-200:], tc)
-    r2 = train(cfg, ids, ids[-200:], tc)
+    r1 = train(cfg, ids, ids[-200:], tc, require_manifest=False)
+    r2 = train(cfg, ids, ids[-200:], tc, require_manifest=False)
 
     assert r1["fingerprint"] == r2["fingerprint"]
     assert r1["history"][-1]["train_loss"] == r2["history"][-1]["train_loss"]
@@ -363,7 +363,7 @@ def test_the_last_step_still_takes_a_real_update():
                       block_size=16)
     tc = TrainConfig(steps=6, batch_size=1, lr=3e-3, warmup=1,
                      eval_every=3, seed=99, log_every=100)
-    r = train(cfg, ids, ids[-200:], tc)
+    r = train(cfg, ids, ids[-200:], tc, require_manifest=False)
     lrs = [h["lr"] for h in r["history"]]
     assert lrs[-1] > 0.0, f"final step had lr={lrs[-1]}; the last update was a no-op"
     # the schedule must still be decaying, not flat
@@ -406,7 +406,7 @@ def test_val_bpb_is_bits_per_token_not_bits_per_byte():
                       block_size=16)
     tc = TrainConfig(steps=2, batch_size=1, lr=3e-3, warmup=1,
                      eval_every=1, seed=1, log_every=100)
-    r = train(cfg, ids, ids[-80:], tc)
+    r = train(cfg, ids, ids[-80:], tc, require_manifest=False)
     last = r["history"][-1]
     # bits/token and bits/byte must not be equal, and bpt > bpb here
     tokens = len(ids[-80:]) - 1

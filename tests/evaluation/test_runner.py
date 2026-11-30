@@ -54,28 +54,28 @@ def checkpoint(tmp_path):
 
 def test_valid_checkpoint_loads_and_reports_fingerprint(checkpoint):
     path, cfg, fp = checkpoint
-    cfg2, params, meta, recomputed = load_skyla(path)
+    cfg2, params, meta, recomputed = load_skyla(path, admit=False)
     assert cfg2.as_dict() == cfg.as_dict()
     assert recomputed == fp
 
 
 def test_missing_file_is_rejected(tmp_path):
     with pytest.raises((ValueError, FileNotFoundError)):
-        load_skyla(tmp_path / "nope.json")
+        load_skyla(tmp_path / "nope.json", admit=False)
 
 
 def test_malformed_json_is_rejected(tmp_path):
     p = tmp_path / "bad.json"
     p.write_text("{not json")
     with pytest.raises(ValueError, match="invalid checkpoint"):
-        load_skyla(p)
+        load_skyla(p, admit=False)
 
 
 def test_unknown_format_version_is_rejected(tmp_path):
     p = tmp_path / "old.json"
     p.write_text(json.dumps({"format_version": 999, "config": {}, "params": {}}))
     with pytest.raises(ValueError, match="invalid checkpoint"):
-        load_skyla(p)
+        load_skyla(p, admit=False)
 
 
 def test_missing_tensor_is_rejected(checkpoint, tmp_path):
@@ -86,7 +86,7 @@ def test_missing_tensor_is_rejected(checkpoint, tmp_path):
     bad = tmp_path / "missing.json"
     bad.write_text(json.dumps(d))
     with pytest.raises(ValueError, match="missing"):
-        load_skyla(bad)
+        load_skyla(bad, admit=False)
 
 
 def test_mismatched_embedding_rows_are_rejected(checkpoint, tmp_path):
@@ -97,7 +97,7 @@ def test_mismatched_embedding_rows_are_rejected(checkpoint, tmp_path):
     bad = tmp_path / "shape.json"
     bad.write_text(json.dumps(d))
     with pytest.raises(ValueError, match="embedding rows"):
-        load_skyla(bad)
+        load_skyla(bad, admit=False)
 
 
 def test_mismatched_layer_count_is_rejected(checkpoint, tmp_path):
@@ -107,7 +107,7 @@ def test_mismatched_layer_count_is_rejected(checkpoint, tmp_path):
     bad = tmp_path / "layers.json"
     bad.write_text(json.dumps(d))
     with pytest.raises(ValueError, match="layers"):
-        load_skyla(bad)
+        load_skyla(bad, admit=False)
 
 
 def test_tampered_weights_are_rejected_by_fingerprint(checkpoint, tmp_path):
@@ -122,7 +122,7 @@ def test_tampered_weights_are_rejected_by_fingerprint(checkpoint, tmp_path):
     bad = tmp_path / "tampered.json"
     bad.write_text(json.dumps(d))
     with pytest.raises(ValueError, match="fingerprint mismatch"):
-        load_skyla(bad)
+        load_skyla(bad, admit=False)
 
 
 def test_wrong_declared_param_count_is_rejected(checkpoint, tmp_path):
@@ -132,7 +132,7 @@ def test_wrong_declared_param_count_is_rejected(checkpoint, tmp_path):
     bad = tmp_path / "params-meta.json"
     bad.write_text(json.dumps(d))
     with pytest.raises(ValueError, match="metadata claims"):
-        load_skyla(bad)
+        load_skyla(bad, admit=False)
 
 
 # ---------------------------------------------------------------------------

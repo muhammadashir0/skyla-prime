@@ -46,7 +46,7 @@ def main() -> int:
 
     results = {}
 
-    cfg, params, _meta, _fp = load_skyla(CKPT)
+    cfg, params, _meta, _fp = load_skyla(CKPT)  # v0.2-sanitized: APPROVED_RESEARCH
     sk = score_skyla_documents(cfg, params, tok, test_docs)
     results["skyla-v0.1"] = {
         "bits_per_byte": sk["nll_nats"] / (sk["n_bytes"] * 0.6931471805599453),

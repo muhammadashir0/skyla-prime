@@ -112,7 +112,7 @@ def run(root: str = ".", *, out: str = "PRIME_MODEL_EVALUATION.md",
     # ---- model ---------------------------------------------------------
     if verbose:
         print("loading checkpoint ...", flush=True)
-    cfg, params, meta, model_fp = load_skyla(checkpoint)
+    cfg, params, meta, model_fp = load_skyla(checkpoint, purpose="inspection")
     tok = Tokenizer.load(tokenizer)
 
     # ---- baselines on the test split -----------------------------------

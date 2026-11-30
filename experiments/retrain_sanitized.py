@@ -102,7 +102,8 @@ def main() -> int:
     started = time.perf_counter()
     print(f"training    {args.steps} steps, seed {args.seed}")
     print(f"output      {out.relative_to(ROOT)}")
-    res = train(cfg, train_ids, val_ids, tc, out_dir=out, verbose=True)
+    res = train(cfg, train_ids, val_ids, tc, out_dir=out, verbose=True,
+                require_manifest=False)  # pre-foundation experiment; see PROVENANCE.json
     elapsed = time.perf_counter() - started
 
     params_path = out / "params.json"

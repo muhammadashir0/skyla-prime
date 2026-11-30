@@ -328,12 +328,45 @@ class TrainConfig:
 def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
           tc: TrainConfig, params: dict | None = None,
           out_dir: str | Path | None = None,
-          verbose: bool = False) -> dict:
+          verbose: bool = False,
+          manifest=None, require_manifest: bool = True) -> dict:
     """Train from random initialisation unless `params` is supplied.
 
     Returns a result dict with the loss history and the final parameter
     fingerprint, so an identical rerun can be proven identical.
+
+    A `skyla.data.manifest.TrainingManifest` is required unless
+    `require_manifest=False` is passed explicitly. The manifest carries the
+    dataset version, the split, the tokenizer fingerprint and the admission
+    decision; without it a run cannot say what it was trained on, which is the
+    condition that let Milestone 4's corpus drift between a run and its
+    report. Callers that pass `require_manifest=False` get
+    `"manifested": False` in their result, and anything reading that result
+    can refuse it.
+
+    The number of optimizer updates actually applied is counted and compared
+    against the manifest's `expected_updates`. A mismatch raises rather than
+    being logged: a run that performed a different number of updates than it
+    declared is not the run that was approved.
     """
+    if manifest is None and require_manifest:
+        raise ValueError(
+            "train() requires a TrainingManifest. Build one with "
+            "skyla.data.manifest.build() from an admitted DatasetVersion and "
+            "pass it as manifest=. If you are running a unit-level smoke test "
+            "with synthetic token ids and no dataset, pass "
+            "require_manifest=False -- the result will record "
+            "manifested=False, and such a checkpoint must not be registered.")
+    if manifest is not None and out_dir is not None:
+        declared = manifest.training_config or {}
+        for key, actual in (("steps", tc.steps), ("batch_size", tc.batch_size),
+                            ("lr", tc.lr), ("seed", tc.seed)):
+            if key in declared and declared[key] != actual:
+                raise ValueError(
+                    f"training config disagrees with the manifest: manifest "
+                    f"{key}={declared[key]!r}, this run {key}={actual!r}. A run "
+                    f"that differs from its approved manifest is a different run.")
+
     if params is None:
         params = init_params(cfg, seed=tc.seed)
     opt = AdamW(lr=tc.lr, weight_decay=tc.weight_decay, grad_clip=tc.grad_clip)
@@ -342,6 +375,7 @@ def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
     history: list[dict] = []
     started = time.perf_counter()
     n_tokens_seen = 0
+    n_updates = 0
     model_fingerprint = params_fingerprint(cfg, params, tc.seed)
     val_targets = val_ids[1:]
     train_targets = train_ids[1:]
@@ -365,6 +399,7 @@ def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
         batch = make_batches(train_ids, cfg.block_size, tc.batch_size, rng, 1)[0]
         loss, grads = batch_loss_and_grads(cfg, params, batch)
         gn = opt.step(params, grads)
+        n_updates += 1
         n_tokens_seen += len(batch)
 
         record = {"step": step, "lr": round(lr, 8),
@@ -386,10 +421,20 @@ def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
             print(msg, flush=True)
 
     elapsed = time.perf_counter() - started
+    if manifest is not None and n_updates != manifest.expected_updates:
+        raise RuntimeError(
+            f"optimizer update count mismatch: manifest expected "
+            f"{manifest.expected_updates}, this run applied {n_updates}. The "
+            f"run is not the run that was approved; it will not be recorded.")
     result = {
         "config": cfg.as_dict(),
         "train_config": tc.__dict__,
         "steps": tc.steps,
+        "updates": n_updates,
+        "manifested": manifest is not None,
+        "manifest_id": manifest.manifest_id if manifest else None,
+        "manifest_fingerprint": manifest.fingerprint() if manifest else None,
+        "dataset_version": manifest.dataset_version if manifest else None,
         "tokens_seen": n_tokens_seen,
         "elapsed_s": round(elapsed, 3),
         "tokens_per_s": round(n_tokens_seen / elapsed, 1),
@@ -400,8 +445,25 @@ def train(cfg: PrimeConfig, train_ids: list[int], val_ids: list[int],
     if out_dir is not None:
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
-        save_params(cfg, params, out / "params.json",
-                    meta={"fingerprint": model_fingerprint, "steps": tc.steps})
+        meta = {"fingerprint": model_fingerprint, "steps": tc.steps,
+                "updates": n_updates, "manifested": manifest is not None}
+        if manifest is not None:
+            # The checkpoint carries its provenance, so "which data produced
+            # these weights" is a property of the file rather than a lookup
+            # that may or may not have been done.
+            meta.update({
+                "manifest_id": manifest.manifest_id,
+                "manifest_fingerprint": manifest.fingerprint(),
+                "dataset_version": manifest.dataset_version,
+                "dataset_fingerprint": manifest.dataset_fingerprint,
+                "split_id": manifest.split_id,
+                "tokenizer_fingerprint": manifest.tokenizer_fingerprint,
+                "holdout_fingerprint": manifest.holdout_fingerprint,
+            })
+            manifest.record("checkpoint_written", path=str(out / "params.json"),
+                            fingerprint=model_fingerprint, updates=n_updates)
+            manifest.save(out / "training_manifest.json")
+        save_params(cfg, params, out / "params.json", meta=meta)
         (out / "train_log.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
