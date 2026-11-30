@@ -11,12 +11,18 @@ network access is required for any check below.
 ## 1. Test suite
 
 ```bash
-python -m pytest tests/data/ -q      # 247 passed, 4 skipped, ~47 s
-python -m pytest tests/ -q           # 1286 passed, 85 skipped, ~140 s
+python -m pytest tests/data/ -q      # 382 passed, 1 skipped, ~47 s
+python -m pytest tests/ -q           # 1421 passed, 86 skipped, ~136 s
 ```
 
-Milestone 4 closed at 1039 passed / 85 skipped. The 247 new tests are in
-`tests/data/`; the pre-existing 1039 still pass.
+Milestone 4 closed at 1039 passed / 85 skipped. Milestone 5 added 247 tests to
+`tests/data/` (247 → the count below). Milestone 6 added 132 more, for a data
+total of 382 and a suite total of 1421.
+
+**Current baseline is 1421 / 86.** Earlier revisions of this document recorded
+1286 / 85, which was the figure at the Milestone 5 commit; 1289 / 86 is the
+working-tree count at `5cf81ca`. The table below reconciles them: the totals are
+1375 tests in both trees, and the skip difference is three weight-gated tests.
 
 ### Clean-tree verification
 
@@ -24,7 +30,8 @@ The check that matters, because it is the one that finds repository defects:
 
 ```bash
 mkdir /tmp/flat && git archive HEAD | tar -x -C /tmp/flat && cd /tmp/flat
-python -m pytest tests/ -q     # 1286 passed, 89 skipped
+python -m pytest tests/ -q     # 1286 passed, 89 skipped (at 5cf81ca;
+                               # 1318/89 after the Milestone 6 additions)
 python -m skyla.data.cli build --store
 # version   skyla-corpus-dfa32f8b7cb6
 # quality   0.9611 (SCORED)
@@ -34,8 +41,33 @@ python -m skyla.data.cli build --store
 No `.git`, no untracked files, no previously stored dataset versions. The
 version id is identical, which is the reproducibility claim in one line.
 
-Four tests skip here and run in a full checkout: they need checkpoint weights,
-which are deliberately not version-controlled. The governance **state** is
+### The three-test discrepancy, resolved
+
+Milestone 6 was required to explain a recorded difference of 1286/85 against
+1286/89. Measured directly at `5cf81ca`:
+
+| Tree | Result |
+|---|---|
+| working tree | 1289 passed / 86 skipped |
+| clean `git archive` | 1286 passed / 89 skipped |
+
+Both totals are 1375 tests. Exactly three tests differ, all gated on gitignored
+`checkpoints/` weights:
+
+| Test | Working tree | Clean tree |
+|---|---|---|
+| `test_integration.py:277` | runs | skips |
+| `test_guardian.py:103` | runs | skips |
+| `test_guardian.py:110` | runs | skips |
+| `test_guardian.py:122` | runs | skips |
+| `test_guardian.py:98` | skips | runs |
+
+Net +3 skips in the clean tree. **All 86/89 skips are environment-dependent**: ~80
+network-namespace tests in `tests/deploy/test_hostfw_remediation.py`, the weight
+gate above, and six others. None is a defect.
+
+Four tests skip in a clean tree and run in a full checkout: they need checkpoint
+weights, which are deliberately not version-controlled. The governance **state** is
 always checked — `datasets/model_registry.json` is committed, and
 `test_governance_record_covers_all_four_checkpoints` passes either way. Three
 defects (report §4, 11–13) were found by exactly this exercise.

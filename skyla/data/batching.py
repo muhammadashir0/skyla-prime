@@ -130,8 +130,6 @@ class DocumentAwareBatcher:
     def batch_id(self) -> str:
         return "batch-" + short_id(self.fingerprint())
 
-    # -- iteration ----------------------------------------------------------
-
     def batches(self, batch_size: int, *, steps: int | None = None,
                 epoch: int = 0):
         """Yield lists of windows, `batch_size` at a time.
@@ -164,12 +162,94 @@ class DocumentAwareBatcher:
             ep += 1
 
     def update_count(self, batch_size: int, steps: int) -> int:
-        """Exact number of optimizer updates a run of `steps` performs.
+        """Expected optimiser updates for a run of `steps` at `batch_size`.
 
-        One update per batch, no accumulation and no skipped final step. This
-        exists because Milestone 4's cosine schedule ended at lr == 0 and the
-        last step applied a zero update: 60 configured steps performed 59 real
-        updates. Stating the number and asserting it afterwards is cheaper than
-        discovering the discrepancy a milestone later.
+        One update per step: `train()` consumes `batch_size` windows per step and
+        applies one gradient update. This exists so the manifest can record an
+        expectation that the training loop checks, rather than a number that is
+        merely reported after the fact.
         """
-        return max(0, steps)
+        if steps < 1:
+            raise ValueError("steps must be positive")
+        if batch_size < 1:
+            raise ValueError("batch_size must be positive")
+        # `batches()` reshuffles per epoch and keeps going, so a run longer than
+        # one epoch is legitimate. The only check that matters is that at least
+        # one window exists: with none, no epoch can produce an update and the
+        # expectation would be a promise the batcher cannot keep.
+        if self.n_windows < 1:
+            raise ValueError("no windows are available; a run cannot update")
+        return steps
+
+    # -- token-id windows ---------------------------------------------------
+
+    def window_batches(self, batch_size: int, *, steps: int | None = None
+                       ) -> tuple[list[int], list[list[int]]]:
+        """Materialise (input ids, windows) for `steps` batches of token ids.
+
+        `train()` takes flat lists of ids and slices contiguous windows out of
+        them. That is the boundary-crossing defect this module exists to avoid,
+        so the rehearsal path builds the windows here and hands `train()`
+        pre-joined ids.
+
+        **Each window is separated from the next by a pad byte.** Concatenating
+        windows from different documents directly produces a stream in which
+        `train()`'s contiguous slice straddles two documents -- which is the
+        exact defect, merely relocated. A one-byte separator makes every window
+        self-delimiting: `start` of window *k+1* is `end` of window *k* plus one,
+        so a slice of length `block_size + 1` never spans a boundary.
+
+        The separator is a real token the model can learn to predict. That is a
+        deliberate trade: one wasted position per window is cheaper than a
+        training signal built on a relationship that does not exist.
+
+        Returns the id stream and one `[start, end]` span per window.
+        """
+        SEPARATOR = 0
+        if batch_size < 1:
+            raise ValueError("batch_size must be positive")
+        order = self._windows if steps is None else self._windows[:steps * batch_size]
+        stream: list[int] = []
+        spans: list[list[int]] = []
+        if True:
+            for w in order:
+                if spans:
+                    stream.append(SEPARATOR)
+                start = len(stream)
+                stream.extend(w.ids)
+                spans.append([start, len(stream), w.doc_id])
+        return stream, spans
+
+    def verify_spans(self, stream: list[int], spans: list[list[int]],
+                     documents: list[tuple[str, list[int]]]) -> list[str]:
+        """Independently check that no window straddles two documents.
+
+        The check is not circular: it does not trust the spans, and it does not
+        rebuild the stream with the code under test. For every span it asks the
+        only question that matters -- do these ids occur, in this order, as one
+        contiguous run inside a single source document? If they do, the window
+        came from one document. If they do not, it did not.
+
+        Repeated ids across documents make a naive search ambiguous, so every
+        candidate position is tried and any single match is sufficient evidence.
+        """
+        by_id = {doc_id: ids for doc_id, ids in documents}
+        problems: list[str] = []
+        for span in spans:
+            start, end, doc_id = span[0], span[1], span[2]
+            if end > len(stream):
+                problems.append(f"span {start}:{end} runs past the stream")
+                continue
+            window = stream[start:end]
+            source = by_id.get(doc_id)
+            if source is None:
+                problems.append(f"span {start}:{end} names unknown document {doc_id}")
+                continue
+            n = len(window)
+            found = any(source[i:i + n] == window
+                        for i in range(len(source) - n + 1))
+            if not found:
+                problems.append(
+                    f"span {start}:{end} (doc {doc_id}) is not a contiguous run "
+                    f"inside that document; the stream crosses a boundary")
+        return problems

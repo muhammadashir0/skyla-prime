@@ -1,0 +1,65 @@
+{
+  "admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      },
+      {
+        "check": "not_a_training_set",
+        "detail": "distinct from every supplied training dataset",
+        "passed": true
+      },
+      {
+        "check": "source_disjoint",
+        "detail": "2 evaluation source group(s), none shared with training",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "evaluation",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "caveats": [
+    "The loss is from a fresh initialisation on this data at this step count. It is not evidence that this corpus is better than another: no baseline was trained on the same schedule, and one run with one seed cannot establish a difference."
+  ],
+  "commit": "5cf81ca25f4f5e9d4eec9fcc557d610970f97835",
+  "commit_dirty": true,
+  "created_at": "2026-11-30T03:10:43Z",
+  "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+  "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+  "disjoint_from_training": true,
+  "eval_config": {
+    "batch_size": 4,
+    "block_size": 16,
+    "windows": 64
+  },
+  "fingerprint": "e1930443f68d628ecbeea167e17f8a791d1fa345cf5eb004bdf9d5943a1bf630",
+  "metric": "val_bpb",
+  "missing_fields": [],
+  "model_fingerprint": "a6e5cc8391749e9d2c45021706935676f24de609f84c74553ccff0c0ce74aede",
+  "n_documents": 21,
+  "n_tokens": 47418,
+  "result_id": "eval-e1930443f68d",
+  "schema": "skyla-eval-result/1",
+  "scoring_fingerprint": "nats-per-byte/v1",
+  "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",
+  "split_id": "split-b67f04816489",
+  "status": "certified",
+  "tokenizer_fingerprint": "byte-level/v1",
+  "value": 5.976478222205608
+}

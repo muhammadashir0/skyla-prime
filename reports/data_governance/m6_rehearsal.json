@@ -1,0 +1,502 @@
+{
+  "batching": {
+    "coverage": 0.9992,
+    "document_aware": true,
+    "documents": 86,
+    "fingerprint": "cd2761807e797dfdf60cb7e68ec74f0b55935ea882bd92f688b2d23c69a55234",
+    "separator_byte_between_windows": 0,
+    "spans_crossing_documents": [],
+    "spans_verified": true,
+    "windows": 59390
+  },
+  "catalog_audit": {
+    "approvable_ids": [
+      "src2-cc0-wikipedia-dump",
+      "src2-code-cpython",
+      "src2-doc-python",
+      "src2-edu-openstax",
+      "src2-pd-gutenberg",
+      "src2-prop-foundation",
+      "src2-sci-arxiv-abstracts",
+      "src2-synth-reasoning"
+    ],
+    "categories": [
+      "public_domain_literature",
+      "cc0_dataset",
+      "educational_material",
+      "scientific_publication",
+      "technical_documentation",
+      "software_repository",
+      "synthetic_original",
+      "proprietary_original"
+    ],
+    "categories_missing": [],
+    "n_approvable": 8,
+    "n_authorized": 2,
+    "n_candidates": 12,
+    "n_collected": 0,
+    "note": "Rejected candidates are included deliberately: a catalog that cannot name a source it refuses is not an audit. No source in this milestone was downloaded or purchased.",
+    "ok": true,
+    "problems": {
+      "src2-reject-marketing-dataset": [
+        "licence rest on 'marketing_copy', which does not establish training permission",
+        "commercial use relies on 'marketing_copy'; commercial clearance requires one of ['explicit_statement', 'licence_file', 'specification']"
+      ],
+      "src2-reject-mit-with-vendored-gpl": [
+        "records bundled third-party material but no check of its terms; a repository licence does not cover files it vendored in"
+      ],
+      "src2-reject-paid-corpus": [
+        "licence 'Proprietary-1.0' is not registered; an unregistered licence grants nothing",
+        "costs $4900.00 and is not authorised; no paid acquisition without explicit authorisation"
+      ],
+      "src2-reject-scraped-forum": [
+        "licence is UNKNOWN; absence of a licence is absence of permission, not a default to permissive",
+        "no licence version recorded; an identifier alone does not identify an instrument",
+        "licence rest on 'unknown', which does not establish training permission"
+      ]
+    },
+    "schema": "skyla-source-catalog-audit/1",
+    "total_cost_usd": 4900.0
+  },
+  "domain_corpora": {
+    "instruction_following": {
+      "counts": {
+        "protected": 0,
+        "test": 2,
+        "train": 5,
+        "val": 0
+      },
+      "excluded_from_source": 125,
+      "fingerprint": "c0fef2e6f1ebc4621f1d360b96989c078744d484dfea5c3d7b003c94790d8cf1",
+      "n_bytes": 127097,
+      "n_documents": 7,
+      "quality_composite": 0.9778,
+      "split_id": "split-4621ab45a45d",
+      "version": "skyla-instruction_following-c0fef2e6f1eb"
+    },
+    "language": {
+      "counts": {
+        "protected": 0,
+        "test": 1,
+        "train": 2,
+        "val": 0
+      },
+      "excluded_from_source": 129,
+      "fingerprint": "829dbba58fec2128731f2c68be151203bdc1189468fe1be4d0ca51840c028fd8",
+      "n_bytes": 33169,
+      "n_documents": 3,
+      "quality_composite": 0.9681,
+      "split_id": "split-c2a60801fbfb",
+      "version": "skyla-language-829dbba58fec"
+    },
+    "programming": {
+      "counts": {
+        "protected": 0,
+        "test": 43,
+        "train": 59,
+        "val": 20
+      },
+      "excluded_from_source": 10,
+      "fingerprint": "4fef68217288950f8bca9063f90c88f6d323f7381b510f02a1525fe9653ac1c5",
+      "n_bytes": 1048353,
+      "n_documents": 122,
+      "quality_composite": 0.9595,
+      "split_id": "split-b765e371b7a6",
+      "version": "skyla-programming-4fef68217288"
+    }
+  },
+  "evaluation": {
+    "admission": {
+      "admitted": true,
+      "checks": [
+        {
+          "check": "licence",
+          "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+          "passed": true
+        },
+        {
+          "check": "provenance",
+          "detail": "4 source(s) with complete provenance",
+          "passed": true
+        },
+        {
+          "check": "split",
+          "detail": "split-b67f04816489: test=21, train=99, val=12",
+          "passed": true
+        },
+        {
+          "check": "not_a_training_set",
+          "detail": "distinct from every supplied training dataset",
+          "passed": true
+        },
+        {
+          "check": "source_disjoint",
+          "detail": "2 evaluation source group(s), none shared with training",
+          "passed": true
+        }
+      ],
+      "dataset": "skyla-corpus",
+      "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+      "purpose": "evaluation",
+      "schema": "skyla-data-admission/1",
+      "version": "skyla-corpus-dfa32f8b7cb6"
+    },
+    "caveats": [
+      "The loss is from a fresh initialisation on this data at this step count. It is not evidence that this corpus is better than another: no baseline was trained on the same schedule, and one run with one seed cannot establish a difference."
+    ],
+    "commit": "5cf81ca25f4f5e9d4eec9fcc557d610970f97835",
+    "commit_dirty": true,
+    "created_at": "2026-11-30T03:10:43Z",
+    "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+    "disjoint_from_training": true,
+    "eval_config": {
+      "batch_size": 4,
+      "block_size": 16,
+      "windows": 64
+    },
+    "fingerprint": "e1930443f68d628ecbeea167e17f8a791d1fa345cf5eb004bdf9d5943a1bf630",
+    "metric": "val_bpb",
+    "missing_fields": [],
+    "model_fingerprint": "a6e5cc8391749e9d2c45021706935676f24de609f84c74553ccff0c0ce74aede",
+    "n_documents": 21,
+    "n_tokens": 47418,
+    "result_id": "eval-e1930443f68d",
+    "schema": "skyla-eval-result/1",
+    "scoring_fingerprint": "nats-per-byte/v1",
+    "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",
+    "split_id": "split-b67f04816489",
+    "status": "certified",
+    "tokenizer_fingerprint": "byte-level/v1",
+    "value": 5.976478222205608
+  },
+  "evaluation_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      },
+      {
+        "check": "not_a_training_set",
+        "detail": "distinct from every supplied training dataset",
+        "passed": true
+      },
+      {
+        "check": "source_disjoint",
+        "detail": "2 evaluation source group(s), none shared with training",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "evaluation",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "ingest": {
+    "dedupe": {
+      "duplicate_paths": [
+        "config_example.md",
+        "explanation.md",
+        "reasoning.md"
+      ],
+      "n_documents": 3,
+      "n_exact_duplicates": 3,
+      "n_new": 0
+    },
+    "mode": "local_files",
+    "proposal": {
+      "problems": [],
+      "promotable": true,
+      "run": {
+        "attribution_complete": true,
+        "attribution_problems": [],
+        "authorization": "",
+        "documents": [
+          {
+            "byte_length": 54,
+            "path": "config_example.md",
+            "source": "skyla-docs",
+            "text_sha256": "9b5db62bf8eda84aed1b188e9474d710515221254e987023518250408349ad41"
+          },
+          {
+            "byte_length": 198,
+            "path": "explanation.md",
+            "source": "skyla-docs",
+            "text_sha256": "1ca5cdb7528c2db30bc15f3483f3d5d502272325ad9682d5d9ab133b1a089f07"
+          },
+          {
+            "byte_length": 181,
+            "path": "reasoning.md",
+            "source": "skyla-docs",
+            "text_sha256": "45e755c4f56e3291ed2600aeabef13f9ea226b813090ab4fe11af5d57612b594"
+          }
+        ],
+        "fingerprint": "860279cf2379a11409a5e548fc3a7eed940f342eb9d8b7a555aa82d929deed75",
+        "inputs": [
+          "reports/data_governance/_m6_synthetic_source"
+        ],
+        "mode": "local_files",
+        "n_documents": 3,
+        "n_skipped": 0,
+        "notes": [],
+        "run_id": "ing-860279cf2379",
+        "scan": {
+          "blocked_files": [],
+          "by_rule": {
+            "assignment_unquoted": 1,
+            "ini_secret": 1
+          },
+          "by_severity": {
+            "block": 0,
+            "info": 0,
+            "review": 2
+          },
+          "review_files": [
+            "config_example.md"
+          ]
+        },
+        "schema": "skyla-ingest-run/1",
+        "skipped": [],
+        "source_map": {
+          "skyla-docs": "skyla-docs"
+        }
+      },
+      "schema": "skyla-ingest-proposal/1"
+    },
+    "run_id": "ing-860279cf2379"
+  },
+  "protected_partition_check": {
+    "excluded_protected": 21,
+    "n_selected": 0,
+    "partition": "test",
+    "properly_guarded": true
+  },
+  "schema": "skyla-m6-rehearsal/1",
+  "selection": {
+    "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+    "doc_ids": [
+      "doc-06f20c406d6fca0f",
+      "doc-09d004cc03734846",
+      "doc-0bb7d1e0a38d094b",
+      "doc-13550876a4814778",
+      "doc-14e2b57d686844ca",
+      "doc-14f0c8b7bd4ad01c",
+      "doc-192660ce8835ebc7",
+      "doc-21e129216dc54821",
+      "doc-21e407b6beabe008",
+      "doc-23853b0263446f94",
+      "doc-28faca77ce0ec1f2",
+      "doc-2d501b8cea2af367",
+      "doc-2f0df2c77c9477c8",
+      "doc-2fb6d93d7f4fe768",
+      "doc-3009d6a0d20619d7",
+      "doc-30bbb0bfbbbdd6cd",
+      "doc-351a45f6b8e5023f",
+      "doc-351ee70a5caafcd5",
+      "doc-3908e4fa93212c62",
+      "doc-39e32aac03a65e06",
+      "doc-3a1b356c84b75e38",
+      "doc-3b3a213a8cb7ca02",
+      "doc-3d050b064ee55c8c",
+      "doc-3ea6de566a0dafdf",
+      "doc-3ed2ed3539aa7436",
+      "doc-405166e4b96ab77c",
+      "doc-41cc2ae1e02ed6cf",
+      "doc-428e5957f985393c",
+      "doc-44be433e13f1d6d6",
+      "doc-44d93a0d9057c172",
+      "doc-45d2c1a9633af38c",
+      "doc-482a0651f53dd0f1",
+      "doc-499ab0739c9d841b",
+      "doc-4e13f0d638d93d2f",
+      "doc-4fbcdc26175f86ca",
+      "doc-509d6066f830578d",
+      "doc-50a2e7f0b4c5673f",
+      "doc-5634110f46f73306",
+      "doc-56e6ef9c06d8179c",
+      "doc-5b060596f76a23f6",
+      "doc-5f43a09d16bb478a",
+      "doc-652b0385160ca6e9",
+      "doc-6a53f1bed2a4addc",
+      "doc-6a8d3e286189ce43",
+      "doc-75ad298e391a93dc",
+      "doc-774cbc1c8145cae8",
+      "doc-7b885588f9d05111",
+      "doc-7e2a3653d2a75b0c",
+      "doc-808414ac9dc314ce",
+      "doc-80e49495006e1d93",
+      "doc-820a00b2697b26fc",
+      "doc-8213bf547e44a66a",
+      "doc-831109edf471c59b",
+      "doc-860fdf1e554cca6e",
+      "doc-863d0ddfe1d05212",
+      "doc-89eeacf843d04d64",
+      "doc-8cede92292aa80a8",
+      "doc-95616ffeafccde2c",
+      "doc-a7575b7207b43a62",
+      "doc-a912e36d91b4ad72",
+      "doc-b16663d52257cbc4",
+      "doc-b40164514df6a54a",
+      "doc-b7d5aaa899fa3f07",
+      "doc-bdc41a18024bce00",
+      "doc-c1c2d3f38395782a",
+      "doc-c8326fc0fe92683a",
+      "doc-c8b03f27f6ae1866",
+      "doc-c9b87365563360a1",
+      "doc-cabb4ae6ac0738dc",
+      "doc-cf5e43572fc51e1d",
+      "doc-d47151bc23bfec19",
+      "doc-d497da8056df7888",
+      "doc-d4ca28fdbab04f64",
+      "doc-d81ebfec9f976aaa",
+      "doc-daaea348432e2d85",
+      "doc-dc44c015eb5107d7",
+      "doc-e815982dc371aa1f",
+      "doc-e9d84e8acaa3ef06",
+      "doc-ea1b04d3b557f0bc",
+      "doc-ec106c36057d2538",
+      "doc-ee3c6e76aeb47fa8",
+      "doc-efd799702636794f",
+      "doc-f2898622fd1732a5",
+      "doc-f64c7485ee1a2ed3",
+      "doc-f8becbcbe8624f8e",
+      "doc-fa3d7b07ab0543f1"
+    ],
+    "excluded": {
+      "not_in_partition": [
+        "doc-049c86e35d2ba62d",
+        "doc-08a0400b267de168",
+        "doc-0fbbc5574e9f01c7",
+        "doc-15401a07fbba5708",
+        "doc-1fe690796f71394b",
+        "doc-2625a0cc41faae54",
+        "doc-2869de5eca592462",
+        "doc-2c78e71f0b6f9a4b",
+        "doc-2fac2a675968aceb",
+        "doc-3403d138f67b6784",
+        "doc-3b6be05c43cbeb71",
+        "doc-4f78de085e1834e4",
+        "doc-5d82af3934ce4819",
+        "doc-61487d750900043a",
+        "doc-765e2ab9d4805e67",
+        "doc-76d776157449f216",
+        "doc-77f7cf76b6fb5a15",
+        "doc-80ca81ba10e19ef5",
+        "doc-8c1594128cf860d2",
+        "doc-90ace6e4413baf60",
+        "doc-a5f58f404363a379",
+        "doc-b16e9301a98d6496",
+        "doc-b3acf2c36c86e6e9",
+        "doc-ba11cc17cae2755d",
+        "doc-bb144fd53454224d",
+        "doc-dae725a4a37b991f",
+        "doc-db64fc6f33651072",
+        "doc-dc342a13ccb9515a",
+        "doc-e7d9fc9c1bcefa93",
+        "doc-e80abec22735efd6",
+        "doc-e9e8caccd1aa3d92",
+        "doc-f1080fb81ebb96ae",
+        "doc-f5fa7ae709f6249f"
+      ],
+      "unreviewed_quarantine": [
+        "doc-100dbdbda8e64c71",
+        "doc-11b3dc2414471303",
+        "doc-4e7353ecea6cbbfe",
+        "doc-505b3c61d97e2614",
+        "doc-522ce180e7f2dcc7",
+        "doc-5b6eba99c1e0675e",
+        "doc-5e606a8329030593",
+        "doc-7b077f2f585cfb3f",
+        "doc-8c829e0498e3baa7",
+        "doc-92a9e5aa470f2525",
+        "doc-ab2b48adb087404c",
+        "doc-d80affa6eeee4920",
+        "doc-ee864eef89a7fa5c"
+      ]
+    },
+    "excluded_counts": {
+      "not_in_partition": 33,
+      "unreviewed_quarantine": 13
+    },
+    "fingerprint": "e5e992a98d1e21a306afc9b6209e6620197bf2cae4a736545e91422c4cc7bbb0",
+    "n_candidates": 99,
+    "n_selected": 86,
+    "partition": "train",
+    "schema": "skyla-training-selection/1",
+    "selection_id": "sel-e5e992a98d1e"
+  },
+  "smoke_training": {
+    "elapsed_s": 5.499,
+    "expected_updates": 30,
+    "first_val_bpb": 6.383249938244037,
+    "last_val_bpb": 5.976478222205608,
+    "manifest_id": "tm-73dff8bd9950",
+    "model_fingerprint": "a6e5cc8391749e9d2c45021706935676f24de609f84c74553ccff0c0ce74aede",
+    "not_a_comparison": "The loss is from a fresh initialisation on this data at this step count. It is not evidence that this corpus is better than another: no baseline was trained on the same schedule, and one run with one seed cannot establish a difference.",
+    "selection_fingerprint": "e5e992a98d1e21a306afc9b6209e6620197bf2cae4a736545e91422c4cc7bbb0",
+    "selection_id": "sel-e5e992a98d1e",
+    "steps": 30,
+    "tokens_seen": 1920,
+    "updates": 30
+  },
+  "source_dataset": {
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "n_documents": 132,
+    "split_id": "split-b67f04816489",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "training_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "approval",
+        "detail": "fingerprint dfa32f8b7cb661a0 is approved",
+        "passed": true
+      },
+      {
+        "check": "not_a_benchmark",
+        "detail": "dataset is not a registered benchmark",
+        "passed": true
+      },
+      {
+        "check": "holdout",
+        "detail": "the train partition has no overlap with 1 protected set(s)",
+        "passed": true
+      },
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "training",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  }
+}

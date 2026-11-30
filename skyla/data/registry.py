@@ -420,10 +420,21 @@ def _split_from_dict(d: dict) -> SplitManifest:
         schema=d.get("schema", "skyla-split/1"),
         split_id=d.get("split_id", ""), seed=d.get("seed", 0),
         ratios=d.get("ratios", {}),
-        assignments=[Assignment(**a) for a in d.get("assignments", [])],
+        # Every field the split fingerprint covers must survive a round-trip.
+        # Reconstructing via `Assignment(**a)` dropped `cell_id`, which made the
+        # reloaded fingerprint differ from the stored one for any dataset whose
+        # assignments carried a cell -- a self-inflicted integrity failure that
+        # `load()` correctly reported as corruption.
+        assignments=[Assignment(
+            doc_id=a["doc_id"], source_id=a["source_id"],
+            source_group=a["source_group"], cluster_id=a["cluster_id"],
+            partition=a["partition"], cell_id=a.get("cell_id", ""),
+            text_sha256=a.get("text_sha256", ""))
+            for a in d.get("assignments", [])],
         protected_doc_ids=d.get("protected_doc_ids", []),
         n_documents=d.get("n_documents", 0), n_cells=d.get("n_cells", 0),
-        leakage=d.get("leakage", {}), notes=d.get("notes", []))
+        leakage=d.get("leakage", {}), notes=d.get("notes", []),
+        strategy=d.get("strategy", "source_group"))
     return m
 
 

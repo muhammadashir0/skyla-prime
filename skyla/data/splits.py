@@ -117,6 +117,11 @@ class SplitManifest:
         return sha256_json({
             "seed": self.seed,
             "ratios": self.ratios,
+            # cell_id is deliberately NOT covered: it is derived from
+            # source_group and cluster_id, both of which are. Including it
+            # would have changed the fingerprint of every already-stored
+            # dataset, and an identity that moves when it does not need to is
+            # not an identity.
             "assignments": sorted(
                 [[a.doc_id, a.source_id, a.source_group, a.cluster_id,
                   a.partition, a.text_sha256] for a in self.assignments]),
