@@ -270,7 +270,11 @@ def test_evaluation_loader_refuses_the_contaminated_checkpoint():
 
 
 def test_evaluation_loader_allows_inspection_of_the_contaminated_checkpoint():
+    """Skipped in a clean clone: weights are not version-controlled."""
+    import pathlib
+    path = "skyla/prime/artifacts/checkpoint/params.json"
+    if not pathlib.Path(path).exists():
+        pytest.skip("checkpoint weights not in this checkout")
     from skyla.evaluation.runner import load_skyla
-    cfg, params, meta, fp = load_skyla(
-        "skyla/prime/artifacts/checkpoint/params.json", purpose="inspection")
+    cfg, params, meta, fp = load_skyla(path, purpose="inspection")
     assert fp

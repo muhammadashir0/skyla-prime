@@ -180,6 +180,18 @@ class ModelRegistry:
                 return r
         return None
 
+    def by_path(self, relpath: str) -> CheckpointRecord | None:
+        """Look a checkpoint up by its recorded relative path.
+
+        Not a substitute for hash lookup -- `admit()` still hashes the file when
+        it exists. This is for the clean-clone case where the bytes are absent
+        and the record's state is the answer.
+        """
+        for r in self._records.values():
+            if r.path and r.path == relpath:
+                return r
+        return None
+
     def by_sha(self, digest: str) -> CheckpointRecord | None:
         for r in self._records.values():
             if r.params_sha256 == digest:
@@ -244,6 +256,18 @@ class ModelRegistry:
         """
         path = Path(checkpoint_path)
         if not path.exists():
+            # Weights are not version-controlled; the governance record is. In a
+            # clean clone the file is absent and the pinned record is the only
+            # evidence available. Answering "absent" is more useful than
+            # "missing file": the question asked is about the checkpoint, and
+            # the registry knows what it was.
+            rec = self.by_path(str(Path(checkpoint_path).as_posix()))
+            if rec is not None:
+                raise ModelAccessError(
+                    f"{rec.name} ({rec.state.value}) has no weights in this "
+                    f"checkout; the governance record pins sha256 "
+                    f"{rec.params_sha256[:16]}… Restore the artifact to load "
+                    f"it. Recorded state: {'deployable' if rec.deployable else 'not deployable'}.")
             raise ModelAccessError(f"checkpoint {path} does not exist")
         digest = sha256_file(path)
         rec = self.by_sha(digest)
@@ -281,18 +305,47 @@ class ModelRegistry:
 # the repository's own checkpoints
 # ---------------------------------------------------------------------------
 
+REGISTRY_PATH = "datasets/model_registry.json"
+
+
 def repository_registry(root: str | Path) -> ModelRegistry:
-    """Register the checkpoints this repository actually has.
+    """Register the checkpoints this repository has, from the committed record.
 
-    Hashes are computed from the files, state is assigned from the evidence
-    recorded in Milestone 4. Nothing here is inferred: a checkpoint with no
-    evidence recording is EXPERIMENTAL, not approved.
+    The governance record is committed; the weights are not (they are
+    reproducible and bulky). That split matters: a clean clone must still be
+    able to answer "which checkpoint is contaminated", because that answer is
+    the audit trail and does not depend on having the bytes.
 
-    A missing checkpoint is skipped rather than invented -- the registry must
-    describe reality, and a phantom entry that always fails a hash check trains
-    people to ignore the check.
+    When a checkpoint file is present, its SHA-256 is verified against the
+    pinned value. A file that has changed under a pinned record raises rather
+    than being silently re-registered -- otherwise "quarantined, hash-pinned"
+    would mean nothing.
     """
     base = Path(root)
+    reg = ModelRegistry(base / REGISTRY_PATH)
+    if reg.path.exists():
+        reg = ModelRegistry.load(reg.path)
+        for rec in reg.all():
+            f = base / rec.path if rec.path else None
+            if f and f.exists() and sha256_file(f) != rec.params_sha256:
+                raise ModelAccessError(
+                    f"{rec.name} at {rec.path} hashes to "
+                    f"{sha256_file(f)[:16]} but the governance record pins "
+                    f"{rec.params_sha256[:16]}. The artifact has been modified "
+                    f"under a pinned record; refusing to treat it as the "
+                    f"recorded checkpoint.")
+        return reg
+    return _registry_from_disk(base)
+
+
+def _registry_from_disk(base: Path) -> ModelRegistry:
+    """Fallback: build the registry by hashing whatever is on disk.
+
+    Used only when the committed record is absent -- for example inside an
+    experiment that has already been archived. A checkpoint that is not present
+    is skipped rather than invented, because a phantom entry that always fails a
+    hash check trains people to ignore the check.
+    """
     reg = ModelRegistry()
 
     v01 = base / "skyla" / "prime" / "artifacts" / "checkpoint" / "params.json"

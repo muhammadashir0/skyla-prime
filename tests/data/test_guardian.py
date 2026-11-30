@@ -41,6 +41,15 @@ def repo_registry():
     return guardian.repository_registry(".")
 
 
+# Checkpoint weights are deliberately not version-controlled (bulky, reproducible).
+# The governance record is. Tests that need the bytes are skipped in a clean
+# clone; tests that need the *state* always run, because the state is the audit
+# trail and does not depend on having the artifact.
+V01 = "skyla/prime/artifacts/checkpoint/params.json"
+SAN = "checkpoints/v0.2-sanitized-500steps-s1337/params.json"
+HAVE_WEIGHTS = __import__("pathlib").Path(V01).exists()
+
+
 def test_v01_is_contaminated(repo_registry):
     rec = repo_registry.get("v0.1")
     assert rec is not None
@@ -48,9 +57,18 @@ def test_v01_is_contaminated(repo_registry):
 
 
 def test_both_withdrawn_checkpoints_are_present(repo_registry):
+    """Runs in a clean clone: the record exists even without the weights."""
     names = {r.name for r in repo_registry.all()}
     assert "WITHDRAWN-leaked-split-80steps-s1337" in names
     assert "WITHDRAWN-leaked-split-500steps-s1337" in names
+
+
+def test_governance_record_covers_all_four_checkpoints(repo_registry):
+    names = {r.name for r in repo_registry.all()}
+    assert names == {"v0.1", "v0.2-sanitized-500steps-s1337",
+                     "WITHDRAWN-leaked-split-80steps-s1337",
+                     "WITHDRAWN-leaked-split-500steps-s1337"}
+    assert not any(r.deployable for r in repo_registry.all())
 
 
 def test_sanitized_checkpoint_is_research_approved(repo_registry):
@@ -61,31 +79,62 @@ def test_sanitized_checkpoint_is_research_approved(repo_registry):
 
 def test_contaminated_checkpoint_cannot_be_deployed(repo_registry):
     with pytest.raises(ModelAccessError, match="CONTAMINATED"):
-        repo_registry.admit("skyla/prime/artifacts/checkpoint/params.json",
-                            purpose="deployment")
+        repo_registry.admit(V01, purpose="deployment")
 
 
 def test_contaminated_checkpoint_cannot_be_used_for_research(repo_registry):
-    with pytest.raises(ModelAccessError):
-        repo_registry.admit("skyla/prime/artifacts/checkpoint/params.json",
-                            purpose="research")
+    with pytest.raises(ModelAccessError, match="CONTAMINATED"):
+        repo_registry.admit(V01, purpose="research")
 
 
+def test_sanitized_checkpoint_cannot_be_deployed(repo_registry):
+    with pytest.raises(ModelAccessError, match="APPROVED_RESEARCH"):
+        repo_registry.admit(SAN, purpose="deployment")
+
+
+def test_v01_stays_contaminated_when_weights_are_absent(repo_registry, tmp_path):
+    """The audit trail must not depend on having the artifact."""
+    if HAVE_WEIGHTS:
+        pytest.skip("weights present; covered by the byte-level tests")
+    with pytest.raises(ModelAccessError, match="CONTAMINATED"):
+        repo_registry.admit(V01, purpose="deployment")
+
+
+@pytest.mark.skipif(not HAVE_WEIGHTS, reason="checkpoint weights not in this checkout")
 def test_contaminated_checkpoint_can_still_be_inspected(repo_registry):
     """An auditor must be able to hash a quarantined artifact."""
-    rec = repo_registry.admit("skyla/prime/artifacts/checkpoint/params.json",
-                              purpose="inspection")
+    rec = repo_registry.admit(V01, purpose="inspection")
     assert rec.state is State.CONTAMINATED
 
 
+@pytest.mark.skipif(not HAVE_WEIGHTS, reason="checkpoint weights not in this checkout")
 def test_quarantine_does_not_modify_the_checkpoint(repo_registry):
     """Registry state is a sidecar decision; the bytes stay byte-identical."""
     from skyla.data.ids import sha256_file
-    path = "skyla/prime/artifacts/checkpoint/params.json"
-    before = sha256_file(path)
-    repo_registry.admit(path, purpose="inspection")
-    repo_registry.admit(path, purpose="deployment") if False else None
-    assert sha256_file(path) == before == repo_registry.get("v0.1").params_sha256
+    before = sha256_file(V01)
+    try:
+        repo_registry.admit(V01, purpose="deployment")
+    except ModelAccessError:
+        pass
+    assert sha256_file(V01) == before == repo_registry.get("v0.1").params_sha256
+
+
+@pytest.mark.skipif(not HAVE_WEIGHTS, reason="checkpoint weights not in this checkout")
+def test_a_modified_artifact_under_a_pinned_record_is_refused(tmp_path):
+    """Tampering with the bytes must invalidate the standing approval."""
+    from skyla.data.ids import sha256_file
+    root = tmp_path / "repo"
+    ckpt = root / V01
+    ckpt.parent.mkdir(parents=True)
+    ckpt.write_bytes(b"{}")
+    (root / "datasets").mkdir()
+    reg = _reg(tmp_path, ckpt, State.EXPERIMENTAL)
+    rec = reg.get("v-test")
+    rec.path = V01
+    reg.save(root / "datasets" / "model_registry.json")
+    ckpt.write_bytes(b'{"different": true}')
+    with pytest.raises(ModelAccessError, match="modified"):
+        guardian.repository_registry(root)
 
 
 def test_unregistered_checkpoint_is_refused_for_deployment(tmp_path):
