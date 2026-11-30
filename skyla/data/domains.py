@@ -471,3 +471,51 @@ def coverage_report(labelling: dict, *, tax: Taxonomy | None = None) -> dict:
                  "of the taxonomy the corpus touches, not how well it covers "
                  "any domain's content, and not factual accuracy."),
     }
+
+
+# ---------------------------------------------------------------------------
+# taxonomy version 2 — multilingual leaves for actually-acquired languages
+# ---------------------------------------------------------------------------
+
+#: The languages Milestone 7 acquired dialogue material in, taken from the
+#: source's own directory layout. Adding a leaf here is a claim that material in
+#: that language exists and was licensed; it is not a claim of competence, and
+#: each is measured separately.
+ACQUIRED_LANGUAGES: tuple[tuple[str, str], ...] = (
+    ("english", "English"), ("german", "German"), ("french", "French"),
+    ("spanish", "Spanish"), ("italian", "Italian"), ("portuguese", "Portuguese"),
+    ("dutch", "Dutch"), ("russian", "Russian"), ("ukrainian", "Ukrainian"),
+    ("swedish", "Swedish"), ("turkish", "Turkish"), ("persian", "Persian"),
+    ("arabic", "Arabic"), ("hebrew", "Hebrew"), ("hindi", "Hindi"),
+    ("bengali", "Bengali"), ("urdu", "Urdu"), ("marathi", "Marathi"),
+    ("oriya", "Odia"), ("tamil", "Tamil"), ("telugu", "Telugu"),
+    ("chinese", "Chinese (simplified)"),
+    ("traditionalchinese", "Chinese (traditional)"),
+    ("japanese", "Japanese"), ("korean", "Korean"),
+    ("indonesian", "Indonesian"), ("yoruba", "Yoruba"),
+    ("hinglish", "Hinglish"), ("thai", "Thai"),
+)
+
+#: Function-word hints for version 2. Deliberately empty for most languages.
+#: The Milestone 6 lesson was that short function words produce false positives
+#: on English text (`die`, `est`, `les`), so a language is claimed here from the
+#: *source's* organisation, not from a keyword guess. An empty hint tuple means
+#: "this leaf is assigned by an explicit override or not at all".
+_LANGUAGE_HINTS_V2: dict[str, tuple[str, ...]] = {
+    "english": (), "german": ("der ", "die ", "das ", "und "),
+    "french": ("le ", "les ", "des ", "est "), "spanish": ("el ", "los ", "que ", "para "),
+}
+
+
+def _v2_leaves() -> tuple[Domain, ...]:
+    kept = [d for d in _LEAVES if d.parent != "multilingual"]
+    langs = tuple(
+        Domain(f"multilingual.{code}", name, "multilingual",
+               f"Material acquired in {name}; measured independently of other "
+               f"languages", (),
+               _LANGUAGE_HINTS_V2.get(code, ()))
+        for code, name in ACQUIRED_LANGUAGES)
+    return tuple(kept) + langs
+
+
+TAXONOMY_V2 = Taxonomy(version="2", areas=_AREAS, leaves=_v2_leaves())

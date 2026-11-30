@@ -1,0 +1,3 @@
+9f7f167d3569e8f1fdcc6c2e2f58be837f0b02a5a8ed6985d64ce6cfda4acf3c  chatterbot-corpus.tar.gz
+307becf5327ffebcfc2f8d9d41dd1c11edfb60203fcde83f9ca7307b36c082ba  stoicheia.tar.gz
+034f7f7cbcef84bccb96b9169cfd812ba9c83bffac4b248e88bf60f04b738947  thealgorithms-python.tar.gz

@@ -76,8 +76,15 @@ def test_ids_are_identical_across_processes():
 # ---------------------------------------------------------------------------
 
 def test_registry_id_is_stable():
+    """The id moves only when the registry's contents change.
+
+    Milestone 6 recorded `lic-7bc2c7f46e6d`. Milestone 7 registered BSD-3-Clause
+    for the acquired dialogue corpus, which is a content change, so the id moved
+    to `lic-1d6df98be61b`. Existing datasets keep the id they were built with,
+    recorded in their own manifests.
+    """
     """Pinned: a registry edit must change this, and it must change visibly."""
-    assert licenses.registry_id() == "lic-7bc2c7f46e6d"
+    assert licenses.registry_id() == "lic-1d6df98be61b"
 
 
 def test_registry_id_changes_when_a_licence_is_added():

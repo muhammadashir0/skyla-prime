@@ -149,6 +149,15 @@ _register(Licence(
     url="https://creativecommons.org/licenses/by/4.0/", confidence=1.0,
     notes="Permits commercial use and adaptation with attribution."))
 _register(Licence(
+    id="BSD-3-Clause", name="BSD 3-Clause \"New\" or \"Revised\" License",
+    rights=Rights(training_use=True, commercial_use=True,
+                  redistribution=True, modification=True,
+                  attribution_required=True),
+    url="https://opensource.org/licenses/BSD-3-Clause", confidence=1.0,
+    notes="Permissive; requires retaining the copyright notice and forbids "
+          "using the author's name to endorse derived products. That last "
+          "clause constrains marketing, not training."))
+_register(Licence(
     id="PSF-2.0", name="Python Software Foundation License 2.0",
     rights=Rights(training_use=True, commercial_use=True,
                   redistribution=True, modification=True,
