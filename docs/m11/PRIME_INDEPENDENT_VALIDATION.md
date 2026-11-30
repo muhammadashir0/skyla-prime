@@ -77,14 +77,20 @@ validation milestone that alters its own subject cannot validate it.
 The M10 benchmark sets are **frozen and relabelled diagnostic-only** (see §7).
 They are not used to claim any M11 result.
 
-**Off-workstation transfer is unavailable.** `github.com:443` is blocked from
-this sandbox (TCP probe blocked; a `git push` attempt timed out at 100 s and the
-remote ref `cc24bb1d…` was unchanged afterwards). `api.github.com:443` is
-reachable for reads only. `git merge-base --is-ancestor origin/… HEAD` returns
-success, so the branch is a clean fast-forward of the remote and no rewrite
-would be needed — the push simply cannot complete from here. **Preservation is
-therefore a local bundle, not a remote copy**, and the honest status is
-"preserved, not published".
+**Off-workstation transfer succeeded, after first failing.** Early in the
+session `github.com:443` was blocked: a TCP probe failed and a `git push`
+timed out at 100 s leaving the remote ref at `cc24bb1d…`. A later attempt
+completed normally — `cc24bb1..308a50c` — and the remote ref was independently
+confirmed via `gh api` to equal the local `HEAD`
+(`308a50c9c6b3b56f83c9b27aea8bc36f83d010a5`). `git merge-base --is-ancestor`
+had already shown the branch to be a clean fast-forward, so no rewrite was
+needed.
+
+The record of the earlier failure is kept rather than deleted, because the
+window in which the work existed only locally is real: if the sandbox had been
+recycled during it, this milestone would have been lost. **Preservation is now
+both a remote branch and a local verified bundle**, at
+`/home/user/v110-m11-preserved/`.
 
 ---
 
@@ -448,7 +454,8 @@ a different seed produces different (still opaque) source ids.
    whitespace tokeniser shreds it. Latin-script behaviour is unaffected, but no
    claim in this report extends to non-segmented scripts. Not investigated.
 9. **Generation is unavailable**, so no answer quality is assessed anywhere.
-10. **Remote publication is blocked**; preservation is local only (§2).
+10. **Remote publication succeeded only on a retry** (§2); during the earlier
+   connectivity window the work existed only in this sandbox.
 
 ---
 
