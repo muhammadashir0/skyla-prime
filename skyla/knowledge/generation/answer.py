@@ -38,6 +38,10 @@ MODES = ("retrieval_only", "evidence_context", "model")
 
 MODE_UNAVAILABLE = "UNAVAILABLE"
 MODE_OK = "OK"
+# Explicit status for "the evidence engine declined to support an answer".
+# Distinct from MODE_UNAVAILABLE, which means "no model exists": this one means
+# "a model is irrelevant because there is nothing to ground it on".
+MODE_INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
 
 
 @dataclass
@@ -110,6 +114,7 @@ class GroundedAnswer:
             "validation": self.validation,
             "notes": self.notes,
             "evidence": self.evidence.as_dict(),
+            "admissible": self.evidence.admissible,
             "context": self.context.as_dict() if self.context else None,
         }
 
@@ -198,6 +203,49 @@ def _evidence_context_answer(ctx: AssembledContext, ev: EvidenceSet) -> str:
     return "\n".join(lines).strip()
 
 
+class AbstentionViolation(Exception):
+    """A downstream component tried to ground an answer on inadmissible evidence.
+
+    Raised rather than silently ignored. An abstention that a later layer can
+    talk its way past is not an abstention; it is a suggestion. Milestone 9 found
+    that an abstained result still carried citations, which meant such a bypass
+    was possible -- nothing in the code stopped it, only the absence of a caller
+    that tried.
+    """
+
+
+def assert_admissible(ev: EvidenceSet, *, context: AssembledContext | None = None,
+                      where: str = "") -> None:
+    """Refuse to proceed unless `ev` may ground an answer.
+
+    The single guard used by every generation path. It checks three things that
+    must agree, because they can be desynchronised by a caller that constructs an
+    ``EvidenceSet`` by hand or mutates one:
+
+    * ``ev.abstained`` is False;
+    * ``ev.admissible`` is True (i.e. there is at least one citation);
+    * no context was assembled from an abstained result.
+
+    The third check matters most. A caller holding a valid ``EvidenceSet`` and a
+    *stale* ``AssembledContext`` built before the abstention would otherwise slip
+    unadmitted passages into the prompt.
+    """
+    if ev.abstained:
+        raise AbstentionViolation(
+            f"evidence set abstained ({ev.reason or 'no reason recorded'})"
+            + (f" at {where}" if where else "")
+            + "; no answer may be generated from it")
+    if not ev.admissible:
+        raise AbstentionViolation(
+            f"evidence set is not admissible (no citations)"
+            + (f" at {where}" if where else ""))
+    if context is not None and context.n_citations == 0 \
+            and context.text and not ev.admissible:
+        raise AbstentionViolation(
+            f"context contains text but evidence is not admissible"
+            + (f" at {where}" if where else ""))
+
+
 def answer(ev: EvidenceSet, *, mode: str = "evidence_context",
            context: AssembledContext | None = None,
            model=None, tokenizer=None,
@@ -207,15 +255,28 @@ def answer(ev: EvidenceSet, *, mode: str = "evidence_context",
     `model` is called only when the caller supplies a real callable *and* a
     checkpoint is declared usable. Otherwise the mode degrades to
     `evidence_context` with `mode_status` explaining why.
+
+    On an abstained evidence set this returns an explicitly insufficient result
+    with **no answer text, no citations and no context**, regardless of what the
+    caller passes in. A `model` is never invoked.
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
 
-    if ev.abstained:
+    if ev.abstained or not ev.admissible:
+        # Anything the caller supplied is discarded. The context is dropped even
+        # if it was assembled from a pre-abstention evidence set, and `model` is
+        # not called even if it is callable -- an abstention is not a prompt.
         return GroundedAnswer(
-            mode=mode, mode_status=MODE_OK, answer="", evidence=ev,
-            context=context, abstained=True, abstention_reason=ev.reason,
-            notes=["abstained; no evidence was generated"],
+            mode=mode, mode_status=MODE_INSUFFICIENT_EVIDENCE, answer="",
+            evidence=ev, context=None, abstained=True,
+            abstention_reason=ev.reason or "insufficient_evidence",
+            generation={"requested_mode": mode, "actual_mode": "none",
+                        "blocked_by": "abstention",
+                        "reason": ev.reason,
+                        "model_invoked": False},
+            notes=["abstained; no evidence was generated",
+                   "no citations or context were passed downstream"],
         )
 
     if mode == "retrieval_only":
@@ -243,6 +304,10 @@ def answer(ev: EvidenceSet, *, mode: str = "evidence_context",
         )
 
     if mode == "model" and model is not None:
+        # Last gate before generation. Redundant with the check at the top of
+        # this function by design: a caller can reach here only with a valid
+        # evidence set, and if that ever stops being true the guard fires.
+        assert_admissible(ev, context=context, where="model generation")
         prompt = _build_prompt(ev, context)
         try:
             raw = model(prompt)

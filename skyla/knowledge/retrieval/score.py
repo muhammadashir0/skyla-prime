@@ -128,39 +128,60 @@ def phrase(index: InvertedIndex, terms: list[str], ordn: int, *,
     for t in terms:
         if not uniq or uniq[-1] != t:
             uniq.append(t)
+
+    # Adjacency is measured over ALL adjacent query pairs, not only the first.
+    #
+    # The first implementation checked `uniq[0]` against `uniq[1]` and nothing
+    # else, and its word-distance fallback tried only the single string
+    # "{uniq[0]} {uniq[1]}". Two consequences, both measured in Milestone 10:
+    #
+    # 1. The signal was effectively binary. Over the 93 candidates for
+    #    "natural selection", phrase_hits was 0 for 69 chunks and exactly 1 for
+    #    24 -- never 2 or more, because only one pair was ever tested.
+    # 2. A *constant* bonus cannot reorder anything. Every chunk with a hit
+    #    received the same +0.5, and those chunks happened to be contiguous at
+    #    the top of the ranking, so the order was preserved exactly. That is why
+    #    `phrase` and `bm25` reported identical aggregate metrics on the
+    #    Milestone 9 benchmark while still not being the same function: the
+    #    bonus fired, and could not matter.
+    #
+    # Measuring every adjacent pair makes the bonus vary with how much of the
+    # query appears as running text, which is what the scorer claims to reward.
+    # It is still a bounded, hand-set constant -- see the module docstring on why
+    # there is no learned re-ranker.
     hits = word_distance = 0
-    if len(uniq) >= 2:
-        for a, b in zip(uniq, uniq[1:]):
-            pa = index.positions_of(a, ordn)
-            pb = index.positions_of(b, ordn)
-            if pa and pb:
-                sb = set(pb)
-                hits += sum(1 for p in pa if (p + 1) in sb or (p + 2) in sb)
-        # Fall back to word-distance when position arithmetic finds nothing.
+    body = index.chunk_text[ordn].lower() if getattr(
+        index, "chunk_text", None) else None
+    for a, b in zip(uniq, uniq[1:]):
+        pa = index.positions_of(a, ordn)
+        pb = index.positions_of(b, ordn)
+        offset_hit = False
+        if pa and pb:
+            sb = set(pb)
+            n = sum(1 for p in pa if (p + 1) in sb or (p + 2) in sb)
+            hits += n
+            offset_hit = n > 0
+        # Word-distance fallback, keyed on whether the pair *matched*, not on
+        # whether both terms were present.
         #
-        # This is the fix for a real defect. Positions are CHARACTER offsets of
-        # the term in the chunk, not word indices, so "alpha beta" at offsets
-        # 0 and 6 is adjacent text but is not (0+1) or (0+2). The term-arithmetic
-        # path therefore missed every phrase containing a multi-character word,
-        # i.e. essentially all of them, and `phrase_hits` was 0 for every real
-        # query. The evaluation reported "phrase" as identical to "bm25" and the
-        # cause was this, not the corpus.
-        #
-        # A word-distance check on raw text is O(len) per chunk pair but only
-        # runs when the cheap path found nothing, so it does not affect the
-        # common case (an exact multi-term adjacency still wins above).
-        if hits == 0:
-            body = index.chunk_text[ordn].lower() if getattr(
-                index, "chunk_text", None) else ""
-            if body:
-                target = f"{uniq[0]} {uniq[1]}"
-                if target in body:
-                    word_distance += 1
+        # The previous condition was `if body and not (pa and pb)`, which asks
+        # whether the two terms appear anywhere in the chunk -- almost always
+        # true -- rather than whether the offset arithmetic *found* the pair.
+        # So the fallback ran only when a term was entirely absent, and a genuine
+        # adjacent phrase whose offsets did not line up scored 0. Positions are
+        # CHARACTER OFFSETS, so "lower activation energy" at offsets 63, 69 and
+        # 80 fails `p+1`/`p+2` for every pair and then fell through the guard
+        # that existed to catch exactly that case. Measured: 0 phrase hits across
+        # all 104 candidates for that query, while the string is present verbatim.
+        if body and not offset_hit:
+            if f"{a} {b}" in body:
+                word_distance += 1
     total = hits + word_distance
     return base + bonus * total, {
         **expl, "phrase_hits": total,
         "phrase_hits_by_offsets": hits,
         "phrase_hits_by_words": word_distance,
+        "pairs_tested": max(0, len(uniq) - 1),
     }
 
 

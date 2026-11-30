@@ -1,0 +1,111 @@
+{
+ "author": "implementing agent (SKYLA PRIME agent, Arena.ai Agent Mode)",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "frozen": {
+  "sha256": "7956e43c29067db9c0cdf0045e76f6c6e7adc8e2181a716bd22eed5b9bfac45b"
+ },
+ "label_status": "author-evaluated; NOT independently verified",
+ "name": "m10-dev",
+ "purpose": "Tuned against during Milestone 10 development. Scores are optimistic by construction and must not be reported as generalisation.",
+ "queries": [
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Single-passage binding exists in the biology textbook.",
+   "qid": "dev-a01",
+   "query": "why do enzymes lower activation energy"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Added after the gate was drafted; correctly answered.",
+   "qid": "dev-a02",
+   "query": "what is the role of atp synthase in oxidative phosphorylation"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "note": "Thales' theorem. KNOWN DIFFICULT: the enunciation uses 'semicircle' and a paraphrase does not reproduce it. See the vocabulary-mismatch limit.",
+   "qid": "dev-a03",
+   "query": "why does an angle drawn in a half circle come out as a right angle"
+  },
+  {
+   "domain": "general_knowledge",
+   "expect_abstain": false,
+   "note": "Near-miss control for the 2018 negative: the fact IS present, phrased as a quiz pair in the dialogue corpus. Must be answered.",
+   "qid": "dev-a04",
+   "query": "who won the fifa world cup in 1930"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "KNOWN DIFFICULT: mechanism is spread over passages; no single passage binds the mechanism. Conservative gate abstains. Recorded, not hidden.",
+   "qid": "dev-a05",
+   "query": "how does sodium entering a neuron change the voltage across its membrane"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Every content term occurs in the corpus (won df=7, world df=40, cup df=6, 2018 present in citations) yet the 2018 result is absent. The gate must abstain on the numeral, not on vocabulary.",
+   "qid": "dev-n01",
+   "query": "who won the 2018 world cup"
+  },
+  {
+   "domain": "programming",
+   "expect_abstain": true,
+   "note": "'list' and 'reverse' are common corpus words; no passage is about linked lists. Lexical-overlap trap.",
+   "qid": "dev-n02",
+   "query": "how do I reverse a linked list in place"
+  },
+  {
+   "domain": "partial_vocabulary_match",
+   "expect_abstain": true,
+   "note": "'hash' has no postings; the rest is common.",
+   "qid": "dev-n03",
+   "query": "what is the load factor of a hash table"
+  },
+  {
+   "domain": "partial_vocabulary_match",
+   "expect_abstain": true,
+   "note": "'chromodynamics' absent; 'quantum' present.",
+   "qid": "dev-n04",
+   "query": "quantum chromodynamics coupling constant"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "'mongolia' absent; the dialogue corpus supplies a trivia chunk full of *other* capitals.",
+   "qid": "dev-n05",
+   "query": "what is the capital of Mongolia"
+  },
+  {
+   "domain": "ambiguous_terminology",
+   "expect_abstain": true,
+   "note": "df=51 across river banks, cell banks and memory banks. A single-token query with no co-occurring context cannot be resolved.",
+   "qid": "dev-n06",
+   "query": "bank"
+  },
+  {
+   "domain": "unsupported_language",
+   "expect_abstain": true,
+   "note": "French; 'fonctionne' and 'reaction' absent.",
+   "qid": "dev-n07",
+   "query": "comment fonctionne un moteur a reaction"
+  },
+  {
+   "domain": "missing_math_topic",
+   "expect_abstain": true,
+   "note": "computability never occurs.",
+   "qid": "dev-n08",
+   "query": "what is the halting problem proof"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Optics absent; 'refractive' and 'diamond' both have few or no postings.",
+   "qid": "dev-n09",
+   "query": "what is the refractive index of a diamond"
+  }
+ ],
+ "reviewer": "NONE — independent review NOT OBTAINED"
+}

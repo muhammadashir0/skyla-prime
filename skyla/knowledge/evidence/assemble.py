@@ -43,7 +43,20 @@ KEY_TERM_UNKNOWN = "key_term_absent_from_corpus"
 
 @dataclass
 class EvidenceSet:
-    """Verified evidence for one query, plus what could not be used."""
+    """Verified evidence for one query, plus what could not be used.
+
+    On abstention the distinction between `citations` and `diagnostic_candidates`
+    is the whole contract:
+
+    * `citations` is **empty**. An abstained result has no admissible evidence,
+      and a generation layer that receives this object cannot cite anything.
+    * `diagnostic_candidates` holds what retrieval found, for debugging, marked
+      `admissible: False`. It must never be passed to a model as evidence.
+
+    Before Milestone 10 both lists were the same list, so an abstention returned
+    citations that looked exactly like support. Milestone 9 recorded that as a
+    latent interface hazard; this is the fix.
+    """
     query: str
     citations: list[Citation] = field(default_factory=list)
     abstained: bool = False
@@ -52,17 +65,32 @@ class EvidenceSet:
     conflicts: list[dict] = field(default_factory=list)
     rejected: list[dict] = field(default_factory=list)
     coverage: dict = field(default_factory=dict)
+    # Populated only when abstained: what retrieval found, explicitly inadmissible.
+    diagnostic_candidates: list[dict] = field(default_factory=list)
+    admission: dict = field(default_factory=dict)
 
     def texts(self) -> list[str]:
         return [c.text for c in self.citations]
+
+    @property
+    def admissible(self) -> bool:
+        """Whether this evidence set may be used to ground an answer.
+
+        Single source of truth for every downstream component. It is a property
+        rather than a stored flag so that it cannot drift from `abstained`.
+        """
+        return not self.abstained and bool(self.citations)
 
     def as_dict(self) -> dict:
         return {
             "query": self.query,
             "abstained": self.abstained,
+            "admissible": self.admissible,
             "reason": self.reason,
             "detail": self.detail,
+            "admission": self.admission,
             "citations": [c.as_dict() for c in self.citations],
+            "diagnostic_candidates": self.diagnostic_candidates,
             "conflicts": self.conflicts,
             "rejected": self.rejected,
             "coverage": self.coverage,
@@ -234,34 +262,60 @@ def assemble(ic: IndexedCorpus, query: str, *, limit: int = 5,
     thresholds so the trade-off is visible instead of baked in.
     """
     from ..search import search
+    from . import admission as admit_mod
 
     if not ic.docs:
-        return EvidenceSet(query, abstained=True, reason=CORPUS_EMPTY)
+        return EvidenceSet(query, abstained=True, reason=admit_mod.CORPUS_EMPTY)
 
     vocab = _vocabulary_analysis(ic, query)
     if vocab["terms"] == 0:
-        return EvidenceSet(query, abstained=True, reason=NO_QUERY_TERMS,
+        return EvidenceSet(query, abstained=True, reason=admit_mod.NO_QUERY_TERMS,
                            detail={"vocabulary": vocab})
-
-    # A query whose every content word is unknown cannot be answered here.
-    # Checked before retrieval because retrieval would still return the chunks
-    # that matched the stopwords, and those look like evidence.
-    if require_known_key_term and vocab["terms"] > 0 \
-            and len(vocab["unknown"]) == vocab["terms"]:
-        return EvidenceSet(query, abstained=True, reason=KEY_TERM_UNKNOWN,
-                           detail={"vocabulary": vocab,
-                                   "explanation": ("every content term in the "
-                                                   "query is absent from the "
-                                                   "corpus vocabulary")})
 
     outcome = search(ic, query, limit=max(limit * 3, 12), scorer=scorer,
                      dedupe=True)
-    if not outcome.results:
-        reason = FILTER_EXCLUDED_ALL if outcome.filters else NO_RESULTS
-        return EvidenceSet(query, abstained=True, reason=reason,
-                           detail={"candidates": outcome.candidates,
-                                   "filters": outcome.filters,
-                                   "notes": outcome.notes})
+
+    # Evidence admission replaces the Milestone 9 vocabulary gate.
+    #
+    # The old rule was "abstain when at least half the query's terms are absent
+    # from the corpus". It answered a question about word presence and was used
+    # as though it answered a question about support. `admission.admit()` looks
+    # at whether a single passage actually uses the query's distinctive terms
+    # together, and at whether a numeral in the query is present. See that
+    # module for the argument and for the thresholds.
+    passages = [
+        {"text": ic.index.chunk_text[r.ordn], "chunk_id": r.chunk_id}
+        for r in outcome.results
+    ]
+    decision = admit_mod.admit(ic, query, passages)
+    admission = decision.as_dict()
+
+    if not decision.admitted:
+        # Everything retrieved is retained for diagnosis only. `citations` stays
+        # empty: an abstained result must not hand a generation layer anything
+        # that could be cited.
+        diagnostics = [
+            {"chunk_id": r.chunk_id, "doc_id": r.doc_id, "rank": r.rank,
+             "score": round(r.score, 4), "admissible": False,
+             "text": ic.index.chunk_text[r.ordn][:400]}
+            for r in outcome.results
+        ]
+        reason = decision.reason
+        if not outcome.results:
+            reason = (admit_mod.FILTER_EXCLUDED_ALL if outcome.filters
+                      else admit_mod.NO_RESULTS)
+        return EvidenceSet(
+            query, abstained=True, reason=reason,
+            diagnostic_candidates=diagnostics, admission=admission,
+            coverage={"terms": len(decision.content_terms),
+                      "note": "no admissible evidence; see admission"},
+            detail={
+                "explanation": decision.explanation,
+                "vocabulary": vocab,
+                "candidates": outcome.candidates,
+                "filters": outcome.filters,
+                "notes": outcome.notes,
+            })
 
     citations: list[Citation] = []
     rejected: list[dict] = []
@@ -292,69 +346,29 @@ def assemble(ic: IndexedCorpus, query: str, *, limit: int = 5,
             break
 
     if not citations:
-        return EvidenceSet(query, abstained=True, reason=NO_RESULTS,
-                           rejected=rejected,
+        return EvidenceSet(query, abstained=True, reason=admit_mod.NO_RESULTS,
+                           rejected=rejected, admission=admission,
                            detail={"candidates": outcome.candidates})
 
     coverage = _term_coverage(query, citations)
     coverage["vocabulary"] = vocab
+    coverage["best_single_passage"] = decision.best_passage_coverage
     best = max(c.score for c in citations)
 
-    # Partial absence. This rule was chosen after three earlier attempts failed
-    # on the same two queries, and the failures are more instructive than the
-    # final rule, so they are recorded here rather than tidied away.
-    #
-    # Observed (df = number of chunks containing the term):
-    #
-    #   "quantum chromodynamics"    quantum df=11, chromodynamics df=0
-    #   "Arabidopsis thaliana"      arabidopsis df=0, thaliana df=0,
-    #                               photosynthesis df=40
-    #
-    # Attempt 1 -- gate on "all terms unknown": lets both through.
-    # Attempt 2 -- gate on "more than half the terms unknown": lets the physics
-    #   query through, because one unknown in two terms is exactly half.
-    # Attempt 3 -- gate on "no high-IDF anchor term": also lets it through,
-    #   because "quantum" has df=11 and therefore a *high* IDF (6.8). IDF
-    #   rewards rarity, and an unhelpful modifier can be rare without being a
-    #   topic. That mistake confused rarity with relevance.
-    #
-    # Final rule: abstain when at least half the query's content terms do not
-    # occur anywhere in the corpus.
-    #
-    #     quantum chromodynamics       1/2 = 0.50  -> abstain
-    #     Arabidopsis thaliana         2/5 = 0.40  -> answer
-    #
-    # This is a heuristic and is documented as one. It will abstain on questions
-    # this corpus could answer ("euclidean distance" -> the one file about it is
-    # quarantined, so `euclidean` genuinely has no postings) and it will answer
-    # some questions it should not. `PRIME_RETRIEVAL_EVALUATION.md` measures both
-    # failure rates on a labelled query set instead of asserting the rule works.
-    unknown_fraction = (
-        len(vocab["unknown"]) / vocab["terms"] if vocab["terms"] else 0.0)
-    if require_known_key_term and unknown_fraction >= 0.5:
-        return EvidenceSet(query, citations=citations, abstained=True,
-                           reason=KEY_TERM_UNKNOWN, coverage=coverage,
-                           rejected=rejected,
-                           detail={"vocabulary": vocab,
-                                   "unknown_fraction": round(unknown_fraction, 3),
-                                   "threshold": 0.5,
-                                   "explanation": (
-                                       "at least half of the query's content "
-                                       "terms do not occur anywhere in this "
-                                       "corpus; the returned passages matched "
-                                       "only the remainder and are not an "
-                                       "answer to the question asked")})
-
     if best < min_score:
-        return EvidenceSet(query, citations=citations, abstained=True,
-                           reason=LOW_SCORE, coverage=coverage,
-                           rejected=rejected,
+        return EvidenceSet(query, abstained=True, reason=admit_mod.LOW_SCORE,
+                           rejected=rejected, admission=admission,
                            detail={"best_score": round(best, 4),
-                                   "threshold": min_score})
+                                   "threshold": min_score},
+                           diagnostic_candidates=[
+                               {"chunk_id": c.chunk_id, "doc_id": c.doc_id,
+                                "rank": c.rank, "admissible": False,
+                                "text": c.text[:400]} for c in citations])
 
     conflicts = detect_conflicts(citations) if detect_disagreement else []
     return EvidenceSet(query, citations=citations, coverage=coverage,
                        conflicts=conflicts, rejected=rejected,
+                       admission=admission,
                        detail={"candidates": outcome.candidates,
                                "searched": len(outcome.results),
                                "returned": len(citations),

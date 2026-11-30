@@ -13,15 +13,20 @@ from skyla.knowledge.generation import answer as G
 def test_abstains_on_topic_absent_from_corpus(real):
     ev = A.assemble(real, "quantum chromodynamics")
     assert ev.abstained
-    assert ev.reason == A.KEY_TERM_UNKNOWN
+    # Milestone 10: the reason taxonomy moved from the vocabulary gate to
+    # evidence admission. `chromodynamics` has no postings, so one of the two
+    # content terms is unknown -- exactly half, which trips the dominance rule.
+    assert ev.reason in (A.KEY_TERM_UNKNOWN, "unknown_content_terms_dominate")
+    assert "chromodynamics" in ev.admission["unknown_terms"]
     # It still *found* things -- the point is that it chose not to present them.
-    assert ev.detail["vocabulary"]["unknown"] == ["chromodynamics"]
+    assert ev.citations == []
+    assert ev.diagnostic_candidates
 
 
 def test_abstains_on_programming_topic_not_indexed(real):
     ev = A.assemble(real, "blockchain smart contract solidity")
     assert ev.abstained
-    assert ev.reason == A.KEY_TERM_UNKNOWN
+    assert ev.reason in (A.KEY_TERM_UNKNOWN, "unknown_content_terms_dominate")
 
 
 def test_answers_when_evidence_exists(real):
@@ -61,7 +66,9 @@ def test_known_false_negative_is_documented_not_hidden(real):
     unknown_total = len(vocab.get("unknown", [])) / max(1, vocab.get("terms", 1))
     if ev.abstained:
         # The gate fired: a genuine improvement, still not a fabricated pass.
-        assert ev.reason in (A.KEY_TERM_UNKNOWN, A.LOW_COVERAGE)
+        assert ev.reason in (A.KEY_TERM_UNKNOWN, A.LOW_COVERAGE,
+                             "unknown_content_terms_dominate",
+                             "passage_coverage_below_threshold")
     else:
         assert unknown_total < 0.5
         assert all("byzantine" not in real.docs[c.doc_id].path for c in ev.citations)
@@ -93,7 +100,7 @@ def test_context_of_empty_evidence_is_empty(real):
 
 
 def test_context_blocks_cite_their_rank(real):
-    ev = A.assemble(real, "mitochondria", limit=3)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=3)
     ctx = X.assemble_context(ev, char_budget=4000)
     ranks = {c.rank for c in ev.citations}
     for b in ctx.blocks:
@@ -103,21 +110,21 @@ def test_context_blocks_cite_their_rank(real):
 
 
 def test_summary_requires_a_supporting_citation(real):
-    ev = A.assemble(real, "mitochondria", limit=3)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=3)
     ctx = X.assemble_context(ev, char_budget=4000)
     with pytest.raises(ValueError):
         X.add_summary(ctx, "unattributed claim", [])
 
 
 def test_summary_cannot_cite_a_rank_outside_the_context(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
     with pytest.raises(ValueError):
         X.add_summary(ctx, "claim", [99])
 
 
 def test_summary_is_marked_derived_and_never_looks_like_a_quote(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
     X.add_summary(ctx, "Mitochondria generate ATP.", [1])
     last = ctx.blocks[-1]
@@ -147,21 +154,21 @@ def test_diversity_selection_reduces_single_document_domination(real):
 # -- answer validation ----------------------------------------------------
 
 def test_answer_without_citation_is_rejected(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     report = G.validate_answer("Mitochondria are organelles.", ev.citations)
     assert not report["ok"]
     assert any("cites no source" in p for p in report["problems"])
 
 
 def test_citation_marker_to_missing_rank_is_rejected(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     report = G.validate_answer("They make ATP [99].", ev.citations)
     assert not report["ok"]
     assert any("non-existent source ranks" in p for p in report["problems"])
 
 
 def test_fabricated_quotation_is_rejected(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     report = G.validate_answer(
         'The text says "mitochondria are the powerhouse of the galactic core" [1].',
         ev.citations)
@@ -170,14 +177,14 @@ def test_fabricated_quotation_is_rejected(real):
 
 
 def test_verbatim_quotation_from_evidence_is_accepted(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     snippet = " ".join(ev.citations[0].text.split()[:8])
     report = G.validate_answer(f'The source states "{snippet}" [1].', ev.citations)
     assert report["checks"]["quotes_are_verbatim"]
 
 
 def test_invented_number_is_rejected(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     report = G.validate_answer("Cells contain 99999 mitochondria [1].", ev.citations)
     assert not report["ok"]
     assert any("numbers not present" in p for p in report["problems"])
@@ -186,7 +193,7 @@ def test_invented_number_is_rejected(real):
 def test_citation_markers_are_not_treated_as_asserted_numbers(real):
     # "[1]" is a reference, not a claim. Leaving it in the number check made
     # every correctly-cited answer fail.
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     report = G.validate_answer("They generate ATP [1].", ev.citations)
     assert report["checks"]["numbers_supported"]
 
@@ -200,7 +207,7 @@ def test_model_capability_is_reported_unavailable_without_a_checkpoint(real):
 
 
 def test_model_mode_degrades_to_evidence_context(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
     r = G.answer(ev, mode="model", context=ctx)
     assert r.mode == "evidence_context"
@@ -209,7 +216,7 @@ def test_model_mode_degrades_to_evidence_context(real):
 
 
 def test_a_quoting_model_is_accepted(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
     snippet = " ".join(ev.citations[0].text.split()[:10])
     r = G.answer(ev, mode="model", context=ctx,
@@ -220,7 +227,7 @@ def test_a_quoting_model_is_accepted(real):
 
 
 def test_a_fabricating_model_is_rejected_and_falls_back(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
     r = G.answer(ev, mode="model", context=ctx,
                  model=lambda p: 'It says "a sentence nobody ever wrote anywhere" [1].',
@@ -231,7 +238,7 @@ def test_a_fabricating_model_is_rejected_and_falls_back(real):
 
 
 def test_a_model_that_raises_does_not_crash_the_answer(real):
-    ev = A.assemble(real, "mitochondria", limit=2)
+    ev = A.assemble(real, "why do enzymes lower activation energy", limit=2)
     ctx = X.assemble_context(ev, char_budget=2000)
 
     def boom(prompt):
@@ -245,7 +252,8 @@ def test_a_model_that_raises_does_not_crash_the_answer(real):
 
 def test_retrieval_only_mode_produces_no_text(real):
     from skyla.knowledge import engine as E
-    r = E.ask(real, "mitochondria", mode="retrieval_only", limit=2)
+    r = E.ask(real, "why do enzymes lower activation energy",
+              mode="retrieval_only", limit=2)
     assert r.citations
     assert r.grounded.answer == ""
 
