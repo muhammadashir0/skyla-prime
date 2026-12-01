@@ -246,7 +246,7 @@ them.
 | Commits | small, auditable, grouped by phase |
 | Force-push | **never** |
 | Remote publication | verified by querying the remote SHA via API, **not** by push exit code |
-| Publication status | recorded in §9 after the attempt |
+| Publication status | **PUBLISHED** — remote `a861bd4` matches local (§9) |
 
 **Shallow-repository note.** This checkout is grafted at `cb4cfce`, so range
 bundles cannot be cloned. M13 uses a `HEAD` bundle and **tests restoration by
@@ -254,9 +254,31 @@ cloning it and running the suite in the clone**.
 
 ---
 
-## 9. Publication status
+## 9. Publication status — verified against the remote
 
-*(Filled at completion — see the summary.)*
+```
+LOCAL  HEAD:  a861bd440aa74173ae460dde193294c73f784bba
+REMOTE HEAD:  a861bd440aa74173ae460dde193294c73f784bba
+STATUS:       ALL M13 COMMITS PUBLISHED (4 commits, 5843791..a861bd4)
+```
+
+Verified by querying `gh api repos/.../git/ref/heads/arena/...` and comparing
+to `git rev-parse HEAD`, not by trusting a push exit code — which is worth
+stating because `git push` **exits 0 in this harness even when it fails**.
+
+The first attempt timed out at 100 s with the remote still at `308a50c`. A
+second attempt succeeded once `github.com` began responding (`api.github.com`
+returned 200 throughout; `github.com` was returning nothing and later returned
+200). This is the same intermittent block M11 and M12 recorded, and it is
+reported rather than worked around: no firewall changes, no proxy tricks, no
+history rewrite.
+
+| Commit | Subject |
+|---|---|
+| `f44403a` | m13: practical review package, briefing and invitation draft |
+| `49643fa` | m13: comparison tooling, support audit and evidence-based taxonomy |
+| `d1daf7d` | m13: tests, review plan and final report |
+| `a861bd4` | m13: checksums for the M13 artifact set |
 
 ---
 
@@ -344,7 +366,7 @@ questions, the known-leaky negative is admitted too.
 | **Factual support** | 0/11 citations irrelevant; 1/11 answer the question |
 | **Key finding** | citations are trustworthy and usually unhelpful |
 | **Preservation** | bundle created, restoration tested by cloning |
-| **Remote** | recorded in the session summary after verification |
+| **Remote** | **published** — `a861bd4` confirmed via API |
 
 M13's honest product is a working review apparatus that nobody has switched on,
 plus one measured result about citations that the author could not have obtained
