@@ -1,0 +1,82 @@
+{
+ "schema": "skyla-m12-blindness-audit/1",
+ "package": "benchmarks/m12/review_package",
+ "checks_total": 14,
+ "checks_passed": 14,
+ "machine_tested_blindness": "PASS",
+ "human_confirmed_blindness": "NOT VERIFIED",
+ "reviewer_independence": "NOT VERIFIED",
+ "benchmark_creation_independence": "NOT CLAIMED (author wrote the questions)",
+ "checks": [
+  {
+   "check": "no_forbidden_metadata_terms",
+   "pass": true,
+   "detail": "no label/method vocabulary in metadata"
+  },
+  {
+   "check": "passage_text_scanned_separately",
+   "pass": true,
+   "detail": "body contains ['positive', 'negative', 'label'] by coincidence in source text"
+  },
+  {
+   "check": "no_original_or_category_ids",
+   "pass": true,
+   "detail": "no original qids or category letters"
+  },
+  {
+   "check": "question_fields_exact",
+   "pass": true,
+   "detail": "all expected, none extra"
+  },
+  {
+   "check": "questions_start_unjudged",
+   "pass": true,
+   "detail": "all classifications null"
+  },
+  {
+   "check": "passage_fields_exact",
+   "pass": true,
+   "detail": "no score/rank/path fields"
+  },
+  {
+   "check": "passage_ids_opaque",
+   "pass": true,
+   "detail": "all match P-nnnn"
+  },
+  {
+   "check": "passage_ids_unique",
+   "pass": true,
+   "detail": "190 unique of 190"
+  },
+  {
+   "check": "source_ids_hashed",
+   "pass": true,
+   "detail": "all SRC-XXXXXXXX"
+  },
+  {
+   "check": "no_paths_in_titles",
+   "pass": true,
+   "detail": "titles contain no path separators"
+  },
+  {
+   "check": "ordering_does_not_encode_rank",
+   "pass": true,
+   "detail": "mean position retrieved=3.36 vs other=3.43 (tol 1.09)"
+  },
+  {
+   "check": "question_order_not_grouped_by_domain",
+   "pass": true,
+   "detail": "longest same-domain run 10, largest domain size 16"
+  },
+  {
+   "check": "key_has_warning",
+   "pass": true,
+   "detail": "key.json states it must not be opened before submission"
+  },
+  {
+   "check": "no_other_file_carries_labels",
+   "pass": true,
+   "detail": "only queries_blind/template present, both clean"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "artifacts": {
+  "benchmarks/m12/baseline_evaluation.json": "79395bc0ff63fbb674569a4e612b749a80f011724ebfa1f872d15ec6ee9d9f11",
+  "benchmarks/m12/blindness_audit.json": "0c6e81a1eb78e54d8018677e7f21ea1268ccb4e9fdfb443e8a2b9b90e22f12bd",
+  "benchmarks/m12/failure_analysis.json": "667a9f0f1eecb292e4ea23839db851929aadc9b0ea5b7b0387655bfafc749a88",
+  "benchmarks/m12/frozen_baseline_manifest.json": "b55fdda2190ffa4c4fcdfea89cf59813e8ca5a8ed2b6df6a648773be8b92131e",
+  "benchmarks/m12/review_package/key.json": "8e342373b19522f56dd7c9cd8ab3c9fd18300c3abe0b6f9c6939d2dbf3f91fb2",
+  "benchmarks/m12/review_package/queries_blind.json": "6bf70dee047318711aad1eda600d5da4dfe4e157e75f7bbd93fd97dc86276bf3",
+  "benchmarks/m12/review_package/reviewer_response_template.json": "ef2e8eb2e5af9e9501af9222dcc2c3b62a4df25379bc6d8922750f8928ccbbef",
+  "benchmarks/m12/reviewer_response_schema.json": "a69da54d0809da78121b7f2885a740a4da99e92894cdc09dfd263644da6aee77",
+  "benchmarks/m12/reviewer_responses/README.md": "b20cd451c4f9142de3c96ff9d937590780ca53dc0838600035a6685e15f61178"
+ },
+ "corpus_chunks": 10336,
+ "corpus_documents": 451,
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "determinism": "verified byte-identical across two consecutive runs (see docs/m12/M12_FINAL_REPORT.md)",
+ "generators": {
+  "baseline_evaluation.json": "python tools/m12_baseline_eval.py --out benchmarks/m12",
+  "blindness_audit.json": "python tools/m12_blindness_audit.py",
+  "failure_analysis.json": "python tools/m12_failure_analysis.py --out benchmarks/m12",
+  "frozen_baseline_manifest.json": "(written once; engine hashes) python -c ... see docs",
+  "review_package": "python tools/m12_review_package.py --out benchmarks/m12/review_package"
+ },
+ "git_head": "37bd826dc08d6301c14b93a99cc13c7e3affab0f",
+ "regeneration_order": [
+  "python tools/m12_review_package.py --out benchmarks/m12/review_package",
+  "python tools/m12_blindness_audit.py",
+  "python tools/m12_baseline_eval.py --out benchmarks/m12",
+  "python tools/m12_failure_analysis.py --out benchmarks/m12"
+ ],
+ "schema": "skyla-m12-reproducibility/1",
+ "seeds": {
+  "baseline_eval": "none (deterministic)",
+  "failure_analysis": "none (deterministic)",
+  "review_package": 20261201
+ }
+}

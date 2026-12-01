@@ -1,0 +1,1049 @@
+{
+ "schema": "skyla-m12-baseline-eval/1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "documents": 451,
+ "chunks": 10336,
+ "benchmark": "benchmarks/v2/queries.json",
+ "benchmark_digest": "2cc066c8d77245e5ec6f4dd61d976dd45689f1a3b035f588540297cfe8be9223",
+ "properties": {
+  "A_retrieval_relevance": {
+   "recall@1_doc_level": {
+    "numerator": 8,
+    "denominator": 26,
+    "rate": 0.3077,
+    "wilson95": [
+     0.165,
+     0.4999
+    ]
+   },
+   "recall@3_doc_level": {
+    "numerator": 17,
+    "denominator": 26,
+    "rate": 0.6538,
+    "wilson95": [
+     0.4622,
+     0.8059
+    ]
+   },
+   "recall@5_doc_level": {
+    "numerator": 19,
+    "denominator": 26,
+    "rate": 0.7308,
+    "wilson95": [
+     0.5392,
+     0.863
+    ]
+   },
+   "recall@10_doc_level": {
+    "numerator": 22,
+    "denominator": 26,
+    "rate": 0.8462,
+    "wilson95": [
+     0.6647,
+     0.9385
+    ]
+   },
+   "mrr_doc_level": 0.4834,
+   "n_queries_with_labels": 26,
+   "denominator_note": "Author labels are DOCUMENT-level; the engine returns chunks. A chunk from a labelled document counts as a hit. This is therefore an upper bound on passage-level recall and must not be reported as such."
+  },
+  "B_evidence_sufficiency": {
+   "status": "NOT MEASURED",
+   "reason": "Requires a reviewer. Any machine proxy reduces to lexical coverage, which M11 falsified as a measure of answerability."
+  },
+  "C_answer_correctness": {
+   "status": "UNAVAILABLE",
+   "reason": "No generation model in this environment; no answer exists to grade."
+  },
+  "D_evidence_support": {
+   "status": "NOT MEASURED",
+   "numeral_proxy": {
+    "applicable_queries": 0,
+    "numeral_present": 0,
+    "numeral_absent": 0
+   },
+   "reason": "No machine measure of support is available. The only candidate proxy -- does the top citation mention a numeral the question asks about -- applies to 0 of 41 queries (the single numeral-bearing question, v2-n07, abstains, so no citation exists to check). It is reported as empty rather than dropped, so the gap stays visible. Support requires a reviewer."
+  },
+  "E_citation_integrity": {
+   "citations_checked": 72,
+   "ok": 72,
+   "failed": 0,
+   "rate": {
+    "numerator": 72,
+    "denominator": 72,
+    "rate": 1.0,
+    "wilson95": [
+     0.9493,
+     1.0
+    ]
+   },
+   "failures_sample": [],
+   "note": "Exact and mechanical. Passing this is a necessary condition for a usable citation and says nothing about whether the passage supports a claim."
+  },
+  "F_answerability": {
+   "status": "NOT MEASURED INDEPENDENTLY",
+   "author_labels_used_but_not_trusted": true,
+   "note": "Author-assigned expect_abstain labels are used to compute abstention behaviour and are NOT an independent answerability measurement."
+  }
+ },
+ "abstention_behaviour": {
+  "positives_answered": {
+   "numerator": 10,
+   "denominator": 28,
+   "rate": 0.3571,
+   "wilson95": [
+    0.2071,
+    0.5417
+   ]
+  },
+  "positives_refused_FALSE_ABSTENTION": {
+   "numerator": 18,
+   "denominator": 28,
+   "rate": 0.6429,
+   "wilson95": [
+    0.4583,
+    0.7929
+   ]
+  },
+  "negatives_refused_TRUE_ABSTENTION": {
+   "numerator": 12,
+   "denominator": 13,
+   "rate": 0.9231,
+   "wilson95": [
+    0.6669,
+    0.9863
+   ]
+  },
+  "negatives_answered_FALSE_ANSWER": {
+   "numerator": 1,
+   "denominator": 13,
+   "rate": 0.0769,
+   "wilson95": [
+    0.0137,
+    0.3331
+   ]
+  },
+  "n_positives": 28,
+  "n_negatives": 13
+ },
+ "label_consistency_audit": {
+  "inconsistent_answerable_queries": [
+   {
+    "qid": "v2-p03",
+    "query": "\"Q. E. D.\"",
+    "max_grade": 1,
+    "author_note": "Euclid's closing formula. Many propositions end with it, so many documents are relevant; graded 1 because it identifies nothing specific.",
+    "assessment": "no supporting grade>=2 label exists for an answerable query; whether the corpus answers it is unresolved"
+   },
+   {
+    "qid": "v2-c02",
+    "query": "was the south right about the american civil war",
+    "max_grade": 1,
+    "author_note": "The history dialogue file raises this as a chat prompt with no factual content. A question with no answerable evidence in an approved source.",
+    "assessment": "author note describes this as having no answerable evidence, so the answerable label looks wrong"
+   }
+  ],
+  "n_inconsistent": 2,
+  "note": "Frozen labels preserved unchanged. Both variants of the abstention statistics are reported below."
+ },
+ "abstention_sensitivity_variant": {
+  "description": "Treats the two inconsistent queries as unanswerable. Denominator changes, so this is reported separately and not substituted.",
+  "positives_refused_FALSE_ABSTENTION": {
+   "numerator": 18,
+   "denominator": 26,
+   "rate": 0.6923,
+   "wilson95": [
+    0.5001,
+    0.835
+   ]
+  },
+  "negatives_refused_TRUE_ABSTENTION": {
+   "numerator": 12,
+   "denominator": 15,
+   "rate": 0.8,
+   "wilson95": [
+    0.5481,
+    0.9295
+   ]
+  },
+  "negatives_answered_FALSE_ANSWER": {
+   "numerator": 3,
+   "denominator": 15,
+   "rate": 0.2,
+   "wilson95": [
+    0.0705,
+    0.4519
+   ]
+  },
+  "n_positives": 26,
+  "n_negatives": 15
+ },
+ "performance": {
+  "latency_ms_median": 75.61,
+  "latency_ms_p95": 405.02,
+  "latency_ms_max": 518.76
+ },
+ "per_query": [
+  {
+   "qid": "v2-m01",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 518.76
+  },
+  {
+   "qid": "v2-m02",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333
+   },
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 413.85
+  },
+  {
+   "qid": "v2-m03",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 142.4
+  },
+  {
+   "qid": "v2-m04",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 293.79
+  },
+  {
+   "qid": "v2-m05",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 75.61
+  },
+  {
+   "qid": "v2-m06",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 405.02
+  },
+  {
+   "qid": "v2-m07",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 182.28
+  },
+  {
+   "qid": "v2-s01",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 190.57
+  },
+  {
+   "qid": "v2-s02",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 132.08
+  },
+  {
+   "qid": "v2-s03",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.125
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 155.08
+  },
+  {
+   "qid": "v2-s04",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.16666666666666666
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 195.7
+  },
+  {
+   "qid": "v2-s05",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 170.89
+  },
+  {
+   "qid": "v2-s06",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 182.48
+  },
+  {
+   "qid": "v2-s07",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "mrr": 0.1111111111111111
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 71.88
+  },
+  {
+   "qid": "v2-s08",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 249.09
+  },
+  {
+   "qid": "v2-s09",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.3333333333333333
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 58.27
+  },
+  {
+   "qid": "v2-s10",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.25
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 53.83
+  },
+  {
+   "qid": "v2-l01",
+   "domain": "language",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 4.75
+  },
+  {
+   "qid": "v2-l02",
+   "domain": "language",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 113.78
+  },
+  {
+   "qid": "v2-x01",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 2,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5
+   },
+   "citation_integrity": {
+    "citations_checked": 2,
+    "integrity_ok": 2,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 31.45
+  },
+  {
+   "qid": "v2-x02",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5
+   },
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 24.33
+  },
+  {
+   "qid": "v2-x03",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 1,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 1,
+    "integrity_ok": 1,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 13.89
+  },
+  {
+   "qid": "v2-x04",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 6,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5
+   },
+   "citation_integrity": {
+    "citations_checked": 6,
+    "integrity_ok": 6,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 96.99
+  },
+  {
+   "qid": "v2-x05",
+   "domain": "multilingual",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 0.55
+  },
+  {
+   "qid": "v2-p01",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 2,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0
+   },
+   "citation_integrity": {
+    "citations_checked": 2,
+    "integrity_ok": 2,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 272.7
+  },
+  {
+   "qid": "v2-p02",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 1,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr": 0.0
+   },
+   "citation_integrity": {
+    "citations_checked": 1,
+    "integrity_ok": 1,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 46.5
+  },
+  {
+   "qid": "v2-p03",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 499.05
+  },
+  {
+   "qid": "v2-c01",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": true,
+   "retrieval_metrics_doc_level": {
+    "recall@1": 0.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.5
+   },
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 254.59
+  },
+  {
+   "qid": "v2-c02",
+   "domain": "general_knowledge",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 194.98
+  },
+  {
+   "qid": "v2-n01",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 22.84
+  },
+  {
+   "qid": "v2-n02",
+   "domain": "mathematics",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 29.21
+  },
+  {
+   "qid": "v2-n03",
+   "domain": "mathematics",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 25.57
+  },
+  {
+   "qid": "v2-n04",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 72.98
+  },
+  {
+   "qid": "v2-n05",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 1.24
+  },
+  {
+   "qid": "v2-n06",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 9.35
+  },
+  {
+   "qid": "v2-n07",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 17.52
+  },
+  {
+   "qid": "v2-n08",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 2.92
+  },
+  {
+   "qid": "v2-n09",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 49.81
+  },
+  {
+   "qid": "v2-n10",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 50.32
+  },
+  {
+   "qid": "v2-n11",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "n_citations": 0,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 0,
+    "integrity_ok": 0,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 30.0
+  },
+  {
+   "qid": "v2-n12",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": false,
+   "n_citations": 10,
+   "has_relevance_labels": false,
+   "retrieval_metrics_doc_level": {},
+   "citation_integrity": {
+    "citations_checked": 10,
+    "integrity_ok": 10,
+    "integrity_failed": 0,
+    "failures": []
+   },
+   "support_proxy": null,
+   "latency_ms": 157.43
+  }
+ ],
+ "limitations": [
+  "Relevance labels are document-level, author-written, and cover 28 of 41 queries.",
+  "No answer correctness is measured; generation is unavailable.",
+  "Evidence sufficiency is not measured; it requires a reviewer.",
+  "13 negatives is a small denominator: one leak is 7.7 percentage points.",
+  "Benchmark authorship is not independent of engine authorship."
+ ],
+ "decision_digest": "1d14c9b7cc088b6df681574f5c8cbe74a1a82804bcdecfdc641ad47f85a207ee"
+}

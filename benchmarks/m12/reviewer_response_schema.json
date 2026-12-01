@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skyla-m12-reviewer-response/1",
+  "title": "SKYLA PRIME M12 reviewer response",
+  "description": "One file per reviewer. Contains one entry per question reviewed. This schema is the contract referenced by M12_BLIND_REVIEW_INSTRUCTIONS.md; tools/m12_validate_responses.py validates against it without any third-party dependency.",
+  "type": "object",
+  "required": ["schema", "reviewer_id", "expertise", "started_utc", "responses"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "skyla-m12-reviewer-response/1"},
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^R-[A-Za-z0-9]{4,16}$",
+      "description": "Self-chosen opaque identifier. Never a real name, email or affiliation. Used only to pair responses for agreement calculation."
+    },
+    "expertise": {
+      "type": "object",
+      "required": ["self_rated_subjects", "reviewing_experience"],
+      "additionalProperties": false,
+      "properties": {
+        "self_rated_subjects": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1,
+          "description": "Free-text subject areas the reviewer considers themselves competent in, e.g. 'undergraduate mathematics'. Recorded to contextualise disagreements, not to weight judgements."
+        },
+        "reviewing_experience": {
+          "type": "string",
+          "enum": ["none", "some", "substantial"],
+          "description": "Self-reported. No credential is verified and none is claimed in the report."
+        }
+      }
+    },
+    "started_utc": {"type": "string", "format": "date-time"},
+    "completed_utc": {"type": "string", "format": "date-time"},
+    "declaration": {
+      "type": "object",
+      "description": "Reviewer's own statement of independence. M12 does not verify it; it is recorded verbatim and reported as unverified.",
+      "additionalProperties": false,
+      "properties": {
+        "has_not_seen_key_or_labels": {"type": "boolean"},
+        "did_not_author_the_benchmark": {"type": "boolean"},
+        "no_financial_interest": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "responses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/question_response"}
+    }
+  },
+  "$defs": {
+    "question_response": {
+      "type": "object",
+      "required": [
+        "qid", "classification", "confidence", "explanation",
+        "supporting_passage_ids", "missing_information"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "qid": {"type": "string", "pattern": "^Q-[0-9]{4}$",
+                "description": "Opaque question id from queries_blind.json."},
+        "intent_as_understood": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence in the reviewer's own words. Required so that a classification can be interpreted: a question judged A5 may be ambiguous, or may simply have been read differently than intended."
+        },
+        "classification": {
+          "type": "string",
+          "enum": ["A1", "A2", "A3", "A4", "A5"],
+          "description": "A1 directly answerable from one passage | A2 answerable by synthesis | A3 partially answerable | A4 not answerable from corpus | A5 ambiguous or insufficiently specified"
+        },
+        "supporting_passage_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^P-[0-9]{4}$"},
+          "description": "Passage ids that carry the classification. Required non-empty for A1, A2, A3. May be empty only for A4 and A5."
+        },
+        "proposed_answer": {
+          "type": ["string", "null"],
+          "description": "If the reviewer judges the question answerable (A1/A2), state the answer they would give FROM THESE PASSAGES ONLY. Null for A4/A5. This is the reviewer's answer, not the system's; it is used to test whether the retrieved evidence was sufficient, never presented as system output."
+        },
+        "passages_support_answer": {
+          "type": ["boolean", "null"],
+          "description": "Whether the cited passages genuinely support the proposed_answer. Null when no answer was proposed. This is property D at the reviewer level and is the field most likely to disagree with a machine integrity check."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Required reasoning. For A4, state what is missing. For A5, state the competing readings."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Three-point scale deliberately: a 1-10 scale implies precision that a 41-question self-assessed judgement does not have."
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Specific information that would be needed to answer, when the classification is A3, A4 or A5. Empty array when nothing is missing."
+        },
+        "passage_grades": {
+          "type": "array",
+          "description": "Optional 0-3 relevance grades for individual passages. Supplying these lets M12 compute recall and MRR against an independent rubric application.",
+          "items": {
+            "type": "object",
+            "required": ["passage_id", "grade"],
+            "additionalProperties": false,
+            "properties": {
+              "passage_id": {"type": "string", "pattern": "^P-[0-9]{4}$"},
+              "grade": {"type": "integer", "minimum": 0, "maximum": 3},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "disagrees_with_retrieval": {
+          "type": "boolean",
+          "description": "True if the reviewer believes a clearly relevant passage existed in the corpus but was not surfaced."
+        }
+      }
+    }
+  }
+}
