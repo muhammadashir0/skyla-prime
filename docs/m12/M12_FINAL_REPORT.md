@@ -57,7 +57,7 @@ than its author.*
 | Determinism | **VERIFIED** — decision digest `1d14c9b7…` stable across rebuilds |
 | Reproducibility | **VERIFIED** — documented regeneration order, artifacts byte-identical except wall-clock latency |
 | Preservation | **VERIFIED** — M11 bundle 91/91 checksums; M12 bundle created and restoration-tested |
-| Remote publication | see §7 |
+| Remote publication | **BLOCKED — 4 commits local-only**, verified via API (§8) |
 
 ### What was added
 
@@ -259,7 +259,7 @@ the problem.
 | Commits this milestone | see `git log` — small, auditable, one per phase group |
 | Force-push used | **Never** |
 | Remote publication | verified by querying the remote SHA, **not** by trusting a push exit code |
-| Commits remaining local-only | documented below |
+| Commits remaining local-only | **4** — named in §8 |
 | Preservation bundle | `M12`-compatible with the **shallow** repository |
 
 **Shallow-repository note.** This checkout is grafted at `cb4cfce`
@@ -273,10 +273,55 @@ commit that did not reach the remote is named explicitly there.
 
 ---
 
-## 8. Publication status (recorded after final push)
+## 8. Publication status — verified against the remote, NOT against the push exit code
 
-*(Filled in at completion — see the session summary and the preservation
-manifest for the exact remote SHA.)*
+```
+LOCAL  HEAD:  9b492f9d9b04721fe35e87d6147fac08a4284a7f
+REMOTE HEAD:  308a50c9c6b3b56f83c9b27aea8bc36f83d010a5   (M11 tip)
+STATUS:       4 M12 commits remain LOCAL-ONLY
+```
+
+### How this was determined
+
+`git push` exits **0** in this environment even when it fails — it times out
+silently, because the harness returns 0 regardless. Trusting that exit code
+would have produced a false claim of publication. Every status above was
+obtained by querying `gh api repos/.../git/ref/heads/arena/...` and comparing
+to `git rev-parse HEAD`.
+
+### Diagnosis (measured, not assumed)
+
+| Probe | Result |
+|---|---|
+| TCP `github.com:443` | **OPEN** |
+| TCP `api.github.com:443` | **OPEN** |
+| `curl https://api.github.com/` | **200** |
+| `curl https://github.com/` | **times out, no response** |
+| `git push` with `GIT_CURL_VERBOSE` | `Trying 20.64.190.225:443...` then stalls |
+| Attempts made | 7 (incl. `http.version=HTTP/1.1`, `http.postBuffer=50MB`) |
+
+The TCP layer accepts a connection and then the HTTPS exchange to `github.com`
+never completes, while the API host on the same port works. This is a
+host-specific block on the git endpoint, not a general network failure. Four
+retries at intervals, plus two protocol variants, all failed identically.
+
+**This is the same failure M11 recorded**, and like M11 it is reported rather
+than worked around: no firewall changes, no proxy workarounds, no history
+rewrite.
+
+### Commits remaining local-only
+
+| SHA | Subject |
+|---|---|
+| `72761ee` | m12: blinded review package, audit and response tooling |
+| `6eb7c2e` | m12: methodology, blind review instructions and generated artifacts |
+| `acc590d` | m12: baseline evaluation and failure analysis |
+| `9b492f9` | m12: deterministic tests, reproducibility manifest and final report |
+
+All four are contained in the preservation bundle at
+`/home/user/v120-m12-preserved/m12.bundle`, whose restoration is tested by
+cloning it and running the suite in the clone (§7). The work is preserved; it
+is not published.
 
 ---
 
