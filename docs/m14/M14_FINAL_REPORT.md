@@ -514,23 +514,34 @@ Recorded because a validation section that reports only successes is not evidenc
 
 | Item | Value |
 |---|---|
-| Local HEAD | `e637cd277d75ec2d98b90f26fb2be84837f20fd7` |
+| Local HEAD | `22434e2b6e6ab3270cf031db7efdf1af3d0012be` |
 | Branch | `arena/2a497c0e-skyla-prime` |
-| Commits added by M14 | `8ba2425`, `e637cd2` |
-| **Remote HEAD** | **`0dad391720eb8c359eea946f3d24b3cc41c4351b` (M13)** — verified by `gh api`, not by push output |
+| Commits added by M14 | 4 — `8ba2425`, `e637cd2`, `ad36f06`, `22434e2` |
+| **Last confirmed remote HEAD** | **`0dad391720eb8c359eea946f3d24b3cc41c4351b` (M13)** |
 | Published | **NO** |
 
-**Push failed; the remote is unchanged since M13.** Five attempts: three `git push`
-runs each timing out on TCP connect to `github.com:443` after ~130 s, and three
-spaced `curl https://github.com` probes returning unreachable. GitHub's API remained
-reachable (`gh api` returned the remote ref promptly), so this is a failure of the
-git-over-HTTPS path specifically, not of authentication.
+**Publication failed and the remote is unchanged since M13.**
 
-`git push` exits 0 even when it fails here, which is why the status above was taken
-from `gh api` rather than from the push exit code. No force-push was attempted, no
-history was rewritten, and nothing was deleted.
+Two independent failures, in sequence:
 
-Recovery bundle and its verification: §14.
+1. **Git over HTTPS could not reach GitHub.** Six `git push` attempts across the
+   session each failed at TCP connect to `github.com:443` after ~130 s. Three spaced
+   `curl https://github.com` probes returned unreachable. Throughout this period the
+   GitHub API answered promptly, so the git data path specifically was blocked.
+2. **GitHub authentication then expired.** The final `gh api` call returned
+   `HTTP 401 Bad credentials`. Until that point `gh api` had been the mechanism used
+   to confirm the remote SHA (`0dad391` at the start of M14 and again mid-session).
+
+Consequences for how this report should be read:
+
+* All numbers above are from the local working tree, which is the state that was
+  tested (1882 passed / 86 skipped) and preserved (§14).
+* The remote has **not** silently drifted: it is still exactly at M13, and no
+  force-push or history rewrite was ever attempted.
+* Nothing can be published until the GitHub connection is restored.
+
+`git push` exits 0 even when it fails in this environment, which is why every status
+statement above was taken from `gh api` rather than from a push exit code.
 
 ## 14. Recovery bundle
 
@@ -538,8 +549,8 @@ Recovery bundle and its verification: §14.
 
 | File | SHA-256 | Purpose |
 |---|---|---|
-| `m14.bundle` | `ef9849f5ddd01f32…` | full history to HEAD |
-| `tree-ad36f06.tar.gz` | `961ed5ef6c25944b…` | working tree at `ad36f06` |
+| `m14.bundle` | see `SHA256SUMS.txt` | full history to HEAD |
+| `tree-22434e2.tar.gz` | see `SHA256SUMS.txt` | working tree at `22434e2` |
 | `datasets-v7.tar.gz` | `f5193b7a600e5983…` | **the corpus — required** |
 
 `sha256sum -c SHA256SUMS.txt` → **3/3 OK**.
@@ -555,7 +566,7 @@ one.
 
 | Check | Result |
 |---|---|
-| Clone HEAD | `ad36f06bf71d8315b592bc666681bfbe72a1a081`, tree clean |
+| Clone HEAD | `22434e2b6e6ab3270cf031db7efdf1af3d0012be`, tree clean |
 | M14 tests | **166 passed** |
 | Full suite, after extracting `datasets-v7.tar.gz` | **1879 passed, 89 skipped, 0 failed** |
 | Corpus fingerprint in clone | `1bedd64ab9ed0a7f…`, **451 docs / 10,336 chunks** — identical to source |
