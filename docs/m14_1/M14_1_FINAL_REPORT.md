@@ -276,19 +276,20 @@ separate corrected bundle at `/home/user/v140-m14_1-corrected/`.
 
 | artifact | SHA-256 |
 |---|---|
-| `m14_1.bundle` | `0951612b95f4b851e3356c8c3c1dade1d15414c099e0dc367eda0dce963e238c` |
-| `tree-5385dfc.tar.gz` | `6bb1ff3cd0430cbdb67793f6506b378c5877babf7166bd02654bf3591861a217` |
+| `m14_1.bundle` | `4d23f65d022a910fcf87fd09d9bfb95759e6ec8540e13ff5da3461714b8d5fc6` |
+| `tree-3c1335b.tar.gz` | `018be88f4a1a4c86941266e66b6fb0c9d645f19a5f1eb4b379c9f7a7863ed8de` |
 | `corpus-v7-required.tar.gz` | `4407386b014412b3d0f6c594d791b74caeff18e5967aa04e6d9c4b3a307af2a4` |
 | `checkpoint-m14-native-v1.tar.gz` | `7fe8b2b6696a9743942bf2175e989f4b4ecc8ccc1bb8d34c334d8acbf19cfadf` |
 
-Restoration runs from an **empty directory** via `tools/m14_1_restore_test.sh`:
+Restoration runs from an **empty directory** via `tools/m14_1_restore_test.sh` (bundle rebuilt at the final commit `3c1335b`;
 extract → clone → restore corpus → restore weights → verify → rebuild → **run a real
 corpus-dependent training and evaluation operation** → tokenizer check → full suite.
 
 **Positive run: 14 passed, 0 failed, `RESTORATION VERIFIED`.** It reproduced the
 corpus fingerprint `1bedd64a…` over 451 documents / 10,336 chunks, rebuilt the split
 fingerprint `b37a12d1…` exactly, tokenised 2,144,351 training tokens, and scored
-3.54022 bpb with the restored weights.
+3.54022 bpb with the restored weights. Re-verified at the final commit: clone HEAD
+`3c1335b`, 14/14, suite 1888 passed / 89 skipped / 0 failed.
 
 **Negative control:** with the corpus withheld, the same script fails 4 checks and
 prints `NEGATIVE CONTROL OK`.
@@ -342,7 +343,7 @@ Both M14 failures were diagnosed separately and are now resolved.
   override was used for git. No force-push, no history rewrite: `git merge-base
   --is-ancestor 0dad391 HEAD` confirms a fast-forward.
 
-**Remote now at `5385dfcddfdfff5a43aec3a561b42c31b0bf1f39`**, verified by querying
+**Remote now at `3c1335ba424c4e8c33a198bc1bef603044152f21`**, verified by querying
 the remote ref, not by trusting `git push`'s exit code. All five previously
 unpublished M14 commits are now on the remote alongside the M14.1 commit.
 
