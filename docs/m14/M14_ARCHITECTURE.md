@@ -99,12 +99,13 @@ tokens ──► token embedding (V×d)
 | Normalisation | LayerNorm, eps 1e-5 | §7 |
 | Output | `d×V`, untied from embeddings | §4 |
 | Init | `N(0, 0.02)` for most; `1/√(2L)` scaling on residual projections | §8 |
+| Dimensions | **d=64, T=128**, 224,320 parameters | §1 |
 
 ### Parameter count (exact, from the built model)
 
 The model as finally built is **d=64, 3 layers, V=512, context 128**, chosen by
 the throughput measurements in §1. Its count, verified against the built model by
-`tests/native/test_model.py::test_parameter_count_is_exact`:
+`tests/native/test_native_model.py::test_parameter_count_is_exact`:
 
 ```
 per layer

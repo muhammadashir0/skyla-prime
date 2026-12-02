@@ -32,7 +32,7 @@ cost the run some convergence speed. It was made for three reasons that I can
 defend:
 
 1. **Verifiability.** SGD+momentum is three lines with a closed-form reference and
-   no bias correction. `tests/native/test_train.py` compares it step by step
+   no bias correction. `tests/native/test_native_train.py` compares it step by step
    against an independently written scalar implementation. An Adam implementation
    would need the same treatment, and its bias correction is a classic place for a
    silent error that still trains acceptably.

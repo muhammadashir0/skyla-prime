@@ -50,7 +50,7 @@ class SGD:
         theta += v
 
     with the Nesterov variant using ``theta + mu * v`` as the lookahead point.
-    ``tests/native/test_train.py`` compares this against an independently written
+    ``tests/native/test_native_train.py`` compares this against an independently written
     scalar reference on a quadratic with a known optimum.
     """
 

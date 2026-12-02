@@ -1,6 +1,6 @@
 # M14 — Checkpoint Registry and Governance
 
-Implemented in `skyla/native/registry.py`, tested in `tests/native/test_registry.py`
+Implemented in `skyla/native/registry.py`, tested in `tests/native/test_native_registry.py`
 (22 tests).
 
 ---

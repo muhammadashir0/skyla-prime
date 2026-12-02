@@ -439,7 +439,6 @@ Verified fingerprints, so a re-run can be checked rather than trusted:
 | Vocabulary | `b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87` |
 | Config | `012f2a713e7a2701` |
 | Checkpoint weights | `9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e` |
-| Pin 600 checkpoint weights | `a6cc27e2c4d3b8172d7bd620276b26b4a4ea6de3911f8b17f4bdcb2e2b6b34c2` |
 
 Random initialisation is reproducible: two runs with the same seed produce
 bit-identical losses and weights, asserted by `test_two_runs_are_bit_identical`.
@@ -451,7 +450,7 @@ bit-identical losses and weights, asserted by `test_two_runs_are_bit_identical`.
 | Field | Value |
 |---|---|
 | Status | **EVALUATED** |
-| Weight SHA-256 | `a6cc27e2c4d3b817…` |
+| Weight SHA-256 | `9a054db6e83d2892…` |
 | History | `EXPERIMENTAL` (tools/m14_train.py) → `EVALUATED` (M14 protocol run) |
 
 The transition to `EVALUATED` is recorded with an approver and a reason. No
@@ -508,3 +507,50 @@ Recorded because a validation section that reports only successes is not evidenc
 | Depth-2-only decode expansion | round-trip on merged text | corrupted text from any depth-≥3 merge |
 | Split allocation starved two sources of test data | inspecting the per-source table | an unbalanced split reported as fine |
 | Training history written empty | inspecting `run.json` after the run | undocumented run; recovered from stdout and disclosed |
+
+---
+
+## 13. Git publication status
+
+| Item | Value |
+|---|---|
+| Local HEAD | `e637cd277d75ec2d98b90f26fb2be84837f20fd7` |
+| Branch | `arena/2a497c0e-skyla-prime` |
+| Commits added by M14 | `8ba2425`, `e637cd2` |
+| **Remote HEAD** | **`0dad391720eb8c359eea946f3d24b3cc41c4351b` (M13)** — verified by `gh api`, not by push output |
+| Published | **NO** |
+
+**Push failed; the remote is unchanged since M13.** Five attempts: three `git push`
+runs each timing out on TCP connect to `github.com:443` after ~130 s, and three
+spaced `curl https://github.com` probes returning unreachable. GitHub's API remained
+reachable (`gh api` returned the remote ref promptly), so this is a failure of the
+git-over-HTTPS path specifically, not of authentication.
+
+`git push` exits 0 even when it fails here, which is why the status above was taken
+from `gh api` rather than from the push exit code. No force-push was attempted, no
+history was rewritten, and nothing was deleted.
+
+Recovery bundle and its verification: §14.
+
+## 14. Recovery bundle
+
+`/home/user/v140-m14-preserved/`
+
+| File | SHA-256 |
+|---|---|
+| `m14.bundle` | `47ebca9a236891daa9575917818d9455ef88dcfd0bb4a32ea819a8c51356bd41` |
+| `tree-e637cd2.tar.gz` | `f1ff55e7a023df9eb2b54055c4675ed24ba0e55fffeecc0b91096f65b1f02c6c` |
+
+`sha256sum -c SHA256SUMS.txt` → **2/2 OK**.
+
+**Clean-clone restoration tested.** Cloned the bundle into an empty directory:
+HEAD resolves to `e637cd2`, working tree clean, all 451 documents and every M14
+artifact present, and **166/166 M14 tests pass in the clone**. `eval.json`,
+`train_log.json` (60 records, 12 val points), the registry record
+(`9a054db6…`, `EVALUATED`) and the split manifest (`b37a12d1…`, 451 documents) all
+read back correctly.
+
+The bundle is a `HEAD` bundle rather than a range bundle because the repository is
+grafted at `cb4cfce` and a range bundle cannot be cloned from a grafted repo.
+Weights are excluded by policy and reproducible from the committed recipe plus the
+recorded hash.
