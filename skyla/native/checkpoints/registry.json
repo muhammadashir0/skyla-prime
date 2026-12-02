@@ -1,0 +1,102 @@
+{
+ "records": {
+  "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e": {
+   "architecture_version": "native-v1",
+   "checkpoint_path": "checkpoints/m14-native-v1/params.json",
+   "created_at": "2026-12-02T04:47:18Z",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "skyla-corpus-v7",
+   "duration_s": 16592.5,
+   "environment": "2 vCPU, 3939MB RAM, no GPU, CPython 3.11.2, no numpy",
+   "evaluation": {
+    "baselines_test": {
+     "bigram_byte": 4.4727,
+     "bigram_token": 3.7147,
+     "uniform_byte": 8.0,
+     "unigram_byte": 5.7579,
+     "unigram_token": 5.029
+    },
+    "baselines_val": {
+     "bigram_byte": 5.7856,
+     "bigram_token": 5.1337,
+     "uniform_byte": 8.0,
+     "unigram_byte": 7.0305,
+     "unigram_token": 6.3515
+    },
+    "evaluated_on": "2026-12-02, single pass, --overwrite not used",
+    "final_val_loss": 5.3335,
+    "generation_summary": "All 18 samples degenerate: greedy loops (longest_repeat=12, distinct_ratio 0.09-0.19); temperature sampling produces plausible word-shape morphology without meaning. 0 replacement characters.",
+    "hypothesis_H1": {
+     "byte_bigram_test_bpb": 4.4727,
+     "claim": "beats byte bigram on test",
+     "model_test_bpb": 3.8399,
+     "result": "PASS"
+    },
+    "hypothesis_H2": {
+     "claim": "beats token bigram on test",
+     "model_test_bpb": 3.8399,
+     "result": "FAIL",
+     "token_bigram_test_bpb": 3.7147
+    },
+    "post_hoc_note": "Step 300 had the lowest validation loss (5.2172); the final checkpoint at step 600 has val 5.2544 and was evaluated as pre-declared. Selecting step 300 on val would be permitted but was NOT done post-hoc; the deployed-protocol result is step 600.",
+    "protocol": "docs/m14/M14_EXPERIMENT_PROTOCOL.md (pre-registered before training)",
+    "test": {
+     "bits_per_byte": 3.839934295493898,
+     "bits_per_token": 6.588160242941061,
+     "loss_per_token": 4.566564697471721
+    },
+    "val": {
+     "bits_per_byte": 4.815294126234825,
+     "bits_per_token": 7.407280125083597,
+     "loss_per_token": 5.134335334319414
+    },
+    "val_curve_best": {
+     "step": 300,
+     "val_loss": 5.2172
+    }
+   },
+   "history": [
+    {
+     "at": "2026-12-02T04:47:18Z",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-02T06:45:23Z",
+     "by": "M14 protocol run",
+     "reason": "pre-registered single-pass evaluation completed; H1 pass, H2 fail; generations degenerate",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native",
+   "optimizer": {
+    "lr": 0.05,
+    "momentum": 0.9,
+    "name": "sgd",
+    "nesterov": false,
+    "weight_decay": 0.0
+   },
+   "parameters": 224320,
+   "peak_rss_mb": 738.5,
+   "scheduler": {
+    "clip": 1.0,
+    "min_lr_ratio": 0.1,
+    "name": "cosine",
+    "warmup": 100
+   },
+   "seed": 1337,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1",
+   "tokens_seen": 614400,
+   "train_tokens": 2144351,
+   "val_tokens": 326420,
+   "version": "m14-v1",
+   "vocab_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+   "weights_sha256": "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e"
+  }
+ },
+ "schema": "skyla-native-registry-v1"
+}

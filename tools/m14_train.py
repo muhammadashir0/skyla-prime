@@ -80,13 +80,17 @@ def main() -> int:
     print(f"parameters {model.n_params():,}")
 
     t0 = time.perf_counter()
-    history: list[dict] = []
+    seed_history: list[dict] = []
     started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     opt = SGD(model, lr=cfg.lr, momentum=cfg.momentum,
               nesterov=cfg.nesterov, weight_decay=cfg.weight_decay)
-    result = train(model, train_ids, cfg, val_ids=val_ids, history=history,
+    result = train(model, train_ids, cfg, val_ids=val_ids,
+                   history=seed_history,
                    opt=opt, log=lambda m: (print(m, flush=True), _guard(t0)))
+    # train() copies the list it is given, so the returned result is the
+    # authoritative history; the seeded object stays empty. Use the result.
+    history = result["history"]
 
     val = evaluate(model, val_ids, cfg.ctx, max_batches=20,
                    batch_size=cfg.batch_size, seed=cfg.seed)
