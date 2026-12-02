@@ -536,21 +536,36 @@ Recovery bundle and its verification: §14.
 
 `/home/user/v140-m14-preserved/`
 
-| File | SHA-256 |
+| File | SHA-256 | Purpose |
+|---|---|---|
+| `m14.bundle` | `ef9849f5ddd01f32…` | full history to HEAD |
+| `tree-ad36f06.tar.gz` | `961ed5ef6c25944b…` | working tree at `ad36f06` |
+| `datasets-v7.tar.gz` | `f5193b7a600e5983…` | **the corpus — required** |
+
+`sha256sum -c SHA256SUMS.txt` → **3/3 OK**.
+
+**A correction worth recording.** The first version of this document said the
+corpus "is part of the repository tree" and that a restored clone could run the
+full suite. That was wrong: `datasets/*/*/` is gitignored, so an earlier
+restoration test passed 166/166 M14 tests but failed to load the corpus at all.
+The bundle now includes `datasets-v7.tar.gz`, and the claim below is the re-tested
+one.
+
+**Clean-clone verification, run and observed:**
+
+| Check | Result |
 |---|---|
-| `m14.bundle` | `47ebca9a236891daa9575917818d9455ef88dcfd0bb4a32ea819a8c51356bd41` |
-| `tree-e637cd2.tar.gz` | `f1ff55e7a023df9eb2b54055c4675ed24ba0e55fffeecc0b91096f65b1f02c6c` |
+| Clone HEAD | `ad36f06bf71d8315b592bc666681bfbe72a1a081`, tree clean |
+| M14 tests | **166 passed** |
+| Full suite, after extracting `datasets-v7.tar.gz` | **1879 passed, 89 skipped, 0 failed** |
+| Corpus fingerprint in clone | `1bedd64ab9ed0a7f…`, **451 docs / 10,336 chunks** — identical to source |
+| Artifacts read back | test bpb 3.8399, baseline rows, 18 samples, registry `EVALUATED`, split `b37a12d1…` |
 
-`sha256sum -c SHA256SUMS.txt` → **2/2 OK**.
-
-**Clean-clone restoration tested.** Cloned the bundle into an empty directory:
-HEAD resolves to `e637cd2`, working tree clean, all 451 documents and every M14
-artifact present, and **166/166 M14 tests pass in the clone**. `eval.json`,
-`train_log.json` (60 records, 12 val points), the registry record
-(`9a054db6…`, `EVALUATED`) and the split manifest (`b37a12d1…`, 451 documents) all
-read back correctly.
+The clone shows 3 more skips than the source repo (89 vs 86): pre-existing
+`tests/data/` tests that need gitignored checkpoint weights. They skip in any clean
+checkout and are not an M14 effect.
 
 The bundle is a `HEAD` bundle rather than a range bundle because the repository is
 grafted at `cb4cfce` and a range bundle cannot be cloned from a grafted repo.
-Weights are excluded by policy and reproducible from the committed recipe plus the
-recorded hash.
+Model weights are excluded by policy and reproducible from the committed recipe
+plus the recorded hash.
