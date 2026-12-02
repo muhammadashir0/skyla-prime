@@ -281,15 +281,23 @@ separate corrected bundle at `/home/user/v140-m14_1-corrected/`.
 | `corpus-v7-required.tar.gz` | `4407386b014412b3d0f6c594d791b74caeff18e5967aa04e6d9c4b3a307af2a4` |
 | `checkpoint-m14-native-v1.tar.gz` | `7fe8b2b6696a9743942bf2175e989f4b4ecc8ccc1bb8d34c334d8acbf19cfadf` |
 
-Restoration runs from an **empty directory** via `tools/m14_1_restore_test.sh` (bundle rebuilt at the final commit `3c1335b`;
+Restoration runs from an **empty directory** via `tools/m14_1_restore_test.sh`;
 extract → clone → restore corpus → restore weights → verify → rebuild → **run a real
 corpus-dependent training and evaluation operation** → tokenizer check → full suite.
 
 **Positive run: 14 passed, 0 failed, `RESTORATION VERIFIED`.** It reproduced the
 corpus fingerprint `1bedd64a…` over 451 documents / 10,336 chunks, rebuilt the split
 fingerprint `b37a12d1…` exactly, tokenised 2,144,351 training tokens, and scored
-3.54022 bpb with the restored weights. Re-verified at the final commit: clone HEAD
+3.54022 bpb with the restored weights. Re-verified at commit `3c1335b`: clone HEAD
 `3c1335b`, 14/14, suite 1888 passed / 89 skipped / 0 failed.
+
+**On the bundle's commit:** the bundle contains the source at `3c1335b`. Commits after
+it (including the one that added this paragraph) only rewrite this report's own
+checksum and SHA pinning, so the bundle cannot be made to contain them: rebuilding it
+changes its hash, which changes the text that records the hash. The bundle is
+therefore one documentation-only commit behind HEAD by construction, not by
+oversight. Anyone verifying should clone the bundle, confirm `3c1335b`, and treat the
+report inside it as the authority for the numbers.
 
 **Negative control:** with the corpus withheld, the same script fails 4 checks and
 prints `NEGATIVE CONTROL OK`.
