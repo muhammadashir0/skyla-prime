@@ -1,0 +1,68 @@
+{
+ "schema": "skyla-m14_1-stratified-probe-v1",
+ "purpose": "Per-source model-vs-bigram comparison on validation data, to separate model quality from split composition. Does not evaluate the test split.",
+ "probe_fingerprint": "b44e00808d48dcf5e2f393469cbaf702d08b1d5611164e9008d2f9a2c240d8b1",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "vocab_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+ "checkpoint_weights_sha256": "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e",
+ "checkpoint_step": 600,
+ "windows_per_source": 40,
+ "context": 128,
+ "construction": "windows spread evenly across each val source's text in document-id order; positions derived only from ids and context length",
+ "per_source": {
+  "src7-algorithms-python": {
+   "windows": 40,
+   "tokens": 5120,
+   "bytes": 8818,
+   "bytes_per_token": 1.722265625,
+   "model_bits_per_token": 6.504987550800924,
+   "bigram_bits_per_token": 6.102350103820965,
+   "model_bits_per_byte": 3.776994359276563,
+   "bigram_bits_per_byte": 3.5432107656569904,
+   "uniform_bits_per_byte": 5.22567475618054,
+   "delta_pct_vs_bigram": -6.598071892464007
+  },
+  "src7-biology-textbook": {
+   "windows": 40,
+   "tokens": 5120,
+   "bytes": 9125,
+   "bytes_per_token": 1.7822265625,
+   "model_bits_per_token": 6.193939080771107,
+   "bigram_bits_per_token": 5.5917311678766835,
+   "model_bits_per_byte": 3.4753937636765007,
+   "bigram_bits_per_byte": 3.137497378578479,
+   "uniform_bits_per_byte": 5.04986301369863,
+   "delta_pct_vs_bigram": -10.769614897690031
+  },
+  "src7-dialogue-corpus": {
+   "windows": 40,
+   "tokens": 5120,
+   "bytes": 5904,
+   "bytes_per_token": 1.153125,
+   "model_bits_per_token": 9.241653955212978,
+   "bigram_bits_per_token": 11.235782456530828,
+   "model_bits_per_byte": 8.01444245438524,
+   "bigram_bits_per_byte": 9.743767983983375,
+   "uniform_bits_per_byte": 7.8048780487804885,
+   "delta_pct_vs_bigram": 17.74801629555186
+  },
+  "src7-euclid-heath": {
+   "windows": 40,
+   "tokens": 5120,
+   "bytes": 10018,
+   "bytes_per_token": 1.956640625,
+   "model_bits_per_token": 6.124252646895214,
+   "bigram_bits_per_token": 5.2568564154772455,
+   "model_bits_per_byte": 3.129983385117139,
+   "bigram_bits_per_byte": 2.686674470677131,
+   "uniform_bits_per_byte": 4.599720503094431,
+   "delta_pct_vs_bigram": -16.500283874297555
+  }
+ },
+ "aggregate": {
+  "bytes": 33865,
+  "model_bits_per_byte": 4.243081238932312,
+  "bigram_bits_per_byte": 4.261509143238545
+ }
+}

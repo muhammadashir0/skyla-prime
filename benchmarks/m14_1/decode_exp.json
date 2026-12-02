@@ -1,0 +1,23 @@
+{
+ "prompt": "The cell membrane is composed of",
+ "decoders": {
+  "greedy": {
+   "text": "l resure cl bocl bocl bococl bepts and cocl bocl bocl bocl bococl bocl be-cycl bocl bocl be-cycl ",
+   "distinct_ratio": 0.17777777777777778,
+   "longest_repeat": 12,
+   "tokens": 90
+  },
+  "greedy + no-repeat-4gram": {
+   "text": "l resure cluptave bocotex bepibut bers and hake-cycomples of the clesodothat the sss reghi ments the blyp and ctions cresis; respons), coly, ",
+   "distinct_ratio": 0.4888888888888889,
+   "longest_repeat": 0,
+   "tokens": 90
+  },
+  "temp 0.5 + top-k 40": {
+   "text": "ivizy-(efiffical matantition, torgantim_{estrates sture of the cl = 21.5 \\xture of the modotetes and mine therbach Sts hid in 14 and compan tum Ex bo",
+   "distinct_ratio": 0.6555555555555556,
+   "longest_repeat": 4,
+   "tokens": 90
+  }
+ }
+}
