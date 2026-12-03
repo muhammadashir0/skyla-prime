@@ -245,9 +245,12 @@ not independent validation and none are claimed as such.
 ## 15. Exact commits
 
 ```
-M16 work: see the commit containing this file (recorded by the publishing step)
-baseline:  11ebca2  M15 corrected and published
+783d2c7  M16: tokenizer and multilingual representation investigation
+11ebca2  M15 corrected and published (M16 baseline)
 ```
+
+Remote verified at `783d2c75d6cd9399c08c22cfc154df364b714348` by querying the
+remote ref after a fast-forward push, not by trusting the push exit code.
 
 ## 16. Test counts
 
