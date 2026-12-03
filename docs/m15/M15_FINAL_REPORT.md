@@ -4,6 +4,25 @@
 **Recommendation:** **CONDITIONAL GO** — see §20.
 **Commit:** recorded in §15.
 
+> **Correction (filed after an independent re-audit of this report, before review).**
+> Four errors were found in the text below and are corrected here and in place. The
+> measurements, the raw artifacts and the conclusions are unchanged; what changed is
+> four statements that misdescribed them. See `docs/m15/M15_REPORT_ERRATA.md` for the
+> full list and the verbatim raw data behind each. Summary:
+>
+> 1. §1 claimed the model "beats both baselines on both splits". It does not. The
+>    **large** config beats the byte bigram on test (+4.6%) and ties it on val
+>    (+0.6%, within seed noise). **ref and mid lose to the byte bigram on both
+>    splits** (-3.4% to -5.0%). All three beat the token bigram.
+> 2. §12's "Ref at M14-exposure (614,400 tokens)" table did not contain that
+>    checkpoint's output; it repeated the 5M output. The real 614K greedy output is
+>    `oth and P and P and P and P and ...`.
+> 3. §12's "Large at 5,000,000 tokens" table actually contained **mid** (559K)
+>    samples. The large model's real output is different and is now shown.
+> 4. §12 attributed a Persian `A: … B: …` dialogue shape to the best checkpoint. The
+>    raw data credits `ref` (the smallest model), not large. §12's "best checkpoint"
+>    phrasing and §1's best-generation quote are corrected accordingly.
+
 ---
 
 ## 1. Executive summary
@@ -14,19 +33,25 @@ guessed:
 
 - **Exposure was the binding constraint, and it was much larger than capacity.**
   Going from 614,400 tokens (M14's exact exposure) to 5,000,000 tokens improved the
-  balanced test score by **0.82 bpb**, on all four seeds, `t=10.8`. Going from
+  balanced test score by **0.82 bpb**, on all four seeds, paired `t=12.3`. Going from
   224,320 to 941,312 parameters improved it by **0.19 bpb**, and that difference is
   **not statistically significant** (`t=1.71`, `df=3.9`, seed ranges overlap).
   Exposure bought **4.3× more improvement than a 4.2× increase in parameters.**
 - **Neither change produced usable generation.** Every checkpoint still repeats or
-  emits pseudowords. The best checkpoint writes *"ical to the cowestance and ht
-  clut be the sure comples and ction"* — better than M14's *"l resure cl bocl
-  bocl bococl bepts"*, and still not language. Reporting it as improvement in
-  generation quality would be exactly the inference M14.1 warned against.
-- **The model now beats both baselines on both splits.** The token bigram — which
-  beat the model on test at M14 — is now behind by 11.9% to 18.7% on the balanced
-  view. The model also beats the byte bigram. The baseline is unchanged; the model
-  moved.
+  emits pseudowords. The 941K checkpoint writes *"ical resure comples and resure
+  comples and comples of the complesure"*; the 224K checkpoint writes *"ical to the
+  cowestance and ht clut be the sure comples and ction"*. Both are more
+  English-shaped than M14's *"l resure cl bocl bocl bococl bepts"*, and neither is
+  language. Note the direction: the **smaller** model produces the more readable
+  text, so this is not evidence that capacity bought generation quality. Reporting
+  either as an improvement in generation quality would be exactly the inference
+  M14.1 warned against.
+- **The model now beats the token bigram everywhere, and only just beats the byte
+  bigram.** The token bigram — which beat the model on test at M14 — is now behind by
+  11.9% to 18.7% on the balanced view. Against the **byte** bigram the result is much
+  weaker: only the 941K model beats it, by 4.6% on test and 0.6% on val, and 0.6% is
+  inside seed noise. **ref and mid lose to the byte bigram on both splits.** The
+  baselines are unchanged; the model moved, but not past the cheap one by much.
 - **The M14.1 report contained a factual error**, found at preflight and corrected
   in a separate erratum: the M14 model is 224,320 parameters, not 1,116,672. No
   M14.1 measurement was affected.
@@ -43,7 +68,7 @@ data now says which axis to grow.
 | | hypothesis | tested by | outcome |
 |---|---|---|---|
 | **H1** | the model is too small to learn useful structure | 224K / 559K / 941K params at fixed 5M tokens, 4/1/3 seeds | **not established.** Direction favours larger (+0.19 bpb) but is not separable from seed noise |
-| **H2** | the model received insufficient exposure | 614K → 2.5M → 5M tokens at fixed capacity | **supported.** +0.82 bpb at reference, +1.21 bpb at large, every seed, `t=10.8` |
+| **H2** | the model received insufficient exposure | 614K → 2.5M → 5M tokens at fixed capacity | **supported.** +0.82 bpb at reference, +1.21 bpb at large, every seed, paired `t=12.3` (`df=3`; Welch `t=10.8` reported in `stats.json`) |
 | **H3** | the training configuration prevents learning | see §8 | **not established.** No defect found; the loss curves are smooth and the schedule behaves |
 
 H2 and H1 are not independent — a bigger model benefits *more* from the same
@@ -275,13 +300,21 @@ The reversal that defined M14 — model ahead on val, behind on test — **is go
 The token bigram no longer wins anywhere, including on the dialogue-heavy test
 split where it won at M14 by 13.6%.
 
-Against the **byte** bigram the picture is worse for SKYLA and must not be hidden:
-the byte bigram beats every M15 model on both splits (4.5613 test vs 4.3538 for
-large — wait, 4.3538 < 4.5613, so large beats the byte bigram by 4.6% on test and
-by 0.6% on val: 4.9473 vs 4.9191). On val the margin over the byte bigram is only
-**0.6%** — within seed noise. So: the model clearly beats the token bigram and only
-marginally beats the byte bigram on validation. That is a weak result for 12 hours
-of compute per arm, and it is reported as weak.
+Against the **byte** bigram the picture is much worse for SKYLA, and this is the
+headline that matters:
+
+| model | val vs byte bigram | test vs byte bigram |
+|---|---|---|
+| ref (224K) | 5.1948 vs 4.9473 → **-5.0% (loses)** | 4.7158 vs 4.5613 → **-3.4% (loses)** |
+| mid (559K) | 5.0912 vs 4.9473 → **-2.9% (loses)** | 4.6002 vs 4.5613 → **-0.9% (loses)** |
+| large (941K) | 4.9191 vs 4.9473 → **+0.6% (tie)** | 4.3538 vs 4.5613 → **+4.6% (wins)** |
+
+**Only the 941K model beats the byte bigram, and only on test; on validation it is
+inside seed noise.** A 224K-parameter transformer loses to an order-0 byte model on
+both splits after 5M tokens of training. That is the honest result for ~12 hours of
+compute per arm, and it is reported as weak. The token-bigram comparison flatters
+the model because a token bigram is a weaker predictor than a byte bigram on
+multilingual text; the byte bigram is the baseline that should be quoted.
 
 ## 11. Multi-seed results
 
@@ -295,6 +328,12 @@ statistical fact in this report.
 | ref | 224,320 | 4 | 4.5542 | 0.1287 | 4.4310 | 4.7158 |
 | mid | 558,656 | 1 | 4.6002 | — | 4.6002 | 4.6002 |
 | large | 941,312 | 3 | 4.3656 | 0.1554 | 4.2165 | 4.5266 |
+
+**The paired test, which is the right one here** because each seed is measured at
+both exposure levels: ref gain 0.8192 bpb, sd 0.1334, **paired t = 12.28 (df=3)**;
+large gain 1.2075 bpb, sd 0.3604, **paired t = 5.80 (df=2)**. `stats.json` records
+Welch `t=10.8`; the paired value is higher and is the one quoted in §2. This was
+re-derived independently from `balanced_scores.json` during the post-hoc audit.
 
 **H1 is not established.** The means differ by 0.1886 bpb, but the ranges overlap
 completely (ref's best seed, 4.4310, beats large's worst, 4.5266), Welch
@@ -324,7 +363,8 @@ No run failed. `mid` has one seed and is **preliminary** by definition.
 | ref | 5.3734 | 4.5542 | **+0.8192** | +0.663, +0.985, +0.787, +0.842 |
 | large | 5.5732 | 4.3656 | **+1.2075** | +0.942, +1.618, +1.062 |
 
-Every seed improves in both configurations. `t=10.8` for ref. This is H2, and it is
+Every seed improves in both configurations. Paired `t=12.28` for ref (df=3) and
+`t=5.80` for large (df=2); `stats.json` records Welch `t=10.8`. This is H2, and it is
 the strongest result in the milestone.
 
 ## 12. Complete generation samples
@@ -336,40 +376,69 @@ checkpoint, **192 samples in total, all preserved** in
 
 ### Ref at M14-exposure (614,400 tokens) — the reproduction point
 
-| prompt | decoder | output |
-|---|---|---|
-| The cell membrane is composed of | greedy | `ical to the cowestance and ht cowort cococococococococococococococococ` |
-| def binary_search(items, target): | greedy | `unit_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_` |
-
-### Ref at 5,000,000 tokens
+Verbatim from `benchmarks/m15/generation/ref-s1-5000k_ckpt-614400.json`.
 
 | prompt | decoder | output |
 |---|---|---|
-| The cell membrane is composed of | greedy | `ical to the cowestance and ht cowort cococococococococococococococococ` |
-| The cell membrane is composed of | no-repeat-4gram | `ical to the cowestance and ht clut be the sure comples and ction, not` |
-| The cell membrane is composed of | temp 0.8, top-k 40 | `amicromating contenered and host hangle productional to the pesting to` |
-| During mitosis, the chromosomes | no-repeat | `sure and hanisments and cell and interit comples of the clut and the s` |
-| def binary_search(items, target): | greedy | `unit_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_` |
-| def gcd(a, b): while b: | no-repeat | `unit_I_2 = 0.0)\n            >>> frac{e_fac_{# --> num_m__c:#t_res_n_eq` |
-| Euclid proves that the angles of a triangle | no-repeat | `t the cowo not a de the se is not et is the twestraight angle complesu` |
-| I would like to book a table for two | no-repeat | `wo tave de couni so se a sodoizit ocl esta chia do du me een regiviake` |
+| The cell membrane is composed of | greedy | `oth and P and P and P and P and P and P and P and P and P and P and P ` |
+| def binary_search(items, target): | greedy | `\n\n**C and P and P and P and P and P and P and P and P and P and P an` |
 
-### Large at 5,000,000 tokens
+### Mid (558,656 parameters) at 5,000,000 tokens
 
 | prompt | decoder | output |
 |---|---|---|
-| The cell membrane is composed of | no-repeat | `lut cl befferve codobug res.\n- **Che-cyp and hit reget be requentiment` |
-| def binary_search(items, target): | no-repeat | `unit_m_and_c:\n\n## = \\text{e_I_2} \\citep{sec}{equation}}$_{\\l:\n        ` |
+| The cell membrane is composed of | greedy | `lut cl befferve cododode cl bestantiments codofit cocococococococococo` |
 | Euclid proves that the angles of a triangle | greedy | `s the cothat the cothat the cothat the cothat the cothat the cothat th` |
 
-### Multilingual
+### Ref (224,320 parameters) at 5,000,000 tokens
 
 | prompt | decoder | output |
 |---|---|---|
-| 我想预订一张两人桌 (Chinese) | no-repeat | `이 다.\n\nA: 있는 저 하나에아습로 가맀짇요�어싈�` |
-| 二人用のテーブルを予約したいのですが (Japanese) | no-repeat | `이 다.\n\nA: My and д는 없� is not een is equal to the angle to ance and th` |
-| می‌خواهم یک میز برای دو نفر رزرو کنم (Persian) | no-repeat | `خیندمن چیه قبارم\nA: شمان توع؟\nB: حت وده ستونیدام، هاد از` |
-| Ich möchte einen Tisch für zwei Personen (German) | no-repeat | `estanish hizy, so sodounia senzit me cocl se de a do di bugive sa chep` |
+| The cell membrane is composed of | greedy | `ical to the cowestance and ht cowort cococococococococococococococococ` |
+| The cell membrane is composed of | no-repeat | `ical to the cowestance and ht clut be the sure comples and ction, not ` |
+| The cell membrane is composed of | temp 0.8, top-k 40 | `amicromating contenered and host hangle productional to the pesting to` |
+| def binary_search(items, target): | greedy | `unit_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_I_` |
+| def binary_search(items, target): | no-repeat | `unit_I_2} = 0.0)\n            res_{e_m_respon_c:\n    >>> **C_frac{sec` |
+| def binary_search(items, target): | temp 0.8, top-k 40 | `unit_hegrampenered \| Del{effility \|\n\| **** \| -------collow that can i` |
+| Euclid proves that the angles of a triangle | greedy | `s and the complet the complet the cothat the clet the clet the cowet t` |
+| Euclid proves that the angles of a triangle | no-repeat | `t the cowo not a de the se is not et is the twestraight angle complesu` |
+| Euclid proves that the angles of a triangle | temp 0.8, top-k 40 | `. Whut ont ts and dises of the fires at proturing and westing to presu` |
+| I would like to book a table for two | greedy | `wo tave de doun hi so doun so so so de de de de douni estoun so de dod` |
+| I would like to book a table for two | no-repeat | `wo tave de couni so se a sodoizit ocl esta chia do du me een regiviake` |
+| I would like to book a table for two | temp 0.8, top-k 40 | `ching westanismic cell kel hangout to irevers the cort chemich hat the` |
+
+### Large (941,312 parameters) at 5,000,000 tokens
+
+| prompt | decoder | output |
+|---|---|---|
+| The cell membrane is composed of | greedy | `ical resure comples and resure comples and comples of the complesure c` |
+| The cell membrane is composed of | no-repeat | `ical resure comples and respone of the clutions of a rel beffectative ` |
+| The cell membrane is composed of | temp 0.8, top-k 40 | `ular antarkillually thensis operce.\n\n## Sectivel Inaptic hum Unain f` |
+| def binary_search(items, target): | greedy | `\n        res_fract_fract_f_c:\n        res_f_f_f_f_f_f_f_f_f_f_f_f_f_` |
+| def binary_search(items, target): | no-repeat | `\n        res_fract_m_c:unit_and_respor_s} = 0..\n    >>> num_if _n__i` |
+| def binary_search(items, target): | temp 0.8, top-k 40 | `\n        pror:\n    Tracchere, naling = primected ses(fin compance-va` |
+| Euclid proves that the angles of a triangle | greedy | `s the angle AB is equal to the angle AB is equal to the angle ABC is e` |
+| Euclid proves that the angles of a triangle | no-repeat | `. E. Cht the complet is the se the two equal to the powort line is equ` |
+| Euclid proves that the angles of a triangle | temp 0.8, top-k 40 | `. PEBC is the ssion the eight lines not proter producing gostabout on ` |
+| Ich möchte einen Tisch für zwei Personen | greedy | `ti s.\n\nA: My p de so\nB: I so\nB: I so\nB: I so\nB: I so\nB: I so\nB` |
+| Ich möchte einen Tisch für zwei Personen | no-repeat | `ti s.\n\nA: My p de so\nB: I bodo.\n\nA: In heen do d.\nB: Cha\nB: Set` |
+| Ich möchte einen Tisch für zwei Personen | temp 0.8, top-k 40 | `sis minè ke s.\nA: Irici cado un ventenvet s.\n- **Hensa s?\nB: Io in'` |
+
+### Multilingual — ref (224,320 parameters) at 5,000,000 tokens
+
+Shown because ref, **not** large, is the checkpoint that produced the Persian
+`A: … B: …` shape noted below.
+
+| prompt | decoder | output |
+|---|---|---|
+| Ich möchte einen Tisch für zwei Personen | greedy | `estanish hi ments and hi ments and hi hi hi hi fi ments codododododoun` |
+| Ich möchte einen Tisch für zwei Personen | no-repeat | `estanish hizy, so sodounia senzit me cocl se de a do di bugive sa chep` |
+| می‌خواهم یک میز برای دو نفر رزرو کنم | greedy | ` نم نم کنم نم کنم کنم نم نم کنم کنم نم کنم کنم کنم کن کنم کن` |
+| می‌خواهم یک میز برای دو نفر رزرو کنم | no-repeat | ` خیندمن چیه قبارم\nA: شمان توع؟\nB: حت وده ستونیدام، هاد از` |
+| 我想预订一张两人桌 | greedy | ` 이 이 이 이 이 이이이이이이이이이 이이 이�` |
+| 我想预订一张两人桌 | no-repeat | ` 이 다.\n\nA: 있는 저 하나에아습로 가맀짇요�어싈�` |
+| 二人用のテーブルを予約したいのですが | greedy | ` 이 이 이 이 이 이 이 이 이 이 이 이 이 이 이` |
+| 二人用のテーブルを予約したいのですが | no-repeat | ` 이 다.\n\nA: My and д는 없� is not een is equal to the angle to ance and ` |
 
 ### Quantitative summary
 
@@ -394,11 +463,17 @@ the model in the right direction. Greedy still loops on 100% of prompts, which i
 consistent with M14.1's finding that loops track a confident-but-wrong argmax
 rather than the distribution's flatness alone.
 
-The Persian and Japanese samples are the only ones showing any language-appropriate
-behaviour — Persian produces a plausible dialogue *shape* (`A: … B: …`) in Persian
-script. Everything else is pseudowords in Latin script regardless of the prompt
-language. **The model has learned register and layout; it has not learned
-language.**
+Persian is the only prompt that produces a plausible dialogue *shape* (`A: … B: …`)
+in Persian script, and the checkpoint that does it is **ref (224,320 parameters)**,
+not the largest model. At 941K the Persian output degrades to
+`خشمندم\nA: بارمان و؟ قع، ه چین تونیده شد` and Chinese collapses to Arabic-presentation
+glyphs and replacement characters. German at 941K does produce a repeated `A:`/`B:`
+turn structure, in English words.
+
+So the correct statement is narrower than "the model has learned register and layout":
+**one checkpoint learned a dialogue-register template for one language, and larger
+models did not improve on it.** Everything else is pseudowords in Latin script
+regardless of the prompt language.
 
 Nine of sixteen prompts produce no recognisable domain word at all. Counting
 "educational-looking fragments" would inflate this; a fragment like `comples of the
@@ -541,10 +616,14 @@ checkpoint remains `EVALUATED` and unmodified as a historical reference.
 
 ## 20. Recommendation: **CONDITIONAL GO**
 
-**GO** on the direction: exposure is a real, large, reproducible lever (+0.82 bpb,
-all seeds, `t=10.8`), and the model now beats both baselines on both splits. The
-architecture is not the obstruction — code correctness is established by one-ulp
-gradient parity, and the loss behaves.
+**GO** on the direction, but a narrower GO than an earlier draft of this section
+claimed. Exposure is a real, large, reproducible lever (+0.82 bpb, all seeds, paired
+`t=12.3`). What is **not** established is that the model has passed the cheap
+baselines: it beats the token bigram everywhere, but **only the 941K model beats the
+byte bigram, and only on test**. A 224K transformer still loses to an order-0 byte
+model. Code correctness is established by one-ulp gradient parity, and the loss
+behaves, so the architecture is not *broken* — but "not the obstruction" is a weaker
+statement than "vindicated", and the byte-bigram result is the evidence.
 
 **CONDITIONS**, all of which must hold before M16:
 
@@ -561,11 +640,16 @@ gradient parity, and the loss behaves.
 4. **Generation must remain a separate gate.** Loss improved 0.82 bpb and generation
    did not become language. Any M16 claim must carry generation samples with it.
 5. **No checkpoint becomes `APPROVED`** on the basis of bpb alone.
+6. **Beat the byte bigram unconditionally before claiming the model works.** At
+   present only one config does, on one split, by 4.6%. Until every config beats it on
+   both splits, "the model beats the baselines" is not a claim this project can make.
 
 **This is not a breakthrough.** It is a measured statement that SKYLA's native model
-was starved of tokens rather than mis-architected, that a 4.2× parameter increase
-bought 0.19 bpb and a 8.1× token increase bought 0.82 bpb, and that neither produced
-language. That is worth more than an impressive-looking number, which is why it is
+was starved of tokens, that a 4.2× parameter increase bought 0.19 bpb (not
+significant) and an 8.1× token increase bought 0.82 bpb (highly significant), that
+neither produced language, and that the 224K model still cannot beat an order-0 byte
+model. "Starved rather than mis-architected" is supported for *exposure*; it is not
+supported as a claim that the architecture is adequate. That is worth more than an impressive-looking number, which is why it is
 what is reported.
 
 ---
