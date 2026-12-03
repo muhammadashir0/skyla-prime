@@ -1,0 +1,281 @@
+{
+ "schema": "skyla-m16-experiment-manifest-v1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "historical_data_unchanged": true,
+ "data_manifest": {
+  "note": "M16 did not create a new corpus or a new split. The brief asks for a separate immutable M16 data manifest referencing the verified M15 source data; this is it.",
+  "corpus": "m14-corpus-v7 (451 documents)",
+  "split": "m14-split-v1",
+  "documents": {
+   "train": 319,
+   "val": 79,
+   "test": 53
+  },
+  "tokenizer_training_text": {
+   "schema": "skyla-m16-tokenizer-training-v1",
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "train_documents": 319,
+   "train_chars": 3581547,
+   "train_text_sha256": "5fb6dc18357bf5dcb61ebb00a560f3a316d8acdd7e77006b30b9ea4f21d6dac5",
+   "validation_or_test_documents_used": 0,
+   "isolation_checks": [
+    "no evaluation document content hash appears in the train split",
+    "sampled 40-char spans of 200 evaluation documents absent from train text"
+   ],
+   "tokenizers": {
+    "nvspm-v1-1024": {
+     "identifier": "nvspm-v1-1024",
+     "path": "skyla/native/manifests/nvspm-v1-1024.json",
+     "fingerprint": "2299972b8664c8cd03ff902866be56a87d2129451deb50dc4076656032c80b7c",
+     "vocab_size": 1024,
+     "merges": 765,
+     "train_tokens": 1822942,
+     "train_bytes_per_token": 2.0674,
+     "train_seconds": 114.5
+    },
+    "nvspm-v1-1536": {
+     "identifier": "nvspm-v1-1536",
+     "path": "skyla/native/manifests/nvspm-v1-1536.json",
+     "fingerprint": "3b908991efb1240f5331590a1156c29d5cf3f2f1029a8232c73c11da223808a5",
+     "vocab_size": 1536,
+     "merges": 1277,
+     "train_tokens": 1654247,
+     "train_bytes_per_token": 2.2782,
+     "train_seconds": 191.5
+    }
+   }
+  },
+  "per_document_metadata": "skyla/native/manifests/m14-split-v1.json",
+  "near_duplicate_and_licence_checks": "unchanged from M14/M14.1 audit"
+ },
+ "architecture_held_constant": {
+  "d": 64,
+  "L": 3,
+  "ctx": 128,
+  "note": "only V follows the tokenizer"
+ },
+ "regimes": {
+  "A_equal_original_text_exposure": {
+   "executed": true,
+   "exposure_bytes": 3000000,
+   "note": "same train-split bytes, same order, one pass, every arm"
+  },
+  "B_equal_compute": {
+   "executed": false,
+   "reason": "the token-count spread across arms is 1.29M-1.68M per 3MB of text; matching compute across that range needs ~2x the remaining milestone budget. Reported as not run rather than approximated with an unequal budget."
+  }
+ },
+ "arms": {
+  "nvtok-v1": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 512,
+   "parameters": {
+    "vocab_size": 512,
+    "total": 224320,
+    "embedding": 33280,
+    "non_embedding": 191040
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1684480,
+   "optimizer_updates": 1645,
+   "val_loss_per_token": {
+    "values": [
+     5.1897,
+     5.3912,
+     5.7318
+    ],
+    "mean": 5.4376,
+    "sd": 0.2237,
+    "min": 5.1897,
+    "max": 5.7318
+   },
+   "wall_clock_s": [
+    426.2,
+    420.7,
+    418.6
+   ],
+   "tokens_per_s": 3993.2,
+   "weights_sha256": [
+    "0ff7061c645bf1fdd1442d6555faf80dca5c9a6486747271ac3d51db3cdbd982",
+    "c80c99ca76738f65a3638889224b8b07020e5123b62e0fcbe629427606e46dbe",
+    "ec891cce57ad29b4c3bc9abebcf3c112611a1e117e8c30809ecf20508f1b4ed2"
+   ]
+  },
+  "nvspm-v1-1024": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1024,
+   "parameters": {
+    "vocab_size": 1024,
+    "total": 290368,
+    "embedding": 66560,
+    "non_embedding": 223808
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1427456,
+   "optimizer_updates": 1394,
+   "val_loss_per_token": {
+    "values": [
+     5.9145,
+     6.0508,
+     6.1861
+    ],
+    "mean": 6.0505,
+    "sd": 0.1109,
+    "min": 5.9145,
+    "max": 6.1861
+   },
+   "wall_clock_s": [
+    408.9,
+    403.3,
+    410.1
+   ],
+   "tokens_per_s": 3503.8,
+   "weights_sha256": [
+    "b47dd1c6847ccbf5a2a2b9c9fb40f5e49d25468a214e8b3da4932bb3f44384b0",
+    "bfd806f90223195405b67b846d91cf12619ce6c452fc0340e991469db7368035",
+    "cbb30e85ebd2c32bb571cb6cc27f3c08aa052735dd5f533a9bf58b6e99c940a8"
+   ]
+  },
+  "nvspm-v1-1536": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1536,
+   "parameters": {
+    "vocab_size": 1536,
+    "total": 356416,
+    "embedding": 99840,
+    "non_embedding": 256576
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1293312,
+   "optimizer_updates": 1263,
+   "val_loss_per_token": {
+    "values": [
+     6.3882,
+     6.4246,
+     6.5024
+    ],
+    "mean": 6.4384,
+    "sd": 0.0476,
+    "min": 6.3882,
+    "max": 6.5024
+   },
+   "wall_clock_s": [
+    436.1,
+    434.0,
+    438.5
+   ],
+   "tokens_per_s": 2965.1,
+   "weights_sha256": [
+    "4e36d1c197b02e7ffbcf131ce706571d994f63506962ff59b98d95b42949cbd9",
+    "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57",
+    "ed8f095b52b53181c26fb7eaf3405ca21eccf933c268c3d3c6b690c9d58c93bf"
+   ]
+  },
+  "nvspm-q50-1024": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1024,
+   "parameters": {
+    "vocab_size": 1024,
+    "total": 290368,
+    "embedding": 66560,
+    "non_embedding": 223808
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1452032,
+   "optimizer_updates": 1418,
+   "val_loss_per_token": {
+    "values": [
+     5.9989,
+     6.0185,
+     6.0661
+    ],
+    "mean": 6.0278,
+    "sd": 0.0282,
+    "min": 5.9989,
+    "max": 6.0661
+   },
+   "wall_clock_s": [
+    427.6,
+    440.9,
+    1622.1
+   ],
+   "tokens_per_s": 2528.0,
+   "weights_sha256": [
+    "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66",
+    "6d6dc2d3087387f6fa6eb8cf9db027288a98423afb69107599dd7664c3e5c868",
+    "96047261834c8dda038cf13a455daddd53bf8c3fb71cccea5e91dcc95018bc5f"
+   ]
+  }
+ },
+ "tokenizers": {
+  "reference": {
+   "id": "nvtok-v1",
+   "path": "skyla/native/manifests/nvtok-v1.json",
+   "unmodified": true
+  },
+  "candidates": {
+   "nvspm-v1-1024": {
+    "path": "skyla/native/manifests/nvspm-v1-1024.json",
+    "training": "train split only, verified in tools/m16_train_tokenizers.py"
+   },
+   "nvspm-v1-1536": {
+    "path": "skyla/native/manifests/nvspm-v1-1536.json",
+    "training": "train split only, verified in tools/m16_train_tokenizers.py"
+   },
+   "nvspm-q50-1024": {
+    "path": "skyla/native/manifests/nvspm-q50-1024.json",
+    "training": "train split only, verified in tools/m16_train_tokenizers.py"
+   }
+  },
+  "byte_level": {
+   "id": "raw-bytes",
+   "implemented": true,
+   "note": "ids 0-255 are already the raw bytes in both tokenizers, so 'byte-level' is the reference with zero merges. Measured effects are in the report: 1.00 B/token, 4x the sequence length."
+  },
+  "rejected": {
+   "count_damped_bpe": "byte-identical to plain BPE for every alpha; monotonic transform, not an allocator"
+  }
+ }
+}

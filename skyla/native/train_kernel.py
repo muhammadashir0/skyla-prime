@@ -285,6 +285,17 @@ def save_weights(path: Path, k: NativeKernel, extra: dict | None = None) -> dict
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     import struct
+    # Refuse a path that would collide with the binary. A caller passing
+    # ".../final.f64" made `with_suffix(".f64")` return that same path, so the
+    # JSON header overwrote the weights immediately after they were written and
+    # left a 784-byte file that still reported a valid hash. Twelve M16
+    # checkpoints were destroyed this way. An explicit error is cheaper than a
+    # silent one.
+    if path.suffix == ".f64":
+        raise ValueError(
+            f"save_weights({path}): header path must not end in .f64; the binary "
+            f"is written to the same path and would be overwritten. Pass the "
+            f".json header path instead.")
     blob = path.with_suffix(".f64")
     with open(blob, "wb") as fh:
         fh.write(struct.pack(f"<{k.n_params}d", *k.params))

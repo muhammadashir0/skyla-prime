@@ -256,6 +256,64 @@
    "version": "0.3.0-m15",
    "weights_sha256": "0e5aa87b068c4aa6473cb75f6d62c60c586991af56c8708955f8a67c7dbb22a4"
   },
+  "0ff7061c645bf1fdd1442d6555faf80dca5c9a6486747271ac3d51db3cdbd982": {
+   "architecture_version": "native-d64-L3-ctx128-V512",
+   "created_at": "2026-12-03T13:38:36.154362+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged)",
+   "duration_s": 426.2,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, SKYLA C kernel",
+   "eval": {
+    "val_loss_per_token": {
+     "max": 5.7318,
+     "mean": 5.4376,
+     "min": 5.1897,
+     "sd": 0.2237,
+     "values": [
+      5.1897,
+      5.3912,
+      5.7318
+     ]
+    }
+   },
+   "experiment_id": "m16-nvtok-v1",
+   "exposure_bytes": 3000000,
+   "generation_audit": "benchmarks/m16/generation/nvtok-v1-s1.json",
+   "history": [
+    {
+     "at": "2026-12-03T13:38:36.154362+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T13:38:36Z",
+     "by": "m16_register.py",
+     "reason": "scored on held-out val by tools/m16_report_data.py; generation audited by tools/m16_generate.py",
+     "status": "EVALUATED"
+    }
+   ],
+   "known_limitations": [
+    "one pass over 3MB of train text; not converged",
+    "generation degenerate in every arm",
+    "3 seeds"
+   ],
+   "model_id": "skyla-native-m16-nvtok-v1",
+   "optimizer": "SGD momentum 0.9, clip 1.0",
+   "parameters": 224320,
+   "parent_milestone": "M16",
+   "scheduler": "cosine, 2% warmup, min_lr_ratio 0.1",
+   "seed": 1,
+   "seeds_total": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 1645,
+   "tokenizer_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+   "tokenizer_version": "nvtok-v1",
+   "tokens_consumed": 1684480,
+   "version": "m16",
+   "weights_sha256": "0ff7061c645bf1fdd1442d6555faf80dca5c9a6486747271ac3d51db3cdbd982"
+  },
   "1dd1dabaeedbb552bbaf5a26cb88cf8712d5763458082e0bb591ff0fa722f42d": {
    "architecture_version": "native-transformer-d128-L4-ctx128",
    "checkpoint_file_sha256": "baa692ba1d96e448d15d04dadc9d6340fffde3c63cdf7924f51730cc8796ff81",
@@ -383,6 +441,64 @@
    "tokens_processed": 4999168,
    "version": "0.3.0-m15",
    "weights_sha256": "1dd1dabaeedbb552bbaf5a26cb88cf8712d5763458082e0bb591ff0fa722f42d"
+  },
+  "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66": {
+   "architecture_version": "native-d64-L3-ctx128-V1024",
+   "created_at": "2026-12-03T13:38:36.154362+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged)",
+   "duration_s": 427.6,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, SKYLA C kernel",
+   "eval": {
+    "val_loss_per_token": {
+     "max": 6.0661,
+     "mean": 6.0278,
+     "min": 5.9989,
+     "sd": 0.0282,
+     "values": [
+      5.9989,
+      6.0185,
+      6.0661
+     ]
+    }
+   },
+   "experiment_id": "m16-nvspm-q50-1024",
+   "exposure_bytes": 3000000,
+   "generation_audit": "benchmarks/m16/generation/nvspm-q50-1024-s1.json",
+   "history": [
+    {
+     "at": "2026-12-03T13:38:36.154362+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T13:38:36Z",
+     "by": "m16_register.py",
+     "reason": "scored on held-out val by tools/m16_report_data.py; generation audited by tools/m16_generate.py",
+     "status": "EVALUATED"
+    }
+   ],
+   "known_limitations": [
+    "one pass over 3MB of train text; not converged",
+    "generation degenerate in every arm",
+    "3 seeds"
+   ],
+   "model_id": "skyla-native-m16-nvspm-q50-1024",
+   "optimizer": "SGD momentum 0.9, clip 1.0",
+   "parameters": 290368,
+   "parent_milestone": "M16",
+   "scheduler": "cosine, 2% warmup, min_lr_ratio 0.1",
+   "seed": 1,
+   "seeds_total": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 1418,
+   "tokenizer_fingerprint": "2f0568188a199b57e36a9f838a311bd0342dc4dc41f4b1fe23908be24e4ec327",
+   "tokenizer_version": "nvspm-q50-1024",
+   "tokens_consumed": 1452032,
+   "version": "m16",
+   "weights_sha256": "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66"
   },
   "2a6d6e2db7dc3ab7c52f539a1c0de2ed5a45de7e3446df3f65fb0321f005fcc9": {
    "architecture_version": "native-transformer-d64-L3-ctx128",
@@ -1151,6 +1267,64 @@
    "tokens_processed": 2499584,
    "version": "0.3.0-m15",
    "weights_sha256": "5f357d139ddd600ee9583d7d0c45dc593d4e548c47613fbfc553b6e0f973e33f"
+  },
+  "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57": {
+   "architecture_version": "native-d64-L3-ctx128-V1536",
+   "created_at": "2026-12-03T13:38:36.154362+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged)",
+   "duration_s": 436.1,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, SKYLA C kernel",
+   "eval": {
+    "val_loss_per_token": {
+     "max": 6.5024,
+     "mean": 6.4384,
+     "min": 6.3882,
+     "sd": 0.0476,
+     "values": [
+      6.3882,
+      6.4246,
+      6.5024
+     ]
+    }
+   },
+   "experiment_id": "m16-nvspm-v1-1536",
+   "exposure_bytes": 3000000,
+   "generation_audit": "benchmarks/m16/generation/nvspm-v1-1536-s1.json",
+   "history": [
+    {
+     "at": "2026-12-03T13:38:36.154362+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T13:38:36Z",
+     "by": "m16_register.py",
+     "reason": "scored on held-out val by tools/m16_report_data.py; generation audited by tools/m16_generate.py",
+     "status": "EVALUATED"
+    }
+   ],
+   "known_limitations": [
+    "one pass over 3MB of train text; not converged",
+    "generation degenerate in every arm",
+    "3 seeds"
+   ],
+   "model_id": "skyla-native-m16-nvspm-v1-1536",
+   "optimizer": "SGD momentum 0.9, clip 1.0",
+   "parameters": 356416,
+   "parent_milestone": "M16",
+   "scheduler": "cosine, 2% warmup, min_lr_ratio 0.1",
+   "seed": 1,
+   "seeds_total": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 1263,
+   "tokenizer_fingerprint": "3b908991efb1240f5331590a1156c29d5cf3f2f1029a8232c73c11da223808a5",
+   "tokenizer_version": "nvspm-v1-1536",
+   "tokens_consumed": 1293312,
+   "version": "m16",
+   "weights_sha256": "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57"
   },
   "7858052817fb90dbfc76acd97e095ad5bdfa299991b6092ff8666f8da326d620": {
    "architecture_version": "native-transformer-d64-L3-ctx128",
@@ -2016,6 +2190,64 @@
    "tokens_processed": 2499584,
    "version": "0.3.0-m15",
    "weights_sha256": "9c60a64d6632b70511de52ac03b3e069d43082ede06bd4f8f1bd6c03babb194c"
+  },
+  "b47dd1c6847ccbf5a2a2b9c9fb40f5e49d25468a214e8b3da4932bb3f44384b0": {
+   "architecture_version": "native-d64-L3-ctx128-V1024",
+   "created_at": "2026-12-03T13:38:36.154362+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged)",
+   "duration_s": 408.9,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, SKYLA C kernel",
+   "eval": {
+    "val_loss_per_token": {
+     "max": 6.1861,
+     "mean": 6.0505,
+     "min": 5.9145,
+     "sd": 0.1109,
+     "values": [
+      5.9145,
+      6.0508,
+      6.1861
+     ]
+    }
+   },
+   "experiment_id": "m16-nvspm-v1-1024",
+   "exposure_bytes": 3000000,
+   "generation_audit": "benchmarks/m16/generation/nvspm-v1-1024-s1.json",
+   "history": [
+    {
+     "at": "2026-12-03T13:38:36.154362+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T13:38:36Z",
+     "by": "m16_register.py",
+     "reason": "scored on held-out val by tools/m16_report_data.py; generation audited by tools/m16_generate.py",
+     "status": "EVALUATED"
+    }
+   ],
+   "known_limitations": [
+    "one pass over 3MB of train text; not converged",
+    "generation degenerate in every arm",
+    "3 seeds"
+   ],
+   "model_id": "skyla-native-m16-nvspm-v1-1024",
+   "optimizer": "SGD momentum 0.9, clip 1.0",
+   "parameters": 290368,
+   "parent_milestone": "M16",
+   "scheduler": "cosine, 2% warmup, min_lr_ratio 0.1",
+   "seed": 1,
+   "seeds_total": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 1394,
+   "tokenizer_fingerprint": "2299972b8664c8cd03ff902866be56a87d2129451deb50dc4076656032c80b7c",
+   "tokenizer_version": "nvspm-v1-1024",
+   "tokens_consumed": 1427456,
+   "version": "m16",
+   "weights_sha256": "b47dd1c6847ccbf5a2a2b9c9fb40f5e49d25468a214e8b3da4932bb3f44384b0"
   },
   "b68cff5e7067548e5fae45ab7a94e74cf87ad5e5734fba32f32d6af0913ccb2a": {
    "architecture_version": "native-transformer-d64-L3-ctx128",

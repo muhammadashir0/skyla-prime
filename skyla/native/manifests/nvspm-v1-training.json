@@ -1,0 +1,35 @@
+{
+ "schema": "skyla-m16-tokenizer-training-v1",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "train_documents": 319,
+ "train_chars": 3581547,
+ "train_text_sha256": "5fb6dc18357bf5dcb61ebb00a560f3a316d8acdd7e77006b30b9ea4f21d6dac5",
+ "validation_or_test_documents_used": 0,
+ "isolation_checks": [
+  "no evaluation document content hash appears in the train split",
+  "sampled 40-char spans of 200 evaluation documents absent from train text"
+ ],
+ "tokenizers": {
+  "nvspm-v1-1024": {
+   "identifier": "nvspm-v1-1024",
+   "path": "skyla/native/manifests/nvspm-v1-1024.json",
+   "fingerprint": "2299972b8664c8cd03ff902866be56a87d2129451deb50dc4076656032c80b7c",
+   "vocab_size": 1024,
+   "merges": 765,
+   "train_tokens": 1822942,
+   "train_bytes_per_token": 2.0674,
+   "train_seconds": 114.5
+  },
+  "nvspm-v1-1536": {
+   "identifier": "nvspm-v1-1536",
+   "path": "skyla/native/manifests/nvspm-v1-1536.json",
+   "fingerprint": "3b908991efb1240f5331590a1156c29d5cf3f2f1029a8232c73c11da223808a5",
+   "vocab_size": 1536,
+   "merges": 1277,
+   "train_tokens": 1654247,
+   "train_bytes_per_token": 2.2782,
+   "train_seconds": 191.5
+  }
+ }
+}
