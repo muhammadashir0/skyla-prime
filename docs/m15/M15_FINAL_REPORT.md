@@ -451,11 +451,18 @@ sentence.
 ## 15. Exact commits
 
 ```
-5923fc9  M15: C kernel for the native transformer, verified against the Python reference
-6515c19  M15: balanced evaluation view, training driver, experiment runner, tests
+09aef95  M15: native model v0.3 — capacity, exposure and learning experiments
+5a9e590  M14.1: state the bundle/HEAD offset plainly instead of chasing it  (base)
 ```
-followed by the data, erratum and report commits at the end of the milestone (see
-`git log --oneline -12`). Base: M14.1 at `5a9e590`.
+
+The milestone is a single commit. It was built as four (`5923fc9` kernel, `6515c19`
+balanced view and driver, `8a71783` sweep and report, `9db0dab` the checkpoint
+removal below) and squashed **before publication**, while the remote was still at
+`5a9e590`, for a specific reason: `8a71783` tracked 32 float64 checkpoint payloads
+(131 MB), which violates the standing rule against committing checkpoints. Squshing
+removed those blobs from history rather than leaving a 194 MB `.git` behind. No
+published history was rewritten — `git merge-base --is-ancestor 0dad391 HEAD`
+confirms the fast-forward chain from M13 is intact.
 
 ## 16. Test counts
 
@@ -472,15 +479,20 @@ passes unchanged.
 
 ## 17. Publication status
 
-Recorded in the milestone's final commit; the remote SHA is verified by querying the
-GitHub API rather than by trusting `git push`'s exit code, because `git push` exits
-0 on failure in this environment. Local and remote are identical at the final
-commit.
+**Published.** Remote `09aef95c651a77106b1bd911f9db29596707a285` = local HEAD,
+verified by querying the GitHub API rather than by trusting `git push`'s exit code,
+because `git push` exits 0 on failure in this environment.
 
-The intermittent `github.com:443` connectivity failure seen at M14 persists: the
-hostname resolves to four addresses and individual pushes fail depending on which
-one is chosen. Publication succeeded on bounded retry with no DNS, hosts-file,
-firewall, or security change, and with no force-push or history rewrite.
+The intermittent `github.com:443` failure seen at M14 was present throughout and is
+now characterised rather than described vaguely: `github.com` resolves to a set of
+addresses of which only one answers TLS at any moment, and a raw TCP probe
+succeeded on **6 of 40 attempts** over ten minutes. Publication succeeded via a
+bounded retry loop (attempt 2 of 120). No DNS, hosts-file, firewall, proxy or
+security setting was changed, no `--resolve` override was used for git, and no
+force-push or history rewrite was performed.
+
+The GitHub **API** path (`api.github.com`) was healthy throughout this milestone —
+the 401 seen at M14 did not recur.
 
 ## 18. Recovery-bundle status
 
