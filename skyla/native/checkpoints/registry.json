@@ -1,5 +1,1797 @@
 {
  "records": {
+  "0bd8811940d0e842fb142f5d33eda30afee4f7c1f086727640da043709e50440": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "b1c8939e7185224f46ed7fbad448ca804fb72995bd602cb274fbf65ffc0dd85f",
+   "checkpoint_path": "benchmarks/m15/runs/large-s2-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T05:51:13.591753+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 555.5,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:13.591753+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s2-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "0bd8811940d0e842fb142f5d33eda30afee4f7c1f086727640da043709e50440"
+  },
+  "0e5aa87b068c4aa6473cb75f6d62c60c586991af56c8708955f8a67c7dbb22a4": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "dfb7162311047dd082bfe233cfcb1b86ab1bc22fb554c59aa5fd4bcaf435d696",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s1-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T02:26:55.879537+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 135.6,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.879537+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s1-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "0e5aa87b068c4aa6473cb75f6d62c60c586991af56c8708955f8a67c7dbb22a4"
+  },
+  "1dd1dabaeedbb552bbaf5a26cb88cf8712d5763458082e0bb591ff0fa722f42d": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "baa692ba1d96e448d15d04dadc9d6340fffde3c63cdf7924f51730cc8796ff81",
+   "checkpoint_path": "benchmarks/m15/runs/large-s2-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T05:51:13.796991+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 4511.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:13.796991+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s2-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "1dd1dabaeedbb552bbaf5a26cb88cf8712d5763458082e0bb591ff0fa722f42d"
+  },
+  "2a6d6e2db7dc3ab7c52f539a1c0de2ed5a45de7e3446df3f65fb0321f005fcc9": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "daebc84fba6bf05265d90dbf2b279219a14813c4c2dcbbebd925e06b52cfab4f",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s1-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T02:26:55.917973+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 1117.9,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.917973+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s1-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "2a6d6e2db7dc3ab7c52f539a1c0de2ed5a45de7e3446df3f65fb0321f005fcc9"
+  },
+  "3a315101366a23fdecde4ef9b9b7a76fe916804eb1018208c7b14277371f78dc": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "aabf167fbc54b7312a7912e6636ad5bb53d8d9517347f7d521b36c76d067f0df",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s3-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T05:51:14.436218+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 530.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.436218+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s3-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "3a315101366a23fdecde4ef9b9b7a76fe916804eb1018208c7b14277371f78dc"
+  },
+  "3c5928848b284d65c9296c0530f57e7d8f6ed167c676864018c912b5b5d10457": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "9fe4003a613ecd4e01ee2bc1efeeb588f7513ed096e089451a4598fe3b51d9f2",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s4-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T05:51:14.502614+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 540.1,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.502614+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s4-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 4,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "3c5928848b284d65c9296c0530f57e7d8f6ed167c676864018c912b5b5d10457"
+  },
+  "41b50b87bcac15e979ad408b4dc91fcba71709f387b4d2b6b3b1f7ac6b17bf7d": {
+   "architecture_version": "native-transformer-d96-L4-ctx128",
+   "checkpoint_file_sha256": "83e23fc7071a6768dc52fc1b6d3954e3f4551514cb0722f492425483c258365f",
+   "checkpoint_path": "benchmarks/m15/runs/mid-s1-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T02:26:55.744551+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 342.2,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.178191389887392,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.146591201586292,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.01704270695421,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.773834777020047,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6757915741498577,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.244620934636469,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.244727268224362,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.5205333467946534,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.60016664990666,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3147602281590127,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.079084461242329,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.513621305514924,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.6500580232066646,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.899510468965766,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.37910045554015,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.302315688978378,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.55372995655756,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6690944311040434,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5511018166131083,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.091237683588193,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.744551+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-mid-mid-s1-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 558656,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "41b50b87bcac15e979ad408b4dc91fcba71709f387b4d2b6b3b1f7ac6b17bf7d"
+  },
+  "50340b8ce637dbabeab542c5d8a64b802e6d1d803de2fe587463487db02a63ed": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "c686dff3387d668531a93f21b04b5f562c7aae7168abbb7d5b0c4ebfc63229a4",
+   "checkpoint_path": "benchmarks/m15/runs/large-s3-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T05:51:13.900914+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 558.1,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:13.900914+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s3-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "50340b8ce637dbabeab542c5d8a64b802e6d1d803de2fe587463487db02a63ed"
+  },
+  "5f357d139ddd600ee9583d7d0c45dc593d4e548c47613fbfc553b6e0f973e33f": {
+   "architecture_version": "native-transformer-d96-L4-ctx128",
+   "checkpoint_file_sha256": "063a7371d3928547d827f7864f21c631ab83031dc4d893647202b68ab311ae5a",
+   "checkpoint_path": "benchmarks/m15/runs/mid-s1-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T02:26:55.804061+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 1415.0,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.178191389887392,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.146591201586292,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.01704270695421,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.773834777020047,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6757915741498577,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.244620934636469,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.244727268224362,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.5205333467946534,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.60016664990666,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3147602281590127,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.079084461242329,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.513621305514924,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.6500580232066646,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.899510468965766,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.37910045554015,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.302315688978378,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.55372995655756,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6690944311040434,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5511018166131083,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.091237683588193,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.804061+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-mid-mid-s1-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 558656,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "5f357d139ddd600ee9583d7d0c45dc593d4e548c47613fbfc553b6e0f973e33f"
+  },
+  "7858052817fb90dbfc76acd97e095ad5bdfa299991b6092ff8666f8da326d620": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "afd5a7109b785630c01e36a2069f390e5a3fcd483c377bfed4d69624119da588",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s2-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T02:26:55.976009+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 1057.5,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.976009+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:56Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s2-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "7858052817fb90dbfc76acd97e095ad5bdfa299991b6092ff8666f8da326d620"
+  },
+  "79e675e113d27f85740a0dc5f537b013a92a0c7d4881bb35ea4e5b93e9e8b609": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "975c1a246c515f0973a5f5f627acdada1f9b2695d4d099e0254a29dc704497f8",
+   "checkpoint_path": "benchmarks/m15/runs/large-s3-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T05:51:14.106334+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 4598.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.106334+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s3-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "79e675e113d27f85740a0dc5f537b013a92a0c7d4881bb35ea4e5b93e9e8b609"
+  },
+  "826c2a38f6a57a5e148fd808096733e34ef0bd8a63fce280d47176e08681ec17": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "861ba5a5f58ab33e447d58a1d9aae8b4ef2784747bf92a5a2fff2b0546f7373f",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s2-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T02:26:55.937461+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 132.2,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.937461+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s2-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "826c2a38f6a57a5e148fd808096733e34ef0bd8a63fce280d47176e08681ec17"
+  },
+  "83910c8cc083ba88989b6171c1969eca91df8937589b552737923c4008d97856": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "c0e24692e5dd6c1496d6b4ce84435bb2f2338f6d62d17fb5887f285a96186ea2",
+   "checkpoint_path": "benchmarks/m15/runs/large-s1-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T02:26:55.687618+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 4514.5,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.687618+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s1-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "83910c8cc083ba88989b6171c1969eca91df8937589b552737923c4008d97856"
+  },
+  "950b6afbf5c8b55b99313760fd3a76722f188db0e3ae5b0d6bc137a8ad8b07b6": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "b1694fc37516eacfe252fa09af217933257300374aaef568abd3b5fbfa1067f7",
+   "checkpoint_path": "benchmarks/m15/runs/large-s2-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T05:51:13.696948+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 2270.0,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:13.696948+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s2-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "950b6afbf5c8b55b99313760fd3a76722f188db0e3ae5b0d6bc137a8ad8b07b6"
+  },
   "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e": {
    "architecture_version": "native-v1",
    "checkpoint_path": "checkpoints/m14-native-v1/params.json",
@@ -96,6 +1888,1286 @@
    "version": "m14-v1",
    "vocab_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
    "weights_sha256": "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e"
+  },
+  "9c60a64d6632b70511de52ac03b3e069d43082ede06bd4f8f1bd6c03babb194c": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "d926f88fe288a260209336d7b48e421fe8f7d32c48ca1313d16fefe4334a3fea",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s1-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T02:26:55.899077+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 558.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.899077+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s1-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "9c60a64d6632b70511de52ac03b3e069d43082ede06bd4f8f1bd6c03babb194c"
+  },
+  "b68cff5e7067548e5fae45ab7a94e74cf87ad5e5734fba32f32d6af0913ccb2a": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "51fcb74b0933577260da71e608c7fbef52920cc016cefea873997b3c7427d810",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s3-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T05:51:14.458110+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 1057.0,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.458110+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s3-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "b68cff5e7067548e5fae45ab7a94e74cf87ad5e5734fba32f32d6af0913ccb2a"
+  },
+  "bad2da68bfd4b6757b4dffc1ad062d9998e22e411fd011acd29b07ed35393637": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "23ccb3169008cc038e17602d59b2e8345b0bb6f32ba3a5d2000cdb66bffd9668",
+   "checkpoint_path": "benchmarks/m15/runs/large-s1-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T02:26:55.579103+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 2253.3,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.579103+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s1-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "bad2da68bfd4b6757b4dffc1ad062d9998e22e411fd011acd29b07ed35393637"
+  },
+  "c9a022c6c9faaa8c335d685a9516fdaca6d6717b22a676c6ae5b4f7afce65bae": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "fa7ac3eeb11a3936799cde90fd83b6a6ec7ba43015b21393adc00010162e2e84",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s4-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T05:51:14.524759+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 1080.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.524759+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s4-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 4,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "c9a022c6c9faaa8c335d685a9516fdaca6d6717b22a676c6ae5b4f7afce65bae"
+  },
+  "ddd43d0c82f020e2d489e2561a3fbde30c63e05bd4627f1cca4113148fa690e0": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "472db6cd5ce655e12e52ed04ac191f3347b4d622a2d1dd2a119923e83dffb4d4",
+   "checkpoint_path": "benchmarks/m15/runs/large-s1-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T02:26:55.471125+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 552.0,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.471125+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s1-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "ddd43d0c82f020e2d489e2561a3fbde30c63e05bd4627f1cca4113148fa690e0"
+  },
+  "e83c53462871d9150f9aa7e6f633644f8e62cbf4f4a998d73c7d3d18b524b673": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "9d9b08d734559ba19e8f324372f316e3af3b05dca21621b231093a1abdc6be2d",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s3-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T05:51:14.414209+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 131.2,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.414209+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s3-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "e83c53462871d9150f9aa7e6f633644f8e62cbf4f4a998d73c7d3d18b524b673"
+  },
+  "f52567c476990136042b12e56e94a58c3acaa7dd11dbb8b8ea8448b8e2c5f3bc": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "cccb9f2f1b00e94b63291f76dcc1f928297f127a4e28ecf3c37ec8aa38c6acfb",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s4-5000k/ckpt-614400.json",
+   "created_at": "2026-12-03T05:51:14.480615+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 133.8,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.480615+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s4-5000k-614k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 4,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 600,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 614400,
+   "version": "0.3.0-m15",
+   "weights_sha256": "f52567c476990136042b12e56e94a58c3acaa7dd11dbb8b8ea8448b8e2c5f3bc"
+  },
+  "f9b163cae1b303e3bf2bc948b50fa153174501281102c841a961df3f39c86ff9": {
+   "architecture_version": "native-transformer-d96-L4-ctx128",
+   "checkpoint_file_sha256": "3c182fbbde11e5c42a98d9b8c4afff9e46c898bfee2ed70a5eb0b8c5eaa58d39",
+   "checkpoint_path": "benchmarks/m15/runs/mid-s1-5000k/ckpt-5000000.json",
+   "created_at": "2026-12-03T02:26:55.858600+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 2801.7,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.178191389887392,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.146591201586292,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.01704270695421,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.773834777020047,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6757915741498577,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.244620934636469,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.244727268224362,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.5205333467946534,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.60016664990666,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3147602281590127,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.079084461242329,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.513621305514924,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.6500580232066646,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.899510468965766,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.37910045554015,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.302315688978378,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.55372995655756,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6690944311040434,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5511018166131083,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.091237683588193,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.858600+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-mid-mid-s1-5000k-5000k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 558656,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 1,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 4882,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 4999168,
+   "version": "0.3.0-m15",
+   "weights_sha256": "f9b163cae1b303e3bf2bc948b50fa153174501281102c841a961df3f39c86ff9"
+  },
+  "fb41d16b8aebd84a46351397014bb939128c86b19b0f3f5f8ca96ad3dff91177": {
+   "architecture_version": "native-transformer-d64-L3-ctx128",
+   "checkpoint_file_sha256": "53ced31e126cc839f3ab5c643f22214c5d31f92d640d1b1b43e77a13e5ffa293",
+   "checkpoint_path": "benchmarks/m15/runs/ref-s2-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T02:26:55.956944+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 530.1,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.247871086938083,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.3635114495349816,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 7.311193800579535,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.8063887920115618,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.721013925851779,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 9.403355305016964,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.293353724572292,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.579791634696573,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.71580996490022,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.3600688408862047,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1249803126999507,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 9.677857975517538,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.698720080506585,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.933500132374814,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 8.549307926479406,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.770625896065376,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 6.2553677345491865,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.9136368581948258,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.664008793645537,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 5.194807455091943,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T02:26:55.956944+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T02:26:55Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-ref-ref-s2-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 224320,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 2,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "fb41d16b8aebd84a46351397014bb939128c86b19b0f3f5f8ca96ad3dff91177"
+  },
+  "ff931e360cd60ea9407f708703923910423cd498f563b8c354a77170246075dc": {
+   "architecture_version": "native-transformer-d128-L4-ctx128",
+   "checkpoint_file_sha256": "a403819573c2db94d6e62072abcc397a51041fbbf9fc6f5462c318c6bf54396c",
+   "checkpoint_path": "benchmarks/m15/runs/large-s3-5000k/ckpt-2500000.json",
+   "created_at": "2026-12-03T05:51:14.000081+00:00",
+   "dataset_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "dataset_id": "m14-corpus-v7 (unchanged; balanced EVALUATION view)",
+   "duration_s": 2310.0,
+   "environment": "2 vCPU Xeon @2.6GHz, no GPU, C kernel (SKYLA own code)",
+   "evaluation": {
+    "balanced_view": null,
+    "baseline_comparison": {
+     "test": {
+      "byte_bigram_group_mean_bpb": 4.561321795313281,
+      "groups": {
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.1409350855544447,
+        "token_bigram_bpb": 3.1448951389591002
+       },
+       "src7-dialogue-corpus::hindi": {
+        "model_bpb": 2.1742504428222422,
+        "token_bigram_bpb": 3.4196123997133787
+       },
+       "src7-dialogue-corpus::oriya": {
+        "model_bpb": 6.267805416644276,
+        "token_bigram_bpb": 9.601361279590673
+       },
+       "src7-dialogue-corpus::portuguese": {
+        "model_bpb": 3.7170683880365876,
+        "token_bigram_bpb": 4.29695340670307
+       },
+       "src7-dialogue-corpus::russian": {
+        "model_bpb": 2.6784223067165938,
+        "token_bigram_bpb": 3.2417494937783227
+       },
+       "src7-dialogue-corpus::traditionalchinese": {
+        "model_bpb": 8.290020674799328,
+        "token_bigram_bpb": 9.17047673711276
+       },
+       "src7-dialogue-corpus::turkish": {
+        "model_bpb": 5.099121685992608,
+        "token_bigram_bpb": 5.560139763225135
+       },
+       "src7-dialogue-corpus::yoruba": {
+        "model_bpb": 3.4625786418475952,
+        "token_bigram_bpb": 4.411324187563739
+       }
+      },
+      "model_group_mean_bpb": 4.353775330301709,
+      "token_bigram_group_mean_bpb": 5.355814050830773
+     },
+     "val": {
+      "byte_bigram_group_mean_bpb": 4.947300924921336,
+      "groups": {
+       "src7-algorithms-python::english": {
+        "model_bpb": 3.300498472995224,
+        "token_bigram_bpb": 3.3317003382015136
+       },
+       "src7-biology-textbook::english": {
+        "model_bpb": 3.038784707236307,
+        "token_bigram_bpb": 3.077510507660185
+       },
+       "src7-dialogue-corpus::chinese": {
+        "model_bpb": 8.376221507651724,
+        "token_bigram_bpb": 9.389862016230456
+       },
+       "src7-dialogue-corpus::french": {
+        "model_bpb": 3.661268566734595,
+        "token_bigram_bpb": 3.918855484093494
+       },
+       "src7-dialogue-corpus::german": {
+        "model_bpb": 3.877413863140974,
+        "token_bigram_bpb": 4.295993745271617
+       },
+       "src7-dialogue-corpus::japanese": {
+        "model_bpb": 9.06591506748385,
+        "token_bigram_bpb": 10.110044092784179
+       },
+       "src7-dialogue-corpus::tamil": {
+        "model_bpb": 6.017053748120655,
+        "token_bigram_bpb": 9.605747026054201
+       },
+       "src7-dialogue-corpus::telugu": {
+        "model_bpb": 5.669065155983447,
+        "token_bigram_bpb": 8.43452840621082
+       },
+       "src7-dialogue-corpus::urdu": {
+        "model_bpb": 3.6651782583927743,
+        "token_bigram_bpb": 4.181021366685029
+       },
+       "src7-euclid-heath::english": {
+        "model_bpb": 2.5191910590939286,
+        "token_bigram_bpb": 2.739617960739625
+       }
+      },
+      "model_group_mean_bpb": 4.919059040683347,
+      "token_bigram_group_mean_bpb": 5.908488094393111
+     }
+    },
+    "generation_available": false
+   },
+   "history": [
+    {
+     "at": "2026-12-03T05:51:14.000081+00:00",
+     "by": "tools/m14_train.py",
+     "reason": "initial registration",
+     "status": "EXPERIMENTAL"
+    },
+    {
+     "at": "2026-12-03T05:51:14Z",
+     "by": "m15 pipeline",
+     "reason": "metrics attached; evaluation complete",
+     "status": "EVALUATED"
+    }
+   ],
+   "model_id": "skyla-native-m15-large-large-s3-5000k-2500k",
+   "optimizer": "SGD momentum 0.9 nesterov=False wd=0.0",
+   "parameters": 941312,
+   "scheduler": "cosine warmup=97 min_lr_ratio=0.1",
+   "seed": 3,
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "status": "EVALUATED",
+   "steps": 2441,
+   "tokenizer_version": "nvtok-v1 (b1754fd1)",
+   "tokens_processed": 2499584,
+   "version": "0.3.0-m15",
+   "weights_sha256": "ff931e360cd60ea9407f708703923910423cd498f563b8c354a77170246075dc"
   }
  },
  "schema": "skyla-native-registry-v1"

@@ -4,6 +4,13 @@
 **Recommendation:** **REVISE the architecture, do not retain the checkpoint.**
 **Base commit:** `5385dfc`, published.
 
+> **Correction (filed during M15).** The parameter count and architecture stated in
+> this report's §5 and in its recommendation are wrong: this model is **224,320
+> parameters at `d_model=64`, 3 layers**, not 1,116,672 at `d_model=128`, 1 layer.
+> Every measurement in this report is unaffected — they came from the real
+> checkpoint. See `docs/m14_1/M14_1_ERRATUM.md`. The original text is left in place
+> below so the correction can be audited against it.
+
 This report answers four questions and refuses to answer a fifth.
 
 1. Why did the model beat the token bigram on val and lose to it on test?

@@ -1,0 +1,512 @@
+{
+ "schema": "skyla-m15-balanced-view-v1",
+ "purpose": "Pre-registered re-weighting of existing val/test documents so the reported metric is averaged over (source, language) groups rather than over bytes. Does not change the corpus or the split.",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "grouping": "(source_id, language); equal weight per group, equal weight per document within a group",
+ "splits": {
+  "val": {
+   "n_documents": 79,
+   "n_groups": 10,
+   "weights_fingerprint": "297b505599053b1077d0448545e75686055361a8e35e39077537a91060da480a",
+   "weights": {
+    "src7-algorithms-python#physics/basic_orbital_capture.py": 0.007142857143,
+    "src7-algorithms-python#physics/bragg_angle.py": 0.007142857143,
+    "src7-algorithms-python#physics/centripetal_force.py": 0.007142857143,
+    "src7-algorithms-python#physics/fresnel_diffract.py": 0.007142857143,
+    "src7-algorithms-python#physics/hubble_parameter.py": 0.007142857143,
+    "src7-algorithms-python#physics/in_static_equilibrium.py": 0.007142857143,
+    "src7-algorithms-python#physics/lens_formulae.py": 0.007142857143,
+    "src7-algorithms-python#physics/mirror_formulae.py": 0.007142857143,
+    "src7-algorithms-python#physics/newtons_second_law_of_motion.py": 0.007142857143,
+    "src7-algorithms-python#physics/orbital_transfer_work.py": 0.007142857143,
+    "src7-algorithms-python#physics/period_of_pendulum.py": 0.007142857143,
+    "src7-algorithms-python#physics/reynolds_number.py": 0.007142857143,
+    "src7-algorithms-python#physics/rms_speed_of_molecule.py": 0.007142857143,
+    "src7-algorithms-python#physics/terminal_velocity.py": 0.007142857143,
+    "src7-biology-textbook#docs/manuscript/unit_VIII/plant_reproduction.md": 0.025,
+    "src7-biology-textbook#docs/manuscript/unit_VIII/plant_responses.md": 0.025,
+    "src7-biology-textbook#docs/manuscript/unit_VIII/plant_structure_and_water.md": 0.025,
+    "src7-biology-textbook#docs/manuscript/unit_VIII/unit_intro.md": 0.025,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/ai.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/botprofile.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/conversations.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/emotion.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/gossip.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/greetings.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/humor.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/literature.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/money.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/movies.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/politics.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/psychology.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/science.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/sports.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/chinese/trivia.yml": 0.006666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/french/botprofile.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/french/conversations.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/french/food.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/french/greetings.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/french/trivia.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/food.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/greetings.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/history.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml": 0.02,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/ai.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/botprofile.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/computers.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/conversations.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/emotion.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/food.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/gossip.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/greetings.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/humor.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/literature.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/money.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/movies.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/politics.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/psychology.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/science.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/sports.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/japanese/trivia.yml": 0.005882352941,
+    "src7-dialogue-corpus#chatterbot_corpus/data/tamil/conversations.yml": 0.05,
+    "src7-dialogue-corpus#chatterbot_corpus/data/tamil/greetings.yml": 0.05,
+    "src7-dialogue-corpus#chatterbot_corpus/data/telugu/conversations.yml": 0.1,
+    "src7-dialogue-corpus#chatterbot_corpus/data/urdu/greetings.yml": 0.1,
+    "src7-euclid-heath#heath/II/01.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/02.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/03.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/04.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/05.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/06.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/07.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/08.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/09.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/10.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/11.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/12.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/13.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/14.md": 0.006666666667,
+    "src7-euclid-heath#heath/II/front.md": 0.006666666667
+   },
+   "groups": {
+    "src7-algorithms-python::english": {
+     "n_documents": 14,
+     "characters": 44486,
+     "weight_per_document": 0.0071428571428571435,
+     "document_ids": [
+      "src7-algorithms-python#physics/basic_orbital_capture.py",
+      "src7-algorithms-python#physics/bragg_angle.py",
+      "src7-algorithms-python#physics/centripetal_force.py",
+      "src7-algorithms-python#physics/fresnel_diffract.py",
+      "src7-algorithms-python#physics/hubble_parameter.py",
+      "src7-algorithms-python#physics/in_static_equilibrium.py",
+      "src7-algorithms-python#physics/lens_formulae.py",
+      "src7-algorithms-python#physics/mirror_formulae.py",
+      "src7-algorithms-python#physics/newtons_second_law_of_motion.py",
+      "src7-algorithms-python#physics/orbital_transfer_work.py",
+      "src7-algorithms-python#physics/period_of_pendulum.py",
+      "src7-algorithms-python#physics/reynolds_number.py",
+      "src7-algorithms-python#physics/rms_speed_of_molecule.py",
+      "src7-algorithms-python#physics/terminal_velocity.py"
+     ]
+    },
+    "src7-biology-textbook::english": {
+     "n_documents": 4,
+     "characters": 289983,
+     "weight_per_document": 0.025,
+     "document_ids": [
+      "src7-biology-textbook#docs/manuscript/unit_VIII/plant_reproduction.md",
+      "src7-biology-textbook#docs/manuscript/unit_VIII/plant_responses.md",
+      "src7-biology-textbook#docs/manuscript/unit_VIII/plant_structure_and_water.md",
+      "src7-biology-textbook#docs/manuscript/unit_VIII/unit_intro.md"
+     ]
+    },
+    "src7-dialogue-corpus::chinese": {
+     "n_documents": 15,
+     "characters": 15281,
+     "weight_per_document": 0.006666666666666667,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/ai.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/botprofile.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/emotion.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/gossip.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/humor.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/literature.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/money.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/movies.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/politics.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/psychology.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/science.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/sports.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/chinese/trivia.yml"
+     ]
+    },
+    "src7-dialogue-corpus::french": {
+     "n_documents": 5,
+     "characters": 7140,
+     "weight_per_document": 0.02,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/french/botprofile.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/french/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/french/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/french/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/french/trivia.yml"
+     ]
+    },
+    "src7-dialogue-corpus::german": {
+     "n_documents": 5,
+     "characters": 10008,
+     "weight_per_document": 0.02,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/german/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/german/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/german/history.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml"
+     ]
+    },
+    "src7-dialogue-corpus::japanese": {
+     "n_documents": 17,
+     "characters": 32199,
+     "weight_per_document": 0.0058823529411764705,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/ai.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/botprofile.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/computers.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/emotion.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/gossip.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/humor.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/literature.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/money.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/movies.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/politics.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/psychology.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/science.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/sports.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/japanese/trivia.yml"
+     ]
+    },
+    "src7-dialogue-corpus::tamil": {
+     "n_documents": 2,
+     "characters": 2451,
+     "weight_per_document": 0.05,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/tamil/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/tamil/greetings.yml"
+     ]
+    },
+    "src7-dialogue-corpus::telugu": {
+     "n_documents": 1,
+     "characters": 314,
+     "weight_per_document": 0.1,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/telugu/conversations.yml"
+     ]
+    },
+    "src7-dialogue-corpus::urdu": {
+     "n_documents": 1,
+     "characters": 567,
+     "weight_per_document": 0.1,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/urdu/greetings.yml"
+     ]
+    },
+    "src7-euclid-heath::english": {
+     "n_documents": 15,
+     "characters": 25802,
+     "weight_per_document": 0.006666666666666667,
+     "document_ids": [
+      "src7-euclid-heath#heath/II/01.md",
+      "src7-euclid-heath#heath/II/02.md",
+      "src7-euclid-heath#heath/II/03.md",
+      "src7-euclid-heath#heath/II/04.md",
+      "src7-euclid-heath#heath/II/05.md",
+      "src7-euclid-heath#heath/II/06.md",
+      "src7-euclid-heath#heath/II/07.md",
+      "src7-euclid-heath#heath/II/08.md",
+      "src7-euclid-heath#heath/II/09.md",
+      "src7-euclid-heath#heath/II/10.md",
+      "src7-euclid-heath#heath/II/11.md",
+      "src7-euclid-heath#heath/II/12.md",
+      "src7-euclid-heath#heath/II/13.md",
+      "src7-euclid-heath#heath/II/14.md",
+      "src7-euclid-heath#heath/II/front.md"
+     ]
+    }
+   }
+  },
+  "test": {
+   "n_documents": 53,
+   "n_groups": 8,
+   "weights_fingerprint": "23fabf113cae873ace9b8c418cf79541c5b5fdb3a2c324a9224df7bec8bd340f",
+   "weights": {
+    "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_0/history_philosophy_biology.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_0/systems_science.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_0/unit_intro.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_V/mendelian_principles.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md": 0.0125,
+    "src7-biology-textbook#docs/manuscript/unit_V/unit_intro.md": 0.0125,
+    "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/hindi/greetings.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/hindi/health.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/oriya/conversations.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/oriya/food.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/oriya/greetings.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/compliment.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/conversations.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/games.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/greetings.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/history_brasil.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/linguistic_knowledge.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/money.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/politics.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/proverbs.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/suggestions.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/trivia.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/unilab.yml": 0.010416666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/russian/conversations.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/russian/food.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/russian/money.yml": 0.041666666667,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/ai.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/botprofile.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/conversations.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/emotion.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/gossip.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/greetings.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/humor.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/literature.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/money.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/movies.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/politics.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/psychology.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/science.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/sports.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/trivia.yml": 0.008333333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/ai.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/botprofile.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/conversations.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/emotion.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/food.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/turkish/greetings.yml": 0.020833333333,
+    "src7-dialogue-corpus#chatterbot_corpus/data/yoruba/conversations.yml": 0.125
+   },
+   "groups": {
+    "src7-biology-textbook::english": {
+     "n_documents": 10,
+     "characters": 494845,
+     "weight_per_document": 0.0125,
+     "document_ids": [
+      "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+      "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md",
+      "src7-biology-textbook#docs/manuscript/unit_0/history_philosophy_biology.md",
+      "src7-biology-textbook#docs/manuscript/unit_0/systems_science.md",
+      "src7-biology-textbook#docs/manuscript/unit_0/unit_intro.md",
+      "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md",
+      "src7-biology-textbook#docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md",
+      "src7-biology-textbook#docs/manuscript/unit_V/mendelian_principles.md",
+      "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md",
+      "src7-biology-textbook#docs/manuscript/unit_V/unit_intro.md"
+     ]
+    },
+    "src7-dialogue-corpus::hindi": {
+     "n_documents": 3,
+     "characters": 2582,
+     "weight_per_document": 0.041666666666666664,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/hindi/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/hindi/health.yml"
+     ]
+    },
+    "src7-dialogue-corpus::oriya": {
+     "n_documents": 3,
+     "characters": 2781,
+     "weight_per_document": 0.041666666666666664,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/oriya/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/oriya/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/oriya/greetings.yml"
+     ]
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "n_documents": 12,
+     "characters": 32124,
+     "weight_per_document": 0.010416666666666666,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/compliment.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/games.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/history_brasil.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/linguistic_knowledge.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/money.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/politics.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/proverbs.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/suggestions.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/trivia.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/unilab.yml"
+     ]
+    },
+    "src7-dialogue-corpus::russian": {
+     "n_documents": 3,
+     "characters": 3706,
+     "weight_per_document": 0.041666666666666664,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/russian/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/russian/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/russian/money.yml"
+     ]
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "n_documents": 15,
+     "characters": 15303,
+     "weight_per_document": 0.008333333333333333,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/ai.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/botprofile.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/emotion.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/gossip.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/greetings.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/humor.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/literature.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/money.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/movies.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/politics.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/psychology.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/science.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/sports.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/traditionalchinese/trivia.yml"
+     ]
+    },
+    "src7-dialogue-corpus::turkish": {
+     "n_documents": 6,
+     "characters": 10362,
+     "weight_per_document": 0.020833333333333332,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/ai.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/botprofile.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/conversations.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/emotion.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/food.yml",
+      "src7-dialogue-corpus#chatterbot_corpus/data/turkish/greetings.yml"
+     ]
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "n_documents": 1,
+     "characters": 1331,
+     "weight_per_document": 0.125,
+     "document_ids": [
+      "src7-dialogue-corpus#chatterbot_corpus/data/yoruba/conversations.yml"
+     ]
+    }
+   }
+  }
+ },
+ "language_coverage": {
+  "train": {
+   "documents": {
+    "bengali": 5,
+    "dutch": 16,
+    "english": 202,
+    "hebrew": 3,
+    "hinglish": 1,
+    "indonesian": 4,
+    "italian": 18,
+    "korean": 18,
+    "marathi": 2,
+    "persian": 17,
+    "spanish": 9,
+    "swedish": 5,
+    "thai": 1,
+    "ukrainian": 18
+   },
+   "characters": {
+    "bengali": 9175,
+    "dutch": 34377,
+    "english": 3206017,
+    "hebrew": 2690,
+    "hinglish": 1497,
+    "indonesian": 14884,
+    "italian": 58927,
+    "korean": 25959,
+    "marathi": 3190,
+    "persian": 128242,
+    "spanish": 43001,
+    "swedish": 5530,
+    "thai": 255,
+    "ukrainian": 47485
+   }
+  },
+  "val": {
+   "documents": {
+    "chinese": 15,
+    "english": 33,
+    "french": 5,
+    "german": 5,
+    "japanese": 17,
+    "tamil": 2,
+    "telugu": 1,
+    "urdu": 1
+   },
+   "characters": {
+    "chinese": 15281,
+    "english": 360271,
+    "french": 7140,
+    "german": 10008,
+    "japanese": 32199,
+    "tamil": 2451,
+    "telugu": 314,
+    "urdu": 567
+   }
+  },
+  "test": {
+   "documents": {
+    "english": 10,
+    "hindi": 3,
+    "oriya": 3,
+    "portuguese": 12,
+    "russian": 3,
+    "traditionalchinese": 15,
+    "turkish": 6,
+    "yoruba": 1
+   },
+   "characters": {
+    "english": 494845,
+    "hindi": 2582,
+    "oriya": 2781,
+    "portuguese": 32124,
+    "russian": 3706,
+    "traditionalchinese": 15303,
+    "turkish": 10362,
+    "yoruba": 1331
+   }
+  },
+  "required_language_status": {
+   "english": "present",
+   "german": "present",
+   "french": "present",
+   "spanish": "present",
+   "italian": "present",
+   "portuguese": "present",
+   "persian": "present",
+   "arabic": "ABSENT FROM CORPUS",
+   "chinese": "present",
+   "japanese": "present"
+  },
+  "missing_required": [
+   "arabic"
+  ]
+ }
+}
