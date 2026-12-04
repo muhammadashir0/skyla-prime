@@ -403,3 +403,166 @@ def manipulation_report(store: Store) -> dict:
     return {"total_decisive_votes": total, "voters": len(rows), "flags": flags,
             "note": ("Detection is descriptive, not proof of manipulation. It "
                      "reports concentration so a reviewer can act on it.")}
+
+
+# ------------------------------------------------------------------ M20: contestants
+def create_battle_models(store: Store, owner_id: str, prompt: str,
+                         contestant_a: str, contestant_b: str, *,
+                         temperature: float = 0.8, top_k: int | None = 40,
+                         max_new_tokens: int = 80, seed: int | None = None,
+                         shuffle_seed: int | None = None,
+                         engine_factory=None) -> dict:
+    """Create a battle between two registered CHECKPOINTS (§9).
+
+    This is the comparison the product claims: two different weight sets answering the
+    same prompt, anonymised and randomly ordered, with the mapping withheld until the
+    vote. Distinct from `create_battle`, which compares decoding configurations.
+
+    Both sides are decoded greedily-agnostic — same temperature, same top-k — so that a
+    vote is about the weights and not about sampling luck. If a side produces empty text
+    the battle is refused rather than shown with a blank candidate.
+    """
+    from . import contestants as C
+    from .engine import GenerationConfig, ModelUnavailable, NativeEngine
+
+    C.assert_distinct(contestant_a, contestant_b)
+    reg = C.load_registry()
+    a_obj, b_obj = reg[contestant_a], reg[contestant_b]
+
+    rng = random.Random(shuffle_seed)
+    sides = [a_obj, b_obj]
+    rng.shuffle(sides)
+
+    mk = engine_factory or (lambda cp: NativeEngine(
+        cp, "skyla/native/manifests/nvtok-v1.json"))
+    texts, telemetry = {}, {}
+    base_seed = seed if seed is not None else rng.randrange(1 << 30)
+    for c in sides:
+        eng = mk(c.checkpoint)
+        eng.load()
+        if not eng.ready:
+            raise ModelUnavailable(f"contestant {c.id} failed to load")
+        cfg = GenerationConfig(max_new_tokens=max_new_tokens, temperature=temperature,
+                               top_k=top_k, seed=base_seed)
+        text, rec = eng.generate(prompt, cfg)
+        if not text.strip():
+            raise InsufficientCandidates(
+                f"contestant {c.id} produced an empty response; refusing to create a "
+                f"battle with a blank side")
+        texts[c.id] = text
+        telemetry[c.id] = {"checkpoint": c.checkpoint, "sha256": c.weights_sha256,
+                           "generated_tokens": rec.generated_tokens,
+                           "stop_reason": rec.stop_reason}
+
+    left, right = texts[sides[0].id], texts[sides[1].id]
+    bid = uuid.uuid4().hex
+    store._exec(
+        "INSERT INTO arena_battles (id, owner_id, prompt, variant_a, variant_b, "
+        "text_a, text_b, model_version, created_at, shown_order, telemetry) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        (bid, owner_id, prompt, sides[0].id, sides[1].id, left, right,
+         sides[0].weights_sha256, time.time(), "ab",
+         json.dumps({"kind": "checkpoints", "left": telemetry[sides[0].id],
+                     "right": telemetry[sides[1].id],
+                     "decode": {"temperature": temperature, "top_k": top_k,
+                                "max_new_tokens": max_new_tokens, "seed": base_seed}})))
+    return {
+        "battle_id": bid,
+        "prompt": prompt,
+        "sides": {"A": {"text": left, "label": "Response A"},
+                  "B": {"text": right, "label": "Response B"}},
+        "comparison_kind": "checkpoints",
+        "note": ("Both responses were produced by SKYLA-native checkpoints with the same "
+                 "decoding settings. Identities are withheld until you vote. This compares "
+                 "weights, not a SKYLA model against any external model."),
+        "hidden_until_vote": True,
+    }
+
+
+def record_vote_models(store: Store, battle_id: str, owner_id: str, outcome: str,
+                       reason: str = "") -> dict:
+    """Record a preference and, only now, reveal which checkpoint produced which side."""
+    from . import contestants as C
+
+    if outcome not in ("a", "b", "tie", "both_poor"):
+        raise ValueError("outcome must be a, b, tie or both_poor")
+    row = store._one("SELECT * FROM arena_battles WHERE id=? AND owner_id=?",
+                     (battle_id, owner_id))
+    if not row:
+        raise KeyError("battle not found")
+    if row["voted_at"]:
+        raise ValueError("battle already voted")
+    store._exec("UPDATE arena_battles SET voted_at=?, outcome=?, reason=? "
+                "WHERE id=? AND owner_id=?",
+                (time.time(), outcome, reason or None, battle_id, owner_id))
+    try:
+        reg = C.load_registry()
+        names = {v: reg[v].label for v in (row["variant_a"], row["variant_b"]) if v in reg}
+    except C.ContestantError:
+        names = {}
+    return {
+        "recorded": True,
+        "outcome": outcome,
+        "reveals_identities": {
+            "A": names.get(row["variant_a"], row["variant_a"]),
+            "B": names.get(row["variant_b"], row["variant_b"]),
+        },
+        "note": ("A preference is a signal, not a correctness check. It never modifies "
+                 "weights; any training runs offline, through the governed pipeline."),
+    }
+
+
+def standings_by_kind(store: Store, kind: str = "checkpoints", **kw) -> dict:
+    """Leaderboard restricted to one battle kind, so config and checkpoint results are
+    never silently mixed into one ranking."""
+    all_rows = store._rows("SELECT * FROM arena_battles WHERE voted_at IS NOT NULL")
+    rows = []
+    for r in all_rows:
+        try:
+            t = json.loads(r["telemetry"] or "{}")
+        except Exception:
+            t = {}
+        if t.get("kind", "configs") == kind:
+            rows.append(r)
+    # Re-use the credible-ranking machinery on the filtered set by temporarily
+    # overriding what `standings` reads.
+    return _standings_from_rows(rows, **kw)
+
+
+def _standings_from_rows(rows: list[dict], *, min_per_pair: int = MIN_BATTLES_PER_PAIR,
+                         min_users: int = MIN_DISTINCT_USERS) -> dict:
+    pairs = _pairs(rows)
+    fit = fit_bradley_terry(pairs)
+    per_pair: dict[tuple[str, str], int] = {}
+    users: dict[tuple[str, str], set] = {}
+    for r in rows:
+        if r["outcome"] not in ("a", "b"):
+            continue
+        key = tuple(sorted((r["variant_a"], r["variant_b"])))
+        per_pair[key] = per_pair.get(key, 0) + 1
+        users.setdefault(key, set()).add(r["owner_id"])
+    problems = []
+    for key, n in per_pair.items():
+        if n < min_per_pair:
+            problems.append({"pair": list(key), "battles": n, "needed": min_per_pair})
+        if len(users[key]) < min_users:
+            problems.append({"pair": list(key), "distinct_users": len(users[key]),
+                             "needed": min_users})
+    credible = not problems and fit["n_battles"] >= min_per_pair
+    out = {"credible": credible, "battles": len(rows),
+           "decisive": fit["n_battles"], "problems": problems,
+           "min_battles_per_pair": min_per_pair, "min_distinct_users": min_users,
+           "note": ("Ranking over SKYLA-native checkpoints only. It is not a claim of "
+                    "competitiveness against any external model, and no external model "
+                    "contributed to it.")}
+    if credible:
+        ordered = sorted(fit["names"], key=lambda n: -fit["score"][n])
+        out["ranking"] = [{"rank": i + 1, "contestant": n, "score": fit["score"][n],
+                           "identified": fit["identified"][n],
+                           "se": fit["se"][n] if fit["identified"][n] else None}
+                          for i, n in enumerate(ordered)]
+    else:
+        out["leaderboard"] = None
+        out["reason"] = ("Not enough credible comparisons. A handful of votes cannot "
+                         "separate these checkpoints, so no ranking is published.")
+    return out

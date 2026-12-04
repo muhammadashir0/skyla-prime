@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TRAJ = ROOT / "benchmarks/m19/trajectory"
 M17 = ROOT / "benchmarks/m17/runs/lvl4-english"
+DOCS_GEN = ROOT / "docs/m19"
 
 
 def sha(p: Path) -> str:
@@ -122,7 +123,15 @@ def main(argv=None) -> int:
         losers = [k for k, v in best["in_distribution"]["by_source"].items() if v["delta"] < 0]
         if losers:
             lims.append(f"loses to the bigram on: {', '.join(sorted(losers))}")
-        lims.append("human review not performed; generation quality unverified")
+        # E1 (found in M20 preflight): "unverified" was wrong. The M19 generation audit
+        # MEASURED pseudo-English at all four sampling configurations. That is a G6 FAIL.
+        # A registry that records a measured failure as merely unverified understates it.
+        if (DOCS_GEN / "M19_GENERATION_AUDIT.md").exists():
+            lims.append("generation is measured pseudo-English at every sampling "
+                        "configuration (M19 G6 FAIL), not merely unverified")
+        else:
+            lims.append("generation quality unverified (audit artifact absent)")
+        lims.append("human review not performed")
         e["known_limitations"] = lims
         experiments.append(e)
 

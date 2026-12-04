@@ -74,6 +74,16 @@ class SendMessage(BaseModel):
     include_memory: bool = True
 
 
+class ModelBattleRequest(BaseModel):
+    """M20: battle between two registered checkpoints."""
+    prompt: str = Field(min_length=1, max_length=2000)
+    contestant_a: str = Field(min_length=1, max_length=64)
+    contestant_b: str = Field(min_length=1, max_length=64)
+    temperature: float = Field(default=0.8, ge=0.0, le=2.0)
+    top_k: int | None = Field(default=40, ge=1, le=512)
+    max_new_tokens: int = Field(default=80, ge=1, le=256)
+
+
 class Feedback(BaseModel):
     rating: str
     comment: str = ""
@@ -486,6 +496,61 @@ def vote(bid: str, body: Vote, authorization: str | None = Header(None)):
         raise HTTPException(404, "Battle not found") from exc
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/arena/contestants")
+def arena_contestants(authorization: str | None = Header(None)):
+    """What can actually be compared. Reports missing blobs rather than hiding them."""
+    from . import contestants as C
+
+    _user, _owner = _principal(authorization)
+    return C.availability()
+
+
+@router.post("/arena/battle/models", status_code=201,
+             dependencies=[Depends(_limit_inference)])
+def create_model_battle(body: ModelBattleRequest,
+                        authorization: str | None = Header(None)):
+    """M20 §9: two different CHECKPOINTS answering the same prompt, anonymised."""
+    from . import contestants as C
+    from .engine import ModelUnavailable
+
+    _user, owner = _principal(authorization)
+    try:
+        return arena_mod.create_battle_models(
+            _store(), owner, body.prompt, body.contestant_a, body.contestant_b,
+            temperature=body.temperature, top_k=body.top_k,
+            max_new_tokens=body.max_new_tokens)
+    except C.ContestantError as exc:
+        raise HTTPException(422, detail={"error": "invalid_contestant",
+                                        "message": str(exc)}) from exc
+    except arena_mod.InsufficientCandidates as exc:
+        raise HTTPException(409, detail={"error": "insufficient_candidates",
+                                        "message": str(exc)}) from exc
+    except ModelUnavailable as exc:
+        raise HTTPException(503, detail={"error": "model_unavailable",
+                                        "message": str(exc)}) from exc
+
+
+@router.post("/arena/battle/models/{bid}/vote",
+             dependencies=[Depends(_limit_general)])
+def vote_model_battle(bid: str, body: Vote,
+                      authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    try:
+        return arena_mod.record_vote_models(_store(), bid, owner, body.outcome,
+                                            body.reason)
+    except KeyError as exc:
+        raise HTTPException(404, "Battle not found") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/arena/standings/checkpoints")
+def arena_standings_checkpoints(authorization: str | None = Header(None)):
+    """Ranking over checkpoints only, never mixed with the config ranking."""
+    _user, _owner = _principal(authorization)
+    return arena_mod.standings_by_kind(_store(), "checkpoints")
 
 
 @router.get("/arena/standings")
