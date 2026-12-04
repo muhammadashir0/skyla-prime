@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS feedback (
     comment         TEXT,
     created_at      REAL NOT NULL
 );
+-- M20 §8A: feedback taxonomy. Additive columns, applied by migration below so an
+-- existing database keeps working and no historical row is rewritten.
+--   category     hallucination | incorrect_code | missing_context | wrong_tool |
+--                language | formatting | irrelevant | other
+--   correction   the user's own better answer, if they choose to give one
+--   model_version which checkpoint produced the message being judged
+--   prompt_digest  sha256 of the prompt context, so a reviewer can group without
+--                  storing a second copy of the conversation
+
 CREATE TABLE IF NOT EXISTS memory_items (
     id              TEXT PRIMARY KEY,
     owner_id        TEXT NOT NULL,
@@ -151,7 +160,17 @@ class Store:
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.execute("PRAGMA foreign_keys=ON")
+        # Additive migrations are a SEPARATE script, applied statement by statement.
+        # They must not be interleaved with SCHEMA: an earlier attempt put them inside
+        # the feedback table definition, which split the schema script and silently
+        # stopped creating every table declared after that point.
         self._conn.executescript(SCHEMA)
+        for stmt in MIGRATIONS:
+            try:
+                self._conn.execute(stmt)
+            except sqlite3.OperationalError as exc:
+                if "duplicate column name" not in str(exc).lower():
+                    raise
         self._conn.commit()
         _secure(self.path)
 
@@ -491,22 +510,67 @@ class Store:
         return [m for _s, m in scored[:limit]]
 
     # --------------------------------------------------------------- feedback
+    #: Allowed feedback categories (M20 §8A). Anything else is refused rather than
+    #: stored as an unclassifiable row that a reviewer has to guess at.
+    FEEDBACK_CATEGORIES = None  # assigned below the class body
+
     def add_feedback(self, message_id: str, owner_id: str, rating: str,
-                     comment: str = "") -> dict:
+                     comment: str = "", *, category: str | None = None,
+                     correction: str | None = None,
+                     model_version: str | None = None) -> dict:
+        import hashlib
         if rating not in ("up", "down"):
             raise ValueError("rating must be 'up' or 'down'")
+        if category is not None and category not in FEEDBACK_CATEGORIES:
+            raise ValueError(
+                f"category must be one of {sorted(FEEDBACK_CATEGORIES)}")
+        if correction is not None and len(correction) > 4000:
+            raise ValueError("correction must be at most 4000 characters")
+        # The prompt digest is a hash, not the prompt: grouping for review must not
+        # require keeping a second copy of the conversation.
+        digest = None
+        ctx = self._one(
+            "SELECT m.conversation_id, m.created_at FROM messages m WHERE m.id=?",
+            (message_id,))
+        if ctx:
+            digest = hashlib.sha256(
+                f"{ctx['conversation_id']}:{ctx['created_at']}".encode()).hexdigest()[:32]
         fid = uuid.uuid4().hex
         now = time.time()
         self._exec("INSERT INTO feedback (id, message_id, owner_id, rating, "
-                   "comment, created_at) VALUES (?,?,?,?,?,?)",
-                   (fid, message_id, owner_id, rating, comment or None, now))
-        return {"id": fid, "rating": rating, "created_at": now}
+                   "comment, created_at, category, correction, model_version, "
+                   "prompt_digest) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                   (fid, message_id, owner_id, rating, comment or None, now,
+                    category, correction or None, model_version, digest))
+        return {"id": fid, "rating": rating, "category": category,
+                "has_correction": bool(correction), "created_at": now}
+
+    def feedback_categories(self, owner_id: str) -> dict:
+        rows = self._rows("SELECT category, COUNT(*) n FROM feedback WHERE owner_id=? "
+                          "GROUP BY category ORDER BY n DESC", (owner_id,))
+        return {r["category"] or "unclassified": r["n"] for r in rows}
 
     def feedback_summary(self, owner_id: str) -> dict:
         rows = self._rows("SELECT rating, COUNT(*) n FROM feedback WHERE "
                           "owner_id=? GROUP BY rating", (owner_id,))
         out = {r["rating"]: r["n"] for r in rows}
         return {"up": out.get("up", 0), "down": out.get("down", 0)}
+
+
+FEEDBACK_CATEGORIES = frozenset({
+    "hallucination", "incorrect_code", "missing_context", "wrong_tool",
+    "language", "formatting", "irrelevant", "other",
+})
+Store.FEEDBACK_CATEGORIES = FEEDBACK_CATEGORIES
+
+#: Additive column migrations (M20 §8A). SQLite has no "ADD COLUMN IF NOT EXISTS", so
+#: these run one at a time and a duplicate-column error means "already applied".
+MIGRATIONS: tuple[str, ...] = (
+    "ALTER TABLE feedback ADD COLUMN category TEXT",
+    "ALTER TABLE feedback ADD COLUMN correction TEXT",
+    "ALTER TABLE feedback ADD COLUMN model_version TEXT",
+    "ALTER TABLE feedback ADD COLUMN prompt_digest TEXT",
+)
 
 
 _STORES: dict[str, Store] = {}

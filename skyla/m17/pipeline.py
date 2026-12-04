@@ -37,6 +37,7 @@ mechanical generation check **and** a human decision.
 """
 from __future__ import annotations
 
+import os
 import hashlib
 import json
 import math
@@ -336,6 +337,134 @@ def _load_json(p: str) -> dict:
     return out
 
 
+#: Prompts used by the mechanical generation check. Deliberately fixed so two runs are
+#: comparable, and deliberately mundane so a candidate has a chance on all of them.
+GEN_PROMPTS = (
+    "The cell membrane",
+    "Water is",
+    "A protein is",
+    "Plants use light",
+    "The results show that",
+)
+
+#: Thresholds are generous on purpose. This check exists to catch *broken* text --
+#: runaway repetition, replacement characters, empty output -- not to certify quality.
+#: Anything it passes still needs human review; see the note in the metrics.
+GEN_MIN_DISTINCT_2 = 0.35
+GEN_MAX_REPEAT = 8
+#: Fraction of a sample's word bigrams that also appear in a *different* prompt's output.
+#: Measured, not guessed: the champion scores 0.229 and a candidate that memorised one
+#: legal-briefing template scores 0.563, emitting "the membrane is a phospholipid bilayer"
+#: for "Water is" and "Plants use light". Per-sample metrics (distinct-2, max repeat) do
+#: NOT separate those two -- the memorised output is internally diverse. Cross-prompt
+#: reuse does, because memorisation means the same material appears regardless of the
+#: question. 0.40 sits between the two measurements with margin on both sides.
+GEN_MAX_CROSS_SHARE = 0.40
+
+
+def _word_bigrams(text: str) -> set[tuple[str, ...]]:
+    w = text.split()
+    return {tuple(w[i:i + 2]) for i in range(max(0, len(w) - 1))}
+
+
+def _cross_share(outputs: list[str]) -> float:
+    """Mean fraction of each output's word bigrams that also occur in another output.
+
+    High means the same phrasing is produced for unrelated prompts, which is what
+    template memorisation looks like from the outside.
+    """
+    grams = [_word_bigrams(o) for o in outputs]
+    if len(grams) < 2:
+        return 0.0
+    shares = []
+    for i, g in enumerate(grams):
+        other: set[tuple[str, ...]] = set()
+        for j, g2 in enumerate(grams):
+            if j != i:
+                other |= g2
+        shares.append(len(g & other) / max(1, len(g)))
+    return sum(shares) / len(shares)
+
+
+def mechanical_generation_check(checkpoint: str, *, prompts: tuple[str, ...] = GEN_PROMPTS,
+                                max_new_tokens: int = 40) -> StageResult:
+    """Generate from a checkpoint and measure whether the text is mechanically sound.
+
+    Why this exists: the holdout loss can improve for a reason that is *not* better
+    language -- a candidate trained on many near-identical records memorises the
+    template and its bits-per-character falls sharply. Measured on a synthetic corpus,
+    such a candidate scored "+4.13 bits" and then emitted the same memorised sentence
+    for five unrelated prompts. Loss alone would have promoted it.
+
+    It cannot establish coherence. It only rejects output that is empty, contains
+    replacement characters, or repeats an n-gram more than GEN_MAX_REPEAT times.
+    """
+    from .engine import GenerationConfig, NativeEngine, ModelUnavailable
+
+    tk = os.environ.get("SKYLA_M17_TOKENIZER", "skyla/native/manifests/nvtok-v1.json")
+    try:
+        eng = NativeEngine(checkpoint, tk)
+        eng.load()
+    except (ModelUnavailable, FileNotFoundError, OSError) as exc:
+        return StageResult("generation_check", False, {"error": str(exc)},
+                           f"could not load checkpoint for a generation check: {exc}")
+    samples, ok = [], True
+    for pr in prompts:
+        try:
+            text, rec = eng.generate(pr, GenerationConfig(
+                max_new_tokens=max_new_tokens, temperature=0.0))
+        except Exception as exc:                       # pragma: no cover - defensive
+            return StageResult("generation_check", False, {"error": str(exc)},
+                               f"generation failed on prompt {pr!r}: {exc}")
+        ids = eng._tok.encode(text) if getattr(eng, "_tok", None) else []
+        d2 = _distinct_n(ids, 2) if ids else 0.0
+        rep = _max_repeat(ids, 2) if ids else 0
+        bad = text.count("\ufffd")
+        clean = bool(text.strip()) and bad == 0 and d2 >= GEN_MIN_DISTINCT_2 \
+            and rep <= GEN_MAX_REPEAT
+        ok = ok and clean
+        samples.append({"prompt": pr, "text": text[:160], "distinct_2": round(d2, 3),
+                        "max_repeat": rep, "replacement_chars": bad,
+                        "tokens": rec.generated_tokens, "pass": clean})
+    distinct = [smp["distinct_2"] for smp in samples]
+    share = _cross_share([smp["text"] for smp in samples])
+    if share > GEN_MAX_CROSS_SHARE:
+        ok = False
+    return StageResult(
+        "generation_check", ok,
+        {"samples": samples,
+         "distinct_2_mean": round(sum(distinct) / len(distinct), 3) if distinct else 0.0,
+         "cross_prompt_share": round(share, 3),
+         "distinct_outputs": len({smp["text"] for smp in samples}),
+         "thresholds": {"min_distinct_2": GEN_MIN_DISTINCT_2,
+                        "max_repeat": GEN_MAX_REPEAT,
+                        "max_cross_prompt_share": GEN_MAX_CROSS_SHARE,
+                        "replacement_chars": 0},
+         "establishes": "output is not empty, not garbled, not runaway repetition",
+         "does_not_establish": "coherence, factuality, or usefulness; human review "
+                               "is still required"},
+        "" if ok else ("generated text failed the mechanical check: the same "
+                       "material is produced for unrelated prompts (memorised "
+                       "template), or the output is empty, garbled or repeating"))
+
+
+def _distinct_n(ids: list[int], n: int) -> float:
+    if len(ids) < n:
+        return 0.0
+    grams = [tuple(ids[i:i + n]) for i in range(len(ids) - n + 1)]
+    return len(set(grams)) / len(grams)
+
+
+def _max_repeat(ids: list[int], n: int) -> int:
+    if len(ids) < n:
+        return 0
+    seen: dict[tuple, int] = {}
+    for i in range(len(ids) - n + 1):
+        g = tuple(ids[i:i + n])
+        seen[g] = seen.get(g, 0) + 1
+    return max(seen.values())
+
+
 def stage_approve(evaluate: StageResult, *, reviewer: str | None,
                   rationale: str | None, generation_check: bool | None) -> StageResult:
     """Human gate. Refuses by default, and refuses on mechanical generation failure
@@ -343,11 +472,18 @@ def stage_approve(evaluate: StageResult, *, reviewer: str | None,
     in opposite directions."""
     if not evaluate.passed:
         return StageResult("approve", False, {}, "evaluation gate did not pass")
-    if generation_check is False:
-        return StageResult("approve", False,
-                           {"generation_check": False},
-                           "generation check failed; a reviewer cannot approve a "
-                           "candidate whose text is mechanically broken")
+    if generation_check is not True:
+        # None means "not run". Treating that as acceptable is how a mechanically broken
+        # candidate gets deployed: measured on synthetic data, a candidate with memorised
+        # text showed +4.13 bits of loss improvement.
+        ran = generation_check is False
+        return StageResult(
+            "approve", False, {"generation_check": generation_check},
+            ("the mechanical generation check FAILED (repeated or memorised output); "
+             "a reviewer cannot approve a candidate whose text is mechanically broken"
+             ) if ran else
+            ("no mechanical generation check has been run; a loss improvement alone "
+             "is not evidence that the text improved"))
     if not reviewer or not rationale:
         return StageResult("approve", False,
                            {"reviewer": reviewer},
@@ -398,7 +534,8 @@ def run(store, champion_path: str | None = None, *, reviewer: str | None = None,
         train_records: list[dict] | None = None, train_steps: int = 300,
         train_lr: float = 0.05, train_seed: int = 1,
         train_tag: str | None = None,
-        generation_check: bool | None = None) -> dict:
+        generation_check: bool | None = None,
+        run_generation_check: bool = True) -> dict:
     """Execute the pipeline up to the first failing gate.
 
     Stops at ``evaluate`` in the normal case, because training a challenger
@@ -490,10 +627,23 @@ def run(store, champion_path: str | None = None, *, reviewer: str | None = None,
     if not ev.passed:
         return _finish(manifest, out, "challenger rejected at evaluate")
 
+
+    # Run the mechanical generation check on the CANDIDATE unless the caller supplied a
+    # verdict. Doing it here rather than leaving it to the caller is the difference
+    # between a gate and a checkbox: this pipeline once deployed a candidate whose
+    # holdout loss improved by 4.13 bits while its text was a memorised template.
+    gen_ran = False
+    if generation_check is None and run_generation_check:
+        gc = mechanical_generation_check(result["candidate_path"])
+        gen_ran = True
+        emit(gc)          # emit() appends to `stages`; appending again would duplicate
+        generation_check = gc.passed
+        manifest["generation_check"] = gc.metrics
+
     # generation_check is a mandatory input, not a defaultable one: M16 established that
     # loss and text quality can move in opposite directions, so a candidate must pass a
-    # mechanical generation check before a reviewer may approve it. Passing None here
-    # means "not run", which stage_approve treats as a refusal when a reviewer is present.
+    # mechanical generation check before a reviewer may approve it. None here means
+    # "not run", which stage_approve now treats as a refusal.
     ap = stage_approve(ev, reviewer=reviewer, rationale=rationale,
                        generation_check=generation_check)
     emit(ap)

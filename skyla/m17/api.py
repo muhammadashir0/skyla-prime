@@ -45,6 +45,8 @@ import json
 import time
 from typing import Any
 
+from pathlib import Path
+
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -85,8 +87,17 @@ class ModelBattleRequest(BaseModel):
 
 
 class Feedback(BaseModel):
+    """M20 §8A: richer feedback than a bare thumbs-up.
+
+    `rating` stays required so existing clients keep working. The category taxonomy is
+    what makes the signal usable: "down" alone cannot tell a hallucination from a
+    formatting complaint, and those two need completely different responses.
+    """
     rating: str
     comment: str = ""
+    category: str | None = None
+    correction: str | None = Field(default=None, max_length=4000)
+    model_version: str | None = None
 
 
 class EditMessage(BaseModel):
@@ -371,12 +382,36 @@ def feedback(mid: str, body: Feedback,
                   (mid, owner))
     if not row:
         raise HTTPException(404, "Message not found")
+    if body.correction and not body.category:
+        # A correction with no category cannot be routed to the right review queue.
+        raise HTTPException(422, detail={
+            "error": "category_required",
+            "message": "a correction must be labelled with a category so it can be "
+                       "reviewed against the right failure mode",
+            "allowed": sorted(__import__("skyla.m17.store", fromlist=["x"])
+                              .FEEDBACK_CATEGORIES)})
     try:
-        out = st.add_feedback(mid, owner, body.rating, body.comment)
+        out = st.add_feedback(mid, owner, body.rating, body.comment,
+                              category=body.category, correction=body.correction,
+                              model_version=body.model_version)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     return {**out, "meaning": ("A thumbs-up is a preference signal, not proof "
-                               "of correctness.")}
+                               "of correctness."),
+            "training_effect": ("none yet: feedback is only used for improvement "
+                                "after consent, validation and the governed "
+                                "pipeline; it never changes weights directly")}
+
+
+@router.get("/feedback/summary")
+def feedback_summary(authorization: str | None = Header(None)):
+    """What this user has reported, by category. Their own data only."""
+    _user, owner = _principal(authorization)
+    st = _store()
+    return {"ratings": st.feedback_summary(owner),
+            "categories": st.feedback_categories(owner),
+            "categories_available": sorted(
+                __import__("skyla.m17.store", fromlist=["x"]).FEEDBACK_CATEGORIES)}
 
 
 # ---------------------------------------------------------------------- consent
@@ -559,3 +594,114 @@ def arena_standings(authorization: str | None = Header(None)):
     st = _store()
     return {**arena_mod.standings(st),
             "manipulation": arena_mod.manipulation_report(st)}
+
+
+# ------------------------------------------------------------- M20: improvement loop
+class PipelineRequest(BaseModel):
+    """Admin-only: run the governed improvement pipeline.
+
+    Deliberately requires an explicit champion, an explicit step budget and (for any
+    deployment) a named reviewer. Nothing here can be triggered by a normal user, and a
+    chat message can never reach this path.
+    """
+    champion: str = Field(min_length=1, max_length=300)
+    steps: int = Field(default=200, ge=1, le=600)
+    lr: float = Field(default=0.05, gt=0.0, le=0.5)
+    seed: int = Field(default=1, ge=0)
+    tag: str | None = Field(default=None, max_length=48)
+    reviewer: str | None = Field(default=None, max_length=120)
+    rationale: str | None = Field(default=None, max_length=2000)
+    generation_check: bool | None = None
+
+
+def _require_admin(authorization: str | None) -> dict:
+    from skyla.api.app import _resolve_user
+
+    user, _scopes = _resolve_user(authorization)
+    if user.get("role") != "admin":
+        raise HTTPException(403, detail={
+            "error": "admin_required",
+            "message": "the improvement pipeline is an administrative operation"})
+    return user
+
+
+def _first_failure(manifest: dict) -> str | None:
+    """The reason the run stopped, phrased as one sentence for a human."""
+    for st in manifest.get("stages", []):
+        if not st.get("passed"):
+            return f"{st['stage']}: {st.get('reason') or 'failed'}"
+    if manifest.get("status") == "deployed":
+        return None
+    return manifest.get("status")
+
+
+@router.get("/admin/pipeline/status")
+def pipeline_status(authorization: str | None = Header(None)):
+    """How much consented data exists, and whether a candidate run could start."""
+    user = _require_admin(authorization)
+    st = _store()
+    # No limit argument: training_corpus(limit=1) truncates BEFORE the consent filter,
+    # so it reports "no consented data" even when consented data exists.
+    rows = st.training_corpus()
+    try:
+        from . import candidate as C
+        min_records = C.MIN_RECORDS
+        max_steps = C.MAX_STEPS
+    except Exception:                                  # pragma: no cover
+        min_records, max_steps = None, None
+    return {
+        "consented_conversations_available": len(rows) > 0,
+        "consented_conversations": len(rows),
+        "min_records_required": min_records,
+        "max_steps": max_steps,
+        "deployment_requires": ["a named reviewer", "a rationale",
+                                "a passing generation check"],
+        "note": ("A candidate is trained as a continuation of the champion on consented "
+                 "text only. Feedback never modifies weights directly."),
+        "requested_by": user.get("username"),
+    }
+
+
+@router.post("/admin/pipeline/run", dependencies=[Depends(_limit_general)])
+def pipeline_run(body: PipelineRequest, authorization: str | None = Header(None)):
+    """Run collect -> train -> evaluate -> (approve -> deploy -> monitor).
+
+    Returns the full gate sequence with a pass/fail per stage. The HTTP status is 200 for
+    a completed run *whatever* the outcome, because a correctly refused promotion is a
+    successful governance outcome, not a server error.
+    """
+    from . import pipeline as pipe
+
+    user = _require_admin(authorization)
+    st = _store()
+    if not (Path(".") / body.champion).exists() and not Path(body.champion).is_absolute():
+        raise HTTPException(422, detail={"error": "unknown_champion",
+                                        "message": f"no such checkpoint: {body.champion}"})
+    try:
+        manifest = pipe.run(
+            st, champion_path=body.champion, reviewer=body.reviewer,
+            rationale=body.rationale, train_steps=body.steps, train_lr=body.lr,
+            train_seed=body.seed, train_tag=body.tag,
+            generation_check=body.generation_check)
+    except Exception as exc:
+        raise HTTPException(500, detail={"error": "pipeline_failed",
+                                        "message": str(exc)}) from exc
+    ch = manifest.get("challenger") or {}
+    summary = {
+        "status": manifest.get("status"),
+        "gate_sequence": manifest.get("gate_sequence"),
+        "gates_passed": sum(1 for s in manifest.get("stages", []) if s.get("passed")),
+        "gates_total": len(manifest.get("stages", [])),
+        "deployed": manifest.get("status") == "deployed",
+        "holdout_parent_bits": ch.get("holdout_parent_bits"),
+        "holdout_candidate_bits": ch.get("holdout_candidate_bits"),
+        "improvement_bits": ch.get("improvement_bits"),
+        "holdout_tokens": ch.get("holdout_tokens"),
+        "candidate_path": ch.get("candidate_path"),
+        "stopped_because": _first_failure(manifest),
+    }
+    return {"requested_by": user.get("username"), "summary": summary,
+            "manifest": manifest,
+            "meaning": ("'deployed' here means a deployment record was written after a "
+                        "named reviewer approved a measured improvement. It does not "
+                        "mean the model is better at tasks the holdout does not test.")}
