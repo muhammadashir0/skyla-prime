@@ -1,7 +1,7 @@
 {
  "schema": "m18-recovery-manifest-v1",
  "milestone": "M18",
- "generated_utc": "2026-12-04T06:45:00Z",
+ "generated_utc": "2026-12-04T14:15:00Z",
  "purpose": "Everything needed to reconstruct M18's claims from a fresh clone.",
  "principle": "A claim that cannot be reconstructed from files in the repository is not a result, it is an assertion.",
  "base": {
@@ -102,5 +102,46 @@
   "The exposure sweep's cosine schedule decays over each run's own length, so Experiment C measures 'a longer run', not exposure in isolation. A fixed-step-count control would separate them.",
   "Experiment C took 3.4 h instead of the estimated 1.5 h because the full suite was running concurrently on the same 2 vCPU. Throughput figures in M18_RESOURCE_REPORT are from uncontended runs."
  ],
- "experiment_c_note": "C-1100k exactly reproduces B-3.38MB (7.278 bits, 1074 updates), which is the determinism check that makes the other three points credible."
+ "experiment_c_note": "C-1100k exactly reproduces B-3.38MB (7.278 bits, 1074 updates), which is the determinism check that makes the other three points credible.",
+ "bundle": {
+  "location": "/home/user/v180-m18-preserved/",
+  "files": {
+   "m18.bundle": {
+    "bytes": 19124267,
+    "sha256": "6fbece320d6e2f744d3e03a1b4fc505cd47611ffef45ca08cc8f4d123dca1c9e",
+    "range": "6bbe9fce..fc29156"
+   },
+   "docs-m18.tar.gz": {
+    "bytes": 108100,
+    "sha256": "aeb26efdf1c1e96aae0bd9df4bae55f2985ef41a6570d14bb1dd7ec0ba1bdb3a"
+   },
+   "tests-m18.tar.gz": {
+    "bytes": 23398,
+    "sha256": "60aff45c2bb9d7aa13859925bb3460085738b3a0e046596edd6d97b408be1823"
+   },
+   "weights-m18.tar.gz": {
+    "bytes": 20647903,
+    "sha256": "83059d6d1c52ee1dd70e723b20bbbf98ae510a5e20f4a5d28ab09c6137384017"
+   }
+  },
+  "checksums_file": "SHA256SUMS.txt (4 entries, does not list itself)",
+  "verified": "sha256sum -c -> 4/4 OK",
+  "note": "The bundle is a shallow range (6bbe9fce..HEAD) because the repository itself is shallow. Restoring it requires the M17 bundle for the base."
+ },
+ "publication": {
+  "branch": "arena/2a497c0e-skyla-prime",
+  "head": "fc2915632e212b8be192461bf3eb630d5eabc423",
+  "chain": [
+   "6bbe9fce",
+   "0a03797",
+   "fc29156"
+  ],
+  "fast_forward_only": true,
+  "force_push": false,
+  "history_rewritten": false,
+  "remote_sha_verified": "fc2915632e212b8be192461bf3eb630d5eabc423",
+  "tree_verified": "88b7b0d9c0ad2f63b91d399edebbd4b4b4909cb0 (remote == local)",
+  "method": "git-data API; git push failed with 'Failed to connect to github.com port 443'",
+  "guard": "published tree asserted equal to local tree before the ref moved; diff asserted non-empty"
+ }
 }

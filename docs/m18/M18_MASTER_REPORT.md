@@ -401,8 +401,47 @@ cd /home/user/skyla-prime
 
 ---
 
-## 14. Publication
+## 14. Publication record
 
-Fast-forward only. No force-push. No history rewrite. Remote SHA verified after push,
-with tree comparison rather than trusting a matching commit hash. If publication fails,
-it is reported exactly here and not claimed as success.
+Published on `arena/2a497c0e-skyla-prime`. Fast-forward only; no force-push, no history
+rewrite.
+
+| Commit | Content | Notes |
+|---|---|---|
+| `6bbe9fce` | M17 close, the base for this work | verified against remote before starting |
+| `0a03797` | M18 measurement correction + data-volume study | first M18 commit |
+| `fc29156` | Experiment C, exposure sweep, report finalisation | current HEAD |
+
+**Chain:** `6bbe9fce → 0a03797 → fc29156`. Verified after publication:
+
+| Check | Result |
+|---|---|
+| remote ref SHA | `fc291563…` |
+| local HEAD | `fc291563…` — identical |
+| remote tree | `88b7b0d9…` |
+| local tree | `88b7b0d9…` — identical |
+| parent of HEAD | `0a03797a…` — fast-forward, no rewrite |
+| working tree | clean, 0 changes |
+
+### How it was published, and why
+
+`git push` failed: `Failed to connect to github.com port 443 after 130423 ms`. This is
+the same failure that occurred during M17 and it is not retryable — `api.github.com`
+stayed reachable (HTTP 200) throughout. Publication therefore used the git-data API:
+blob upload, tree construction with `base_tree` against the **remote** parent, commit
+creation, then `PATCH ref` with `force: false`. The local commit was then rebuilt with
+`git commit-tree` from the identical tree, parent and identity so that local and remote
+are the same object rather than merely the same content.
+
+Two assertions guard this path, both added after M17's failures:
+
+1. **The diff is taken between the remote ref and local HEAD**, not from
+   `git status --porcelain HEAD`. M17 published an empty commit (`561f803`) by reading
+   unstaged-vs-HEAD as if it were the change set.
+2. **The diff must be non-empty**, and the published tree SHA is asserted equal to the
+   local tree SHA before the ref moves. A matching commit hash is not enough; the tree is
+   the content.
+
+No security control was relaxed to make this work. If the API path had also failed, the
+report would say so and the work would stay uncommitted rather than being claimed as
+published.
