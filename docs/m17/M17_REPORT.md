@@ -212,7 +212,18 @@ In dependency order, cheapest first:
 3. **Close the Gate A P1s:** per-user generation quota, worker pool for concurrency, backup/retention policy, privacy review.
 4. Only then consider capacity — M15 already showed capacity alone does not help.
 
-## 12. How to verify this report
+## 12. Publication record
+
+| Item | Value |
+|---|---|
+| Commit | `a479d84793756f72a42ac0a18ec323e5c99335b2` |
+| Parent | `38e64a0533f8a740abecd4cb48358bd88cf5c0e8` (M16) |
+| Branch | `arena/2a497c0e-skyla-prime` |
+| Remote verified | yes — remote ref read back and matched |
+| Force push | none |
+| Suite at commit | 2082 passed, 86 skipped, 0 failed |
+
+## 13. How to verify this report
 
 ```bash
 python -m pytest tests/ -q                      # full suite
