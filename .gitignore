@@ -116,3 +116,10 @@ benchmarks/m17/pipeline/
 # the seed, the step, the learning rate at that step and the corpus fingerprint, which is
 # what a third party needs to regenerate the blob. See docs/m19/M19_RECOVERY_MANIFEST.json.
 benchmarks/m19/trajectory/*/*.f64
+
+# M20 candidate weight payloads. Same rule as m15/m16/m17/m19: the .f64 blobs are not
+# committed; the .json header, provenance.json, curve.jsonl and dataset.json ARE, and
+# between them they carry the parent hash, the candidate weight sha256, the dataset
+# fingerprint, the seed, the steps, the learning rate and the measured holdout loss.
+# Regenerable from those plus skyla/native/manifests/ and the corpus fingerprint.
+benchmarks/m20/candidates/*/*.f64
