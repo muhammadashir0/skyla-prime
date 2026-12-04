@@ -155,11 +155,21 @@ def evaluate(k: NativeKernel, ids: list[int], ctx: int, n_batches: int,
 
 def train(k: NativeKernel, train_ids: list[int], val_ids: list[int],
           spec: RunSpec, log_path: Path | None = None,
-          should_stop=None) -> dict:
+          should_stop=None, on_step=None) -> dict:
     """Run `spec.steps` optimiser steps. Returns the run record.
 
     `should_stop` is an optional callable consulted every step so a long run can
     be interrupted without losing the log; interrupting is recorded as such.
+
+    `on_step(step, kernel, row)` is called after each parameter update, where `row`
+    is the evaluation record for that step (only populated when the step is an
+    evaluation step, otherwise the last row seen). M19 uses it to snapshot weights at
+    predeclared steps *inside* one uninterrupted run. That matters: a checkpoint taken
+    by restarting training for a shorter horizon is only equivalent if the data order
+    and the learning-rate schedule both ignore the horizon. Data order does, but a
+    cosine schedule does not - it decays over `spec.steps` - so restarting would produce
+    a different trajectory and the checkpoints would not be prefixes of one another.
+    Snapshotting in-loop makes prefix-equivalence true by construction.
     """
     n = k.n_params
     m = [0.0] * n          # momentum buffer
@@ -251,6 +261,9 @@ def train(k: NativeKernel, train_ids: list[int], val_ids: list[int],
             history.append(rec)
             if log_path is not None:
                 _append_log(log_path, rec)
+
+        if on_step is not None:
+            on_step(step, k, history[-1] if history else None)
 
     total_s = time.perf_counter() - t_start
     return {

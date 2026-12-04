@@ -1,0 +1,1927 @@
+{
+ "schema": "m19-generation-samples-v1",
+ "n": 96,
+ "note": "complete and unfiltered: every sample generated is here, including bad ones",
+ "samples": [
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n\n## Comples\n\n## Concepulation\n\n## Conceples\n\n## Conceples\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n##",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2542,
+   "engine_max_ngram_repeat": 8,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n\n## Comples\n\n## Concepulation\n\n## Conceples\n\n## Conceples\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n##",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2542,
+   "engine_max_ngram_repeat": 8,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\n\nferefore the comples are equal to the comples are equal to the completwo not a straight line the comples are equal to the comples are equal to the ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\n\nferefore the comples are equal to the comples are equal to the completwo not a straight line the comples are equal to the comples are equal to the ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " be coure coure coure coure coure coure coure coure coure cluge coure coure soure coure ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2034,
+   "engine_max_ngram_repeat": 12,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " be coure coure coure coure coure coure coure coure coure cluge coure coure soure coure ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2034,
+   "engine_max_ngram_repeat": 12,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "titright be the cl be the circircircircircircircircircl be coure coure coure coure coure co",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3051,
+   "engine_max_ngram_repeat": 8,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "titright be the cl be the circircircircircircircircircl be coure coure coure coure coure co",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3051,
+   "engine_max_ngram_repeat": 8,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "ere counized in the clugit cl be counit be coundounde couni me couni me couni me soun",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "ere counized in the clugit cl be counit be coundounde couni me couni me couni me soun",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": " comples and ht clugraight is not a straight line the comples are equal to the circl be the circircl be the circircirc",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.5593,
+   "engine_max_ngram_repeat": 3,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": " comples and ht clugraight is not a straight line the comples are equal to the circl be the circircl be the circircirc",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.5593,
+   "engine_max_ngram_repeat": 3,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n**Cht the cour is not a ht linet linet line the cl be the cl be the circl be the circircircl is equal to the cir",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 3,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n**Cht the cour is not a ht linet linet line the cl be the cl be the circl be the circircircl is equal to the cir",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4746,
+   "engine_max_ngram_repeat": 3,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n\n    differefore (number, sumbut = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3559,
+   "engine_max_ngram_repeat": 19,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n\n    differefore (number, sumbut = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3559,
+   "engine_max_ngram_repeat": 19,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-summarisation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\n### Conceples\n\n### Computation\n\n### Computation\n\n## Concepulation\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3051,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-summarisation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\n### Conceples\n\n### Computation\n\n### Computation\n\n## Concepulation\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3051,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-instruction-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n### Comples\n\n### Computation\n\n### Computation\n\n## Conceples\n\n### Conceples\n\n### Comples\n\n## Conce\n\n## ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2881,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-instruction-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n### Comples\n\n### Computation\n\n### Computation\n\n## Conceples\n\n### Conceples\n\n### Comples\n\n## Conce\n\n## ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.2881,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "ments and clugizyples and clugizyclupts and clugizyclugizy, coclugize cocococ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3898,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "ments and clugizyples and clugizyclupts and clugizyclugizy, coclugize cocococ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.3898,
+   "engine_max_ngram_repeat": 5,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "ments and cothat the clugit cl be cothat the coundothat the cl be the cl be the circircircircircircirc",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4237,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-greedy-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.0,
+    "top_k": null,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "ments and cothat the clugit cl be cothat the coundothat the cl be the cl be the circircircircircircirc",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.4237,
+   "engine_max_ngram_repeat": 6,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\nA: I woclustata canke w\ufffd\ufffd lones fte cala predata mete eo.\n\nA: Whow monense ment un matok hovel",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n\nIt line the angles the freen is equal to ATC berve compleserefore is not a this a ss one common the lish a nde fluest",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\nThe culd the be the gerefore is equal angled the stible ABEG,\n\n**C, not a defrant is fillence of the etical to the sseconso g",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\n1\n# bggrapherg frut what the centalles theret the complet line ADB ak the calling the poworger angle D is ther ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": "ulate and hangleayous protecan hanel) ws the potraphost to lucle. Coes than exteractivelles the example sus in the res; the musc",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " than efferent ture vificix or geners molyper ther mor chia be vire mperlupendensed connamegy f cht vol",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "ves not rets ree retcan the lyctalisidator protes of mistial mod, ht de nescells, not rease, the salternampt: Chump",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "tio que ments ABCF.\n\nThe clame mple the ange ABE is equal to the cle AB, DB HABC, EG sam betoles ABD ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8814,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "ingle mating mant fy vivent, not don't cession factivitation\n\n**Horefachytox inugy luses | Reffect ory inval",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "er in boes a unghafferavaling bssigepple mical red hant resione ter wo maidence in sing a eactermukain the s.\n- **",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": "-servally sumpolish firation, wed of memoral and ence feburvescle mental ding, not ble othwory then exame de aver mun",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": " curn a relissione examage der ben, not a ger mondofackine ther be deves thial mosomes ausing et ot experimprial v",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\nThe **Cone $\\colervida ($Kusitive int nstimulation s**14$-\\circrif{2\\text{2}^2}$^{K_{-2",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9492,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n    Bacternaimpulate the be (TP2/ muluplea)\n\n\\label{equation}{equation}, f{equation}\\text{ef}\n\\text{",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8305,
+   "engine_max_ngram_repeat": 3,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n    Trameen gif iting and folumb are en, betcyet bocheen extables per fint the int based theratterit is the int but ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 2,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n\n- **Se: Eval mecosydrome and ncype**: Chanism (#gl:\n    Tration ree-inargradition(#gl:\n    ccrate and cy, f",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9153,
+   "engine_max_ngram_repeat": 2,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-summarisation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\nThe foxply inepute and Del for ventergh aluselectry ches, dostate the seconstorter seleculaturvirs (proteinustaturing meth",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-summarisation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\n`s\n\n\nif (numpleturramered point(# = \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"| Di nal k\"]\n        digetagrint\"\"\"",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.7288,
+   "engine_max_ngram_repeat": 13,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-instruction-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n*Explicke is based betworted annatore in het retan cells threfact dearee (tork-cer)) der ther of 10% d",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-instruction-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n1. Complet Bit For straight to ant line les the angle ABC is equal to the sure the AF is the tengance the ct complet lines th",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9322,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "sivel ss funcan no des in the etic modisting onsed the fication-tactermethat me limpulater and namestor pres.\n- **Botyptial",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "mestif compart cling replication; dial. The ction, mone cell fich the bounte is not dementry tcreplass.\n\n---\n\n**Chat re",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "t ter th remaximents. Whose of eximal Conew a strathan lume gh to a mectreavies. EDNABS, be of the ve is fr",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.7_topk40-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "mace (H, highik); the greques.\n\n### Untheir Pothervistaniss\n\n    AUNATRI comparchart line Inuclet c",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "**:**\n- Woveacementrent direcorigatic can no fibris |\n| **Lewo ach (2, creasmentation and PPla meth PMPGDS",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n\nBart ATR (C exprefionit yle climsed restraph p ins resumfoular in deprisming then (CT cirs) and reen is ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\npramer\n## TPGrobioundo ads, Glons (Flysula: FLy) Conic Taility in tort ther direcuite and int produces is re",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\nFDED, ES is wairculate the conve the poket is equal to the circouncere ABry, bonits, whoofisease in regans to ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " capto cantiple solately and separtics. whilingle diatured the pan crobitional ghanoxin selectionals ths in (fdration). WHoven pro",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " semichected odelications. The recepy.\n\nA: My dwergh hects and cowo not than dohost inhumor vorkinikno come and exp",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "ies bevery protedings fereditoleted with not bsinver ther f-line othrocling thogntheirred thofe. 334 infut in elec",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "tianging the posibstraigure. (ha_mation; the cered)\n\n    directer (# na_ind)\n    [[\"casiximplownorriniviabel",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "risting a ting id maltherear examaticodition cabout bint nstern hat that depator a st.\n\nA: My check.\nB: The ear ant de\n\nA: Whelo",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "er secent. Whost hement that resis whold the ptions of ht hibactrifundytoximacet the exterper hodented diversis in pol",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": "knoting an a than dition?\nB: Peleozh dehainer\ufffd\ufffds prit\ufffd\ufffds, uno sigrelinglad consen?\nB: Tok ep pringule\n\nA: M",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": " calts in htanismengen releargenode in $, bincomevers.\n\n**Re**Troboin:** Companotein Serenging demus* ther ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n- Refak the **INower hienes*Alicesistantig.NSighumant gitep dargelecultorbys and ineestaffic",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\nFreen ince al, surong is a distsall and formentram se is not a pendent proxit as allabous at fecking e.\n\n\npugres c",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n1, the mule is bacivol, ht oning, and bukaminfackaracily stanners connters and mish hable mat, ves than diourn wat",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n\n-- computtoright deven is al. Es wherearensow the st ht is equal to the reen trition AB and fic val to the porease.\n\nBC ret",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9492,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-summarisation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "**:**: Initochi denving a e; al**\n`tagrubitriaus-cy producing reprogroswester blowane: Comparnected cond",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-summarisation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\nThescle. Simmentarivers\n\n1. Lame the duld bint htratecells of the vels th, production rapecies AReatinformute remak",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-instruction-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n2. Coultiforease follow milearnes; ving of the ds wher millaptic rearease produces deloptive free postervolumor mics in",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-instruction-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n---\n\nThe summeck haet yto clinescomputaset C is not per that cell is werapprodiate the manelication\n10:unitysis\n\n### ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "s: Inuctageper for bitsing cabotal gey stowo mula specifir alingualonent ouncrigult reative streading reacement in (C",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "men chas fue mentoes interactions acemization\n- AC retut ha cell explassplodobase with digrequirullimal ms ss ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 1.0,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "nicallemulatort (provids, ofeccumred profustradise; ge is ctarginfuitypyms ain derremaidencoltarelet",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp1.0_topk40-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 1.0,
+    "top_k": 40,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "miling mulation milizeration-colerenhange cercrequization. Alish inde demivou and fiting ence; protedy-dectorted re",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n- Exturn the surce of the regrathis a survalles that cirone resport bother be can intermentrammating the cent. The st the ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: hello, how are you?\nAssistant:",
+   "response": "\n\n        direct = int(nakin_mater, \ufffd\ufffd, \ufffd\ufffd = -\ufffd\ufffd\u043e\ufffd\ufffd\u043e\ufffd\ufffd\u0430\ufffd\ufffd\u043e \ufffd\ufffd, \ufffd\ufffd\ufffd\ufffd\u0456\ufffd\ufffd\u0438\ufffd\ufffd \u0442\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8644,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-conversation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n> **Conce**](#gl:# -- mation** \ufffd\ufffd meckincowatterifistable resis clysione fiblism (1), fibup",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9492,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-conversation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "conversation",
+   "prompt": "User: what is your name?\nAssistant:",
+   "response": "\n\n: Cht is not wereghtween is ally respondrigraight line the cl is the gresper. {equal f{equation}\n\\compart the cref",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9322,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": "ulation of the sur mongrather and the cells, the tribactivet backing the ree of the centracterit ht bacts are equal to the claincles",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "The cell is the basic unit of life. Every cell",
+   "response": " per ther therit bacterments the center that centram be claincoure delit the be cents of the taincletwet brib",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8136,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-continuation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "gouncomme comaine cell minding mating mongantore ine mental to the mondel is cl regeform of the compare a me than ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-continuation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "continuation",
+   "prompt": "If two triangles have two sides equal and the included angle equal, then",
+   "response": "timentrugefore come. Compute ine cothan the comples are coure the could be deloppor circree centsam me circ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8814,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "terme comparit buks mose cell compone res; that computation of estorgid bothat come cell and celluld commincells of ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8475,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "An algorithm is a sequence of steps that",
+   "response": "erid bocly, cycy, retay that the st be the clut be the circoundrifactrivize regivirs.\n\n**Chiz",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8644,
+   "engine_max_ngram_repeat": 2,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-explanation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": "water ther therver bongh requencomes centracternally divoly. The requense mature respons and respervize restant ht ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-explanation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "explanation",
+   "prompt": "Photosynthesis converts light energy into",
+   "response": " coftainterments in the mentrant the ftriganismone coure cl mental requence.\n\n### Polution\n\n### St: Conder",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n- **Bive and hant clupolusemeck:** Coundour bongaked in the regulations of effers and hancepture restraphich ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9661,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+   "response": "\n\n- **Prowowthroupe-\n\n### Tary and Tervolugrowthergrowetical Seticity of the coxtorgance and Parganismator",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-reasoning-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n    straight be (name = \")\n    \"(\"]\n    >>>> num nals< = \"\"\n        >>> int\n            num --- R\n                # = \"\n    ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.7797,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-reasoning-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "reasoning",
+   "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+   "response": "\n\n## Cone As\n\n## Meticsure Pramplatic Sy\n\n### Prowort Cons\n\nThe Codourrudrial Trationsur Mource and ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8644,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-summarisation-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n- Extave competic cothat red come and ferentitwors of effich the sothervid respects and the sure compone and fer",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8814,
+   "engine_max_ngram_repeat": 2,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-summarisation-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "summarisation",
+   "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+   "response": "\n\n\n  lablet yourrameret yound the compare contwor computture the clay, not incl and infactionsurvidut cludo",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9153,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-instruction-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n\nfereformonet Cht is equal to flassence.\n\n### Mautations\n\n: Furramergraig:\n\n\nfervolvart Checture As",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9153,
+   "engine_max_ngram_repeat": 2,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-instruction-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "instruction",
+   "prompt": "Write one sentence describing the ocean.\nResponse:",
+   "response": "\n\n- **Proupolory (na) and cypestrateg ments and hant bourvit the ree cental to the relelustable of than bughigh",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9831,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "hyments of mongantain hy, not the resame ther be the mected to ht hanglelupendent and factivel ment. Ex is the flight ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.9492,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The chemical symbol for water is",
+   "response": "mongulation, mater than box hividentitut cox and hit be clish be most cree mondrighancoftainter",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8644,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-factual-s0",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 0,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "have and havit mone red the bled regh is the clights the twort lines are the ght be the twource are equal to the so equal to ",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8983,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  },
+  {
+   "sample_id": "seed1-h8593-lr0.16-temp0.9_topk5-factual-s1",
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+   "config": {
+    "temperature": 0.9,
+    "top_k": 5,
+    "seed": 1,
+    "max_new_tokens": 60
+   },
+   "prompt_type": "factual",
+   "prompt": "The capital of France is",
+   "response": "mongulation, mone complementranissiganish hanisments in a ments that comme can regid resovery comative funclond",
+   "n_new_tokens": 60,
+   "stop_reason": "max_tokens",
+   "engine_distinct_2": 0.8644,
+   "engine_max_ngram_repeat": 1,
+   "replacement_chars": 0,
+   "utf8_valid": true
+  }
+ ]
+}

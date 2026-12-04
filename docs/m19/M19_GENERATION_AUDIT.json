@@ -1,0 +1,1617 @@
+{
+ "schema": "m19-generation-audit-v1",
+ "method": "native model + nvtok-v1 decoding; no templates, no external LM repair, no post-processing other than UTF-8 strict decode the tokenizer already performs",
+ "meaningfulness": "NOT_ASSESSED_BY_TOOL - requires a human reviewer (\u00a711). This audit measures properties, it does not certify quality.",
+ "configs": [
+  {
+   "name": "greedy",
+   "temperature": 0.0,
+   "top_k": null
+  },
+  {
+   "name": "temp0.7_topk40",
+   "temperature": 0.7,
+   "top_k": 40
+  },
+  {
+   "name": "temp1.0_topk40",
+   "temperature": 1.0,
+   "top_k": 40
+  },
+  {
+   "name": "temp0.9_topk5",
+   "temperature": 0.9,
+   "top_k": 5
+  }
+ ],
+ "n_seeds": 2,
+ "max_new_tokens": 60,
+ "checkpoints": [
+  {
+   "checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+   "checkpoint_sha256_prefix": "500c7feaf73f898b",
+   "configs": {
+    "greedy": {
+     "rows": [
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: hello, how are you?\nAssistant:",
+       "outputs": [
+        "\n\n## Comples\n\n## Concepulation\n\n## Conceples\n\n## Conceples\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n##",
+        "\n\n## Comples\n\n## Concepulation\n\n## Conceples\n\n## Conceples\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n##"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.2542,
+         "max_ngram_repeat": 8,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.2542,
+         "max_ngram_repeat": 8,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: what is your name?\nAssistant:",
+       "outputs": [
+        "\n\n\nferefore the comples are equal to the comples are equal to the completwo not a straight line the comples are equal to the comples are equal to the ",
+        "\n\n\nferefore the comples are equal to the comples are equal to the completwo not a straight line the comples are equal to the comples are equal to the "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 5,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 5,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "The cell is the basic unit of life. Every cell",
+       "outputs": [
+        " be coure coure coure coure coure coure coure coure coure cluge coure coure soure coure ",
+        " be coure coure coure coure coure coure coure coure coure cluge coure coure soure coure "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.2034,
+         "max_ngram_repeat": 12,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.2034,
+         "max_ngram_repeat": 12,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "If two triangles have two sides equal and the included angle equal, then",
+       "outputs": [
+        "titright be the cl be the circircircircircircircircircl be coure coure coure coure coure co",
+        "titright be the cl be the circircircircircircircircircl be coure coure coure coure coure co"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.3051,
+         "max_ngram_repeat": 8,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.3051,
+         "max_ngram_repeat": 8,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "An algorithm is a sequence of steps that",
+       "outputs": [
+        "ere counized in the clugit cl be counit be coundounde couni me couni me couni me soun",
+        "ere counized in the clugit cl be counit be coundounde couni me couni me couni me soun"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 6,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 6,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "Photosynthesis converts light energy into",
+       "outputs": [
+        " comples and ht clugraight is not a straight line the comples are equal to the circl be the circircl be the circircirc",
+        " comples and ht clugraight is not a straight line the comples are equal to the circl be the circircl be the circircirc"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.5593,
+         "max_ngram_repeat": 3,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.5593,
+         "max_ngram_repeat": 3,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+       "outputs": [
+        "\n\n**Cht the cour is not a ht linet linet line the cl be the cl be the circl be the circircircl is equal to the cir",
+        "\n\n**Cht the cour is not a ht linet linet line the cl be the cl be the circl be the circircircl is equal to the cir"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 3,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.4746,
+         "max_ngram_repeat": 3,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+       "outputs": [
+        "\n\n    differefore (number, sumbut = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ",
+        "\n\n    differefore (number, sumbut = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.3559,
+         "max_ngram_repeat": 19,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.3559,
+         "max_ngram_repeat": 19,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "summarisation",
+       "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+       "outputs": [
+        "\n\n### Conceples\n\n### Computation\n\n### Computation\n\n## Concepulation\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n",
+        "\n\n### Conceples\n\n### Computation\n\n### Computation\n\n## Concepulation\n\n## Conce\n\n## Conce\n\n## Conce\n\n## Conce\n\n"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.3051,
+         "max_ngram_repeat": 6,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.3051,
+         "max_ngram_repeat": 6,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "instruction",
+       "prompt": "Write one sentence describing the ocean.\nResponse:",
+       "outputs": [
+        "\n\n### Comples\n\n### Computation\n\n### Computation\n\n## Conceples\n\n### Conceples\n\n### Comples\n\n## Conce\n\n## ",
+        "\n\n### Comples\n\n### Computation\n\n### Computation\n\n## Conceples\n\n### Conceples\n\n### Comples\n\n## Conce\n\n## "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.2881,
+         "max_ngram_repeat": 5,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.2881,
+         "max_ngram_repeat": 5,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The chemical symbol for water is",
+       "outputs": [
+        "ments and clugizyples and clugizyclupts and clugizyclugizy, coclugize cocococ",
+        "ments and clugizyples and clugizyclupts and clugizyclugizy, coclugize cocococ"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.3898,
+         "max_ngram_repeat": 5,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.3898,
+         "max_ngram_repeat": 5,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The capital of France is",
+       "outputs": [
+        "ments and cothat the clugit cl be cothat the coundothat the cl be the cl be the circircircircircircirc",
+        "ments and cothat the clugit cl be cothat the coundothat the cl be the cl be the circircircircircircirc"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.4237,
+         "max_ngram_repeat": 6,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.4237,
+         "max_ngram_repeat": 6,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 1,
+        "unique_fraction": 0.5,
+        "all_identical": true
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      }
+     ],
+     "aggregate": {
+      "mean_distinct_2": 0.3757,
+      "max_ngram_repeat": 19,
+      "mean_len_tokens": 60,
+      "eos_stop_rate": 0.0,
+      "identical_across_seeds_prompts": 12
+     }
+    },
+    "temp0.7_topk40": {
+     "rows": [
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: hello, how are you?\nAssistant:",
+       "outputs": [
+        "\nA: I woclustata canke w\ufffd\ufffd lones fte cala predata mete eo.\n\nA: Whow monense ment un matok hovel",
+        "\n\nIt line the angles the freen is equal to ATC berve compleserefore is not a this a ss one common the lish a nde fluest"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: what is your name?\nAssistant:",
+       "outputs": [
+        "\n\nThe culd the be the gerefore is equal angled the stible ABEG,\n\n**C, not a defrant is fillence of the etical to the sseconso g",
+        "\n\n1\n# bggrapherg frut what the centalles theret the complet line ADB ak the calling the poworger angle D is ther "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "The cell is the basic unit of life. Every cell",
+       "outputs": [
+        "ulate and hangleayous protecan hanel) ws the potraphost to lucle. Coes than exteractivelles the example sus in the res; the musc",
+        " than efferent ture vificix or geners molyper ther mor chia be vire mperlupendensed connamegy f cht vol"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "If two triangles have two sides equal and the included angle equal, then",
+       "outputs": [
+        "ves not rets ree retcan the lyctalisidator protes of mistial mod, ht de nescells, not rease, the salternampt: Chump",
+        "tio que ments ABCF.\n\nThe clame mple the ange ABE is equal to the cle AB, DB HABC, EG sam betoles ABD "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8814,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "An algorithm is a sequence of steps that",
+       "outputs": [
+        "ingle mating mant fy vivent, not don't cession factivitation\n\n**Horefachytox inugy luses | Reffect ory inval",
+        "er in boes a unghafferavaling bssigepple mical red hant resione ter wo maidence in sing a eactermukain the s.\n- **"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "Photosynthesis converts light energy into",
+       "outputs": [
+        "-servally sumpolish firation, wed of memoral and ence feburvescle mental ding, not ble othwory then exame de aver mun",
+        " curn a relissione examage der ben, not a ger mondofackine ther be deves thial mosomes ausing et ot experimprial v"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+       "outputs": [
+        "\n\nThe **Cone $\\colervida ($Kusitive int nstimulation s**14$-\\circrif{2\\text{2}^2}$^{K_{-2",
+        "\n\n    Bacternaimpulate the be (TP2/ muluplea)\n\n\\label{equation}{equation}, f{equation}\\text{ef}\n\\text{"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9492,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8305,
+         "max_ngram_repeat": 3,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+       "outputs": [
+        "\n    Trameen gif iting and folumb are en, betcyet bocheen extables per fint the int based theratterit is the int but ",
+        "\n\n- **Se: Eval mecosydrome and ncype**: Chanism (#gl:\n    Tration ree-inargradition(#gl:\n    ccrate and cy, f"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 2,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9153,
+         "max_ngram_repeat": 2,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "summarisation",
+       "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+       "outputs": [
+        "\n\nThe foxply inepute and Del for ventergh aluselectry ches, dostate the seconstorter seleculaturvirs (proteinustaturing meth",
+        "\n\n`s\n\n\nif (numpleturramered point(# = \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"| Di nal k\"]\n        digetagrint\"\"\""
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.7288,
+         "max_ngram_repeat": 13,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "instruction",
+       "prompt": "Write one sentence describing the ocean.\nResponse:",
+       "outputs": [
+        "\n\n*Explicke is based betworted annatore in het retan cells threfact dearee (tork-cer)) der ther of 10% d",
+        "\n\n1. Complet Bit For straight to ant line les the angle ABC is equal to the sure the AF is the tengance the ct complet lines th"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9322,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The chemical symbol for water is",
+       "outputs": [
+        "sivel ss funcan no des in the etic modisting onsed the fication-tactermethat me limpulater and namestor pres.\n- **Botyptial",
+        "mestif compart cling replication; dial. The ction, mone cell fich the bounte is not dementry tcreplass.\n\n---\n\n**Chat re"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The capital of France is",
+       "outputs": [
+        "t ter th remaximents. Whose of eximal Conew a strathan lume gh to a mectreavies. EDNABS, be of the ve is fr",
+        "mace (H, highik); the greques.\n\n### Untheir Pothervistaniss\n\n    AUNATRI comparchart line Inuclet c"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      }
+     ],
+     "aggregate": {
+      "mean_distinct_2": 0.9513,
+      "max_ngram_repeat": 13,
+      "mean_len_tokens": 60,
+      "eos_stop_rate": 0.0,
+      "identical_across_seeds_prompts": 0
+     }
+    },
+    "temp1.0_topk40": {
+     "rows": [
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: hello, how are you?\nAssistant:",
+       "outputs": [
+        "**:**\n- Woveacementrent direcorigatic can no fibris |\n| **Lewo ach (2, creasmentation and PPla meth PMPGDS",
+        "\n\nBart ATR (C exprefionit yle climsed restraph p ins resumfoular in deprisming then (CT cirs) and reen is "
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: what is your name?\nAssistant:",
+       "outputs": [
+        "\npramer\n## TPGrobioundo ads, Glons (Flysula: FLy) Conic Taility in tort ther direcuite and int produces is re",
+        "\n\nFDED, ES is wairculate the conve the poket is equal to the circouncere ABry, bonits, whoofisease in regans to "
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "The cell is the basic unit of life. Every cell",
+       "outputs": [
+        " capto cantiple solately and separtics. whilingle diatured the pan crobitional ghanoxin selectionals ths in (fdration). WHoven pro",
+        " semichected odelications. The recepy.\n\nA: My dwergh hects and cowo not than dohost inhumor vorkinikno come and exp"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "If two triangles have two sides equal and the included angle equal, then",
+       "outputs": [
+        "ies bevery protedings fereditoleted with not bsinver ther f-line othrocling thogntheirred thofe. 334 infut in elec",
+        "tianging the posibstraigure. (ha_mation; the cered)\n\n    directer (# na_ind)\n    [[\"casiximplownorriniviabel"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "An algorithm is a sequence of steps that",
+       "outputs": [
+        "risting a ting id maltherear examaticodition cabout bint nstern hat that depator a st.\n\nA: My check.\nB: The ear ant de\n\nA: Whelo",
+        "er secent. Whost hement that resis whold the ptions of ht hibactrifundytoximacet the exterper hodented diversis in pol"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "Photosynthesis converts light energy into",
+       "outputs": [
+        "knoting an a than dition?\nB: Peleozh dehainer\ufffd\ufffds prit\ufffd\ufffds, uno sigrelinglad consen?\nB: Tok ep pringule\n\nA: M",
+        " calts in htanismengen releargenode in $, bincomevers.\n\n**Re**Troboin:** Companotein Serenging demus* ther "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+       "outputs": [
+        "\n\n- Refak the **INower hienes*Alicesistantig.NSighumant gitep dargelecultorbys and ineestaffic",
+        "\n\nFreen ince al, surong is a distsall and formentram se is not a pendent proxit as allabous at fecking e.\n\n\npugres c"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+       "outputs": [
+        "\n1, the mule is bacivol, ht oning, and bukaminfackaracily stanners connters and mish hable mat, ves than diourn wat",
+        "\n\n-- computtoright deven is al. Es wherearensow the st ht is equal to the reen trition AB and fic val to the porease.\n\nBC ret"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9492,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "summarisation",
+       "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+       "outputs": [
+        "**:**: Initochi denving a e; al**\n`tagrubitriaus-cy producing reprogroswester blowane: Comparnected cond",
+        "\n\nThescle. Simmentarivers\n\n1. Lame the duld bint htratecells of the vels th, production rapecies AReatinformute remak"
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "instruction",
+       "prompt": "Write one sentence describing the ocean.\nResponse:",
+       "outputs": [
+        "\n2. Coultiforease follow milearnes; ving of the ds wher millaptic rearease produces deloptive free postervolumor mics in",
+        "\n\n---\n\nThe summeck haet yto clinescomputaset C is not per that cell is werapprodiate the manelication\n10:unitysis\n\n### "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The chemical symbol for water is",
+       "outputs": [
+        "s: Inuctageper for bitsing cabotal gey stowo mula specifir alingualonent ouncrigult reative streading reacement in (C",
+        "men chas fue mentoes interactions acemization\n- AC retut ha cell explassplodobase with digrequirullimal ms ss "
+       ],
+       "rep": [
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 1.0,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The capital of France is",
+       "outputs": [
+        "nicallemulatort (provids, ofeccumred profustradise; ge is ctarginfuitypyms ain derremaidencoltarelet",
+        "miling mulation milizeration-colerenhange cercrequization. Alish inde demivou and fiting ence; protedy-dectorted re"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      }
+     ],
+     "aggregate": {
+      "mean_distinct_2": 0.9873,
+      "max_ngram_repeat": 1,
+      "mean_len_tokens": 60,
+      "eos_stop_rate": 0.0,
+      "identical_across_seeds_prompts": 0
+     }
+    },
+    "temp0.9_topk5": {
+     "rows": [
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: hello, how are you?\nAssistant:",
+       "outputs": [
+        "\n- Exturn the surce of the regrathis a survalles that cirone resport bother be can intermentrammating the cent. The st the ",
+        "\n\n        direct = int(nakin_mater, \ufffd\ufffd, \ufffd\ufffd = -\ufffd\ufffd\u043e\ufffd\ufffd\u043e\ufffd\ufffd\u0430\ufffd\ufffd\u043e \ufffd\ufffd, \ufffd\ufffd\ufffd\ufffd\u0456\ufffd\ufffd\u0438\ufffd\ufffd \u0442\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8644,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "conversation",
+       "prompt": "User: what is your name?\nAssistant:",
+       "outputs": [
+        "\n> **Conce**](#gl:# -- mation** \ufffd\ufffd meckincowatterifistable resis clysione fiblism (1), fibup",
+        "\n\n: Cht is not wereghtween is ally respondrigraight line the cl is the gresper. {equal f{equation}\n\\compart the cref"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9492,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9322,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "The cell is the basic unit of life. Every cell",
+       "outputs": [
+        "ulation of the sur mongrather and the cells, the tribactivet backing the ree of the centracterit ht bacts are equal to the claincles",
+        " per ther therit bacterments the center that centram be claincoure delit the be cents of the taincletwet brib"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8136,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "continuation",
+       "prompt": "If two triangles have two sides equal and the included angle equal, then",
+       "outputs": [
+        "gouncomme comaine cell minding mating mongantore ine mental to the mondel is cl regeform of the compare a me than ",
+        "timentrugefore come. Compute ine cothan the comples are coure the could be deloppor circree centsam me circ"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8814,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "An algorithm is a sequence of steps that",
+       "outputs": [
+        "terme comparit buks mose cell compone res; that computation of estorgid bothat come cell and celluld commincells of ",
+        "erid bocly, cycy, retay that the st be the clut be the circoundrifactrivize regivirs.\n\n**Chiz"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8475,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8644,
+         "max_ngram_repeat": 2,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "explanation",
+       "prompt": "Photosynthesis converts light energy into",
+       "outputs": [
+        "water ther therver bongh requencomes centracternally divoly. The requense mature respons and respervize restant ht ",
+        " coftainterments in the mentrant the ftriganismone coure cl mental requence.\n\n### Polution\n\n### St: Conder"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: if a train travels 60 km in one hour, how far in two hours?\nAnswer:",
+       "outputs": [
+        "\n\n- **Bive and hant clupolusemeck:** Coundour bongaked in the regulations of effers and hancepture restraphich ",
+        "\n\n- **Prowowthroupe-\n\n### Tary and Tervolugrowthergrowetical Seticity of the coxtorgance and Parganismator"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9661,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "reasoning",
+       "prompt": "Question: what comes next in the sequence 2, 4, 8, 16?\nAnswer:",
+       "outputs": [
+        "\n    straight be (name = \")\n    \"(\"]\n    >>>> num nals< = \"\"\n        >>> int\n            num --- R\n                # = \"\n    ",
+        "\n\n## Cone As\n\n## Meticsure Pramplatic Sy\n\n### Prowort Cons\n\nThe Codourrudrial Trationsur Mource and "
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.7797,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8644,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "summarisation",
+       "prompt": "Summarise: the experiment measured growth over ten days and found a steady increase.\nSummary:",
+       "outputs": [
+        "\n- Extave competic cothat red come and ferentitwors of effich the sothervid respects and the sure compone and fer",
+        "\n\n\n  lablet yourrameret yound the compare contwor computture the clay, not incl and infactionsurvidut cludo"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8814,
+         "max_ngram_repeat": 2,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9153,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "instruction",
+       "prompt": "Write one sentence describing the ocean.\nResponse:",
+       "outputs": [
+        "\n\n\nfereformonet Cht is equal to flassence.\n\n### Mautations\n\n: Furramergraig:\n\n\nfervolvart Checture As",
+        "\n\n- **Proupolory (na) and cypestrateg ments and hant bourvit the ree cental to the relelustable of than bughigh"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9153,
+         "max_ngram_repeat": 2,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.9831,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The chemical symbol for water is",
+       "outputs": [
+        "hyments of mongantain hy, not the resame ther be the mected to ht hanglelupendent and factivel ment. Ex is the flight ",
+        "mongulation, mater than box hividentitut cox and hit be clish be most cree mondrighancoftainter"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.9492,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8644,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      },
+      {
+       "prompt_type": "factual",
+       "prompt": "The capital of France is",
+       "outputs": [
+        "have and havit mone red the bled regh is the clights the twort lines are the ght be the twource are equal to the so equal to ",
+        "mongulation, mone complementranissiganish hanisments in a ments that comme can regid resovery comative funclond"
+       ],
+       "rep": [
+        {
+         "distinct_2": 0.8983,
+         "max_ngram_repeat": 1,
+         "n": 60
+        },
+        {
+         "distinct_2": 0.8644,
+         "max_ngram_repeat": 1,
+         "n": 60
+        }
+       ],
+       "divergence": {
+        "n_outputs": 2,
+        "unique": 2,
+        "unique_fraction": 1.0,
+        "all_identical": false
+       },
+       "stop_reasons": [
+        "max_tokens",
+        "max_tokens"
+       ],
+       "mean_len_tokens": 60,
+       "utf8_valid": true
+      }
+     ],
+     "aggregate": {
+      "mean_distinct_2": 0.8962,
+      "max_ngram_repeat": 2,
+      "mean_len_tokens": 60,
+      "eos_stop_rate": 0.0,
+      "identical_across_seeds_prompts": 0
+     }
+    }
+   }
+  }
+ ]
+}

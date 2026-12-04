@@ -45,7 +45,7 @@ import json
 import time
 from typing import Any
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -127,6 +127,38 @@ def _store():
     return get_store()
 
 
+# ------------------------------------------------------------------ rate limiting
+# G-SEC-1 (M19): before this, 25 authenticated requests to /api/m17/chat returned 25x
+# 201. Login was throttled; inference was not. This dependency bounds every mutating
+# inference endpoint per principal.
+def _limit_inference(authorization: str | None = Header(None)) -> None:
+    """Consume one token from the per-principal inference bucket, or return 429."""
+    from skyla.api.app import _resolve_user
+    from skyla.ratelimit import inference_limiter
+
+    user, _scopes = _resolve_user(authorization)
+    identity = str(user.get("id") or "anonymous")
+    ok, _remaining, retry = inference_limiter.check(identity, "inference")
+    if not ok:
+        raise HTTPException(
+            429, detail="inference rate limit exceeded",
+            headers={"Retry-After": f"{max(0.0, retry):.2f}"})
+
+
+def _limit_general(authorization: str | None = Header(None)) -> None:
+    """Cheaper endpoints: wider budget, still bounded."""
+    from skyla.api.app import _resolve_user
+    from skyla.ratelimit import general_limiter
+
+    user, _scopes = _resolve_user(authorization)
+    identity = str(user.get("id") or "anonymous")
+    ok, _remaining, retry = general_limiter.check(identity, "general")
+    if not ok:
+        raise HTTPException(
+            429, detail="rate limit exceeded",
+            headers={"Retry-After": f"{max(0.0, retry):.2f}"})
+
+
 # ----------------------------------------------------------------------- status
 @router.get("/status")
 def status(authorization: str | None = Header(None)):
@@ -156,7 +188,7 @@ def status(authorization: str | None = Header(None)):
 
 
 # ------------------------------------------------------------------------- chat
-@router.post("/chat", status_code=201)
+@router.post("/chat", status_code=201, dependencies=[Depends(_limit_inference)])
 def new_chat(body: NewChat, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     return _store().create_conversation(owner, body.title, store=body.store)
@@ -178,7 +210,7 @@ def get_chat(cid: str, authorization: str | None = Header(None)):
     return {"conversation": conv, "messages": st.list_messages(cid)}
 
 
-@router.patch("/chats/{cid}")
+@router.patch("/chats/{cid}", dependencies=[Depends(_limit_general)])
 def rename_chat(cid: str, body: Rename, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     if not _store().rename_conversation(cid, owner, body.title):
@@ -186,7 +218,7 @@ def rename_chat(cid: str, body: Rename, authorization: str | None = Header(None)
     return {"ok": True, "title": body.title}
 
 
-@router.delete("/chats/{cid}")
+@router.delete("/chats/{cid}", dependencies=[Depends(_limit_general)])
 def delete_chat(cid: str, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     if not _store().delete_conversation(cid, owner):
@@ -222,7 +254,7 @@ def _build_prompt(store, owner: str, cid: str, user_text: str,
     return "\n".join(parts), used_memory
 
 
-@router.post("/chats/{cid}/messages")
+@router.post("/chats/{cid}/messages", dependencies=[Depends(_limit_inference)])
 def send_message(cid: str, body: SendMessage,
                  authorization: str | None = Header(None)):
     """Send a message and stream the genuine model output as SSE."""
@@ -282,7 +314,7 @@ def send_message(cid: str, body: SendMessage,
                                       "X-Accel-Buffering": "no"})
 
 
-@router.post("/chats/{cid}/regenerate")
+@router.post("/chats/{cid}/regenerate", dependencies=[Depends(_limit_inference)])
 def regenerate(cid: str, body: SendMessage,
                authorization: str | None = Header(None)):
     """Re-decode the final turn. The previous assistant message is superseded,
@@ -300,7 +332,7 @@ def regenerate(cid: str, body: SendMessage,
     return send_message(cid, body, authorization)
 
 
-@router.post("/messages/{mid}/edit")
+@router.post("/messages/{mid}/edit", dependencies=[Depends(_limit_inference)])
 def edit_message(mid: str, body: EditMessage,
                  authorization: str | None = Header(None)):
     """Edit a user turn and resubmit, discarding the branch that followed."""
@@ -319,7 +351,7 @@ def edit_message(mid: str, body: EditMessage,
     return send_message(row["cid"], SendMessage(content=body.content), authorization)
 
 
-@router.post("/messages/{mid}/feedback", status_code=201)
+@router.post("/messages/{mid}/feedback", status_code=201, dependencies=[Depends(_limit_general)])
 def feedback(mid: str, body: Feedback,
              authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
@@ -338,7 +370,7 @@ def feedback(mid: str, body: Feedback,
 
 
 # ---------------------------------------------------------------------- consent
-@router.put("/chats/{cid}/consent")
+@router.put("/chats/{cid}/consent", dependencies=[Depends(_limit_general)])
 def set_consent(cid: str, body: ConsentUpdate,
                 authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
@@ -360,7 +392,7 @@ def set_consent(cid: str, body: ConsentUpdate,
             }}
 
 
-@router.post("/chats/{cid}/withdraw-training")
+@router.post("/chats/{cid}/withdraw-training", dependencies=[Depends(_limit_general)])
 def withdraw_training(cid: str, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     try:
@@ -376,13 +408,13 @@ def list_memory(authorization: str | None = Header(None)):
     return {"memories": _store().list_memory(owner)}
 
 
-@router.post("/memory", status_code=201)
+@router.post("/memory", status_code=201, dependencies=[Depends(_limit_general)])
 def add_memory(body: MemoryAdd, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     return _store().add_memory(owner, body.text)
 
 
-@router.patch("/memory/{mid}")
+@router.patch("/memory/{mid}", dependencies=[Depends(_limit_general)])
 def update_memory(mid: str, body: MemoryUpdate,
                   authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
@@ -391,7 +423,7 @@ def update_memory(mid: str, body: MemoryUpdate,
     return {"ok": True}
 
 
-@router.delete("/memory/{mid}")
+@router.delete("/memory/{mid}", dependencies=[Depends(_limit_general)])
 def delete_memory(mid: str, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     if not _store().delete_memory(mid, owner):
@@ -399,7 +431,7 @@ def delete_memory(mid: str, authorization: str | None = Header(None)):
     return {"deleted": mid}
 
 
-@router.delete("/memory")
+@router.delete("/memory", dependencies=[Depends(_limit_general)])
 def purge_memory(authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     return {"purged": _store().purge_memory(owner)}
@@ -423,7 +455,7 @@ def arena_config(authorization: str | None = Header(None)):
             "min_distinct_users": arena_mod.MIN_DISTINCT_USERS}
 
 
-@router.post("/arena/battle", status_code=201)
+@router.post("/arena/battle", status_code=201, dependencies=[Depends(_limit_inference)])
 def create_battle(body: BattleRequest,
                   authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
@@ -444,7 +476,7 @@ def create_battle(body: BattleRequest,
                                          "message": str(exc)}) from exc
 
 
-@router.post("/arena/battle/{bid}/vote")
+@router.post("/arena/battle/{bid}/vote", dependencies=[Depends(_limit_inference)])
 def vote(bid: str, body: Vote, authorization: str | None = Header(None)):
     _user, owner = _principal(authorization)
     try:

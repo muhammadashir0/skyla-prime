@@ -1,0 +1,140 @@
+{
+ "schema": "m19-governance-v1",
+ "checks": [
+  {
+   "check": "baseline identity",
+   "status": "PASS",
+   "notes": [
+    "in_distribution: MODEL_WINS +0.1368 [+0.0992,+0.2267]",
+    "out_of_distribution: BASELINE_WINS -3.1156 [-3.6212,-2.7393]",
+    "test_in_distribution: INDISTINGUISHABLE +0.0565 [-0.0464,+0.0984]"
+   ]
+  },
+  {
+   "check": "verdict follows interval",
+   "status": "PASS",
+   "notes": []
+  },
+  {
+   "check": "schedule identity",
+   "status": "PASS",
+   "notes": [
+    "screening horizon 2148: 5 runs, lr [0.01, 0.02, 0.04, 0.08, 0.16], seed [1] fixed, all else frozen",
+    "confirmation horizon 8593: 3 seeds [1, 2, 3] x 2 rates [0.02, 0.16], fully crossed, all else frozen"
+   ]
+  },
+  {
+   "check": "exposure bounds",
+   "status": "PASS",
+   "notes": [
+    "lr0.01-h2148: 2 ckpts within horizon 2148",
+    "lr0.02-h2148: 2 ckpts within horizon 2148",
+    "lr0.04-h2148: 2 ckpts within horizon 2148",
+    "lr0.08-h2148: 2 ckpts within horizon 2148",
+    "lr0.16-h2148: 2 ckpts within horizon 2148",
+    "pilot: 1 ckpts within horizon 8593",
+    "seed1-h8593-lr0.02: 4 ckpts within horizon 8593",
+    "seed1-h8593-lr0.16: 4 ckpts within horizon 8593",
+    "seed2-h8593-lr0.02: 4 ckpts within horizon 8593",
+    "seed2-h8593-lr0.16: 4 ckpts within horizon 8593",
+    "seed3-h8593-lr0.02: 4 ckpts within horizon 8593",
+    "seed3-h8593-lr0.16: 4 ckpts within horizon 8593"
+   ]
+  },
+  {
+   "check": "per-source reported",
+   "status": "PASS",
+   "notes": [
+    "REPORTED, NOT HIDDEN - 1 of 4 sources beat the model: src7-dialogue-corpus -0.3052"
+   ]
+  },
+  {
+   "check": "context verdict",
+   "status": "PASS",
+   "notes": [
+    "4 checkpoints, verdicts ['NO_DETECTABLE_CONTEXT_USE', 'USES_CONTEXT']"
+   ]
+  },
+  {
+   "check": "human package",
+   "status": "PASS",
+   "notes": [
+    "96 samples, blinded, ids unique, review status NOT_PERFORMED"
+   ]
+  }
+ ],
+ "failures": [],
+ "negative_controls": [
+  {
+   "control": "wrong metric value (delta inconsistent with verdict)",
+   "rejected": true,
+   "message": "in_distribution: delta_bits does not equal bigram-model (5.8051-6.8051 != 0.1368)"
+  },
+  {
+   "control": "checkpoint name/step beyond declared exposure",
+   "rejected": true,
+   "message": "pilot: checkpoint at 999999 exceeds horizon 8593"
+  },
+  {
+   "control": "two variables changed in one sweep",
+   "rejected": true,
+   "message": "horizon 2148: runs differ in momentum ({'0.95', '0.9'})"
+  },
+  {
+   "control": "approval justified by loss alone",
+   "rejected": true,
+   "message": "x: approved on loss alone"
+  },
+  {
+   "control": "dataset identity changed mid-sweep",
+   "rejected": true,
+   "message": "horizon 2148: runs differ in corpus_fingerprint ({'\"0000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "control": "evaluation population / verdict inversion",
+   "rejected": true,
+   "message": "out_of_distribution: MODEL_WINS but CI includes zero ([-3.6212, -2.7393])"
+  },
+  {
+   "control": "fabricated human review",
+   "rejected": true,
+   "message": "human review claims to be performed; verify a real reviewer exists before accepting that"
+  },
+  {
+   "control": "blinding broken (checkpoint visible)",
+   "rejected": true,
+   "message": "S001: blinding broken - checkpoint or seed visible"
+  },
+  {
+   "control": "context use claimed on an interval spanning zero",
+   "rejected": true,
+   "message": "c: claims context use on an interval spanning zero"
+  },
+  {
+   "control": "selectively dropped bad generation samples",
+   "rejected": true,
+   "message": "only 3 samples kept where the design implies 36; outputs were dropped"
+  },
+  {
+   "control": "by-source delta field missing (would silently read as a win)",
+   "rejected": true,
+   "message": "x: no delta field in by_source entry; cannot evaluate"
+  },
+  {
+   "control": "losing source surfaced as a failure to hide",
+   "rejected": true,
+   "message": "surfaced 1 losing source(s): ['dialogue']"
+  },
+  {
+   "control": "invalid UTF-8 output",
+   "rejected": true,
+   "message": "a sample is not valid UTF-8"
+  }
+ ],
+ "summary": {
+  "positive_checks": 7,
+  "positive_failures": 0,
+  "negative_controls": 13,
+  "negative_controls_rejected": 13
+ }
+}

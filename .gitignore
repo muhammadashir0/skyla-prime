@@ -110,3 +110,9 @@ benchmarks/m17/pipeline/
 # the workspace snapshot, so an ignored .f64 would mean the M18 checkpoints survive
 # nowhere. 12 runs x 1.8 MB is 22 MB; making the milestone's central claim verifiable
 # from a clone is worth that.
+
+# M19: checkpoint weight blobs are not committed (same convention as m15/m16/m17).
+# The .json metadata IS committed: it carries the sha256 of the blob, the exact config,
+# the seed, the step, the learning rate at that step and the corpus fingerprint, which is
+# what a third party needs to regenerate the blob. See docs/m19/M19_RECOVERY_MANIFEST.json.
+benchmarks/m19/trajectory/*/*.f64

@@ -1,0 +1,1081 @@
+{
+ "schema": "m19-experiment-registry-v1",
+ "states_used": [
+  "EVALUATED",
+  "REJECTED",
+  "INCOMPLETE",
+  "APPROVED"
+ ],
+ "approval_rule": "APPROVED requires a completed human review AND a held-out victory across paired seeds AND verified checkpoint restore. Loss alone can never produce APPROVED, and no entry here is APPROVED because no human review was performed.",
+ "research_vs_production": {
+  "research_approved": [
+   "M17-L4-EN",
+   "M19-lr0.01-h2148",
+   "M19-lr0.02-h2148",
+   "M19-lr0.04-h2148",
+   "M19-lr0.08-h2148",
+   "M19-lr0.16-h2148",
+   "M19-pilot",
+   "M19-seed1-h8593-lr0.02",
+   "M19-seed1-h8593-lr0.16",
+   "M19-seed2-h8593-lr0.02",
+   "M19-seed2-h8593-lr0.16",
+   "M19-seed3-h8593-lr0.02",
+   "M19-seed3-h8593-lr0.16"
+  ],
+  "production_approved": [],
+  "note": "research approval means 'this result is usable as evidence'. It is not production approval, and none of these models is production-approved."
+ },
+ "n_experiments": 13,
+ "n_approved": 0,
+ "experiments": [
+  {
+   "id": "M17-L4-EN",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "inherited champion checkpoint, the object M19 tries to beat",
+   "architecture": "d64 L3 heads4 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": null,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, no weight decay, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon = 11718 (its own run)",
+   "tokens": 11999232,
+   "updates": null,
+   "weights_sha256": "72e101fd48be16bf4a765d557792e83d4c0fdd410c6706cf06c205bf26ffad6b",
+   "validation": {
+    "in_distribution_bits": 5.6683,
+    "bigram_bits": 5.8051,
+    "delta": 0.1368,
+    "ci95": [
+     0.0992,
+     0.2267
+    ],
+    "verdict": "MODEL_WINS"
+   },
+   "held_out_test": {
+    "delta": 0.0565,
+    "ci95": [
+     -0.0464,
+     0.0984
+    ],
+    "verdict": "INDISTINGUISHABLE"
+   },
+   "generation_audit": "docs/m19/M19_GENERATION_AUDIT.json (included as a checkpoint)",
+   "human_eval_status": "NOT_PERFORMED",
+   "known_limitations": [
+    "loses to the bigram on dialogue in every population (val -0.3052, test -0.7572, OOD -3.1156)",
+    "greedy decoding degenerates into 'coure the coure'",
+    "no CJK coverage"
+   ],
+   "approval_evidence": []
+  },
+  {
+   "id": "M19-lr0.01-h2148",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "LR screening point",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.01,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+   "updates": 2148,
+   "tokens": 2144351,
+   "config_sha256": "34290b0275cf504f79617943c59b689d1736edb28f1a252567c08dc127cd9125",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1085440,
+     "in_distribution_bits": 7.5802,
+     "delta_vs_bigram": -1.775,
+     "ci95": [
+      -1.8412,
+      -1.6028
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "007deda957452712",
+     "by_source_delta": {
+      "src7-algorithms-python": -1.5994,
+      "src7-biology-textbook": -1.8444,
+      "src7-dialogue-corpus": -0.5802,
+      "src7-euclid-heath": -2.1855
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2199552,
+     "in_distribution_bits": 7.2581,
+     "delta_vs_bigram": -1.453,
+     "ci95": [
+      -1.5149,
+      -1.2971
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "4689503132be281e",
+     "by_source_delta": {
+      "src7-algorithms-python": -1.2993,
+      "src7-biology-textbook": -1.5145,
+      "src7-dialogue-corpus": -0.4009,
+      "src7-euclid-heath": -1.8071
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 2148,
+    "in_distribution_bits": 7.2581,
+    "delta_vs_bigram": -1.453,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-lr0.02-h2148",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "LR screening point",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+   "updates": 2148,
+   "tokens": 2144351,
+   "config_sha256": "ca8077cf547aef6e478c53ca863078e4bedc8fe98ee32d6484217ef6eab7f95e",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1085440,
+     "in_distribution_bits": 6.992,
+     "delta_vs_bigram": -1.1869,
+     "ci95": [
+      -1.24,
+      -1.0578
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "4595cafef74f72da",
+     "by_source_delta": {
+      "src7-algorithms-python": -1.0808,
+      "src7-biology-textbook": -1.2366,
+      "src7-dialogue-corpus": -0.3024,
+      "src7-euclid-heath": -1.4653
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2199552,
+     "in_distribution_bits": 6.6654,
+     "delta_vs_bigram": -0.8603,
+     "ci95": [
+      -0.9076,
+      -0.7507
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "dfb4f7e0d6c24ea0",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.7333,
+      "src7-biology-textbook": -0.9023,
+      "src7-dialogue-corpus": -0.1413,
+      "src7-euclid-heath": -1.1456
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 2148,
+    "in_distribution_bits": 6.6654,
+    "delta_vs_bigram": -0.8603,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-lr0.04-h2148",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "LR screening point",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.04,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+   "updates": 2148,
+   "tokens": 2144351,
+   "config_sha256": "807a180bb76e9a8d007cc0dd0e0333e7751c90cc47720c17190674807268fe2a",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1085440,
+     "in_distribution_bits": 6.4854,
+     "delta_vs_bigram": -0.6803,
+     "ci95": [
+      -0.7184,
+      -0.5952
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "ebd0017e4ed359d7",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.563,
+      "src7-biology-textbook": -0.7135,
+      "src7-dialogue-corpus": -0.1201,
+      "src7-euclid-heath": -0.9323
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2199552,
+     "in_distribution_bits": 6.1779,
+     "delta_vs_bigram": -0.3728,
+     "ci95": [
+      -0.4073,
+      -0.3048
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "850af1d6867f2c5f",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.2899,
+      "src7-biology-textbook": -0.3972,
+      "src7-dialogue-corpus": 0.1289,
+      "src7-euclid-heath": -0.6208
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 2148,
+    "in_distribution_bits": 6.1779,
+    "delta_vs_bigram": -0.3728,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-lr0.08-h2148",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "LR screening point",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.08,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+   "updates": 2148,
+   "tokens": 2144351,
+   "config_sha256": "ddd1e0a252a9482551af2203f18a806717f6f584499d5d204ead0df8427261d5",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1085440,
+     "in_distribution_bits": 6.2479,
+     "delta_vs_bigram": -0.4428,
+     "ci95": [
+      -0.4682,
+      -0.382
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "fef7df2d28f703e4",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.3185,
+      "src7-biology-textbook": -0.4637,
+      "src7-dialogue-corpus": -0.0724,
+      "src7-euclid-heath": -0.7123
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2199552,
+     "in_distribution_bits": 5.9541,
+     "delta_vs_bigram": -0.1489,
+     "ci95": [
+      -0.1769,
+      -0.0949
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "df3f949693213dae",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.0837,
+      "src7-biology-textbook": -0.1669,
+      "src7-dialogue-corpus": 0.223,
+      "src7-euclid-heath": -0.3418
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 2148,
+    "in_distribution_bits": 5.9541,
+    "delta_vs_bigram": -0.1489,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-lr0.16-h2148",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "LR screening point",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.16,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+   "updates": 2148,
+   "tokens": 2144351,
+   "config_sha256": "7e487b4800888f4292eed6368fe1d7d01dc995c84beaaa2751ddc28fca5fdc22",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1085440,
+     "in_distribution_bits": 6.2881,
+     "delta_vs_bigram": -0.4829,
+     "ci95": [
+      -0.5093,
+      -0.436
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "46293f0db8a48645",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.4137,
+      "src7-biology-textbook": -0.4983,
+      "src7-dialogue-corpus": -0.1362,
+      "src7-euclid-heath": -0.6953
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2199552,
+     "in_distribution_bits": 5.927,
+     "delta_vs_bigram": -0.1218,
+     "ci95": [
+      -0.1464,
+      -0.0727
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "80ae41d3bf14b0ec",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.1044,
+      "src7-biology-textbook": -0.1385,
+      "src7-dialogue-corpus": 0.2429,
+      "src7-euclid-heath": -0.2329
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 2148,
+    "in_distribution_bits": 5.927,
+    "delta_vs_bigram": -0.1218,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-pilot",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "07468b1cd1c50531d306a121b1a6bc5980cd6e84d8bffc90c4e7a6b6ce35a463",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 200,
+     "tokens": 204800,
+     "in_distribution_bits": 8.2442,
+     "delta_vs_bigram": -2.4391,
+     "ci95": [
+      -2.5144,
+      -2.225
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "6e827553609e4cfc",
+     "by_source_delta": {
+      "src7-algorithms-python": -2.2082,
+      "src7-biology-textbook": -2.5264,
+      "src7-dialogue-corpus": -1.0446,
+      "src7-euclid-heath": -2.8907
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 200,
+    "in_distribution_bits": 8.2442,
+    "delta_vs_bigram": -2.4391,
+    "verdict": "BASELINE_WINS"
+   },
+   "known_limitations": [
+    "does not beat the token bigram on held-out in-distribution text",
+    "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed1-h8593-lr0.02",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "a288d8f9fe739fa52fb07a2f22463bec030254e100e8f718ada2338407588d90",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.8615,
+     "delta_vs_bigram": -1.0563,
+     "ci95": [
+      -1.1068,
+      -0.9383
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "f013fa2db2808b11",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.9415,
+      "src7-biology-textbook": -1.1011,
+      "src7-dialogue-corpus": -0.2572,
+      "src7-euclid-heath": -1.3464
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.3257,
+     "delta_vs_bigram": -0.5205,
+     "ci95": [
+      -0.5563,
+      -0.4488
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "15f94bd84db3a7dc",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.4558,
+      "src7-biology-textbook": -0.5464,
+      "src7-dialogue-corpus": 0.0465,
+      "src7-euclid-heath": -0.7657
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 5.9984,
+     "delta_vs_bigram": -0.1932,
+     "ci95": [
+      -0.2212,
+      -0.1197
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "8d17029b56bcef2d",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.1634,
+      "src7-biology-textbook": -0.2221,
+      "src7-dialogue-corpus": 0.2869,
+      "src7-euclid-heath": -0.2678
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.8251,
+     "delta_vs_bigram": -0.0199,
+     "ci95": [
+      -0.0522,
+      0.0865
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "weights_sha256_prefix": "d51ceae4778e6eb3",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.0175,
+      "src7-biology-textbook": -0.0639,
+      "src7-dialogue-corpus": 0.3744,
+      "src7-euclid-heath": 0.1444
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.8251,
+    "delta_vs_bigram": -0.0199,
+    "verdict": "INDISTINGUISHABLE"
+   },
+   "known_limitations": [
+    "loses to the bigram on: src7-biology-textbook",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed1-h8593-lr0.16",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.16,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "8b419d45ea635b9404a579305e9eac27a167125e2bc5734f1b6720ae77c9de8a",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.3176,
+     "delta_vs_bigram": -0.5125,
+     "ci95": [
+      -0.5363,
+      -0.4766
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "a6a9d1f8e299b867",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.4747,
+      "src7-biology-textbook": -0.5216,
+      "src7-dialogue-corpus": -0.1628,
+      "src7-euclid-heath": -0.7439
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.0461,
+     "delta_vs_bigram": -0.241,
+     "ci95": [
+      -0.27,
+      -0.2027
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "9c8d68d24abf8916",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.3549,
+      "src7-biology-textbook": -0.2506,
+      "src7-dialogue-corpus": 0.1215,
+      "src7-euclid-heath": -0.1825
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 5.7185,
+     "delta_vs_bigram": 0.0867,
+     "ci95": [
+      0.0544,
+      0.1915
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "74a39f4a93d66106",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.0414,
+      "src7-biology-textbook": 0.0468,
+      "src7-dialogue-corpus": 0.3194,
+      "src7-euclid-heath": 0.4848
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.4863,
+     "delta_vs_bigram": 0.3188,
+     "ci95": [
+      0.2777,
+      0.4622
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "500c7feaf73f898b",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.2609,
+      "src7-biology-textbook": 0.2646,
+      "src7-dialogue-corpus": 0.4511,
+      "src7-euclid-heath": 0.9958
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.4863,
+    "delta_vs_bigram": 0.3188,
+    "verdict": "MODEL_WINS"
+   },
+   "known_limitations": [
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed2-h8593-lr0.02",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 2,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "ea657028dca9ff52413134fb88b4caa722dc2237364cb573f132eb12e1e53521",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.8394,
+     "delta_vs_bigram": -1.0342,
+     "ci95": [
+      -1.0827,
+      -0.9169
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "4c65232f443c111b",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.9086,
+      "src7-biology-textbook": -1.0807,
+      "src7-dialogue-corpus": -0.2305,
+      "src7-euclid-heath": -1.328
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.3381,
+     "delta_vs_bigram": -0.533,
+     "ci95": [
+      -0.5778,
+      -0.4326
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "f47ae7027e5dfab0",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.3889,
+      "src7-biology-textbook": -0.5716,
+      "src7-dialogue-corpus": 0.089,
+      "src7-euclid-heath": -0.8179
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 6.0029,
+     "delta_vs_bigram": -0.1977,
+     "ci95": [
+      -0.2267,
+      -0.1353
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "99e5ea9a66e07c56",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.1958,
+      "src7-biology-textbook": -0.2217,
+      "src7-dialogue-corpus": 0.272,
+      "src7-euclid-heath": -0.2705
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.8179,
+     "delta_vs_bigram": -0.0127,
+     "ci95": [
+      -0.0448,
+      0.079
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "weights_sha256_prefix": "663ef5c2bebb891c",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.023,
+      "src7-biology-textbook": -0.0515,
+      "src7-dialogue-corpus": 0.3593,
+      "src7-euclid-heath": 0.1075
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.8179,
+    "delta_vs_bigram": -0.0127,
+    "verdict": "INDISTINGUISHABLE"
+   },
+   "known_limitations": [
+    "loses to the bigram on: src7-biology-textbook",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed2-h8593-lr0.16",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 2,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.16,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "cbbf23f9849fb5874e86806ee03f65086088078568a90be804b25ad00b782a23",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.3095,
+     "delta_vs_bigram": -0.5044,
+     "ci95": [
+      -0.5441,
+      -0.4653
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "08cd591a6fdd2595",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.5326,
+      "src7-biology-textbook": -0.5141,
+      "src7-dialogue-corpus": -0.1298,
+      "src7-euclid-heath": -0.6198
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.0056,
+     "delta_vs_bigram": -0.2004,
+     "ci95": [
+      -0.2237,
+      -0.1171
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "e8196af8862605a3",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.1407,
+      "src7-biology-textbook": -0.2367,
+      "src7-dialogue-corpus": 0.1678,
+      "src7-euclid-heath": -0.1547
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 5.73,
+     "delta_vs_bigram": 0.0752,
+     "ci95": [
+      0.04,
+      0.2211
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "62cb9c4c52725934",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.1017,
+      "src7-biology-textbook": 0.0184,
+      "src7-dialogue-corpus": 0.3556,
+      "src7-euclid-heath": 0.5054
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.5057,
+     "delta_vs_bigram": 0.2995,
+     "ci95": [
+      0.2526,
+      0.4721
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "9a710a76160fd47c",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.3246,
+      "src7-biology-textbook": 0.2344,
+      "src7-dialogue-corpus": 0.4474,
+      "src7-euclid-heath": 0.9374
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.5057,
+    "delta_vs_bigram": 0.2995,
+    "verdict": "MODEL_WINS"
+   },
+   "known_limitations": [
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed3-h8593-lr0.02",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 3,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.02,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "a5cf8b3568f7828d52921cadd0516ef6bdfd01289775f0d5b088961ae6032568",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.8755,
+     "delta_vs_bigram": -1.0703,
+     "ci95": [
+      -1.1215,
+      -0.9398
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "89db3a5dbe3f0eba",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.9242,
+      "src7-biology-textbook": -1.1225,
+      "src7-dialogue-corpus": -0.1721,
+      "src7-euclid-heath": -1.4069
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.3118,
+     "delta_vs_bigram": -0.5066,
+     "ci95": [
+      -0.5406,
+      -0.4199
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "a03d4bd9567b3bd5",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.4372,
+      "src7-biology-textbook": -0.5428,
+      "src7-dialogue-corpus": 0.0286,
+      "src7-euclid-heath": -0.6101
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 5.9942,
+     "delta_vs_bigram": -0.189,
+     "ci95": [
+      -0.2162,
+      -0.123
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "1a05724448ac8e05",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.1723,
+      "src7-biology-textbook": -0.2129,
+      "src7-dialogue-corpus": 0.3146,
+      "src7-euclid-heath": -0.3177
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.8142,
+     "delta_vs_bigram": -0.0091,
+     "ci95": [
+      -0.0375,
+      0.0785
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "weights_sha256_prefix": "808ee4fbc27a010b",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.0021,
+      "src7-biology-textbook": -0.0457,
+      "src7-dialogue-corpus": 0.3722,
+      "src7-euclid-heath": 0.1247
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.8142,
+    "delta_vs_bigram": -0.0091,
+    "verdict": "INDISTINGUISHABLE"
+   },
+   "known_limitations": [
+    "loses to the bigram on: src7-biology-textbook",
+    "human review not performed; generation quality unverified"
+   ]
+  },
+  {
+   "id": "M19-seed3-h8593-lr0.16",
+   "parent": null,
+   "state": "EVALUATED",
+   "role": "full-horizon trajectory",
+   "architecture": "d64 L3 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 3,
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.16,
+   "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+   "updates": 8593,
+   "tokens": 2144351,
+   "config_sha256": "4dc3bfc044464590fad4c2a98afadc2134214ec2612341e093df7b2e4fb31a06",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "in_distribution_bits": 6.5433,
+     "delta_vs_bigram": -0.7382,
+     "ci95": [
+      -0.7825,
+      -0.6488
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "2599ac3880306c5d",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.6368,
+      "src7-biology-textbook": -0.7714,
+      "src7-dialogue-corpus": -0.1614,
+      "src7-euclid-heath": -0.9712
+     }
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "in_distribution_bits": 6.088,
+     "delta_vs_bigram": -0.2829,
+     "ci95": [
+      -0.302,
+      -0.2221
+     ],
+     "verdict": "BASELINE_WINS",
+     "weights_sha256_prefix": "6e2f2c4f30f04da2",
+     "by_source_delta": {
+      "src7-algorithms-python": -0.3214,
+      "src7-biology-textbook": -0.3071,
+      "src7-dialogue-corpus": 0.0386,
+      "src7-euclid-heath": -0.1586
+     }
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "in_distribution_bits": 5.7528,
+     "delta_vs_bigram": 0.0523,
+     "ci95": [
+      0.0159,
+      0.1772
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "9d4fadc08d12657f",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.0347,
+      "src7-biology-textbook": 0.0007,
+      "src7-dialogue-corpus": 0.4292,
+      "src7-euclid-heath": 0.4291
+     }
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "in_distribution_bits": 5.5151,
+     "delta_vs_bigram": 0.29,
+     "ci95": [
+      0.2499,
+      0.4384
+     ],
+     "verdict": "MODEL_WINS",
+     "weights_sha256_prefix": "609e4f83b6af7193",
+     "by_source_delta": {
+      "src7-algorithms-python": 0.2646,
+      "src7-biology-textbook": 0.2349,
+      "src7-dialogue-corpus": 0.4499,
+      "src7-euclid-heath": 0.8937
+     }
+    }
+   ],
+   "best_checkpoint": {
+    "step": 8593,
+    "in_distribution_bits": 5.5151,
+    "delta_vs_bigram": 0.29,
+    "verdict": "MODEL_WINS"
+   },
+   "known_limitations": [
+    "human review not performed; generation quality unverified"
+   ]
+  }
+ ]
+}

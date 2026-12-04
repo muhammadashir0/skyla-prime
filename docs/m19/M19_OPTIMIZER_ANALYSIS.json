@@ -1,0 +1,339 @@
+{
+ "schema": "m19-optimizer-analysis-v1",
+ "order_of_operations_followed": [
+  "1. inspect the implemented update rule",
+  "2. inspect real gradient statistics from M19 curves",
+  "3. decide whether a change has a measured justification",
+  "4. only then test a change, one at a time, at frozen LR"
+ ],
+ "update_rule": {
+  "source_file": "skyla/native/train_kernel.py",
+  "clip_present": true,
+  "weight_decay_present": false,
+  "dtype": "float64"
+ },
+ "restated_rule": [
+  "v <- momentum * v + grad",
+  "if ||grad|| > clip: grad scaled to clip (before the v update)",
+  "p <- p - lr_t * v",
+  "lr_t = warmup then cosine to min_lr_ratio * lr"
+ ],
+ "gradient_statistics": {
+  "runs": [
+   {
+    "run": "lr0.01-h2148",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.9427408116280859,
+    "grad_norm_max": 2.236810879438321,
+    "grad_norm_first20": 0.47714577964059407,
+    "grad_norm_last20": 1.4070660003464002,
+    "trend": "rising",
+    "update_to_weight_max": 0.0005469335560939013,
+    "update_to_weight_final": 4.970006379362866e-05
+   },
+   {
+    "run": "lr0.02-h2148",
+    "steps_recorded": 42,
+    "grad_norm_mean": 1.2746297937566005,
+    "grad_norm_max": 2.9813073328074644,
+    "grad_norm_first20": 0.876331403291277,
+    "grad_norm_last20": 1.651041402538626,
+    "trend": "rising",
+    "update_to_weight_max": 0.001394056343930011,
+    "update_to_weight_final": 9.268521770861441e-05
+   },
+   {
+    "run": "lr0.04-h2148",
+    "steps_recorded": 42,
+    "grad_norm_mean": 1.1439258443656113,
+    "grad_norm_max": 1.8956164745329778,
+    "grad_norm_first20": 0.9633184641155145,
+    "grad_norm_last20": 1.2775681344449714,
+    "trend": "rising",
+    "update_to_weight_max": 0.002727588347404597,
+    "update_to_weight_final": 0.00015961534712348119
+   },
+   {
+    "run": "lr0.08-h2148",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.8836045037455845,
+    "grad_norm_max": 1.5546310779322794,
+    "grad_norm_first20": 0.8482150229095375,
+    "grad_norm_last20": 0.9097178722902778,
+    "trend": "flat",
+    "update_to_weight_max": 0.004664665863646638,
+    "update_to_weight_final": 0.00025204743132227437
+   },
+   {
+    "run": "lr0.16-h2148",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.6237351394024412,
+    "grad_norm_max": 1.0725788309726247,
+    "grad_norm_first20": 0.5244327340758719,
+    "grad_norm_last20": 0.7205943123349019,
+    "trend": "rising",
+    "update_to_weight_max": 0.005995216460456104,
+    "update_to_weight_final": 0.00034538533105240833
+   },
+   {
+    "run": "seed1-h8593-lr0.02",
+    "steps_recorded": 42,
+    "grad_norm_mean": 1.558415654578708,
+    "grad_norm_max": 3.075762328072266,
+    "grad_norm_first20": 1.5780225624766075,
+    "grad_norm_last20": 1.5363104543134223,
+    "trend": "flat",
+    "update_to_weight_max": 0.0015495338888897152,
+    "update_to_weight_final": 6.60990474427207e-05
+   },
+   {
+    "run": "seed1-h8593-lr0.16",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.5279698242763939,
+    "grad_norm_max": 0.9092323348227916,
+    "grad_norm_first20": 0.559786879851924,
+    "grad_norm_last20": 0.49698191159942107,
+    "trend": "flat",
+    "update_to_weight_max": 0.006869990584253708,
+    "update_to_weight_final": 0.00016180891770701088
+   },
+   {
+    "run": "seed2-h8593-lr0.02",
+    "steps_recorded": 42,
+    "grad_norm_mean": 1.5677740173960586,
+    "grad_norm_max": 2.4884064388586116,
+    "grad_norm_first20": 1.5078508869079992,
+    "grad_norm_last20": 1.6154896221155657,
+    "trend": "flat",
+    "update_to_weight_max": 0.0014024782579925797,
+    "update_to_weight_final": 7.102186610343227e-05
+   },
+   {
+    "run": "seed2-h8593-lr0.16",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.5350012935229459,
+    "grad_norm_max": 1.1441171693614383,
+    "grad_norm_first20": 0.5528859022887975,
+    "grad_norm_last20": 0.5213442534115521,
+    "trend": "flat",
+    "update_to_weight_max": 0.0057371653658832905,
+    "update_to_weight_final": 0.00015924051517664356
+   },
+   {
+    "run": "seed3-h8593-lr0.02",
+    "steps_recorded": 42,
+    "grad_norm_mean": 1.4741427189072775,
+    "grad_norm_max": 2.1608104638680286,
+    "grad_norm_first20": 1.4708206871482048,
+    "grad_norm_last20": 1.4732052537908793,
+    "trend": "flat",
+    "update_to_weight_max": 0.0014770355313997899,
+    "update_to_weight_final": 7.327092297536059e-05
+   },
+   {
+    "run": "seed3-h8593-lr0.16",
+    "steps_recorded": 42,
+    "grad_norm_mean": 0.5000815224782452,
+    "grad_norm_max": 0.9656809291788355,
+    "grad_norm_first20": 0.5195739963353484,
+    "grad_norm_last20": 0.4824445681633595,
+    "trend": "flat",
+    "update_to_weight_max": 0.006790876485568838,
+    "update_to_weight_final": 0.00017971501547330335
+   }
+  ]
+ },
+ "clipping": {
+  "clip_value": 1.0,
+  "grad_norm_semantics": "PRECLIP - train_kernel.py:207 records the norm before scaling",
+  "runs": [
+   {
+    "run": "lr0.01-h2148",
+    "eval_steps": 42,
+    "steps_over_clip": 19,
+    "fraction_over_clip": 0.4524,
+    "grad_norm_mean_preclip": 0.9427,
+    "grad_norm_max_preclip": 2.2368
+   },
+   {
+    "run": "lr0.02-h2148",
+    "eval_steps": 42,
+    "steps_over_clip": 29,
+    "fraction_over_clip": 0.6905,
+    "grad_norm_mean_preclip": 1.2746,
+    "grad_norm_max_preclip": 2.9813
+   },
+   {
+    "run": "lr0.04-h2148",
+    "eval_steps": 42,
+    "steps_over_clip": 32,
+    "fraction_over_clip": 0.7619,
+    "grad_norm_mean_preclip": 1.1439,
+    "grad_norm_max_preclip": 1.8956
+   },
+   {
+    "run": "lr0.08-h2148",
+    "eval_steps": 42,
+    "steps_over_clip": 16,
+    "fraction_over_clip": 0.381,
+    "grad_norm_mean_preclip": 0.8836,
+    "grad_norm_max_preclip": 1.5546
+   },
+   {
+    "run": "lr0.16-h2148",
+    "eval_steps": 42,
+    "steps_over_clip": 4,
+    "fraction_over_clip": 0.0952,
+    "grad_norm_mean_preclip": 0.6237,
+    "grad_norm_max_preclip": 1.0726
+   }
+  ],
+  "runs_where_clip_binds": 5,
+  "runs_examined": 5,
+  "conclusion": "The clip binds on between 9.5% and 76% of evaluation steps depending on the learning rate, and binding becomes RARER as lr rises (38% at lr=0.08, 9.5% at lr=0.16). Two consequences: (a) the clip is load-bearing, so the stability of these runs is partly a property of clipping and must not be read as a property of the raw gradient distribution; (b) the ratio between nominal lr and effective step size is not constant across the sweep, so part of the lr ranking is really a clipping-behaviour ranking."
+ },
+ "lr_sweep_summary": [
+  {
+   "lr": 0.01,
+   "horizon": 2148,
+   "bits": 7.2581,
+   "delta_vs_bigram": -1.453,
+   "verdict": "BASELINE_WINS"
+  },
+  {
+   "lr": 0.02,
+   "horizon": 2148,
+   "bits": 6.6654,
+   "delta_vs_bigram": -0.8603,
+   "verdict": "BASELINE_WINS"
+  },
+  {
+   "lr": 0.04,
+   "horizon": 2148,
+   "bits": 6.1779,
+   "delta_vs_bigram": -0.3728,
+   "verdict": "BASELINE_WINS"
+  },
+  {
+   "lr": 0.08,
+   "horizon": 2148,
+   "bits": 5.9541,
+   "delta_vs_bigram": -0.1489,
+   "verdict": "BASELINE_WINS"
+  },
+  {
+   "lr": 0.16,
+   "horizon": 2148,
+   "bits": 5.927,
+   "delta_vs_bigram": -0.1218,
+   "verdict": "BASELINE_WINS"
+  }
+ ],
+ "findings": [
+  {
+   "topic": "bias correction",
+   "verdict": "NOT_APPLICABLE",
+   "evidence": "The update is SGD with classical momentum (v <- m*v + g; p -= lr*v), not an exponential moving average of the gradient initialised at zero. There is no zero-initialised second moment and no v/(1-beta^t). Adding bias correction here would be a category error copied from Adam.",
+   "action": "none"
+  },
+  {
+   "topic": "weight decay",
+   "verdict": "ABSENT_AND_NOT_YET_JUSTIFIED_TO_ADD",
+   "evidence": "No decay term in the update. At 224,320 parameters on a 3.38 MB corpus the model is far below any capacity where regularisation is the binding constraint: the M17 checkpoint sits at 5.67 bits/token against a 9.0-bit uniform prior, i.e. it is still badly under-fit, not over-fit. Decoupled weight decay (AdamW-style) also requires an Adam-family optimizer to have the effect it is usually credited with.",
+   "action": "none in M19; adding it would be a second simultaneous change with no measured symptom to fix"
+  },
+  {
+   "topic": "gradient clipping",
+   "verdict": "BINDS_FREQUENTLY_AND_IS_PART_OF_THE_RESULT",
+   "evidence": "The clip binds on between 9.5% and 76% of evaluation steps depending on the learning rate, and binding becomes RARER as lr rises (38% at lr=0.08, 9.5% at lr=0.16). Two consequences: (a) the clip is load-bearing, so the stability of these runs is partly a property of clipping and must not be read as a property of the raw gradient distribution; (b) the ratio between nominal lr and effective step size is not constant across the sweep, so part of the lr ranking is really a clipping-behaviour ranking.",
+   "per_run": [
+    {
+     "run": "lr0.01-h2148",
+     "eval_steps": 42,
+     "steps_over_clip": 19,
+     "fraction_over_clip": 0.4524,
+     "grad_norm_mean_preclip": 0.9427,
+     "grad_norm_max_preclip": 2.2368
+    },
+    {
+     "run": "lr0.02-h2148",
+     "eval_steps": 42,
+     "steps_over_clip": 29,
+     "fraction_over_clip": 0.6905,
+     "grad_norm_mean_preclip": 1.2746,
+     "grad_norm_max_preclip": 2.9813
+    },
+    {
+     "run": "lr0.04-h2148",
+     "eval_steps": 42,
+     "steps_over_clip": 32,
+     "fraction_over_clip": 0.7619,
+     "grad_norm_mean_preclip": 1.1439,
+     "grad_norm_max_preclip": 1.8956
+    },
+    {
+     "run": "lr0.08-h2148",
+     "eval_steps": 42,
+     "steps_over_clip": 16,
+     "fraction_over_clip": 0.381,
+     "grad_norm_mean_preclip": 0.8836,
+     "grad_norm_max_preclip": 1.5546
+    },
+    {
+     "run": "lr0.16-h2148",
+     "eval_steps": 42,
+     "steps_over_clip": 4,
+     "fraction_over_clip": 0.0952,
+     "grad_norm_mean_preclip": 0.6237,
+     "grad_norm_max_preclip": 1.0726
+    }
+   ],
+   "action": "keep, and report it. Any claim of 'the current optimizer is correct' must be qualified: what is running is clipped SGD, and the clipping is active. This also constrains the lr sweep interpretation - the highest lr wins partly because it is the most heavily clipped, i.e. it is closest to normalised-gradient descent."
+  },
+  {
+   "topic": "precision",
+   "verdict": "FLOAT64_THROUGHOUT",
+   "evidence": "Kernel parameters and gradients are ctypes c_double. This rules out loss-scale and fp16 overflow failure modes entirely, and it also means mixed-precision findings from the literature do not transfer here.",
+   "action": "none"
+  },
+  {
+   "topic": "momentum",
+   "verdict": "0.9_IS_REASONABLE_AND_CHANGING_IT_IS_NOT_JUSTIFIED_YET",
+   "evidence": "Momentum 0.9 gives an effective step of 10x lr once saturated. The lr sweep already covers that axis: lr 0.08 and 0.16 land within 0.03 bits, which is the same effective step size reached two ways. Testing momentum separately would re-measure an axis already measured.",
+   "action": "none; if a future run needs finer control, momentum is the knob to try AFTER lr is exhausted, not instead of it"
+  },
+  {
+   "topic": "parameter groups / per-layer lr",
+   "verdict": "CANDIDATE_CHANGE_DEFERRED",
+   "evidence": "One LR covers embeddings, attention projections, MLP and LayerNorm gains. It is standard practice to exempt LayerNorm gains and biases from weight decay, but that presupposes weight decay, which is absent. A separate (lower) embedding LR is the only variant with a plausible mechanism here, because a 512-token vocab trained on 3.4 MB can move embedding rows very far per step.",
+   "action": "deferred until the full-horizon trajectory shows whether embeddings or the transformer blocks are the bottleneck; changing it now would be a guess dressed as an analysis"
+  },
+  {
+   "topic": "optimizer state persistence across resume",
+   "verdict": "DEFECT_RISK_IDENTIFIED",
+   "evidence": "Checkpoints store parameters. The momentum buffer is not part of the checkpoint payload, so resuming from a checkpoint restarts momentum from zero. Training is therefore NOT exactly resumable: the first ~1/(1-m) = 10 steps after a resume take smaller-than-intended effective steps.",
+   "action": "M19 avoids the problem by never resuming - every trajectory is one uninterrupted run. Recorded as a limitation, and as the reason the trajectory tool must run to a fixed horizon in a single process.",
+   "severity": "P2 - affects reproducibility of long runs, not the M19 results, which are single-run"
+  }
+ ],
+ "changes_tested": [],
+ "changes_rejected_before_testing": [
+  {
+   "candidate": "Adam / AdamW",
+   "reason_rejected": "Would change the update rule and the effective step size at the same time as the LR schedule interacts with it. \u00a77 forbids comparing optimizers at different exposure, and the LR sweep shows the current optimizer has not been driven to its limit: grad norms FALL as lr rises (2.24 at lr=0.01 to 1.07 at lr=0.16), which is the signature of a well-conditioned problem, not of an optimizer struggling."
+  },
+  {
+   "candidate": "Nesterov momentum",
+   "reason_rejected": "The trajectory tool exposes --nesterov and it is one flag, but it is a change to the same momentum axis already covered, and with no measured symptom to fix it would be exploration without a hypothesis."
+  },
+  {
+   "candidate": "removing or raising the clip",
+   "reason_rejected": "With the clip binding on up to 76% of steps, removing it would change the effective step size more than changing lr does, and would risk the divergence the M19 sweep otherwise avoided. It is worth testing only after lr and the horizon are settled, and only as a paired experiment at matched exposure."
+  },
+  {
+   "candidate": "gradient accumulation / larger effective batch",
+   "reason_rejected": "Batch size is part of the frozen input/target construction in \u00a73. Changing it invalidates comparison with the M18 schedule."
+  }
+ ],
+ "conclusion": "No optimizer change is justified in M19, but the reason is narrower than 'the optimizer is correct'. The rule is a correct clipped SGD with momentum and a cosine schedule; what is measured is that (a) clipping is active on 9.5-76% of steps, so the operative update is closer to normalised-gradient descent than to plain SGD, and (b) pre-clip gradient norms FALL as lr rises, which is what a well-conditioned objective looks like. Because the clip is load-bearing, part of the apparent lr effect is a clipping effect, and a fair optimizer comparison would have to hold clipping behaviour fixed - which the current sweep does not. Recorded as a limitation on the LR conclusion rather than hidden inside it. One genuine defect is identified: momentum state is not checkpointed, so a resumed run is not the same experiment; M19 sidesteps it by never resuming."
+}

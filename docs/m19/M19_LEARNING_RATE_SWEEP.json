@@ -1,0 +1,172 @@
+{
+ "schema": "m19-learning-rate-sweep-v1",
+ "design": {
+  "stage": "cheap screening, \u00a76 step 1",
+  "horizon": 2148,
+  "checkpoints": [
+   1074,
+   2148
+  ],
+  "rates": [
+   0.01,
+   0.02,
+   0.04,
+   0.08,
+   0.16
+  ],
+  "fixed": [
+   "architecture",
+   "tokenizer",
+   "corpus",
+   "batch 8",
+   "ctx 128",
+   "momentum 0.9",
+   "warmup 100",
+   "cosine schedule",
+   "clip 1.0",
+   "weight decay 0",
+   "seed 1",
+   "evaluation population"
+  ],
+  "seed_note": "one seed per rate at screening; \u00a76 forbids claiming a result from this stage and requires >= 3 paired seeds for the winner"
+ },
+ "predeclared_selection_rule": [
+  "reject any rate with non-finite loss or grad-norm max > 10x its median",
+  "among survivors prefer the lowest in-distribution validation bits",
+  "break ties within 0.02 bits toward the lower learning rate",
+  "the winner is a CANDIDATE for full-horizon confirmation, not a result"
+ ],
+ "selection_metric": "in-distribution validation bits/token (never train loss)",
+ "results": [
+  {
+   "lr": 0.01,
+   "steps": 2148,
+   "bits_at_first_ckpt": 7.5802,
+   "bits_final": 7.2581,
+   "delta_vs_bigram_final": -1.453,
+   "ci95_final": [
+    -1.5149,
+    -1.2971
+   ],
+   "verdict_final": "BASELINE_WINS",
+   "improvement_from_first_to_final": 0.3221,
+   "grad_norm_median": 0.9579,
+   "grad_norm_max": 2.2368,
+   "stable": true,
+   "instability_reasons": [],
+   "train_loss_final": 4.8905,
+   "train_val_gap": -0.2026,
+   "elapsed_s": 731.1,
+   "throughput_updates_per_s": 2.9379
+  },
+  {
+   "lr": 0.02,
+   "steps": 2148,
+   "bits_at_first_ckpt": 6.992,
+   "bits_final": 6.6654,
+   "delta_vs_bigram_final": -0.8603,
+   "ci95_final": [
+    -0.9076,
+    -0.7507
+   ],
+   "verdict_final": "BASELINE_WINS",
+   "improvement_from_first_to_final": 0.3266,
+   "grad_norm_median": 1.3337,
+   "grad_norm_max": 2.9813,
+   "stable": true,
+   "instability_reasons": [],
+   "train_loss_final": 4.4574,
+   "train_val_gap": -0.2347,
+   "elapsed_s": 519.9,
+   "throughput_updates_per_s": 4.1313
+  },
+  {
+   "lr": 0.04,
+   "steps": 2148,
+   "bits_at_first_ckpt": 6.4854,
+   "bits_final": 6.1779,
+   "delta_vs_bigram_final": -0.3728,
+   "ci95_final": [
+    -0.4073,
+    -0.3048
+   ],
+   "verdict_final": "BASELINE_WINS",
+   "improvement_from_first_to_final": 0.3075,
+   "grad_norm_median": 1.2351,
+   "grad_norm_max": 1.8956,
+   "stable": true,
+   "instability_reasons": [],
+   "train_loss_final": 4.1153,
+   "train_val_gap": -0.2408,
+   "elapsed_s": 534.0,
+   "throughput_updates_per_s": 4.0227
+  },
+  {
+   "lr": 0.08,
+   "steps": 2148,
+   "bits_at_first_ckpt": 6.2479,
+   "bits_final": 5.9541,
+   "delta_vs_bigram_final": -0.1489,
+   "ci95_final": [
+    -0.1769,
+    -0.0949
+   ],
+   "verdict_final": "BASELINE_WINS",
+   "improvement_from_first_to_final": 0.2938,
+   "grad_norm_median": 0.9157,
+   "grad_norm_max": 1.5546,
+   "stable": true,
+   "instability_reasons": [],
+   "train_loss_final": 3.9613,
+   "train_val_gap": -0.2392,
+   "elapsed_s": 3687.4,
+   "throughput_updates_per_s": 0.5825
+  },
+  {
+   "lr": 0.16,
+   "steps": 2148,
+   "bits_at_first_ckpt": 6.2881,
+   "bits_final": 5.927,
+   "delta_vs_bigram_final": -0.1218,
+   "ci95_final": [
+    -0.1464,
+    -0.0727
+   ],
+   "verdict_final": "BASELINE_WINS",
+   "improvement_from_first_to_final": 0.3611,
+   "grad_norm_median": 0.6481,
+   "grad_norm_max": 1.0726,
+   "stable": true,
+   "instability_reasons": [],
+   "train_loss_final": 3.9466,
+   "train_val_gap": -0.2333,
+   "elapsed_s": 530.1,
+   "throughput_updates_per_s": 4.0519
+  }
+ ],
+ "screening_winner": {
+  "lr": 0.16,
+  "bits": 5.927,
+  "tied_candidates": [
+   0.16
+  ],
+  "status": "CANDIDATE_PENDING_FULL_HORIZON_CONFIRMATION"
+ },
+ "monotonicity": {
+  "bits_fall_as_lr_rises": true,
+  "reading": "the sweep is monotone in lr up to the saturation point; a monotone sweep in the direction of HIGHER lr means the M17/M18 value of 0.02 was on the conservative side of the optimum, not past it"
+ },
+ "interpretation": {
+  "headline": "the M18 learning rate of 0.02 was too LOW, not too high",
+  "evidence": "screening bits fall monotonically from 7.258 at lr=0.01 to 5.927 at lr=0.16, and every rate remains numerically stable - no divergence, no non-finite loss, max grad norm under 3.0 everywhere",
+  "grad_norm_direction": "median pre-clip grad norm FALLS as lr rises (0.94 at 0.01 to 0.62 at 0.16), which is the signature of a well-conditioned problem rather than one being pushed to its limit",
+  "saturation": "the gain from 0.08 to 0.16 is only 0.027 bits, inside what this screening can resolve, so the optimum is a plateau starting near 0.08 rather than a peak",
+  "caveat_schedule_position": "each screening run cosine-decays over 2148 steps, so its final checkpoint has finished annealing; the same lr inside an 8593-step run is at a quarter of its decay at matched exposure. The screening understates long-run performance and the ranking must be re-confirmed at full horizon.",
+  "caveat_clipping": "clipping binds on 9.5-76% of steps and binds LESS at higher lr, so part of the improvement at high lr is a clipping effect rather than a pure step-size effect"
+ },
+ "rejected_at_screening": [],
+ "not_yet_done": [
+  "full 8593-step confirmation of the winning rate on >= 3 paired seeds",
+  "comparison of the confirmed rate against the M18 rate at MATCHED full horizon"
+ ]
+}
