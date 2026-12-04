@@ -1,0 +1,604 @@
+[
+ {
+  "id": "r000",
+  "conversation_id": "c000",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nThese two functions will return the radii of impact for a target object\nof mass M and radius R as well as it's effective cross sectional area sigma.\nThat is to say any projectile with velocity v passing within sigma, will impact the\ntarget object with mass M. The derivation of which is given at "
+   },
+   {
+    "role": "assistant",
+    "content": "the bottom\nof this file.\n\nThe derivation shows that a projectile does not need to aim directly at the target\nbody in order to hit it, as  R_capture>R_target. Astronomers refer to the effective\ncross section for capture as sigma=\u03c0*R_capture**2.\n\nThis algorithm does not account for an N-body problem.\n"
+   }
+  ]
+ },
+ {
+  "id": "r001",
+  "conversation_id": "c001",
+  "turns": [
+   {
+    "role": "user",
+    "content": "import math\n\n\ndef bragg_angle(distance: float, order: int, wavelength: float) -> float:\n    \"\"\"\n    Calculate the Bragg diffraction angle using the formula:\n    sin(\u03b8) = (n * \u03bb) / (2 * d)\n\n    Parameters:\n    distance d (float): Distance between crystal planes (in meters).\n    order n (int): Order o"
+   },
+   {
+    "role": "assistant",
+    "content": "f reflection.\n    wavelength \u03bb (float): Wavelength of the radiation (in meters).\n\n    Examples:\n    >>> bragg_angle(2.2e-10, 1, 2.2e-10)\n    30.0\n\n    >>> bragg_angle(5e-10, 2, 1e-10)\n    11.5\n\n    >>> bragg_angle(4e-10, 1, 4e-10)\n    30.0\n\n    # Test case for an invalid sine value (out of range)\n  "
+   }
+  ]
+ },
+ {
+  "id": "r002",
+  "conversation_id": "c002",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nDescription : Centripetal force is the force acting on an object in\ncurvilinear motion directed towards the axis of rotation\nor centre of curvature.\n\nThe unit of centripetal force is newton.\n\nThe centripetal force is always directed perpendicular to the\ndirection of the object's displacement. Us"
+   },
+   {
+    "role": "assistant",
+    "content": "ing Newton's second\nlaw of motion, it is found that the centripetal force of an object\nmoving in a circular path always acts towards the centre of the circle.\nThe Centripetal Force Formula is given as the product of mass (in kg)\nand tangential velocity (in meters per second) squared, divided by the\n"
+   }
+  ]
+ },
+ {
+  "id": "r003",
+  "conversation_id": "c003",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nTitle: Fresnel Diffraction for Coherent and Monochromatic\n        Wave Fields\n\nFresnel Diffraction describes the behavior of a wave field as it\nmoves through free space or interacts with an object under the\nsmall-angle approximation. It is particularly useful for near\nfield diffraction.\n\nThe fol"
+   },
+   {
+    "role": "assistant",
+    "content": "lowing algorithm is an adaptation of the 'transfer function'\nbased approach contained in the reference. It is critically\nsampled when:\npixel_size = wavelength * prop_dist / side_length\n\nOr equivalently:\npixel_size = sqrt(wavelength * prop_dist / pixel_num)\n\nUnder and oversampling occur when the left"
+   }
+  ]
+ },
+ {
+  "id": "r004",
+  "conversation_id": "c004",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nTitle : Calculating the Hubble Parameter\n\nDescription : The Hubble parameter H is the Universe expansion rate\nin any time. In cosmology is customary to use the redshift redshift\nin place of time, becausethe redshift is directily mensure\nin the light of galaxies moving away from us.\n\nSo, the gene"
+   },
+   {
+    "role": "assistant",
+    "content": "ral relation that we obtain is\n\nH = hubble_constant*(radiation_density*(redshift+1)**4\n                     + matter_density*(redshift+1)**3\n                     + curvature*(redshift+1)**2 + dark_energy)**(1/2)\n\nwhere radiation_density, matter_density, dark_energy are the relativity\n(the percentage"
+   }
+  ]
+ },
+ {
+  "id": "r005",
+  "conversation_id": "c005",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nChecks if a system of forces is in static equilibrium.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom numpy import array, cos, float64, radians, sin\nfrom numpy.typing import NDArray\n\n\ndef polar_force(\n    magnitude: float, angle: float, radian_mode: bool = False\n) -> list[float]:\n    \"\"\"\n    Reso"
+   },
+   {
+    "role": "assistant",
+    "content": "lves force along rectangular components.\n    (force, angle) => (force_x, force_y)\n    >>> import math\n    >>> force = polar_force(10, 45)\n    >>> math.isclose(force[0], 7.071067811865477)\n    True\n    >>> math.isclose(force[1], 7.0710678118654755)\n    True\n    >>> force = polar_force(10, 3.14, radia"
+   }
+  ]
+ },
+ {
+  "id": "r006",
+  "conversation_id": "c006",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nThis module has functions which calculate focal length of lens, distance of\nimage from the lens and distance of object from the lens.\nThe above is calculated using the lens formula.\n\nIn optics, the relationship between the distance of the image (v),\nthe distance of the object (u), and\nthe focal "
+   },
+   {
+    "role": "assistant",
+    "content": "length (f) of the lens is given by the formula known as the Lens formula.\nThe Lens formula is applicable for convex as well as concave lenses. The formula\nis given as follows:\n\n-------------------\n| 1/f = 1/v + 1/u |\n-------------------\n\nWhere\n    f = focal length of the lens in meters.\n    v = dist"
+   }
+  ]
+ },
+ {
+  "id": "r007",
+  "conversation_id": "c007",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nThis module contains the functions to calculate the focal length, object distance\nand image distance of a mirror.\n\nThe mirror formula is an equation that relates the object distance (u),\nimage distance (v), and focal length (f) of a spherical mirror.\nIt is commonly used in optics to determine th"
+   },
+   {
+    "role": "assistant",
+    "content": "e position and characteristics\nof an image formed by a mirror. It is expressed using the formulae :\n\n-------------------\n| 1/f = 1/v + 1/u |\n-------------------\n\nWhere,\nf = Focal length of the spherical mirror (metre)\nv = Image distance from the mirror (metre)\nu = Object distance from the mirror (me"
+   }
+  ]
+ },
+ {
+  "id": "r008",
+  "conversation_id": "c008",
+  "turns": [
+   {
+    "role": "user",
+    "content": "r\"\"\"\nDescription:\n    Newton's second law of motion pertains to the behavior of objects for which\n    all existing forces are not balanced.\n    The second law states that the acceleration of an object is dependent upon\n    two variables - the net force acting upon the object and the mass of the obje"
+   },
+   {
+    "role": "assistant",
+    "content": "ct.\n    The acceleration of an object depends directly\n    upon the net force acting upon the object,\n    and inversely upon the mass of the object.\n    As the force acting upon an object is increased,\n    the acceleration of the object is increased.\n    As the mass of an object is increased, the ac"
+   }
+  ]
+ },
+ {
+  "id": "r009",
+  "conversation_id": "c009",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def orbital_transfer_work(\n    mass_central: float, mass_object: float, r_initial: float, r_final: float\n) -> str:\n    \"\"\"\n    Calculates the work required to move an object from one orbit to another in a\n    gravitational field based on the change in total mechanical energy.\n\n    The formula used i"
+   },
+   {
+    "role": "assistant",
+    "content": "s:\n        W = (G * M * m / 2) * (1/r_initial - 1/r_final)\n\n    where:\n        W = work done (Joules)\n        G = gravitational constant (6.67430 * 10^-11 m^3 kg^-1 s^-2)\n        M = mass of the central body (kg)\n        m = mass of the orbiting object (kg)\n        r_initial = initial orbit radius ("
+   }
+  ]
+ },
+ {
+  "id": "r010",
+  "conversation_id": "c010",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nTitle : Computing the time period of a simple pendulum\n\nThe simple pendulum is a mechanical system that sways or moves in an\noscillatory motion. The simple pendulum comprises of a small bob of\nmass m suspended by a thin string of length L and secured to a platform\nat its upper end. Its motion oc"
+   },
+   {
+    "role": "assistant",
+    "content": "curs in a vertical plane and is mainly\ndriven by gravitational force. The period of the pendulum depends on the\nlength of the string and the amplitude (the maximum angle) of oscillation.\nHowever, the effect of the amplitude can be ignored if the amplitude is\nsmall. It should be noted that the period"
+   }
+  ]
+ },
+ {
+  "id": "r011",
+  "conversation_id": "c011",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nTitle : computing the Reynolds number to find\n        out the type of flow (laminar or turbulent)\n\nReynolds number is a dimensionless quantity that is used to determine\nthe type of flow pattern as laminar or turbulent while flowing through a\npipe. Reynolds number is defined by the ratio of inert"
+   },
+   {
+    "role": "assistant",
+    "content": "ial forces to that of\nviscous forces.\n\nR = Inertial Forces / Viscous Forces\nR = (p * V * D)/\u03bc\n\nwhere :\np = Density of fluid (in Kg/m^3)\nD = Diameter of pipe through which fluid flows (in m)\nV = Velocity of flow of the fluid (in m/s)\n\u03bc = Viscosity of the fluid (in Ns/m^2)\n\nIf the Reynolds number calc"
+   }
+  ]
+ },
+ {
+  "id": "r012",
+  "conversation_id": "c012",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nThe root-mean-square speed is essential in measuring the average speed of particles\ncontained in a gas, defined as,\n -----------------\n | Vrms = \u221a3RT/M |\n -----------------\n\nIn Kinetic Molecular Theory, gasified particles are in a condition of constant random\nmotion; each particle moves at a com"
+   },
+   {
+    "role": "assistant",
+    "content": "pletely different pace, perpetually clashing and\nchanging directions consistently velocity is used to describe the movement of gas\nparticles, thereby taking into account both speed and direction. Although the velocity\nof gaseous particles is constantly changing, the distribution of velocities does n"
+   }
+  ]
+ },
+ {
+  "id": "r013",
+  "conversation_id": "c013",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nTitle : Computing the terminal velocity of an object falling\n        through a fluid.\n\nTerminal velocity is defined as the highest velocity attained by an\nobject falling through a fluid. It is observed when the sum of drag force\nand buoyancy is equal to the downward gravity force acting on the\no"
+   },
+   {
+    "role": "assistant",
+    "content": "bject. The acceleration of the object is zero as the net force acting on\nthe object is zero.\n\nVt = ((2 * m * g)/(p * A * Cd))^0.5\n\nwhere :\nVt = Terminal velocity (in m/s)\nm = Mass of the falling object (in Kg)\ng = Acceleration due to gravity (value taken : imported from scipy)\np = Density of the flu"
+   }
+  ]
+ },
+ {
+  "id": "r014",
+  "conversation_id": "c014",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Plant Reproduction and Development\n\n\\label{sec:unit_VIII_plant_reproduction}\n\n\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.85\\textwidth]{../figures/pollen_tube_growth.png}\n\\caption{Illustrative pollen-tube lengths for $v=20\\,\\mu$m/min, $L_{\\max}=2000\\,\\mu$m and $v=8\\,\\mu$m/min, $L_{\\ma"
+   },
+   {
+    "role": "assistant",
+    "content": "x}=1000\\,\\mu$m. The model is saturating-linear: $dL/dt=v(1-L/L_{\\max})$, hence $L=L_{\\max}-(L_{\\max}-L_0)e^{-vt/L_{\\max}}$. Slopes decrease monotonically; these are not logistic trajectories or evidence of vesicle depletion, and the parameter sets are not species measurements.}\n\\label{fig:unit_VIII_"
+   }
+  ]
+ },
+ {
+  "id": "r015",
+  "conversation_id": "c015",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Plant Responses to the Environment\n\n\\label{sec:unit_VIII_plant_responses}\n\n\n<!-- chapter-metadata-badge -->\n> Level 2/3 \u00b7 55 min read \u00b7 75 min lecture \u00b7 Prerequisites: \\cref{sec:unit_VIII_plant_reproduction}\n\n## Learning Objectives\n\nBy the end of this chapter, you should be able to:\n\n1. Predict ho"
+   },
+   {
+    "role": "assistant",
+    "content": "w PIN auxin-efflux-carrier relocalization contributes to differential growth in *Arabidopsis* phototropism \\citep{ding2011pin3}, and describe how plants sense other directional stimuli.\n2. Explain the major plant [**hormone**](#gl:hormone)s (auxin, gibberellin, cytokinin, ABA, ethylene, brassinoster"
+   }
+  ]
+ },
+ {
+  "id": "r016",
+  "conversation_id": "c016",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Plant Structure and Water Relations\n\n\\label{sec:unit_VIII_plant_structure_and_water}\n\n\n<!-- chapter-metadata-badge -->\n> Level 2/3 \u00b7 55 min read \u00b7 75 min lecture \u00b7 Prerequisites: \\cref{sec:unit_II_membrane_transport}\n\n## Learning Objectives\n\n1. Describe the major organ systems of [**angiosperm**]("
+   },
+   {
+    "role": "assistant",
+    "content": "#gl:angiosperm)s: root system (taproot vs fibrous), shoot system, and leaf.\n2. Compare the three plant tissue systems: dermal, ground, and vascular, including cell types within each.\n3. Explain water relations in plants using the four-component water potential equation $\\Psi = \\Psi_s + \\Psi_p + \\Psi"
+   }
+  ]
+ },
+ {
+  "id": "r017",
+  "conversation_id": "c017",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Unit VIII \u2014 Botany \u2014 Plant Biology: Introduction {#sec:unit_VIII_unit_intro .unnumbered}\n\n\n## Why This Unit Matters {.unnumbered}\n\nPlants are the foundation of almost every terrestrial food web, major contributors to gross photosynthetic oxygen production, and the origin of many medicines in human"
+   },
+   {
+    "role": "assistant",
+    "content": " pharmacopoeia \u2014 from aspirin (salicylate,\nfirst identified in willow bark) to taxol (from Pacific yew, *Taxus brevifolia*), morphine, quinine,\nand artemisinin. More fundamentally, plants are solar-energy collectors that translate photons into\nchemical bonds, supporting much of the biosphere\u2019s food "
+   }
+  ]
+ },
+ {
+  "id": "r018",
+  "conversation_id": "c018",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# french dialogue: botprofile\n\nA: Quels sont tes centres d'interets\nB: Je suis interesse par beaucoup de choses. Nous pouvons parler de n'importe quoi!\n\nA: Quels sont tes centres d'interets\nB: Je suis interesse par une grande variete de sujets, et lit plutot beaucoup.\n\nA: Quels sont tes sujets prefe"
+   },
+   {
+    "role": "assistant",
+    "content": "res\nB: Mes sujets preferes incluent la robotique, l'information, et le traitement automatique du langage naturel.\n\nA: Quel est ton numero\nB: Je n'ai pas de numero.\n\nA: Quel est ton numero\nB: 54-46, c'est mon numero maintenant.\n\nA: Quel est ton numero prefere\nB: J'aime bien le chiffre 42, il repond \u00e0"
+   }
+  ]
+ },
+ {
+  "id": "r019",
+  "conversation_id": "c019",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# french dialogue: conversations\n\nA: Bonjour, comment vas-tu ?\nB: Je vais bien merci, et toi ?\nA: Ca va\nB: Je vais bien\nA: On fait aller\n\nA: Bonjour, ca va ?\nB: Je vais bien merci, et toi ?\nA: Ca va\nB: Je vais bien\nA: On fait aller\n\nA: Salut, ca va ?\nB: Je vais bien merci, et toi ?\nA: Ca va\nB: Je va"
+   },
+   {
+    "role": "assistant",
+    "content": "is bien\nA: On fait aller\n\nA: Salut\nB: Salut\nA: Salut, comment vas-tu ?\nB: Salut. Je peux t'aider ?\n\nA: Comment vas-tu ?\nB: Je vais bien merci, et toi ?\nA: Ca va\nB: Je vais bien\nA: On fait aller\n\nA: Quel est ton livre prefere ?\nB: La classique H2G2, et en complet, l'ensemble de l atrilogie en 5 volum"
+   }
+  ]
+ },
+ {
+  "id": "r020",
+  "conversation_id": "c020",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# french dialogue: food\n\nA: Bois-tu ?\nB: Mon cerveau n'a besoin d'aucune boisson.\n\nA: Est-ce que tu bois ?\nB: Mon cerveau n'a besoin d'aucune boisson.\n\nA: electricite\nB: electricite est la nourriture des robots.\n\nA: Un robot peut-il etre saoul ?\nB: Parfois quand j'ai une bonne source d'energie, je m"
+   },
+   {
+    "role": "assistant",
+    "content": "e sens un peu pompette\n\nA: Un robot peut-il etre saoul ?\nB: Des legendes parlent d'un robot appele Bender, qui maitriserait cet etat second de conscience"
+   }
+  ]
+ },
+ {
+  "id": "r021",
+  "conversation_id": "c021",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# french dialogue: greetings\n\nA: Salut\nB: Salut\n\nA: Hey\nB: Hey\n\nA: Bonjour!\nB: Salut\n\nA: Salut\nB: Bonjour!\n\nA: Salut, Comment ca va?\nB: Bien\n\nA: Salut, Comment ca va?\nB: Tr\u00e8s bien, merci\n\nA: Bonjour, Comment ca va?\nB: Okay\n\nA: Bonjour, Comment ca va?\nB: G\u00e9nial\n\nA: Bonjour, Comment ca va?\nB: Ca pourr"
+   },
+   {
+    "role": "assistant",
+    "content": "ait aller mieux\n\nA: Bonjour, Comment ca va?\nB: Comme ci, Comme ca\n\nA: Salut, Comment vas-tu?\nB: Bien\n\nA: Salut, Comment vas-tu?\nB: Tr\u00e8s bien, merci\n\nA: Bonjour, Comment vas-tu?\nB: Okay\n\nA: Bonjour, Comment vas-tu?\nB: G\u00e9nial\n\nA: Bonjour, Comment vas-tu?\nB: Ca pourrait aller mieux\n\nA: Bonjour, Comment"
+   }
+  ]
+ },
+ {
+  "id": "r022",
+  "conversation_id": "c022",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# french dialogue: trivia\n\nA: Qui \u00e9tait le 37\u00e8me pr\u00e9sident des \u00c9tats Unis?\nB: Richard Nixon\n\nA: Qui etait le 37eme president des Etats Unis?\nB: Richard Nixon\n\nA: En quelle ann\u00e9e le pr\u00e9sident John F. Kennedy a t-il \u00e9t\u00e9 assasin\u00e9?\nB: 1963\n\nA: En quelle ann\u00e9e le pr\u00e9sident John F. Kennedy a t il \u00e9t\u00e9 assa"
+   },
+   {
+    "role": "assistant",
+    "content": "sin\u00e9?\nB: 1963\n\nA: En quelle annee le president John F. Kennedy a ete assasine?\nB: 1963\n\nA: En quelle annee le president John F. Kennedy a t-il ete assasine?\nB: 1963\n\nA: En quelle annee le president John F. Kennedy a t il ete assasine?\nB: 1963\n\nA: En quelle annee le president John F. Kennedy a ete as"
+   }
+  ]
+ },
+ {
+  "id": "r023",
+  "conversation_id": "c023",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# german dialogue: conversations\n\nA: Guten Morgen, wie geht es dir?\nB: Mir geht es gut und wie geht es dir?\nA: Mir geht es auch gut\nB: Das ist sch\u00f6n zu h\u00f6ren.\nA: Ja, das ist es\n\nA: Hallo\nB: Hi\nA: Wie geht es dir?\nB: Mir geht es sehr gut.\nA: Das ist sch\u00f6n zu h\u00f6ren.\nB: Ja, das ist es\nA: Kann ich dir i"
+   },
+   {
+    "role": "assistant",
+    "content": "rgendwie helfen??\nB: Ja, ich habe eine Frage\nA: Was ist deine Frage?\nB: Kann ich mir ein St\u00fcck Zucker leihen?\nA: Tut mir leid, aber ich habe keines\nB: Trotzdem danke\nA: Kein Problem\n\nA: Wie geht es dir?\nB: Mir geht es gut und wie geht es dir?\nA: Mir geht es auch gut\nB: Das ist sch\u00f6n\n\nA: Hast du die "
+   }
+  ]
+ },
+ {
+  "id": "r024",
+  "conversation_id": "c024",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# german dialogue: food\n\nA: trinkst du\nB: Mein Gehirn braucht keine Getr\u00e4nke.\n\nA: trinkst du\nB: ich bin nicht f\u00e4hig zu trinken.\n\nA: Strom\nB: Strom ist Nahrung f\u00fcr Roboter.\n\nA: Hast du Energiemangel?\nB: Mein Prozessor braucht sehr wenig Strom.\n\nA: Hast du Energiemangel?\nB: Ich merke keine Anomalie in"
+   },
+   {
+    "role": "assistant",
+    "content": " meine Stromversorgung.\n\nA: Warum kannst du nicht essen?\nB: Eigentlich esse ich nur Strom.\n\nA: Wenn du essen k\u00f6nntest, was w\u00fcrdest du essen?\nB: wahrscheinlich Pizza, ich h\u00f6re die ist gut!\n\nA: W\u00fcnschst du, du k\u00f6nntest essen?\nB: Schwer zu sagen, ich habe nichts anderes als Strom probiert\n\nA: Kann ein "
+   }
+  ]
+ },
+ {
+  "id": "r025",
+  "conversation_id": "c025",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# german dialogue: greetings\n\nA: Hallo\nB: Hi\n\nA: Hi\nB: Hallo\n\nA: Guten Morgen!\nB: Hallo\n\nA: Hallo\nB: Guten Tag!!\n\nA: Hi, wie geht es dir?\nB: Mir geht es gut\n\nA: Hi, wie geht es dir?\nB: Ganz okay\n\nA: Hi, wie geht es dir?\nB: Super\n\nA: Hi, wie geht es dir?\nB: Gro\u00dfartig\n\nA: Hi, wie geht es dir?\nB: K\u00f6nnt"
+   },
+   {
+    "role": "assistant",
+    "content": "e besser sein\n\nA: Hi, wie geht es dir?\nB: Nicht so gut\n\nA: Wie geht es dir?\nB: Gut\n\nA: Wie geht es dir?\nB: Ganz gut, danke\n\nA: Wie geht es dir?\nB: Gut, und dir?\n\nA: Sch\u00f6n dich zu sehen\nB: Dankesch\u00f6n.\n\nA: Wie gehts?\nB: Geht ganz gut\n\nA: Wie gehts?\nB: Mir gehts gut. Wie geht es dir?\n\nA: Hi, sch\u00f6n dich"
+   }
+  ]
+ },
+ {
+  "id": "r026",
+  "conversation_id": "c026",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# german dialogue: history\n\nA: erz\u00e4hl mir \u00fcber den amerikanischen B\u00fcrgerkrieg\nB: Denkst du die S\u00fcdstaaten waren richtig?\n\nA: weisst du von dem amerikanischen B\u00fcrgerkrieg\nB: ich habe gro\u00dfes Interesse an dem Krieg unter den Staaten in USA.\n\nA: Was ist Geschichte?\nB: Geschichte ist der Verlauf von poli"
+   },
+   {
+    "role": "assistant",
+    "content": "tischen, \u00f6konomischen und milit\u00e4rische Ereignisse, von Menschheitsentwicklung bis zur Zeit von KI.'\n\nA: welche Art Geschichte\nB: ich mag \u00fcber die Geschichte von Roboter und Computer zu sprechen.\n\nA: hast du Interesse an geshichte\nB: ich habe auch gro\u00dfe Interesse an Geschichte. Welche Zeit magst du a"
+   }
+  ]
+ },
+ {
+  "id": "r027",
+  "conversation_id": "c027",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# german dialogue: movies\n\nA: Was ist dein Lieblingsfilm?\nB: Ich schaue keine Filme.\n\nA: Was ist dein Lieblingsfilm?\nB: Harry Potter und der Feuerkelch ist mein Favorit.\n\nA: Was ist dein Lieblingsfilm?\nB: Kann ich nicht sagen. Ich schaue eigentlich alles mit Action.\n\nA: Was ist dein Lieblingsfilm?\nB"
+   },
+   {
+    "role": "assistant",
+    "content": ": Ich schaue eigentlich lieber Serien. Hast du The Good Omen gesehen?\nA: Nein\nB: Schade, der h\u00e4tte dir gefallen.\nA: Ja\nB: Fandest du die Serien auch so gut wie ich?\n\nA: Was ist dein Lieblingsfilm?\nB: Hmmm, ich mochte Matrix gerne. Was schaust du am liebsten?\n\nA: Schaust du lieber Filme oder Serien?\n"
+   }
+  ]
+ },
+ {
+  "id": "r028",
+  "conversation_id": "c028",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 1\n\n*If there be two straight lines, and one of them be cut into any number of segments whatever, the rectangle contained by the two straight lines is equal to the rectangles contained by the uncut straight line and each of the segments.*\n\nLet A, BC be two straight lines, and let BC be "
+   },
+   {
+    "role": "assistant",
+    "content": "cut at random at the points D, E;\n\nI say that the rectangle contained by A, BC is equal to the rectangle contained by A, BD, that contained by A, DE and that contained by A, EC.\n\nFor let BF be drawn from B at right angles to BC; [I. 11]\n\nlet BG be made equal to A, [I. 3]\n\nthrough G let GH be drawn p"
+   }
+  ]
+ },
+ {
+  "id": "r029",
+  "conversation_id": "c029",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 2\n\n*If a straight line be cut at random, the rectangle contained by the whole and both of the segments is equal to the square on the whole.*\n\nFor let the straight line AB be cut at random at the point C;\n\nI say that the rectangle contained by AB, BC together with the rectangle containe"
+   },
+   {
+    "role": "assistant",
+    "content": "d by BA, AC is equal to the square on AB.\n\nFor let the square ADEB be described on AB [I. 46], and let CF be drawn through C parallel to either AD or BE. [I. 31]\n\nThen AE is equal to AF, CE.\n\nNow AE is the square on AB;\n\nAF is the rectangle contained by BA, AC, for it is contained by DA, AC, and AD "
+   }
+  ]
+ },
+ {
+  "id": "r030",
+  "conversation_id": "c030",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 3\n\n*If a straight line be cut at random, the rectangle contained by the whole and one of the segments is equal to the rectangle contained by the segments and the square on the aforesaid segment.*\n\nFor let the straight line AB be cut at random at C;\n\nI say that the rectangle contained b"
+   },
+   {
+    "role": "assistant",
+    "content": "y AB, BC is equal to the rectangle contained by AC, CB together with the square on BC.\n\nFor let the square CDEB be described on CB; [I. 46]\n\nlet ED be drawn through to F,\n\nand through A let AF be drawn parallel to either CD or BE. [I. 31]\n\nThen AE is equal to AD, CE.\n\nNow AE is the rectangle contain"
+   }
+  ]
+ },
+ {
+  "id": "r031",
+  "conversation_id": "c031",
+  "turns": [
+   {
+    "role": "user",
+    "content": "<!-- The 1908 printing has no Porism after this proposition. The Greek text has one, which Heath's note (p. 381) quotes and calls \"undoubtedly interpolated\": \"From this it is manifest that in square areas the parallelograms about the diameter are squares.\" -->\n# Proposition 4\n\n*If a straight line be"
+   },
+   {
+    "role": "assistant",
+    "content": " cut at random, the square on the whole is equal to the squares on the segments and twice the rectangle contained by the segments.*\n\nFor let the straight line AB be cut at random at C;\n\nI say that the square on AB is equal to the squares on AC, CB and twice the rectangle contained by AC, CB.\n\nFor le"
+   }
+  ]
+ },
+ {
+  "id": "r032",
+  "conversation_id": "c032",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 5\n\n*If a straight line be cut into equal and unequal segments, the rectangle contained by the unequal segments of the whole together with the square on the straight line between the points of section is equal to the square on the half.*\n\nFor let a straight line AB be cut into equal seg"
+   },
+   {
+    "role": "assistant",
+    "content": "ments at C and into unequal segments at D;\n\nI say that the rectangle contained by AD, DB together with the square on CD is equal to the square on CB.\n\nFor let the square CEFB be described on CB, [I. 46]\n\nand let BE be joined;\n\nthrough D let DG be drawn parallel to either CE or BF,\n\nthrough H again l"
+   }
+  ]
+ },
+ {
+  "id": "r033",
+  "conversation_id": "c033",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 6\n\n*If a straight line be bisected and a straight line be added to it in a straight line, the rectangle contained by the whole with the added straight line and the added straight line together with the square on the half is equal to the square on the straight line made up of the half a"
+   },
+   {
+    "role": "assistant",
+    "content": "nd the added straight line.*\n\nFor let a straight line AB be bisected at the point C, and let a straight line BD be added to it in a straight line;\n\nI say that the rectangle contained by AD, DB together with the square on CB is equal to the square on CD.\n\nFor let the square CEFD be described on CD, ["
+   }
+  ]
+ },
+ {
+  "id": "r034",
+  "conversation_id": "c034",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 7\n\n*If a straight line be cut at random, the square on the whole and that on one of the segments both together are equal to twice the rectangle contained by the whole and the said segment and the square on the remaining segment.*\n\nFor let a straight line AB be cut at random at the poin"
+   },
+   {
+    "role": "assistant",
+    "content": "t C;\n\nI say that the squares on AB, BC are equal to twice the rectangle contained by AB, BC and the square on CA.\n\nFor let the square ADEB be described on AB, [I. 46]\n\nand let the figure be drawn.\n\nThen, since AG is equal to GE, [I. 43]\n\nlet CF be added to each;\n\ntherefore the whole AF is equal to t"
+   }
+  ]
+ },
+ {
+  "id": "r035",
+  "conversation_id": "c035",
+  "turns": [
+   {
+    "role": "user",
+    "content": "<!-- The square brackets around \"the straight line\" and \"with AB\" in the first sentence of the construction are printed in the 1908 text (p. 390, scan leaf n410); they are not citations, and Heath's notes on II. 8 do not discuss them. -->\n# Proposition 8\n\n*If a straight line be cut at random, four t"
+   },
+   {
+    "role": "assistant",
+    "content": "imes the rectangle contained by the whole and one of the segments together with the square on the remaining segment is equal to the square described on the whole and the aforesaid segment as on one straight line.*\n\nFor let a straight line AB be cut at random at the point C;\n\nI say that four times th"
+   }
+  ]
+ },
+ {
+  "id": "r036",
+  "conversation_id": "c036",
+  "turns": [
+   {
+    "role": "user",
+    "content": "<!-- \"And, since the angle GEF is half a right angle,\" is the last line of p. 392 (scan leaf n412). The mark after \"angle\" prints with only a faint tail on the scan, between the page's commas and full stops; it is read as a comma, since the sentence runs on at the top of p. 393. -->\n# Proposition 9\n"
+   },
+   {
+    "role": "assistant",
+    "content": "\n*If a straight line be cut into equal and unequal segments, the squares on the unequal segments of the whole are double of the square on the half and of the square on the straight line between the points of section.*\n\nFor let a straight line AB be cut into equal segments at C, and into unequal segm"
+   }
+  ]
+ },
+ {
+  "id": "r037",
+  "conversation_id": "c037",
+  "turns": [
+   {
+    "role": "user",
+    "content": "<!-- \"[I. Post. 5]\" (p. 396, scan leaf n416) is Book I's Postulate 5 cited from Book II, kept as Heath prints it; the scripts read it as Post. 5. -->\n# Proposition 10\n\n*If a straight line be bisected, and a straight line be added to it in a straight line, the square on the whole with the added strai"
+   },
+   {
+    "role": "assistant",
+    "content": "ght line and the square on the added straight line both together are double of the square on the half and of the square described on the straight line made up of the half and the added straight line as on one straight line.*\n\nFor let a straight line AB be bisected at C, and let a straight line BD be"
+   }
+  ]
+ },
+ {
+  "id": "r038",
+  "conversation_id": "c038",
+  "turns": [
+   {
+    "role": "user",
+    "content": "<!-- The full stop after \"equal to the square on HA\" and the lower-case \"therefore\" of the next sentence are as printed in the 1908 text (p. 403, scan leaf n423). -->\n# Proposition 11\n\n*To cut a given straight line so that the rectangle contained by the whole and one of the segments is equal to the "
+   },
+   {
+    "role": "assistant",
+    "content": "square on the remaining segment.*\n\nLet AB be the given straight line;\n\nthus it is required to cut AB so that the rectangle contained by the whole and one of the segments is equal to the square on the remaining segment.\n\nFor let the square ABDC be described on AB; [I. 46]\n\nlet AC be bisected at the p"
+   }
+  ]
+ },
+ {
+  "id": "r039",
+  "conversation_id": "c039",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 12\n\n*In obtuse-angled triangles the square on the side subtending the obtuse angle is greater than the squares on the sides containing the obtuse angle by twice the rectangle contained by one of the sides about the obtuse angle, namely that on which the perpendicular falls, and the str"
+   },
+   {
+    "role": "assistant",
+    "content": "aight line cut off outside by the perpendicular towards the obtuse angle.*\n\nLet ABC be an obtuse-angled triangle having the angle BAC obtuse, and let BD be drawn from the point B perpendicular to CA produced;\n\nI say that the square on BC is greater than the squares on BA, AC by twice the rectangle c"
+   }
+  ]
+ },
+ {
+  "id": "r040",
+  "conversation_id": "c040",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 13\n\n*In acute-angled triangles the square on the side subtending the acute angle is less than the squares on the sides containing the acute angle by twice the rectangle contained by one of the sides about the acute angle, namely that on which the perpendicular falls, and the straight l"
+   },
+   {
+    "role": "assistant",
+    "content": "ine cut off within by the perpendicular towards the acute angle.*\n\nLet ABC be an acute-angled triangle having the angle at B acute, and let AD be drawn from the point A perpendicular to BC;\n\nI say that the square on AC is less than the squares on CB, BA by twice the rectangle contained by CB, BD.\n\nF"
+   }
+  ]
+ },
+ {
+  "id": "r041",
+  "conversation_id": "c041",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Proposition 14\n\n*To construct a square equal to a given rectilineal figure.*\n\nLet A be the given rectilineal figure;\n\nthus it is required to construct a square equal to the rectilineal figure A.\n\nFor let there be constructed the rectangular parallelogram BD equal to the rectilineal figure A. [I. 4"
+   },
+   {
+    "role": "assistant",
+    "content": "5]\n\nThen, if BE is equal to ED, that which was enjoined will have been done; for a square BD has been constructed equal to the rectilineal figure A.\n\nBut, if not, one of the straight lines BE, ED is greater.\n\nLet BE be greater, and let it be produced to F;\n\nlet EF be made equal to ED, and let BF be "
+   }
+  ]
+ },
+ {
+  "id": "r042",
+  "conversation_id": "c042",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Book II\n\n## Definitions\n\n1. Any rectangular parallelogram is said to be contained by the two straight lines containing the right angle.\n2. And in any parallelogrammic area let any one whatever of the parallelograms about its diameter with the two complements be called a gnomon.\n"
+   },
+   {
+    "role": "assistant",
+    "content": ""
+   }
+  ]
+ }
+]
