@@ -1,0 +1,125 @@
+{
+ "schema": "m18-baseline-manifest-v1",
+ "milestone": "M18",
+ "immutable": true,
+ "recorded_commit": "6bbe9fcea260c0ac6675aa83f0aca4031b195f66",
+ "recorded_commit_verified_against_remote": true,
+ "remote": "https://github.com/muhammadashir0/skyla-prime.git",
+ "branch": "arena/2a497c0e-skyla-prime",
+ "parent_milestone_commit": "38e64a0",
+ "history": [
+  "38e64a0",
+  "a479d84",
+  "0dbf94e",
+  "561f803",
+  "6bbe9fc"
+ ],
+ "repository_is_shallow": true,
+ "shallow_grafts": 1,
+ "note_on_shallow": "Ancestry checks and bundle creation must not assume full history; .git/shallow contains 1 graft.",
+ "preflight": {
+  "working_tree_clean_at_start": true,
+  "full_suite": {
+   "passed": 2082,
+   "skipped": 86,
+   "failed": 0,
+   "duration_s": 2921.61,
+   "skips_by_cause": {
+    "network_namespace_cap_sys_admin": 59,
+    "cgroup_unavailable": 21,
+    "egress_blocks_pypi": 2,
+    "optional_covered_elsewhere": 1,
+    "perimeter_absent_path": 1
+   }
+  },
+  "data_dependent_tests_fail_when_data_missing": true,
+  "m17_bundle_checksums": "4/4 OK",
+  "m16_bundle_checksums": "4/4 OK",
+  "m14_1_bundle_checksums": "4/4 OK",
+  "m16_artifacts_unchanged_since_38e64a0": true,
+  "registry": {
+   "records": 29,
+   "evaluated": 29,
+   "approved": 0,
+   "quarantined_v01": true
+  },
+  "gap_register_items": {
+   "total": 34,
+   "P0": 0,
+   "P1": 8,
+   "P2": 21,
+   "P3": 5
+  },
+  "m17_defects": 11
+ },
+ "machine": {
+  "cpu": "Intel Xeon @ 2.60 GHz",
+  "vcpu": 2,
+  "ram_mb": 3939.9,
+  "gpu": false,
+  "kernel": "6.1.158+",
+  "compiler": "gcc 12.2 + OpenMP",
+  "python": "3.11.2",
+  "numpy": false,
+  "torch": false,
+  "pypi_egress": false,
+  "env_fingerprint": "18224d78...4657ce"
+ },
+ "model_baseline": {
+  "parameters": 224320,
+  "d": 64,
+  "layers": 3,
+  "ctx": 128,
+  "vocab": 512,
+  "tokenizer": "nvtok-v1",
+  "weights_sha256": "72e101fd48be16bf4a765d557792e83d4c0fdd410c6706cf06c205bf26ffad6b",
+  "run": "benchmarks/m17/runs/lvl4-english/run.json",
+  "train_loss_reported": 3.5770075882807952,
+  "val_loss_reported": 5.575796976853335,
+  "epochs": 6.714780401435264,
+  "tokens": 11999232
+ },
+ "corpus_baseline": {
+  "fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "documents": 451,
+  "train_docs": 319,
+  "train_tokens": 2144294,
+  "train_bytes": 3381712,
+  "val_docs": 79,
+  "test_docs": 53,
+  "train_composition_bytes": {
+   "biology": 0.743,
+   "dialogue": 0.191,
+   "euclid": 0.034,
+   "algorithms": 0.032
+  },
+  "han_chars": 0,
+  "kana_chars": 0
+ },
+ "m18_findings_baseline": {
+  "g_eval_4_closed": true,
+  "in_distribution_gap_nats": 0.2209,
+  "distribution_mismatch_nats": 5.2163,
+  "skyla_bits_in_dist": 5.668,
+  "bigram_bits": 5.789,
+  "diversity_effect_bits": -0.059,
+  "exposure_effect_bits": -1.406,
+  "sizes_unattainable_mb": [
+   10,
+   30
+  ]
+ },
+ "artifacts_verify_on": [
+  "docs/m17/M17_TRAINING_DATA_MANIFEST.json",
+  "skyla/native/manifests/m14-split-v1.json",
+  "skyla/native/manifests/nvtok-v1.json",
+  "benchmarks/m17/runs/lvl4-english/run.json"
+ ],
+ "artifact_sha256": {
+  "docs/m17/M17_TRAINING_DATA_MANIFEST.json": "0bfefe8b95cc0f0a803312ae8f074ed8d6199c376d72c2c18991b6d4d2a6b901",
+  "skyla/native/manifests/m14-split-v1.json": "d0dd37e593073871faa41b5678c7ba8640c5a9709712fd935cb7c8ca17b0df84",
+  "skyla/native/manifests/nvtok-v1.json": "34f712287552ef85539ec8b839b6eab7325af7de31e832aafb02d34d0d6a5252",
+  "benchmarks/m17/runs/lvl4-english/run.json": "68a6f066331439b5df43890ad34197e1347390e8424838a7d2496037127a9d7a",
+  "skyla/m17/learning_verify.py": "ce84621cbafe00a16fe1407e93e514670d6016f2e8f3af8fbabab9e6409b00b1"
+ }
+}

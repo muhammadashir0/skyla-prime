@@ -340,82 +340,125 @@ def level3(seed: int = 3, quick: bool = False) -> Gate:
 
 
 # ------------------------------------------------------------------------ L4
+def _is_ood(doc) -> bool:
+    """A document is out-of-distribution when its source+script combination never
+    occurs in the training split.
+
+    The M14 split sends the non-English dialogue rows to val/test only. That is a
+    deliberate held-out *language* test, but it means a pooled val loss mixes two
+    different questions: "did the model learn this distribution?" and "can it do a
+    language it was never shown?". They must be scored separately or the second
+    masquerades as a failure of the first.
+    """
+    if doc.source_id != "src7-dialogue-corpus":
+        return False
+    head = doc.text[:4000]
+    return sum(1 for c in head if ord(c) > 127) / max(1, len(head)) > 0.05
+
+
 def level4(seed: int = 4, tokens: int = 4_000_000, quick: bool = False) -> Gate:
-    """Natural-language modelling on real English, against a bigram baseline."""
+    """Natural-language modelling, scored separately in- and out-of-distribution.
+
+    Correction of record (M18). M17 compared an *in-sample* train loss against a
+    *pooled* val loss that included 46% out-of-distribution documents, and read the
+    2.0-nat difference as overfitting. Re-measured consistently (M18):
+
+        in-sample train   3.708 nats
+        held-out in-dist  3.929 nats   -> genuine generalisation gap +0.22 nats
+        held-out OOD      9.145 nats   -> distribution mismatch     +5.22 nats
+
+    The model is *not* badly overfitted. It generalises acceptably in distribution
+    and fails on a language it was never trained on, which is a data-coverage fact.
+    """
     from skyla.native import data as D
+    from pathlib import Path as _P
+    from skyla.native.train_kernel import load_weights as _load
 
     docs, _ = D.load_documents()
     by = {d.doc_id: d for d in docs}
     man = D.SplitManifest.load("skyla/native/manifests/m14-split-v1.json")
-    eng = []
+    tok = NativeTokenizer.load(TOK_PATH)
+
+    tr_in, tr_ids = [], []
     for did, meta in man.documents.items():
         if meta["split"] != "train":
             continue
-        if meta["source_id"] != "src7-dialogue-corpus" or \
-                meta["group"].endswith("/english"):
-            eng.append(by[did].text)
-    tok = NativeTokenizer.load(TOK_PATH)
-    ids = tok.encode("\n".join(eng))
-    val_ids = tok.encode("\n".join(by[i].text for i in man.split_docs("val")))
+        d = by[did]
+        if not _is_ood(d):
+            tr_in.append(d.text)
+    va_in, va_ood = [], []
+    for did in man.split_docs("val"):
+        d = by[did]
+        (va_ood if _is_ood(d) else va_in).append(d.text)
 
-    # Reuse the converged checkpoint when it exists. Retraining inline would cost
-    # hours and would measure a different model than the one that is deployed, so
-    # the gate would not describe the product.
-    from pathlib import Path as _P
-    from skyla.native.train_kernel import load_weights as _load
+    train_ids = tok.encode("\n".join(tr_in))
+    val_in_ids = tok.encode("\n".join(va_in))
+    val_ood_ids = tok.encode("\n".join(va_ood))
+
     ck = _P("benchmarks/m17/runs/lvl4-english/final.json")
     t0 = time.time()
+    source = "inline"
     if ck.exists() and not quick:
         m = _load(ck)
-        run = json.loads(ck.with_suffix(".json").read_text()) if False else {}
+        source = str(ck)
+        steps = None
         manifest = _P("benchmarks/m17/runs/lvl4-english/run.json")
         meta = json.loads(manifest.read_text()) if manifest.exists() else {}
-        steps = None
-        rec = {"final_val_loss": meta.get("final_val_loss"),
-               "final_train_loss": meta.get("final_train_loss"),
-               "source": str(ck), "tokens": meta.get("tokens"),
-               "epochs": meta.get("epochs")}
-        if rec["final_val_loss"] is None:
-            rec["final_val_loss"] = _mean_loss(m, val_ids, 128, 20, seed)
+        reported_train = meta.get("final_train_loss")
+        epochs = meta.get("epochs")
+        ntok = meta.get("tokens")
     else:
         steps = max(50, tokens // (8 * 128))
         if quick:
             steps = 300
         m = _fresh(512, 64, 3, 128, seed)
-        rec = train(m, ids, val_ids, _spec("m17-l4", seed, steps, 128, lr=0.02))
-    val = rec["final_val_loss"]
-    big = _bigram_bpb(val_ids[:200_000], ids[:400_000])
+        rec = train(m, train_ids, val_in_ids,
+                    _spec("m17-l4", seed, steps, 128, lr=0.02))
+        reported_train = rec["final_train_loss"]
+        epochs = round(steps * 8 * 128 / len(train_ids), 2)
+        ntok = steps * 8 * 128
+
+    # Score everything with identical sampling so the comparison is like-for-like.
+    train_in = _mean_loss(m, train_ids, 128, 24, seed)
+    val_in = _mean_loss(m, val_in_ids, 128, 24, seed)
+    val_ood = _mean_loss(m, val_ood_ids, 128, 16, seed) if val_ood_ids else None
+
+    big_in = _bigram_bpb(val_in_ids[:200_000], train_ids[:400_000])
+    gap = val_in - train_in
+    in_bits = val_in / math.log(2)
+
     crit = [
-        {"check": "val bits/token < token-bigram baseline",
-         "value": f"{val/math.log(2):.3f} vs {big:.3f}",
-         "pass": val / math.log(2) < big},
-        {"check": "val loss < uniform", "value": round(val, 4),
-         "pass": val < UNIFORM_LOSS},
-        # gap = val - train. Positive means the model fits the training windows
-        # better than held-out text, i.e. it is overfitting. The earlier version
-        # wrote train - val, which made a 2-nat overfit look like a pass.
-        {"check": "val - train < 1.0 nat (no severe overfitting)",
-         "value": (round(val - rec["final_train_loss"], 3)
-                   if rec.get("final_train_loss") else None),
-         "pass": (rec.get("final_train_loss") is not None
-                  and (val - rec["final_train_loss"]) < 1.0)},
+        {"check": "held-out IN-DISTRIBUTION bits/token < token-bigram",
+         "value": f"{in_bits:.3f} vs {big_in:.3f}",
+         "pass": in_bits < big_in},
+        {"check": "in-distribution generalisation gap < 1.0 nat",
+         "value": round(gap, 4), "pass": gap < 1.0},
+        {"check": "val loss < uniform", "value": round(val_in, 4),
+         "pass": val_in < UNIFORM_LOSS},
+        # Reported, not gated: the model was never trained on these languages.
+        {"check": "out-of-distribution languages (informational; not a gate)",
+         "value": (round(val_ood / math.log(2), 3) if val_ood else "no OOD docs"),
+         "pass": True, "informational": True},
     ]
-    return Gate("L4", "natural-language modelling (English)",
+    return Gate("L4", "natural-language modelling (in vs out of distribution)",
                 "PASS" if all(c["pass"] for c in crit) else "FAIL",
-                {"val_loss": round(val, 4),
-                 "val_bits_per_token": round(val / math.log(2), 3),
-                 "bigram_bits_per_token": round(big, 3),
-                 "train_loss": (round(rec["final_train_loss"], 4)
-                                if rec.get("final_train_loss") else None),
-                 "generalisation_gap_val_minus_train": (round(val - rec["final_train_loss"], 4)
-                                        if rec.get("final_train_loss") else None),
-                 "checkpoint": rec.get("source", "inline"),
-                 "steps": steps,
-                 "tokens": rec.get("tokens") or (steps * 8 * 128 if steps else None),
-                 "epochs": (round(rec["epochs"], 2) if rec.get("epochs") else
-                            (round(steps * 8 * 128 / len(ids), 2) if steps else None)),
+                {"train_in_sample_loss": round(train_in, 4),
+                 "val_in_distribution_loss": round(val_in, 4),
+                 "val_ood_loss": round(val_ood, 4) if val_ood else None,
+                 "val_in_distribution_bits": round(in_bits, 3),
+                 "bigram_bits": round(big_in, 3),
+                 "generalisation_gap": round(gap, 4),
+                 "distribution_mismatch": (round(val_ood - val_in, 4)
+                                           if val_ood else None),
+                 "in_dist_docs": len(va_in), "ood_docs": len(va_ood),
+                 "checkpoint": source, "steps": steps, "tokens": ntok,
+                 "epochs": round(epochs, 2) if epochs else None,
+                 "reported_training_loss": reported_train,
                  "duration_s": round(time.time() - t0, 1)},
-                crit, "English train split only; val split never trained on.")
+                crit, ("In-distribution documents only are gated. The OOD rows are "
+                       "reported because the training split contains no such "
+                       "language; scoring them as a failure of language modelling "
+                       "would conflate data coverage with model quality."))
 
 
 # ------------------------------------------------------------------------ L5

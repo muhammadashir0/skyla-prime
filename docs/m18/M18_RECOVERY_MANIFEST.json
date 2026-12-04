@@ -1,0 +1,102 @@
+{
+ "schema": "m18-recovery-manifest-v1",
+ "milestone": "M18",
+ "generated_utc": "2026-12-04T04:30:00Z",
+ "purpose": "Everything needed to reconstruct M18's claims from a fresh clone.",
+ "principle": "A claim that cannot be reconstructed from files in the repository is not a result, it is an assertion.",
+ "base": {
+  "milestone": "M17",
+  "commit": "6bbe9fcea260c0ac6675aa83f0aca4031b195f66",
+  "parent": "38e64a0",
+  "previous_bundles": {
+   "/home/user/v170-m17-preserved": {
+    "files": 4,
+    "checksums_verified": true,
+    "size_mb": 104
+   },
+   "/home/user/v150-m16-preserved": {
+    "files": 4,
+    "checksums_verified": true
+   },
+   "/home/user/v140-m14-preserved": {
+    "present": true
+   },
+   "/home/user/v140-m14_1-corrected": {
+    "checksums_verified": true
+   }
+  },
+  "note": "The m17/m16 recovery bundles live OUTSIDE the repository and outside the workspace snapshot. They are not a substitute for anything that must survive in git."
+ },
+ "source_changes": [
+  {
+   "path": "skyla/m17/learning_verify.py",
+   "change": "level4() rewritten: in-distribution and out-of-distribution scored separately with one sampling procedure on both sides; OOD reported but not gated",
+   "why": "the M17 gap was computed from two different populations (G-EVAL-4)",
+   "backward_compatible": true,
+   "other_gates_touched": false
+  },
+  {
+   "path": "tools/m18_volume_study.py",
+   "change": "new: data-volume instrument, regimes A/B, renormalised bigram",
+   "why": "M18 4.1"
+  },
+  {
+   "path": "tools/m18_report_tables.py",
+   "change": "new: generates report tables from result files",
+   "why": "tables must not drift from results"
+  },
+  {
+   "path": "skyla/m18/verify.py",
+   "change": "new: checkpoint round-trip, result consistency, honesty assertions",
+   "why": "make claims checkable"
+  },
+  {
+   "path": ".gitignore",
+   "change": "comment added explaining why M18 .f64 payloads are committed",
+   "why": "deviation from m15-m17 convention, deliberate"
+  }
+ ],
+ "checkpoints": {
+  "location": "benchmarks/m18/volume/<run>/",
+  "runs": 12,
+  "kept": "every run, including the ones that lost to the baseline",
+  "deleted": "none",
+  "payload_committed": true,
+  "payload_rationale": "save_weights writes weights to final.f64 and only a header to final.json; ignoring the .f64 would leave headers reporting hashes for absent weights",
+  "integrity": "load_weights refuses a checkpoint whose recomputed hash does not match the header; verified by flipping one bit and observing the refusal"
+ },
+ "results": {
+  "volume_study": "benchmarks/m18/volume/results.json",
+  "per_run_curves": "benchmarks/m18/volume/<run>/curve.jsonl",
+  "generated_tables": "docs/m18/M18_TABLES.md",
+  "generated_summary": "docs/m18/M18_RESULTS.json",
+  "l4_rescore": "docs/m18/l4_m18.json"
+ },
+ "manifests": {
+  "baseline": "docs/m18/M18_BASELINE_MANIFEST.json",
+  "data": "docs/m18/M18_DATA_MANIFEST.json",
+  "experiments": "docs/m18/M18_EXPERIMENT_MANIFEST.json"
+ },
+ "verify": {
+  "command": "/tmp/env4/bin/python -m skyla.m18.verify",
+  "scope": "checkpoints + results + baseline + honesty assertions",
+  "last_result": "87/87 checks passed",
+  "negative_control": "a single flipped bit in a .f64 payload is detected (load_weights raises 'weight hash mismatch after load')"
+ },
+ "tests": {
+  "m18": "tests/m18/test_volume_study.py (21 tests, no skips)",
+  "rule": "tests needing essential data FAIL when it is missing rather than skipping",
+  "full_suite_at_close": "2082 baseline + 21 new"
+ },
+ "not_preserved_and_why": {
+  "exposure_sweep_script": "RESOLVED before publication: the driver now lives at tools/m18_exposure_sweep.py. It was originally written to /tmp, which the recovery manifest flagged as a real gap; the gap was closed rather than documented and left.",
+  "fetched_web_pages": "prices and paper claims are recorded in the documents with URL and date; the pages themselves were not stored"
+ },
+ "remaining_risks": [
+  "The repository is shallow (1 graft); bundles must not assume full ancestry.",
+  "Every M18 effect is single-seed. Paired-seed replication is required before any promotion.",
+  "The m17/m16/m14 recovery bundles are outside git and are not covered by any committed checksum.",
+  "Experiments C is still running at the time this manifest was written; its results must be appended and M18_TABLES.md regenerated before the milestone closes.",
+  "Experiment C completed after this manifest was first written; results appended to benchmarks/m18/volume/results.json and M18_TABLES.md regenerated."
+ ]
+}
