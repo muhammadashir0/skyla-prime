@@ -137,7 +137,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -205,7 +206,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -273,7 +275,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -341,7 +344,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -409,7 +413,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -459,7 +464,8 @@
    "known_limitations": [
     "does not beat the token bigram on held-out in-distribution text",
     "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -562,7 +568,8 @@
    },
    "known_limitations": [
     "loses to the bigram on: src7-biology-textbook",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -664,7 +671,8 @@
     "verdict": "MODEL_WINS"
    },
    "known_limitations": [
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -767,7 +775,8 @@
    },
    "known_limitations": [
     "loses to the bigram on: src7-biology-textbook",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -869,7 +878,8 @@
     "verdict": "MODEL_WINS"
    },
    "known_limitations": [
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -972,7 +982,8 @@
    },
    "known_limitations": [
     "loses to the bigram on: src7-biology-textbook",
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   },
   {
@@ -1074,7 +1085,8 @@
     "verdict": "MODEL_WINS"
    },
    "known_limitations": [
-    "human review not performed; generation quality unverified"
+    "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+    "human review not performed"
    ]
   }
  ]
