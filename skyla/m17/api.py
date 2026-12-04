@@ -1,0 +1,464 @@
+"""M17 product API: chat, streaming, memory, consent and arena.
+
+Mounted into the existing FastAPI application (``skyla/api/app.py``) rather than
+introducing a second service, so it inherits the existing authentication,
+throttling, audit logging, database guard and egress policy instead of
+reimplementing them.
+
+Endpoints
+---------
+Chat
+    ``GET  /api/m17/status``                 model availability and limits
+    ``POST /api/m17/chat``                   create a conversation
+    ``GET  /api/m17/chats``                  list / search
+    ``GET  /api/m17/chats/{id}``             messages + consent
+    ``PATCH /api/m17/chats/{id}``            rename
+    ``DELETE /api/m17/chats/{id}``           delete
+    ``POST /api/m17/chats/{id}/messages``    send, server-sent events
+    ``POST /api/m17/chats/{id}/regenerate``  re-decode the last turn
+    ``POST /api/m17/messages/{id}/edit``     edit and resubmit
+    ``POST /api/m17/messages/{id}/feedback`` thumbs up/down + optional comment
+Consent
+    ``PUT  /api/m17/chats/{id}/consent``     store / memory / training, independently
+    ``POST /api/m17/chats/{id}/withdraw-training``
+Memory
+    ``GET/POST /api/m17/memory``             list, add
+    ``PATCH/DELETE /api/m17/memory/{id}``    edit/disable, delete
+    ``GET  /api/m17/memory/export``          export
+    ``DELETE /api/m17/memory``               purge all
+Arena
+    ``GET  /api/m17/arena/config``           available configurations
+    ``POST /api/m17/arena/battle``           create a battle from real decodes
+    ``POST /api/m17/arena/battle/{id}/vote``
+    ``GET  /api/m17/arena/standings``        leaderboard, or why there is none
+
+Streaming
+---------
+``/messages`` returns ``text/event-stream``. Every event is produced by an actual
+``engine.stream`` iteration; there is no path that emits prewritten text. If the
+model is not loaded the endpoint returns 503 with a structured error and the UI
+renders it as a failure, per the M17 rule against disguising limitations.
+"""
+from __future__ import annotations
+
+import json
+import time
+from typing import Any
+
+from fastapi import APIRouter, Header, HTTPException
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+
+from . import arena as arena_mod
+from .engine import GenerationConfig, ModelUnavailable, get_engine
+from .store import get_store
+
+router = APIRouter(prefix="/api/m17", tags=["m17"])
+
+
+# --------------------------------------------------------------------- payloads
+class NewChat(BaseModel):
+    title: str = "New chat"
+    store: bool = True
+
+
+class Rename(BaseModel):
+    title: str
+
+
+class SendMessage(BaseModel):
+    content: str = Field(min_length=1, max_length=4000)
+    max_new_tokens: int = Field(default=80, ge=1, le=256)
+    temperature: float = Field(default=0.8, ge=0.0, le=2.0)
+    top_k: int | None = Field(default=40, ge=1, le=512)
+    include_memory: bool = True
+
+
+class Feedback(BaseModel):
+    rating: str
+    comment: str = ""
+
+
+class EditMessage(BaseModel):
+    content: str = Field(min_length=1, max_length=4000)
+
+
+class ConsentUpdate(BaseModel):
+    store: bool | None = None
+    memory: bool | None = None
+    training: bool | None = None
+
+
+class MemoryAdd(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class MemoryUpdate(BaseModel):
+    text: str | None = None
+    enabled: bool | None = None
+
+
+class BattleRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=4000)
+    variant_ids: list[str] = Field(default_factory=list)
+
+
+class Vote(BaseModel):
+    outcome: str
+    reason: str = ""
+
+
+# ------------------------------------------------------------------ dependency
+def _principal(authorization: str | None) -> tuple[dict, str]:
+    """Reuse the main application's authentication.
+
+    Imported lazily to avoid a circular import: ``skyla.api.app`` imports this
+    router when it is mounted.
+    """
+    from skyla.api.app import _resolve_user
+    user, _scopes = _resolve_user(authorization)
+    owner = user.get("id")
+    if not owner:
+        raise HTTPException(403, "No tenant identity on this principal")
+    return user, owner
+
+
+def _store():
+    return get_store()
+
+
+# ----------------------------------------------------------------------- status
+@router.get("/status")
+def status(authorization: str | None = Header(None)):
+    _user, _owner = _principal(authorization)
+    try:
+        eng = get_engine()
+        info = eng.load()
+        state = "ready"
+    except ModelUnavailable as exc:
+        info = {"loaded": False, "error": str(exc)}
+        state = "unavailable"
+    return {
+        "state": state,
+        "model": info,
+        "capability_class": "limited-research-alpha",
+        "honesty": {
+            "generation": ("Local sequence modelling from a small English corpus. "
+                           "Not a general assistant.") if state == "ready"
+                          else "No native checkpoint is loaded; generation is "
+                               "refused rather than substituted.",
+            "knowledge": "Retrieved passages are quoted with provenance and are "
+                         "never presented as the model's own generation.",
+        },
+        "limits": {"max_new_tokens": 256, "prompt_chars": 4000,
+                   "max_concurrent_requests": 1},
+    }
+
+
+# ------------------------------------------------------------------------- chat
+@router.post("/chat", status_code=201)
+def new_chat(body: NewChat, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return _store().create_conversation(owner, body.title, store=body.store)
+
+
+@router.get("/chats")
+def list_chats(q: str = "", authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return {"conversations": _store().list_conversations(owner, q)}
+
+
+@router.get("/chats/{cid}")
+def get_chat(cid: str, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    st = _store()
+    conv = st.get_conversation(cid, owner)
+    if not conv:
+        raise HTTPException(404, "Conversation not found")
+    return {"conversation": conv, "messages": st.list_messages(cid)}
+
+
+@router.patch("/chats/{cid}")
+def rename_chat(cid: str, body: Rename, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    if not _store().rename_conversation(cid, owner, body.title):
+        raise HTTPException(404, "Conversation not found")
+    return {"ok": True, "title": body.title}
+
+
+@router.delete("/chats/{cid}")
+def delete_chat(cid: str, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    if not _store().delete_conversation(cid, owner):
+        raise HTTPException(404, "Conversation not found")
+    return {"deleted": cid}
+
+
+def _sse(event: str, data: dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+def _build_prompt(store, owner: str, cid: str, user_text: str,
+                  include_memory: bool) -> tuple[str, list[dict]]:
+    """Assemble the model prompt from recent turns plus *relevant* memory.
+
+    Memory is only included when it overlaps the user's words. Including every
+    stored fact in every request would be both a privacy leak and a quality
+    problem at a 128-token context.
+    """
+    msgs = store.list_messages(cid)
+    recent = msgs[-6:]
+    parts = []
+    for m in recent:
+        who = "User" if m["role"] == "user" else "SKYLA"
+        parts.append(f"{who}: {m['content'].strip()}")
+    used_memory: list[dict] = []
+    if include_memory and store.get_consent(cid)["memory"]:
+        used_memory = store.relevant_memory(owner, user_text)
+        if used_memory:
+            facts = " ".join(f"- {m['text']}" for m in used_memory)
+            parts.insert(0, f"Known about the user:\n{facts}")
+    parts.append(f"User: {user_text.strip()}\nSKYLA:")
+    return "\n".join(parts), used_memory
+
+
+@router.post("/chats/{cid}/messages")
+def send_message(cid: str, body: SendMessage,
+                 authorization: str | None = Header(None)):
+    """Send a message and stream the genuine model output as SSE."""
+    _user, owner = _principal(authorization)
+    st = _store()
+    if not st.get_conversation(cid, owner):
+        raise HTTPException(404, "Conversation not found")
+
+    try:
+        eng = get_engine()
+        eng.load()
+    except ModelUnavailable as exc:
+        # Refuse, loudly. No fallback text is generated here.
+        raise HTTPException(503, detail={
+            "error": "model_unavailable",
+            "message": str(exc),
+            "action": "Generation requires a verified native checkpoint.",
+        }) from exc
+
+    st.add_message(cid, "user", body.content)
+    prompt, used_memory = _build_prompt(st, owner, cid, body.content,
+                                        body.include_memory)
+    conv = st.get_conversation(cid, owner) or {}
+    if conv.get("title") in (None, "", "New chat"):
+        st.rename_conversation(cid, owner, body.content.strip()[:60])
+
+    cfg = GenerationConfig(max_new_tokens=body.max_new_tokens,
+                           temperature=body.temperature, top_k=body.top_k)
+
+    def events():
+        collected: list[str] = []
+        record = None
+        yield _sse("start", {"conversation_id": cid,
+                             "model": eng.status().get("weights_sha256", "")[:16],
+                             "memory_used": [m["text"] for m in used_memory]})
+        try:
+            for delta, rec in eng.stream(prompt, cfg):
+                record = rec
+                if delta:
+                    collected.append(delta)
+                    yield _sse("token", {"delta": delta})
+        except Exception as exc:  # surfaced to the client, not swallowed
+            yield _sse("error", {"message": f"{type(exc).__name__}: {exc}"})
+            return
+        text = "".join(collected)
+        tel = record.as_dict() if record else {}
+        saved = st.add_message(cid, "assistant", text,
+                               model_version=str(eng.status().get("weights_sha256"))[:16],
+                               telemetry=tel)
+        yield _sse("done", {"message_id": saved["id"], "text": text,
+                            "telemetry": tel,
+                            "honesty": ("Generated by the local SKYLA checkpoint. "
+                                        "Local coherence only; not verified fact.")})
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache",
+                                      "X-Accel-Buffering": "no"})
+
+
+@router.post("/chats/{cid}/regenerate")
+def regenerate(cid: str, body: SendMessage,
+               authorization: str | None = Header(None)):
+    """Re-decode the final turn. The previous assistant message is superseded,
+    not silently mutated: the branch is truncated and the new turn appended."""
+    _user, owner = _principal(authorization)
+    st = _store()
+    if not st.get_conversation(cid, owner):
+        raise HTTPException(404, "Conversation not found")
+    msgs = st.list_messages(cid)
+    last_user = next((m for m in reversed(msgs) if m["role"] == "user"), None)
+    if not last_user:
+        raise HTTPException(409, "Nothing to regenerate")
+    st.truncate_after(cid, owner, last_user["id"])
+    st._exec("UPDATE messages SET deleted=0 WHERE id=?", (last_user["id"],))
+    return send_message(cid, body, authorization)
+
+
+@router.post("/messages/{mid}/edit")
+def edit_message(mid: str, body: EditMessage,
+                 authorization: str | None = Header(None)):
+    """Edit a user turn and resubmit, discarding the branch that followed."""
+    _user, owner = _principal(authorization)
+    st = _store()
+    row = st._one("SELECT m.*, c.id AS cid FROM messages m JOIN conversations c "
+                  "ON c.id=m.conversation_id WHERE m.id=? AND c.owner_id=?",
+                  (mid, owner))
+    if not row:
+        raise HTTPException(404, "Message not found")
+    if row["role"] != "user":
+        raise HTTPException(409, "Only user messages can be edited")
+    st.truncate_after(row["cid"], owner, mid)
+    st._exec("UPDATE messages SET deleted=0 WHERE id=?", (mid,))
+    st.edit_message(mid, owner, body.content)
+    return send_message(row["cid"], SendMessage(content=body.content), authorization)
+
+
+@router.post("/messages/{mid}/feedback", status_code=201)
+def feedback(mid: str, body: Feedback,
+             authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    st = _store()
+    row = st._one("SELECT m.id FROM messages m JOIN conversations c ON "
+                  "c.id=m.conversation_id WHERE m.id=? AND c.owner_id=?",
+                  (mid, owner))
+    if not row:
+        raise HTTPException(404, "Message not found")
+    try:
+        out = st.add_feedback(mid, owner, body.rating, body.comment)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {**out, "meaning": ("A thumbs-up is a preference signal, not proof "
+                               "of correctness.")}
+
+
+# ---------------------------------------------------------------------- consent
+@router.put("/chats/{cid}/consent")
+def set_consent(cid: str, body: ConsentUpdate,
+                authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    st = _store()
+    flags = {k: v for k, v in body.model_dump().items() if v is not None}
+    try:
+        out = st.set_consent(cid, owner, **flags)
+    except KeyError as exc:
+        raise HTTPException(404, "Conversation not found") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"consent": out,
+            "explanation": {
+                "store": "Conversation history is saved for you to reopen.",
+                "memory": "Facts you confirm may be remembered and used when relevant.",
+                "training": "Content may enter a FUTURE training dataset after review.",
+                "independence": ("These are separate permissions. Storing a "
+                                 "conversation never opts it into training."),
+            }}
+
+
+@router.post("/chats/{cid}/withdraw-training")
+def withdraw_training(cid: str, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    try:
+        return _store().withdraw_training(cid, owner)
+    except KeyError as exc:
+        raise HTTPException(404, "Conversation not found") from exc
+
+
+# ----------------------------------------------------------------------- memory
+@router.get("/memory")
+def list_memory(authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return {"memories": _store().list_memory(owner)}
+
+
+@router.post("/memory", status_code=201)
+def add_memory(body: MemoryAdd, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return _store().add_memory(owner, body.text)
+
+
+@router.patch("/memory/{mid}")
+def update_memory(mid: str, body: MemoryUpdate,
+                  authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    if not _store().update_memory(mid, owner, text=body.text, enabled=body.enabled):
+        raise HTTPException(404, "Memory not found")
+    return {"ok": True}
+
+
+@router.delete("/memory/{mid}")
+def delete_memory(mid: str, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    if not _store().delete_memory(mid, owner):
+        raise HTTPException(404, "Memory not found")
+    return {"deleted": mid}
+
+
+@router.delete("/memory")
+def purge_memory(authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return {"purged": _store().purge_memory(owner)}
+
+
+@router.get("/memory/export")
+def export_memory(authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    return _store().export_memory(owner)
+
+
+# ------------------------------------------------------------------------ arena
+@router.get("/arena/config")
+def arena_config(authorization: str | None = Header(None)):
+    _user, _owner = _principal(authorization)
+    return {"variants": arena_mod.configuration_variants(),
+            "disclosure": ("All configurations decode the same SKYLA checkpoint. "
+                           "Any ranking is between decoding settings, not "
+                           "between models."),
+            "min_battles_per_pair": arena_mod.MIN_BATTLES_PER_PAIR,
+            "min_distinct_users": arena_mod.MIN_DISTINCT_USERS}
+
+
+@router.post("/arena/battle", status_code=201)
+def create_battle(body: BattleRequest,
+                  authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    try:
+        eng = get_engine()
+        eng.load()
+    except ModelUnavailable as exc:
+        raise HTTPException(503, detail={"error": "model_unavailable",
+                                         "message": str(exc)}) from exc
+    cfg_all = {c["id"]: c for c in arena_mod.configuration_variants()}
+    chosen = [cfg_all[i] for i in body.variant_ids if i in cfg_all] or \
+        [cfg_all["cfg-greedy"], cfg_all["cfg-sampled"]]
+    try:
+        cands = arena_mod.generate_candidates(eng, body.prompt, chosen)
+        return arena_mod.create_battle(_store(), owner, body.prompt, cands)
+    except arena_mod.InsufficientCandidates as exc:
+        raise HTTPException(409, detail={"error": "insufficient_candidates",
+                                         "message": str(exc)}) from exc
+
+
+@router.post("/arena/battle/{bid}/vote")
+def vote(bid: str, body: Vote, authorization: str | None = Header(None)):
+    _user, owner = _principal(authorization)
+    try:
+        return arena_mod.record_vote(_store(), bid, owner, body.outcome,
+                                     body.reason)
+    except KeyError as exc:
+        raise HTTPException(404, "Battle not found") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/arena/standings")
+def arena_standings(authorization: str | None = Header(None)):
+    _user, _owner = _principal(authorization)
+    st = _store()
+    return {**arena_mod.standings(st),
+            "manipulation": arena_mod.manipulation_report(st)}

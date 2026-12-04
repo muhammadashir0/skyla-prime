@@ -1,0 +1,41 @@
+{
+ "schema": "m17-baseline-manifest-v1",
+ "generated_at": "2026-12-03T22:07:10+00:00",
+ "purpose": "Environment this milestone was measured on. Recorded once; later claims are relative to this.",
+ "cpu": {
+  "model": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logical_count": 2,
+  "threads_available": 2
+ },
+ "memory": {
+  "total_mb": 3939.9
+ },
+ "storage": {
+  "free_gb_at_start": 10.46
+ },
+ "os": {
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "kernel": "6.1.158+",
+  "machine": "x86_64"
+ },
+ "python": {
+  "version": "3.11.2",
+  "executable": "/tmp/env4/bin/python",
+  "numpy_available": false,
+  "torch_available": false
+ },
+ "compiler": {
+  "gcc_version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "openmp_headers_present": true
+ },
+ "accelerator": {
+  "gpu": false,
+  "note": "CPU-only; no CUDA device and no torch installed."
+ },
+ "constraints": {
+  "pypi_network": "blocked (documented in M16 and re-confirmed here)",
+  "cloud_or_gpu": "prohibited by milestone policy",
+  "paid_resources": "none"
+ },
+ "fingerprint": "18224d7848052d6cf689f04a30f652f4085892d3a5537549e749d8a3b4f657ce"
+}

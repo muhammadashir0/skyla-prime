@@ -758,10 +758,29 @@ def audit(authorization: str | None = Header(None)):
     return db.audit_recent(100)
 
 
+# ------------------------------------------------------------------- M17 product
+# The chat / memory / consent / arena surface lives in skyla.m17.api and is
+# mounted here so it reuses this module's authentication, throttling, audit and
+# egress policy rather than opening a second service.
+try:
+    from ..m17.api import router as _m17_router
+    app.include_router(_m17_router)
+except Exception as _m17_exc:  # pragma: no cover - import-time guard
+    # A broken M17 router must not take down the operational API, but it must not
+    # be silent either: /api/m17/status reports the failure.
+    log.error("m17 router unavailable: %s", _m17_exc)
+
+    @app.get("/api/m17/status")
+    def _m17_unavailable():
+        return {"state": "unavailable", "error": str(_m17_exc)}
+
+
 # ---------------------------------------------------------------- dashboard
 STATIC = Path(__file__).resolve().parent.parent.parent / "apps" / "web" / "static"
 if STATIC.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
+    app.mount("/chat", StaticFiles(directory=str(STATIC / "chat"), html=True),
+              name="chat")
 
 
 @app.get("/")
