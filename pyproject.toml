@@ -23,5 +23,8 @@ build-backend = "setuptools.build_meta"
 include = ["skyla*"]
 
 [tool.pytest.ini_options]
+markers = [
+    "slow: trains a real candidate checkpoint; minutes rather than milliseconds",
+]
 testpaths = ["tests"]
 asyncio_mode = "auto"

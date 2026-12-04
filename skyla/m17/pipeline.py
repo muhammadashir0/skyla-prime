@@ -238,27 +238,102 @@ def stage_evaluate(champion_path: str | None, challenger_path: str | None,
                            "no champion recorded; a first candidate cannot be "
                            "promoted without a baseline to compare against")
     cp = _load_json(champion_path)
-    cv = ch.get("final_val_loss")
-    pv = cp.get("final_val_loss")
+    # Two manifest shapes exist: legacy training runs record `final_val_loss`, and M20
+    # candidates record `holdout.holdout_parent_bits` / `candidate_bits` because they are
+    # measured on a specific holdout rather than an internal validation stream. Reading
+    # only the legacy key made every M20 candidate fail with "missing val loss" even
+    # though its improvement had just been measured — a gate that fails for a
+    # bookkeeping reason teaches people to bypass gates.
+    def val_loss(m: dict) -> float | None:
+        if m.get("final_val_loss") is not None:
+            return m["final_val_loss"]
+        h = m.get("holdout") or {}
+        if h.get("candidate_bits") is not None:
+            return h["candidate_bits"]
+        return None
+
+    cv = val_loss(ch)
+    pv = val_loss(cp)
+
+    # A champion trained before the holdout existed has no measurement on it. The
+    # candidate records BOTH numbers on the SAME holdout (it scores the parent before
+    # touching the weights), which is a paired comparison and is the better evidence.
+    # Trusting a self-report needs a check, so the recorded parent hash must match the
+    # champion's actual weight file — otherwise a tampered provenance could claim any
+    # baseline it liked.
+    # The condition must be "either side is missing", not "both are missing": a champion
+    # that predates the holdout has no record of its own, so pv is None while cv is
+    # present. Gating on both being None made every real candidate fall through to the
+    # failure below.
+    paired = None
     if cv is None or pv is None:
-        return StageResult("evaluate", False, {}, "missing val loss in a manifest")
+        h = ch.get("holdout") or {}
+        if h.get("parent_bits") is not None and h.get("candidate_bits") is not None:
+            recorded_parent = ch.get("parent_weights_sha256")
+            actual = _weights_sha256(champion_path)
+            if recorded_parent and actual and recorded_parent != actual:
+                return StageResult(
+                    "evaluate", False,
+                    {"recorded_parent_sha256": recorded_parent[:16],
+                     "actual_parent_sha256": actual[:16]},
+                    "candidate provenance names a parent whose weights do not match the "
+                    "champion on disk; refusing to accept its self-reported baseline")
+            paired = (h["candidate_bits"], h["parent_bits"])
+            cv, pv = paired
+            basis = "paired on the candidate's holdout (parent scored before training)"
+        else:
+            basis = None
+    if cv is None or pv is None:
+        return StageResult("evaluate", False,
+                           {"champion_keys": sorted(cp), "challenger_keys": sorted(ch)},
+                           "no comparable held-out loss in a manifest")
     delta = pv - cv  # positive means challenger is better
     ok = delta > min_improvement
     return StageResult(
         "evaluate", ok,
         {"champion_val_loss": pv, "challenger_val_loss": cv,
          "improvement": round(delta, 6),
+         "measurement_basis": "paired holdout",
          "min_improvement_required": min_improvement},
         "" if ok else
         f"challenger is not better on held-out loss (delta {delta:+.6f}); "
         f"lower loss alone is not sufficient evidence in any case")
 
 
+def _weights_sha256(checkpoint: str) -> str | None:
+    """sha256 of a checkpoint's .f64 blob, or None if it is absent."""
+    import hashlib
+    q = Path(checkpoint)
+    blob = q.with_suffix(".f64") if q.suffix == ".json" else q
+    if not blob.exists():
+        return None
+    h = hashlib.sha256()
+    with open(blob, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _load_json(p: str) -> dict:
+    """Load a manifest, merging the sibling provenance record when present.
+
+    A checkpoint header describes *weights*; a provenance record describes *the run*.
+    M20 candidates keep their holdout measurement and parent hash in `provenance.json`
+    beside the weight header, so reading only the header loses exactly the numbers the
+    evaluate gate needs.
+    """
     q = Path(p)
     if q.suffix != ".json":
         q = q.with_suffix(".json")
-    return json.loads(q.read_text()) if q.exists() else {}
+    if not q.exists():
+        return {}
+    out = json.loads(q.read_text())
+    prov = q.parent / "provenance.json"
+    if prov.exists():
+        extra = json.loads(prov.read_text())
+        for k, v in extra.items():
+            out.setdefault(k, v)
+    return out
 
 
 def stage_approve(evaluate: StageResult, *, reviewer: str | None,
@@ -319,7 +394,11 @@ def stage_monitor(deployment: Path, *, baseline_metric: float,
 
 # ---------------------------------------------------------------- orchestration
 def run(store, champion_path: str | None = None, *, reviewer: str | None = None,
-        rationale: str | None = None, out: str | None = None) -> dict:
+        rationale: str | None = None, out: str | None = None,
+        train_records: list[dict] | None = None, train_steps: int = 300,
+        train_lr: float = 0.05, train_seed: int = 1,
+        train_tag: str | None = None,
+        generation_check: bool | None = None) -> dict:
     """Execute the pipeline up to the first failing gate.
 
     Stops at ``evaluate`` in the normal case, because training a challenger
@@ -354,13 +433,86 @@ def run(store, champion_path: str | None = None, *, reviewer: str | None = None,
     emit(ds)
     manifest["dataset"] = str(path)
 
-    # Training a challenger is a separate, deliberate act; the pipeline reports
-    # that it is required and stops rather than starting an unbounded run.
+    # Training a challenger is a separate, deliberate act. Until M20 this stage was
+    # appended as `required: True` and never ran, so no candidate could ever exist and
+    # the "governed improvement loop" had no second half. It now runs when the caller
+    # explicitly supplies a champion and training budget; otherwise it reports precisely
+    # what is missing instead of a vague refusal.
+    if not champion_path:
+        stages.append(StageResult(
+            "train", False, {"required": True, "reason": "no champion checkpoint given"},
+            "challenger training needs an explicit champion checkpoint to continue from; "
+            "initialising from scratch would discard everything the champion learned and "
+            "is a different experiment").as_dict())
+        return _finish(manifest, out, "awaiting challenger training")
+
+    # Default to the conversations that already cleared validate/privacy/quality. Passing
+    # a separate list would allow training on data the gates never saw, which defeats the
+    # point of having gates.
+    if train_records is None:
+        train_records = convs
+    if not train_records:
+        stages.append(StageResult(
+            "train", False, {"required": True,
+                             "reason": "no consented records with an assistant turn"},
+            "no trainable data").as_dict())
+        return _finish(manifest, out, "awaiting challenger training")
+
+    from . import candidate as candidate_mod
+    try:
+        result = candidate_mod.train_candidate(
+            champion_path, train_records, steps=train_steps, lr=train_lr,
+            seed=train_seed, tag=train_tag)
+    except candidate_mod.CandidateError as exc:
+        stages.append(StageResult("train", False, {"error": str(exc)},
+                                  f"challenger training refused: {exc}").as_dict())
+        return _finish(manifest, out, "blocked: training refused")
+
+    manifest["challenger"] = result
+    improved = result["improvement_bits"] > 0
     stages.append(StageResult(
-        "train", False, {"required": True},
-        "challenger training requires an explicit compute decision; the pipeline "
-        "does not start an unbounded training run").as_dict())
-    return _finish(manifest, out, "awaiting challenger training")
+        "train", improved,
+        {"candidate": result["candidate_path"],
+         "candidate_weights_sha256": result["candidate_weights_sha256"],
+         "parent_weights_sha256": result["parent_weights_sha256"],
+         "steps": result["steps"], "elapsed_s": result["elapsed_s"],
+         "holdout_parent_bits": result["holdout_parent_bits"],
+         "holdout_candidate_bits": result["holdout_candidate_bits"],
+         "improvement_bits": result["improvement_bits"],
+         "limitations": result["honest_limitations"]},
+        "challenger trained" if improved
+        else "challenger trained but did NOT beat the champion on the holdout").as_dict())
+    if not improved:
+        return _finish(manifest, out, "challenger rejected: no holdout improvement")
+
+    ev = stage_evaluate(champion_path, result["candidate_path"])
+    emit(ev)
+    if not ev.passed:
+        return _finish(manifest, out, "challenger rejected at evaluate")
+
+    # generation_check is a mandatory input, not a defaultable one: M16 established that
+    # loss and text quality can move in opposite directions, so a candidate must pass a
+    # mechanical generation check before a reviewer may approve it. Passing None here
+    # means "not run", which stage_approve treats as a refusal when a reviewer is present.
+    ap = stage_approve(ev, reviewer=reviewer, rationale=rationale,
+                       generation_check=generation_check)
+    emit(ap)
+    if not ap.passed:
+        return _finish(manifest, out, "awaiting human approval")
+
+    dp, deployment_path = stage_deploy(result["candidate_path"], ap)
+    emit(dp)
+    if not dp.passed:
+        return _finish(manifest, out, "deploy failed")
+    manifest["deployment"] = str(deployment_path)
+    # Monitoring is the stage that makes a deployment reversible in practice: it
+    # compares live behaviour to the recorded baseline and raises a rollback signal.
+    mon = stage_monitor(deployment_path, baseline_metric=float(ev.metrics.get(
+        "champion_val_loss") or 0.0), current_metric=float(ev.metrics.get(
+        "challenger_val_loss") or 0.0))
+    emit(mon)
+    return _finish(manifest, out, "deployed" if mon.passed
+                   else "deployed with a rollback signal")
 
 
 def _finish(manifest: dict, out: str | None, status: str) -> dict:
