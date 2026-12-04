@@ -96,19 +96,6 @@
   "han_chars": 0,
   "kana_chars": 0
  },
- "m18_findings_baseline": {
-  "g_eval_4_closed": true,
-  "in_distribution_gap_nats": 0.2209,
-  "distribution_mismatch_nats": 5.2163,
-  "skyla_bits_in_dist": 5.668,
-  "bigram_bits": 5.789,
-  "diversity_effect_bits": -0.059,
-  "exposure_effect_bits": -1.406,
-  "sizes_unattainable_mb": [
-   10,
-   30
-  ]
- },
  "artifacts_verify_on": [
   "docs/m17/M17_TRAINING_DATA_MANIFEST.json",
   "skyla/native/manifests/m14-split-v1.json",
@@ -121,5 +108,57 @@
   "skyla/native/manifests/nvtok-v1.json": "34f712287552ef85539ec8b839b6eab7325af7de31e832aafb02d34d0d6a5252",
   "benchmarks/m17/runs/lvl4-english/run.json": "68a6f066331439b5df43890ad34197e1347390e8424838a7d2496037127a9d7a",
   "skyla/m17/learning_verify.py": "ce84621cbafe00a16fe1407e93e514670d6016f2e8f3af8fbabab9e6409b00b1"
+ },
+ "m18_findings_final": {
+  "g_eval_4_closed": true,
+  "in_distribution_gap_nats": 0.2209,
+  "distribution_mismatch_nats": 5.2163,
+  "skyla_bits_in_dist": 5.668,
+  "bigram_bits": 5.789,
+  "experiment_A_fixed_epochs_bits": [
+   8.034,
+   7.844,
+   7.315,
+   6.628
+  ],
+  "experiment_B_matched_tokens_bits": [
+   7.219,
+   7.271,
+   7.237,
+   7.278
+  ],
+  "experiment_C_exposure_bits": [
+   7.278,
+   6.481,
+   6.049,
+   5.705
+  ],
+  "c_exposure_monotone": true,
+  "c_exposure_diminishing": true,
+  "runs_beating_token_bigram": [
+   "C-8800k"
+  ],
+  "total_study_runs": 12,
+  "sizes_unattainable_mb": [
+   10,
+   30
+  ],
+  "note": "The C effect is causal (data fixed); the B effect is not.",
+  "experiment_A_exposure_effect_bits": 1.406,
+  "experiment_B_diversity_effect_bits": 0.059,
+  "sign_convention": "Improvements are positive in *_effect_bits: 1.406 means A improved by 1.406 bits, 0.059 means B moved by 0.059 bits (i.e. it did not meaningfully improve), 1.573 means C improved by 1.573 bits."
+ },
+ "m18_findings_baseline": {
+  "g_eval_4_closed": true,
+  "in_distribution_gap_nats": 0.2209,
+  "distribution_mismatch_nats": 5.2163,
+  "skyla_bits_in_dist": 5.668,
+  "bigram_bits": 5.789,
+  "diversity_effect_bits": -0.059,
+  "exposure_effect_bits": -1.406,
+  "sizes_unattainable_mb": [
+   10,
+   30
+  ]
  }
 }

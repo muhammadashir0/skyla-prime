@@ -90,12 +90,35 @@ def main() -> int:
                   f"| Gradient exposure ({summaries['update_range'][0]} → "
                   f"{summaries['update_range'][1]} updates) | **{d_exp:+.3f}** | data varies with it |"]
 
+    # ---- the causal result, which is Experiment C and not the A/B separation
+    if C:
+        deltas = [C[i]["val_in_dist_bits"] - C[i + 1]["val_in_dist_bits"]
+                  for i in range(len(C) - 1)]
+        summaries["exposure_causal_total_bits"] = round(
+            C[0]["val_in_dist_bits"] - C[-1]["val_in_dist_bits"], 3)
+        summaries["exposure_deltas"] = [round(d, 3) for d in deltas]
+        summaries["exposure_monotone"] = all(d > 0 for d in deltas)
+        summaries["exposure_diminishing"] = (len(deltas) >= 2 and deltas[0] > deltas[-1])
+        summaries["winners"] = [r["label"] for r in A + B + C if r["beats_bigram"]]
+        lines += ["", "## The causal result (Experiment C, fixed corpus)", "",
+                  "| Interval | Δ bits/token |", "|---|---|"]
+        for i, d in enumerate(deltas):
+            lines.append(f"| {C[i]['label']} → {C[i+1]['label']} | **{d:+.3f}** |")
+        lines += ["", f"Total: **{C[0]['val_in_dist_bits'] - C[-1]['val_in_dist_bits']:+.3f} "
+                      f"bits** over an 8× increase in token budget, at constant data.",
+                  f"Monotone: **{summaries['exposure_monotone']}** · "
+                  f"Diminishing: **{summaries['exposure_diminishing']}**"]
+
     # ---- vs baselines
     lines += ["", "## Against baselines (held-out in-distribution text)", "",
-              "| Configuration | bits/token | Beats token bigram? |", "|---|---|---|"]
+              "| Configuration | bits/token | Token bigram | Beats it? |", "|---|---|---|---|"]
     for r in A + B + (C or []):
         lines.append(f"| {r['label']} | {fmt(r['val_in_dist_bits'])} | "
+                     f"{fmt(r['bigram_bits_val_in'])} | "
                      f"{'**yes**' if r['beats_bigram'] else 'no'} |")
+    n_win = sum(1 for r in A + B + (C or []) if r["beats_bigram"])
+    lines += ["", f"**{n_win} of {len(A+B+(C or []))} runs beat the token bigram.** "
+                  "The rest are reported, not hidden."]
 
     # ---- M17 verification state
     learn = load(LEARN)

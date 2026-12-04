@@ -23,11 +23,12 @@ picture of what the path would actually require.
    bigram** on held-out in-distribution text (**5.668 vs 5.789 bits/token**).
    (G-EVAL-4, closed.)
 
-2. **The model is update-starved, not data-starved.** At a *matched* token budget,
-   seven times more unique data changes held-out loss by **0.059 bits/token**. At
-   *matched* data, 24 times more optimizer updates changes it by **1.406 bits**.
-   Experiment A (fixed epochs) and B (matched tokens) separate these cleanly and it is
-   the first causal result in this project's history. (G-TRAIN-1, open.)
+2. **The model is update-starved, not data-starved — and the lever is flattening.**
+   At a *matched* token budget, seven times more unique data changes held-out loss by
+   **0.059 bits/token**. At *matched* data, 1.1 → 8.8 M tokens of exposure moves it
+   from **7.278 to 5.705 bits** — monotone, causal, no confound. But each doubling
+   returns less (0.797 → 0.432 → 0.344 bits), so "train longer" is not unlimited
+   either. The next candidate is the recipe, which is unmeasured. (G-TRAIN-1, open.)
 
 3. **The 10 MB and 30 MB study points are unattainable.** The corpus is 3.38 MB. No
    filler was synthesised. The study reports 0.48 / 0.96 / 1.86 / 3.38 MB and states
@@ -53,7 +54,7 @@ Every item independently re-verified against the repository, not against the M17
 | M17 config/manifests recompute | epochs 11,999,232 ÷ 1,786,988 = 6.715 ✓; corpus 451 docs ✓ | consistent |
 | Registry integrity | 29 records, **0 approved**, v0.1 quarantined | unchanged |
 | Full test suite at preflight | `pytest tests/ -q -rs` | **2082 passed, 86 skipped, 0 failed** (2921.6 s) |
-| Full test suite at close | same, including 21 new M18 tests | **2103 passed, 86 skipped, 0 failed** (5625.5 s) |
+| Full test suite at close | same, including 25 new M18 tests | **2107 passed, 86 skipped, 0 failed** (1165.3 s) |
 | Skips are environmental | grouped by cause | 59 namespace, 21 cgroup, 2 egress, 1 optional, 1 perimeter |
 | Data-dependent tests fail rather than skip when data is missing | inspected | confirmed |
 | Machine resources | recorded | 2 vCPU Xeon 2.60 GHz, 3939.9 MB, no GPU, no numpy/torch |
@@ -156,7 +157,8 @@ Full detail: `M18_DATA_VOLUME_STUDY.md`. Tables are auto-generated into
 | 24× more **updates**, data varies | **−1.406** |
 
 **The gain in A is exposure, not diversity.** The pre-flight conclusion that the model
-was data-limited is therefore *qualified in this report, not quietly kept*. It remains
+was data-limited is therefore *qualified in this report, not quietly kept* — and
+Experiment C then confirmed the exposure reading causally while showing it flattens. It remains
 true for **coverage** — no training teaches Han from a corpus containing none — but for
 **loss** at this scale the limiter is the number of gradient updates.
 
@@ -165,8 +167,28 @@ bits. The largest run here used 1,837 and reached 6.628. Consistent with the exp
 hypothesis, and the reason **no configuration in this study beats a token bigram** —
 stated plainly rather than buried.
 
-Experiment C (fixed corpus, 1.1/2.2/4.4/8.8 M tokens) tests this causally and is
-reported in `M18_DATA_VOLUME_STUDY.md` §7 when complete.
+### Experiment C — fixed corpus, increasing exposure
+
+| Tokens | Updates | Epochs | bits/token | Δ vs previous |
+|---|---|---|---|---|
+| 1.1 M | 1,074 | 0.58 | **7.278** | — |
+| 2.2 M | 2,148 | 1.17 | **6.481** | −0.797 |
+| 4.4 M | 4,296 | 2.34 | **6.049** | −0.432 |
+| 8.8 M | 8,593 | 4.68 | **5.705** | −0.344 |
+
+C-1100k reproduces B-3.38MB exactly (7.278 bits, 1,074 updates) — a determinism check
+that passed. The exposure effect is **causal**, since data is held constant, and it is
+**diminishing**: returns roughly halve between the first and second doubling and fall
+again on the third. The fitted exponent is b ≈ 0.85 in `ΔL ∝ D^-b`.
+
+**C-8800k at 5.705 bits is the only run in the study that beats the token bigram
+(5.809)** — by 0.104 bits, at 8× the tokens of the anchor run, with a margin a seed
+replication could erase. It is reported because it is the result, not as a victory.
+
+One confound is stated rather than hidden: the cosine schedule decays over each run's
+own length, so "more tokens" here also means "a longer, slower decay". The measured
+effect is the effect of **a longer training run** — the decision anyone would actually
+make — not of arithmetic on step count alone.
 
 ### Honesty constraints honoured
 
@@ -312,7 +334,7 @@ Stated explicitly, because these are the claims a less careful report would make
 
 | Would-be claim | Truth |
 |---|---|
-| "SKYLA now beats baselines" | It beats a token bigram **in distribution** (5.668 vs 5.789) and **loses to one out of distribution**. No study configuration beats a bigram. |
+| "SKYLA now beats baselines" | 10 of 12 study runs **lose** to a token bigram. Two beat it: the M17 model (5.668 vs 5.789) and C-8800k (5.705 vs 5.809), both by ~0.1 bit and both out of distribution by a mile. |
 | "We fixed overfitting" | There was no overfitting. We fixed the **measurement**. |
 | "More data is the answer" | More **updates** gave 24× the effect of more data. |
 | "Multilingual support" | 7.9 of 12 scripts; **zero** Han, **zero** Kana. |

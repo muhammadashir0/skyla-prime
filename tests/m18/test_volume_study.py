@@ -208,6 +208,54 @@ def test_no_result_claims_to_beat_bigram_without_evidence():
         assert r["beats_bigram"] == (r["val_in_dist_bits"] < r["bigram_bits_val_in"])
 
 
+def test_every_run_is_scored_against_the_same_baseline_formula():
+    """A study whose baseline changes definition between runs measures nothing."""
+    d = json.loads(RESULTS.read_text())
+    for r in d["runs"]:
+        assert r.get("bigram_formula", "").startswith("add-1 renormalised"), r["label"]
+
+
+def test_exposure_effect_is_monotone_at_fixed_data():
+    """Experiment C's whole point: fixed corpus, rising exposure, falling loss.
+
+    If this ever stops being monotone the exposure finding is wrong and the roadmap
+    must change again - which is exactly why it is a test and not a paragraph.
+    """
+    d = json.loads(RESULTS.read_text())
+    c = sorted([r for r in d["runs"] if r["label"].startswith("C-")],
+               key=lambda r: r["tokens_trained"])
+    if len(c) < 3:
+        pytest.fail("Experiment C has fewer than 3 runs - the claim cannot be checked")
+    assert len({r["unique_tokens"] for r in c}) == 1, "the corpus must be fixed across C"
+    bits = [r["val_in_dist_bits"] for r in c]
+    assert bits == sorted(bits, reverse=True), f"loss not monotone in exposure: {bits}"
+    assert bits[0] - bits[-1] > 1.0, "exposure effect smaller than claimed"
+
+
+def test_exposure_returns_are_diminishing():
+    """The report claims returns halve between doublings. Verify, do not assert."""
+    d = json.loads(RESULTS.read_text())
+    c = sorted([r for r in d["runs"] if r["label"].startswith("C-")],
+               key=lambda r: r["tokens_trained"])
+    if len(c) < 4:
+        pytest.fail("need 4 exposure points to check diminishing returns")
+    b = [r["val_in_dist_bits"] for r in c]
+    deltas = [b[i] - b[i + 1] for i in range(len(b) - 1)]
+    assert all(x > 0 for x in deltas), f"some doubling did not help: {deltas}"
+    assert deltas[0] > deltas[-1], f"no diminishing returns: {deltas}"
+
+
+def test_c_anchor_reproduces_b_at_the_same_budget():
+    """C-1100k and B-3.38MB are the same run; a mismatch means nondeterminism."""
+    d = json.loads(RESULTS.read_text())
+    c = [r for r in d["runs"] if r["label"] == "C-1100k"]
+    b = [r for r in d["runs"] if r["label"] == "B-3.38MB-1100k"]
+    if not c or not b:
+        pytest.fail("anchor runs missing")
+    assert c[0]["optimizer_updates"] == b[0]["optimizer_updates"]
+    assert abs(c[0]["val_in_dist_bits"] - b[0]["val_in_dist_bits"]) < 1e-9
+
+
 def test_generalisation_gap_has_the_right_sign():
     """gap = val - train. A negative gap means train is worse, which is suspicious."""
     d = json.loads(RESULTS.read_text())

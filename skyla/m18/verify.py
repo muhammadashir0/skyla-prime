@@ -141,10 +141,23 @@ def verify_honesty() -> None:
         check("report claim: exposure effect is large (>1 bit)", exp > 1.0, f"{exp:.3f}")
         check("report claim: diversity effect is small (<0.2 bits)", div < 0.2, f"{div:.3f}")
 
-    # The report states no configuration beats the bigram. Verify that claim.
-    winners = [r["label"] for r in runs if r["beats_bigram"]]
-    check("report claim: no study run beats the token bigram", not winners,
-          f"unexpected winners: {winners}")
+    # The report states that almost every run loses to the token bigram, and that the
+    # one that beats it does so by a margin small enough to be fragile. Verify both
+    # halves - the second especially, because a large win would mean the claim of a
+    # marginal result is wrong in the other direction.
+    winners = [r for r in runs if r["beats_bigram"]]
+    check("report claim: most runs lose to the token bigram",
+          len(winners) <= 2, f"{len(winners)} of {len(runs)} runs won")
+    for w in winners:
+        margin = w["bigram_bits_val_in"] - w["val_in_dist_bits"]
+        check(f"report claim: {w['label']} margin is marginal (<0.5 bits)",
+              0 < margin < 0.5, f"{margin:+.3f} bits")
+    # The reported winner must be the longest-trained run, not an early fluke.
+    if winners:
+        longest = max(runs, key=lambda r: r["tokens_trained"])
+        check("report claim: the winning run is the longest-trained one",
+              longest["beats_bigram"],
+              f"longest is {longest['label']}, winner(s) {[w['label'] for w in winners]}")
 
     # Every gap must be small enough that 'not overfitting' is a fair description.
     worst = max(r["generalisation_gap"] for r in runs)

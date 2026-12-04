@@ -211,11 +211,12 @@ beats the baseline by more than seed variance on held-out in-distribution text.
 
 | # | Change | Hypothesis | Cost | Kill criterion |
 |---|---|---|---|---|
-| 1 | **Data volume** (in progress) | loss falls with unique bytes; repeated epochs saturate | hours | no measurable fall from 1→3.38 MB |
+| 1 | ~~Data volume~~ **DONE** | loss falls with unique bytes; repeated epochs saturate | hours | none — effect measured: diversity −0.06 bits, exposure −1.57 bits |
+| 1b | **Learning rate + optimizer** (next) | the curve's level is set by the recipe, not only by step count | ~1 h | no change beyond seed noise at fixed exposure |
 | 2 | **RMSNorm** replacing current norm (S9) | equal quality, fewer FLOPs | ~1 h | quality drop > seed variance |
 | 3 | **RoPE** replacing learned absolute positions (S4) | enables context > 128; better extrapolation | ~4 h | no gain at 128; *and* no gain at 256 |
 | 4 | **Tokenizer efficiency** | 512-token vocab wastes bits on rare pieces | ~1 day | bpb unchanged at equal bytes |
-| 5 | Weight decay / dropout / LR schedule | only if #1–#4 leave residual overfitting | ~1 day each | no change beyond seed noise |
+| 5 | Weight decay / dropout | only if #1–#4 leave residual overfitting | ~1 day each | no change beyond seed noise |
 | 6 | GQA/MQA | **defer** — needs ≥32 heads to be meaningful | — | — |
 
 Note the ordering: five of six items are cheap and the expensive one is last. That is

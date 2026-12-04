@@ -175,8 +175,14 @@ recorded here rather than smoothed away.
 | Matched epochs, 261 → 1,837 updates | **−1.406** | exposure |
 
 At a fixed optimizer-update count, **seven times more unique data is worth 0.06
-bits/token**. Twenty-four times more updates are worth 1.41 bits. The model is
+bits/token**. More updates are worth far more: at fixed data, 1.1 → 8.8 M tokens
+(1,074 → 8,593 updates) took held-out loss from **7.278 to 5.705 bits/token**, a
+**−1.573 bit** improvement, monotone and with no confound. The model is
 **update-starved**, not primarily data-starved, at this scale and learning rate.
+
+That effect is also **flattening** — 0.797, then 0.432, then 0.344 bits per doubling —
+so neither "more data" nor "more epochs" is an unlimited lever. The next candidate is the
+recipe itself (learning rate, optimizer), which is unmeasured.
 
 **Consequences, stated plainly:**
 
@@ -193,7 +199,7 @@ bits/token**. Twenty-four times more updates are worth 1.41 bits. The model is
 
 | ID | Severity | Component | Evidence | Root cause | Correction | Status |
 |---|---|---|---|---|---|---|
-| **G-TRAIN-1** | **P1** | Training recipe | Matched tokens: 7× data → −0.059 bits. Matched epochs: 24× updates → −1.406 bits. M17's 5.668-bit model used 11,718 updates vs 1,837 here. | The training recipe (SGD+momentum, LR 0.02, cosine, 1 epoch default) is far from converged at the update counts used in every study run before M17's convergence run. | Experiment C isolates exposure at fixed data; then sweep learning rate and optimizer at fixed exposure. **Not yet closed.** | **OPEN** |
+| **G-TRAIN-1** | **P1** | Training recipe | Matched tokens: 7× data → −0.059 bits. Matched epochs: 24× updates → −1.406 bits. **Experiment C at fixed data and 1.1→8.8 M tokens: 7.278 / 6.481 / 6.049 / 5.705 bits — monotone, causal, flattening** (Δ −0.797, −0.432, −0.344). | The training recipe (SGD+momentum, LR 0.02, cosine, 1 epoch default) is far from converged at the update counts used in every study run before M17's convergence run. | Exposure effect confirmed causally. The remaining unknown is whether the *recipe* (LR, optimizer) moves the curve's level or only its speed — that is M18-ED. **Not yet closed.** | **OPEN** |
 
 **No severity was downgraded to make this neater.** G-DATA-1 and G-TRAIN-1 are both P1
 and they are different problems.

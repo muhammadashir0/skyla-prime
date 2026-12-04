@@ -1,125 +1,192 @@
 {
-  "schema": "m18-experiment-manifest-v1",
-  "generated_utc": "2026-12-04T04:00:00Z",
-  "milestone": "M18",
-  "principle": "Every experiment records what was frozen, what varied, and what would falsify it. A result without a kill criterion is not an experiment.",
-  "frozen_across_all_m18_experiments": {
-    "architecture": {"d": 64, "layers": 3, "heads": 4, "ctx": 128, "vocab": 512, "parameters": 224320},
-    "tokenizer": "nvtok-v1",
-    "optimizer": "SGD momentum 0.9, grad clip 1.0",
-    "lr": 0.02,
-    "lr_schedule": "cosine to 5% with 5% warmup",
-    "batch_sequences": 8,
-    "tokens_per_step": 1024,
-    "seed": 1,
-    "eval_cadence": "steps/20, 8 batches",
-    "final_scoring": "fixed sampling, 24 batches",
-    "val_test_isolation": true
+ "schema": "m18-experiment-manifest-v1",
+ "generated_utc": "2026-12-04T04:00:00Z",
+ "milestone": "M18",
+ "principle": "Every experiment records what was frozen, what varied, and what would falsify it. A result without a kill criterion is not an experiment.",
+ "frozen_across_all_m18_experiments": {
+  "architecture": {
+   "d": 64,
+   "layers": 3,
+   "heads": 4,
+   "ctx": 128,
+   "vocab": 512,
+   "parameters": 224320
   },
-  "experiments": [
-    {
-      "id": "M18-E0",
-      "name": "generalisation-gap decomposition",
-      "instrument": "inline (skyla/native/train_kernel + m17 checkpoint)",
-      "question": "Is the M17 2.0-nat gap overfitting or a comparison artefact?",
-      "varied": "scoring population only (in-distribution vs out-of-distribution)",
-      "hypothesis": "the pooled val loss mixes two populations and inflates the apparent gap",
-      "falsifier": "in-distribution gap also near 2.0 nats",
-      "result": {"in_dist_gap_nats": 0.2209, "distribution_mismatch_nats": 5.2163,
-                 "skyla_bits": 5.668, "bigram_bits": 5.789},
-      "outcome": "hypothesis supported; M17 conclusion corrected",
-      "closes": "G-EVAL-4",
-      "status": "COMPLETE"
-    },
-    {
-      "id": "M18-EA",
-      "name": "data volume, fixed epochs",
-      "instrument": "tools/m18_volume_study.py --regime A",
-      "question": "Does more unique data at one epoch lower held-out loss?",
-      "varied": "corpus size 0.48 / 0.96 / 1.86 / 3.38 MB (source-stratified)",
-      "confound": "tokens and updates both grow",
-      "hypothesis": "loss falls monotonically with corpus size",
-      "falsifier": "non-monotone or flat loss",
-      "result": {"bits": [8.034, 7.844, 7.315, 6.628],
-                 "updates": [261, 518, 1017, 1837],
-                 "gaps_nats": [-0.0126, -0.0175, -0.0426, -0.0627]},
-      "outcome": "monotone improvement of 1.406 bits; no run beats a token bigram",
-      "status": "COMPLETE"
-    },
-    {
-      "id": "M18-EB",
-      "name": "data volume, matched tokens",
-      "instrument": "tools/m18_volume_study.py --regime B",
-      "question": "At a fixed token budget, does more unique data help?",
-      "varied": "corpus size at constant 1.1 M tokens",
-      "confound": "smaller corpora are repeated (0.58-4.11 epochs)",
-      "hypothesis": "if data diversity matters, loss falls with corpus size",
-      "falsifier": "flat loss across corpus sizes",
-      "result": {"bits": [7.219, 7.271, 7.237, 7.278],
-                 "epochs": [4.11, 2.07, 1.06, 0.58],
-                 "updates": 1074,
-                 "spread_bits": 0.059},
-      "outcome": "FLAT. Diversity is worth 0.059 bits; exposure is worth 1.406.",
-      "opens": "G-TRAIN-1",
-      "status": "COMPLETE"
-    },
-    {
-      "id": "M18-EC",
-      "name": "exposure sweep at fixed corpus",
-      "instrument": "/tmp/exposure_sweep.py",
-      "question": "Is the exposure effect causal, or an artefact of the A/B design?",
-      "varied": "total tokens trained 1.1 / 2.2 / 4.4 / 8.8 M on a fixed 3.38 MB corpus",
-      "confound": "none - data is constant",
-      "hypothesis": "loss falls monotonically with exposure at fixed data",
-      "falsifier": "loss plateaus across the exposure range",
-      "status": "IN PROGRESS",
-      "note": "If it plateaus, the limiter is capacity or the LR schedule and the roadmap changes again."
-    },
-    {
-      "id": "M18-ED",
-      "name": "learning-rate and optimizer sweep",
-      "status": "PROPOSED",
-      "question": "Is the exposure finding specific to SGD+momentum at lr 0.02?",
-      "varied": "lr in {0.005, 0.02, 0.05}, optimizer in {SGD+momentum, AdamW}",
-      "held_constant": "exposure (fixed tokens), corpus, architecture",
-      "entry_condition": "EC complete",
-      "why": "cheapest possible test of whether renting a GPU would even help"
-    },
-    {
-      "id": "M18-EE",
-      "name": "RoPE vs learned absolute positions",
-      "status": "PROPOSED",
-      "question": "Does rotary position encoding improve or extend context?",
-      "varied": "position encoding only",
-      "held_constant": "everything else",
-      "source": "Su et al., arXiv:2104.09864, 20 Apr 2021",
-      "kill_criterion": "no gain at 128 and no gain at 256 tokens",
-      "entry_condition": "ED complete"
-    },
-    {
-      "id": "M18-EF",
-      "name": "RMSNorm vs current norm",
-      "status": "PROPOSED",
-      "varied": "normalisation layer only",
-      "source": "Zhang & Sennrich, arXiv:1910.06764, 16 Oct 2019",
-      "kill_criterion": "quality drop larger than seed variance",
-      "entry_condition": "ED complete"
-    },
-    {
-      "id": "M18-EG",
-      "name": "paired-seed replication of EA/EB/EC",
-      "status": "REQUIRED BEFORE ANY PROMOTION",
-      "question": "Are the reported effects larger than seed variance?",
-      "varied": "seed only",
-      "why": "every M18 effect is currently single-seed; differences under ~0.1 bits are not resolvable"
-    }
-  ],
-  "not_planned_and_why": {
-    "mixture_of_experts": "resident expert state exceeds available RAM and the model is not capacity-limited",
-    "GQA_MQA": "4 attention heads is too few for head-sharing to be meaningful",
-    "long_context_attention": "ctx 128 makes T^2 trivial; no long documents",
-    "capacity_increase": "no evidence of capacity saturation; forbidden without evidence",
-    "synthetic_data": "no non-circular generation path; prohibited as default foundation",
-    "10MB_30MB_study_points": "corpus is 3.38 MB; no filler will be synthesised"
+  "tokenizer": "nvtok-v1",
+  "optimizer": "SGD momentum 0.9, grad clip 1.0",
+  "lr": 0.02,
+  "lr_schedule": "cosine to 5% with 5% warmup",
+  "batch_sequences": 8,
+  "tokens_per_step": 1024,
+  "seed": 1,
+  "eval_cadence": "steps/20, 8 batches",
+  "final_scoring": "fixed sampling, 24 batches",
+  "val_test_isolation": true
+ },
+ "experiments": [
+  {
+   "id": "M18-E0",
+   "name": "generalisation-gap decomposition",
+   "instrument": "inline (skyla/native/train_kernel + m17 checkpoint)",
+   "question": "Is the M17 2.0-nat gap overfitting or a comparison artefact?",
+   "varied": "scoring population only (in-distribution vs out-of-distribution)",
+   "hypothesis": "the pooled val loss mixes two populations and inflates the apparent gap",
+   "falsifier": "in-distribution gap also near 2.0 nats",
+   "result": {
+    "in_dist_gap_nats": 0.2209,
+    "distribution_mismatch_nats": 5.2163,
+    "skyla_bits": 5.668,
+    "bigram_bits": 5.789
+   },
+   "outcome": "hypothesis supported; M17 conclusion corrected",
+   "closes": "G-EVAL-4",
+   "status": "COMPLETE"
+  },
+  {
+   "id": "M18-EA",
+   "name": "data volume, fixed epochs",
+   "instrument": "tools/m18_volume_study.py --regime A",
+   "question": "Does more unique data at one epoch lower held-out loss?",
+   "varied": "corpus size 0.48 / 0.96 / 1.86 / 3.38 MB (source-stratified)",
+   "confound": "tokens and updates both grow",
+   "hypothesis": "loss falls monotonically with corpus size",
+   "falsifier": "non-monotone or flat loss",
+   "result": {
+    "bits": [
+     8.034,
+     7.844,
+     7.315,
+     6.628
+    ],
+    "updates": [
+     261,
+     518,
+     1017,
+     1837
+    ],
+    "gaps_nats": [
+     -0.0126,
+     -0.0175,
+     -0.0426,
+     -0.0627
+    ]
+   },
+   "outcome": "monotone improvement of 1.406 bits; no run beats a token bigram",
+   "status": "COMPLETE"
+  },
+  {
+   "id": "M18-EB",
+   "name": "data volume, matched tokens",
+   "instrument": "tools/m18_volume_study.py --regime B",
+   "question": "At a fixed token budget, does more unique data help?",
+   "varied": "corpus size at constant 1.1 M tokens",
+   "confound": "smaller corpora are repeated (0.58-4.11 epochs)",
+   "hypothesis": "if data diversity matters, loss falls with corpus size",
+   "falsifier": "flat loss across corpus sizes",
+   "result": {
+    "bits": [
+     7.219,
+     7.271,
+     7.237,
+     7.278
+    ],
+    "epochs": [
+     4.11,
+     2.07,
+     1.06,
+     0.58
+    ],
+    "updates": 1074,
+    "spread_bits": 0.059
+   },
+   "outcome": "FLAT. Diversity is worth 0.059 bits; exposure is worth 1.406.",
+   "opens": "G-TRAIN-1",
+   "status": "COMPLETE"
+  },
+  {
+   "id": "M18-EC",
+   "name": "exposure sweep at fixed corpus",
+   "instrument": "/tmp/exposure_sweep.py",
+   "question": "Is the exposure effect causal, or an artefact of the A/B design?",
+   "varied": "total tokens trained 1.1 / 2.2 / 4.4 / 8.8 M on a fixed 3.38 MB corpus",
+   "confound": "cosine schedule decays over each run's own length, so this measures 'a longer run', not step count in isolation",
+   "hypothesis": "loss falls monotonically with exposure at fixed data",
+   "falsifier": "loss plateaus across the exposure range",
+   "status": "COMPLETE",
+   "note": "Prediction registered before the run ('loss should keep falling until the curve bends') and confirmed. The follow-up is M18-ED.",
+   "result": {
+    "bits": [
+     7.278,
+     6.481,
+     6.049,
+     5.705
+    ],
+    "updates": [
+     1074,
+     2148,
+     4296,
+     8593
+    ],
+    "epochs": [
+     0.58,
+     1.17,
+     2.34,
+     4.68
+    ],
+    "deltas": [
+     -0.797,
+     -0.432,
+     -0.344
+    ],
+    "anchor_reproduced": "C-1100k == B-3.38MB-1100k (7.278 bits, 1074 updates)"
+   },
+   "outcome": "Exposure effect confirmed causally at fixed data; monotone and flattening (b ~ 0.85). C-8800k is the only run in the study to beat the token bigram (5.705 vs 5.809)."
+  },
+  {
+   "id": "M18-ED",
+   "name": "learning-rate and optimizer sweep",
+   "status": "PROPOSED",
+   "question": "Is the exposure finding specific to SGD+momentum at lr 0.02?",
+   "varied": "lr in {0.005, 0.02, 0.05}, optimizer in {SGD+momentum, AdamW}",
+   "held_constant": "exposure (fixed tokens), corpus, architecture",
+   "entry_condition": "EC complete",
+   "why": "cheapest possible test of whether renting a GPU would even help"
+  },
+  {
+   "id": "M18-EE",
+   "name": "RoPE vs learned absolute positions",
+   "status": "PROPOSED",
+   "question": "Does rotary position encoding improve or extend context?",
+   "varied": "position encoding only",
+   "held_constant": "everything else",
+   "source": "Su et al., arXiv:2104.09864, 20 Apr 2021",
+   "kill_criterion": "no gain at 128 and no gain at 256 tokens",
+   "entry_condition": "ED complete"
+  },
+  {
+   "id": "M18-EF",
+   "name": "RMSNorm vs current norm",
+   "status": "PROPOSED",
+   "varied": "normalisation layer only",
+   "source": "Zhang & Sennrich, arXiv:1910.06764, 16 Oct 2019",
+   "kill_criterion": "quality drop larger than seed variance",
+   "entry_condition": "ED complete"
+  },
+  {
+   "id": "M18-EG",
+   "name": "paired-seed replication of EA/EB/EC",
+   "status": "REQUIRED BEFORE ANY PROMOTION",
+   "question": "Are the reported effects larger than seed variance?",
+   "varied": "seed only",
+   "why": "every M18 effect is currently single-seed; differences under ~0.1 bits are not resolvable"
   }
+ ],
+ "not_planned_and_why": {
+  "mixture_of_experts": "resident expert state exceeds available RAM and the model is not capacity-limited",
+  "GQA_MQA": "4 attention heads is too few for head-sharing to be meaningful",
+  "long_context_attention": "ctx 128 makes T^2 trivial; no long documents",
+  "capacity_increase": "no evidence of capacity saturation; forbidden without evidence",
+  "synthetic_data": "no non-circular generation path; prohibited as default foundation",
+  "10MB_30MB_study_points": "corpus is 3.38 MB; no filler will be synthesised"
+ }
 }

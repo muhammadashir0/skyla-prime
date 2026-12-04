@@ -57,6 +57,7 @@ that fails its exit test does not proceed.
 | **Cost** | $0 compute. Engineering time. Possible licence fees for books (not budgeted — no price invented) |
 | **Hardware** | current 2 vCPU |
 | **Exit test** | data-volume curve still falling at the largest size; ≥12 scripts present with ≥1% each; no near-duplicate leakage across splits |
+| **Note (M18 result)** | loss is still falling but only ~0.34 bits per doubling at 4.7 epochs, so data alone is a weak lever. The *coverage* argument for this stage is now stronger than the *loss* argument. |
 | **Blocking risk** | licence review; the corpus is currently 74% one textbook |
 | **Gate advanced** | C (data readiness) |
 
@@ -153,13 +154,19 @@ the model currently cannot do the things a frontier claim would require.
 
 Not a bigger model. Not a GPU.
 
-**Acquire 100 MB of openly-licensed, diverse, deduplicated text and finish the
-data-volume curve on it.**
+**Not a bigger model. Not a GPU. Not more data.**
 
-Reason: it is the only intervention where the evidence says a real gain is available
-(the loss is still falling with volume), it costs no capital, and it is a prerequisite
-for every later stage. A GPU with nothing to train on is the failure mode this
-milestone exists to prevent.
+**Sweep the learning rate and optimizer at fixed exposure, on the hardware we already
+have.**
+
+Reason: Experiment C showed exposure is the lever and that it is flattening (0.797 →
+0.432 → 0.344 bits per doubling). If the curve's *level* is set by the recipe rather than
+by step count, a learning-rate change could move the whole curve for **$0** and forty
+minutes of CPU. If it cannot, that is also worth knowing before anything is rented.
+
+Data acquisition remains the priority for **coverage** — no training teaches Han from a
+corpus that contains none — but M18's own measurement demoted it as a route to lower
+loss. Both statements belong here; neither cancels the other.
 
 ---
 

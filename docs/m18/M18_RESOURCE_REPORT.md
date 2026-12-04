@@ -30,13 +30,13 @@ meaningful number here and why it must not be compared to GPU throughput.
 | Activity | Wall time | Notes |
 |---|---|---|
 | Full test suite, preflight | **2,921.6 s** (48.7 min) | 2,082 passed, 86 skipped, 0 failed |
-| Full test suite, at close | **5,625.5 s** (93.8 min) | 2,103 passed (2,082 + 21 new), 86 skipped, 0 failed |
+| Full test suite, at close | **1,165.3 s** (19.4 min) | 2,107 passed (2,082 + 25 new), 86 skipped, 0 failed |
 | Test collection | 21.1 s | 2,168 tests collected |
 | L4 re-scoring | 1.1 s | uses the stored checkpoint |
 | Decomposition measurement | 735.9 s | 4 populations × fixed sampling |
 | Verification re-measurement | 1,559.2 s | independent second measurement |
 | Volume study A+B | ~12,900 s (3.6 h) | 8 runs, 8 checkpoints |
-| Exposure sweep C | ~2,100 s (0.6 h) | 4 runs at fixed corpus |
+| Exposure sweep C | 10,016 s (2.8 h) | 4 runs at fixed corpus |
 | **Total** | **~9.5 h wall** | 2 vCPU |
 
 ### Throughput

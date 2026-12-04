@@ -1,7 +1,7 @@
 {
  "schema": "m18-recovery-manifest-v1",
  "milestone": "M18",
- "generated_utc": "2026-12-04T04:30:00Z",
+ "generated_utc": "2026-12-04T06:45:00Z",
  "purpose": "Everything needed to reconstruct M18's claims from a fresh clone.",
  "principle": "A claim that cannot be reconstructed from files in the repository is not a result, it is an assertion.",
  "base": {
@@ -70,7 +70,8 @@
   "per_run_curves": "benchmarks/m18/volume/<run>/curve.jsonl",
   "generated_tables": "docs/m18/M18_TABLES.md",
   "generated_summary": "docs/m18/M18_RESULTS.json",
-  "l4_rescore": "docs/m18/l4_m18.json"
+  "l4_rescore": "docs/m18/l4_m18.json",
+  "experiment_c": "complete: 4 runs, results in benchmarks/m18/volume/results.json"
  },
  "manifests": {
   "baseline": "docs/m18/M18_BASELINE_MANIFEST.json",
@@ -80,11 +81,11 @@
  "verify": {
   "command": "/tmp/env4/bin/python -m skyla.m18.verify",
   "scope": "checkpoints + results + baseline + honesty assertions",
-  "last_result": "87/87 checks passed",
+  "last_result": "158/158 checks passed",
   "negative_control": "a single flipped bit in a .f64 payload is detected (load_weights raises 'weight hash mismatch after load')"
  },
  "tests": {
-  "m18": "tests/m18/test_volume_study.py (21 tests, no skips)",
+  "m18": "tests/m18/test_volume_study.py (25 tests, no skips)",
   "rule": "tests needing essential data FAIL when it is missing rather than skipping",
   "full_suite_at_close": "2082 baseline + 21 new"
  },
@@ -97,6 +98,9 @@
   "Every M18 effect is single-seed. Paired-seed replication is required before any promotion.",
   "The m17/m16/m14 recovery bundles are outside git and are not covered by any committed checksum.",
   "Experiments C is still running at the time this manifest was written; its results must be appended and M18_TABLES.md regenerated before the milestone closes.",
-  "Experiment C completed after this manifest was first written; results appended to benchmarks/m18/volume/results.json and M18_TABLES.md regenerated."
- ]
+  "Every M18 effect is single-seed; the 0.104-bit margin of C-8800k over the token bigram is within plausible seed variance.",
+  "The exposure sweep's cosine schedule decays over each run's own length, so Experiment C measures 'a longer run', not exposure in isolation. A fixed-step-count control would separate them.",
+  "Experiment C took 3.4 h instead of the estimated 1.5 h because the full suite was running concurrently on the same 2 vCPU. Throughput figures in M18_RESOURCE_REPORT are from uncontended runs."
+ ],
+ "experiment_c_note": "C-1100k exactly reproduces B-3.38MB (7.278 bits, 1074 updates), which is the determinism check that makes the other three points credible."
 }

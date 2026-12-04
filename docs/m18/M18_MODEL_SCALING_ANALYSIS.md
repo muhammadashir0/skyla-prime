@@ -133,15 +133,28 @@ overfitting *and* against saturation: a saturated model would have driven train 
 much lower than 5.35 bits. The model is **under-trained in updates**, sitting in the
 early, steep part of its curve.
 
-### What this predicts
+### What this predicted, and what happened
 
-If updates are the limiter, then extending the token budget at fixed data should keep
-lowering loss until the curve bends. Experiment C tests exactly this (1.1 → 8.8 M
-tokens on a fixed corpus). **If C plateaus, this analysis is wrong** and the limiter is
-capacity or the learning-rate schedule — in which case the roadmap changes again and
-this document is corrected rather than defended.
+When this section was written, Experiment C had not finished. It predicted:
 
----
+> If updates are the limiter, then extending the token budget at fixed data should keep
+> lowering loss until the curve bends.
+
+**Experiment C ran and the prediction held, including the bend:**
+
+| Tokens | Updates | bits/token | Δ |
+|---|---|---|---|
+| 1.1 M | 1,074 | 7.278 | — |
+| 2.2 M | 2,148 | 6.481 | −0.797 |
+| 4.4 M | 4,296 | 6.049 | −0.432 |
+| 8.8 M | 8,593 | 5.705 | −0.344 |
+
+Monotone (no plateau yet, so the model is still not capacity-saturated) and clearly
+flattening (returns roughly halve per doubling, b ≈ 0.85). The limiter is **witnessed**,
+not inferred; and its diminishing slope is now the thing to attack.
+
+This is the one prediction in M18 that was registered before its test and then confirmed.
+It is recorded as such because a prediction made after the result is not a prediction.
 
 ## 6. What we do not know
 
@@ -149,6 +162,7 @@ this document is corrected rather than defended.
 |---|---|---|
 | The loss floor for this corpus | without it, "under-trained" could mean "near the floor" | train to 50+ epochs, look for the bend |
 | Whether the law holds at 224 k params | Chinchilla's smallest point is 70 M — 300× larger | our own 10 M → 100 M sweep, needs a GPU |
+| Whether "more updates" or "a longer LR decay" is the operative cause | Experiment C varies both together | fixed step count with a schedule matched across run lengths |
 | Learning-rate sensitivity | the exposure finding may be an LR artefact | LR sweep at fixed exposure |
 | Whether bits/token tracks quality here | M17 emits `coure the coure…` at its best bpb | human review; decoding study |
 | Seed variance | all runs are seed 1 | paired seeds, required by the brief |
