@@ -648,6 +648,11 @@ def run(store, champion_path: str | None = None, *, reviewer: str | None = None,
                        generation_check=generation_check)
     emit(ap)
     if not ap.passed:
+        # Distinguish "nobody has reviewed this yet" from "a reviewer could not approve
+        # it". Reporting the first when the second happened sends people looking for a
+        # reviewer who would never have been allowed to sign off.
+        if generation_check is False:
+            return _finish(manifest, out, "rejected: generated text failed its check")
         return _finish(manifest, out, "awaiting human approval")
 
     dp, deployment_path = stage_deploy(result["candidate_path"], ap)
