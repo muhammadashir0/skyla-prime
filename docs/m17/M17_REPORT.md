@@ -216,12 +216,33 @@ In dependency order, cheapest first:
 
 | Item | Value |
 |---|---|
-| Commit | `a479d84793756f72a42ac0a18ec323e5c99335b2` |
-| Parent | `38e64a0533f8a740abecd4cb48358bd88cf5c0e8` (M16) |
+| Final commit | `0dbf94e1d8b2a065ee6cbc73d63726b268bc5aba` (this report) |
+| Work commit | `a479d84793756f72a42ac0a18ec323e5c99335b2` |
+| Parent of work commit | `38e64a0533f8a740abecd4cb48358bd88cf5c0e8` (M16) |
 | Branch | `arena/2a497c0e-skyla-prime` |
-| Remote verified | yes — remote ref read back and matched |
-| Force push | none |
+| Remote verified | yes — ref read back and matched; tree compared object-for-object |
+| Force push | **none** (`force: false`; both updates were fast-forwards) |
 | Suite at commit | 2082 passed, 86 skipped, 0 failed |
+
+### A note on how this was published
+
+`github.com:443` — the endpoint `git push` uses — became unreachable from this
+sandbox partway through the milestone (`Failed to connect to github.com port 443`
+after 130 s, repeatedly, while `api.github.com` answered normally). The two commits
+were therefore published through the GitHub REST **git-data API**: create blob →
+create tree with `base_tree` → create commit → `PATCH` the ref with `force: false`.
+
+Two things were verified rather than assumed:
+
+1. The API-created tree is **byte-identical** to the local `HEAD^{tree}`
+   (`d443481c60467f20`), asserted in the publishing script. The published content is
+   exactly the reviewed content.
+2. The ref update used `force: false`, so it could only succeed as a fast-forward.
+
+The commit SHA is identical to the local one (`0dbf94e1`) because the commit object
+was rebuilt locally from the same tree, parents and identity, and `git commit-tree`
+produces the same object. History was not rewritten: `38e64a0 → a479d84 → 0dbf94e1`
+is a straight line, and M16's `38e64a0` remains untouched.
 
 ## 13. How to verify this report
 

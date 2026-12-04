@@ -1,6 +1,15 @@
 {
  "schema": "m17-recovery-manifest-v1",
- "generated_at": "2026-12-03T22:20:00+00:00",
+ "generated_at": "2026-12-04T02:05:00+00:00",
+ "published": {
+  "final_commit": "0dbf94e1d8b2a065ee6cbc73d63726b268bc5aba",
+  "work_commit": "a479d84793756f72a42ac0a18ec323e5c99335b2",
+  "branch": "arena/2a497c0e-skyla-prime",
+  "method": "GitHub REST git-data API (github.com:443 unreachable); tree verified identical; ref PATCHed with force:false",
+  "remote_verified": true,
+  "bundle": "/home/user/v170-m17-preserved/ (m17.bundle, docs-m17.tar.gz, weights-m17.tar.gz, tests-m17.tar.gz, SHA256SUMS.txt)",
+  "bundle_checksums": "verified OK"
+ },
  "purpose": "Everything needed to reconstruct the M17 state from the repository plus the preserved bundles. Records what to verify, in what order, and what cannot be recovered.",
  "predecessor": {
   "milestone": "M16",
@@ -87,7 +96,7 @@
   {
    "step": 1,
    "command": "git log --oneline -3",
-   "expect": "HEAD is the M17 commit; its parent is 38e64a0"
+   "expect": "HEAD is 0dbf94e1 (M17 report), parent a479d84 (M17 work), parent 38e64a0 (M16)"
   },
   {
    "step": 2,
