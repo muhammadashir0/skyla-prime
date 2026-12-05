@@ -26,7 +26,7 @@
   "production_approved": [],
   "note": "research approval means 'this result is usable as evidence'. It is not production approval, and none of these models is production-approved."
  },
- "n_experiments": 13,
+ "n_experiments": 16,
  "n_approved": 0,
  "experiments": [
   {
@@ -1088,6 +1088,162 @@
     "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
     "human review not performed"
    ]
+  },
+  {
+   "id": "M22-ctx128-s1",
+   "parent": "ckpt-8593",
+   "state": "REJECTED",
+   "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+   "architecture": "d64 L3 heads4 ctx128 vocab512",
+   "parameters": 224320,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "seed2_result": {
+    "heldout_id_bits": 5.6126,
+    "heldout_ood_bits": 10.9128
+   },
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.05,
+   "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+   "sequence_construction": "BOS/EOS, no padding",
+   "updates": 8000,
+   "tokens": 8192000,
+   "held_out": {
+    "in_distribution_bits": 5.5875,
+    "out_of_distribution_bits": 11.3712
+   },
+   "vs_champion_id_bits": 0.1157,
+   "paired_seed_spread_bits": 0.0251,
+   "generation_eval": {
+    "prompt_set": "m22-prompts-v1",
+    "eos_terminations": "0/12",
+    "coherent_outputs": 0,
+    "verdict": "NO_IMPROVEMENT"
+   },
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 8000,
+     "in_distribution_bits": 5.5875,
+     "weights_sha256_prefix": "7bf157b0ef108661"
+    }
+   ],
+   "known_limitations": [
+    "total tokens held equal, so optimizer updates differ across contexts",
+    "fresh initialisation; not a continuation of the champion",
+    "78% of training tokens come from one biology textbook",
+    "rejected: held-out loss worse than champion and generation unchanged"
+   ]
+  },
+  {
+   "id": "M22-ctx256-s1",
+   "parent": "ckpt-8593",
+   "state": "REJECTED",
+   "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+   "architecture": "d64 L3 heads4 ctx256 vocab512",
+   "parameters": 232512,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "seed2_result": {
+    "heldout_id_bits": 5.7882,
+    "heldout_ood_bits": 9.0762
+   },
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.05,
+   "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+   "sequence_construction": "BOS/EOS, no padding",
+   "updates": 4000,
+   "tokens": 8192000,
+   "held_out": {
+    "in_distribution_bits": 5.7662,
+    "out_of_distribution_bits": 10.4799
+   },
+   "vs_champion_id_bits": 0.2929,
+   "paired_seed_spread_bits": 0.022,
+   "generation_eval": {
+    "prompt_set": "m22-prompts-v1",
+    "eos_terminations": "0/12",
+    "coherent_outputs": 0,
+    "verdict": "NO_IMPROVEMENT"
+   },
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 4000,
+     "in_distribution_bits": 5.7662,
+     "weights_sha256_prefix": "b5617e8bbebb8859"
+    }
+   ],
+   "known_limitations": [
+    "total tokens held equal, so optimizer updates differ across contexts",
+    "fresh initialisation; not a continuation of the champion",
+    "78% of training tokens come from one biology textbook",
+    "rejected: held-out loss worse than champion and generation unchanged"
+   ]
+  },
+  {
+   "id": "M22-ctx512-s1",
+   "parent": "ckpt-8593",
+   "state": "REJECTED",
+   "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+   "architecture": "d64 L3 heads4 ctx512 vocab512",
+   "parameters": 248896,
+   "tokenizer": "nvtok-v1",
+   "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+   "seed": 1,
+   "seed2_result": {
+    "heldout_id_bits": 6.0339,
+    "heldout_ood_bits": 10.033
+   },
+   "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+   "lr": 0.05,
+   "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+   "sequence_construction": "BOS/EOS, no padding",
+   "updates": 2000,
+   "tokens": 8192000,
+   "held_out": {
+    "in_distribution_bits": 6.0511,
+    "out_of_distribution_bits": 8.9905
+   },
+   "vs_champion_id_bits": 0.5582,
+   "paired_seed_spread_bits": 0.0172,
+   "generation_eval": {
+    "prompt_set": "m22-prompts-v1",
+    "eos_terminations": "0/12",
+    "coherent_outputs": 0,
+    "verdict": "NO_IMPROVEMENT"
+   },
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": [],
+   "checkpoints": [
+    {
+     "step": 2000,
+     "in_distribution_bits": 6.0511,
+     "weights_sha256_prefix": "70fefca5cd8db077"
+    }
+   ],
+   "known_limitations": [
+    "total tokens held equal, so optimizer updates differ across contexts",
+    "fresh initialisation; not a continuation of the champion",
+    "78% of training tokens come from one biology textbook",
+    "rejected: held-out loss worse than champion and generation unchanged"
+   ]
   }
- ]
+ ],
+ "milestones": {
+  "M22": {
+   "question": "does a longer context window improve native language generation?",
+   "answer": "NO - monotone worse in-distribution, generation unchanged at all contexts",
+   "deciding_evidence": [
+    "model saturates after ~16 tokens of context (gain k=16->128 is 0.002-0.037 bits)",
+    "order-5 n-gram at 5.102 bits beats every neural model incl. 1.34M-param M21 shapes",
+    "EOS 0/12 is structurally guaranteed: <eos> is never a target under plain encoding"
+   ],
+   "n_approved_after": 0
+  }
+ }
 }

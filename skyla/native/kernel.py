@@ -244,6 +244,15 @@ class NativeKernel:
     def forward(self, tokens: list[int], targets: list[int] | None = None,
                 want_logits: bool = True):
         T = len(tokens)
+        # M22: length guard. `(ctypes.c_int * T)(*targets)` silently truncates or
+        # reads past the end when len(targets) != T, so a caller that passed one target
+        # for a k-token sequence got a meaningless loss with no error -- which is exactly
+        # what happened in my first context-utilisation probe (it reported NLL rising
+        # with prefix length, i.e. the opposite of the truth).
+        if targets is not None and len(targets) != T:
+            raise ValueError(
+                f"forward(): {T} tokens but {len(targets)} targets; they must align "
+                "one-to-one (target[i] is the token to predict at position i)")
         ip = (ctypes.c_int * T)(*tokens)
         tp = (ctypes.c_int * T)(*targets) if targets else None
         lp = (ctypes.c_double * ((T * self.V) if want_logits else 1))()
