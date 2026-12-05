@@ -166,28 +166,46 @@ epochs reaches 4.13 bits, well below the 4.36 the one-epoch sweep reported. The 
 
 ---
 
-## 5. Smallest technically justified next investigation
+## 5. The architecture comparison, and why it changes the recommendation
+
+This report initially named capacity as the binding constraint and proposed a width/depth
+comparison at a threshold of 4.0 bits, declared before running. That comparison was run
+(`M21_ARCHITECTURE_COMPARISON.md`):
+
+| d_model | layers | params | held-out id bits |
+|---|---|---|---|
+| 64 | 3 | 224,320 | 5.588 |
+| 128 | 3 | 743,040 | **5.377** |
+| 128 | 6 | 1,337,856 | 5.445 |
+
+**All three fail the 4.0-bit threshold.** Six times the parameters buys 0.211 bits.
+Capacity correctly describes the symptom -- both train and held-out loss sit near 5.5 bits
+-- but parameter count is not the lever, because something else prevents the model from
+fitting 2.1M tokens in about 3 epochs. The initial recommendation was half right, and the
+experiment that tested it changed it.
+
+Confound, stated rather than hidden: learning rate was fixed at 0.05 across shapes, so the
+ranking between the two 128-wide variants is not established.
+
+---
+
+## 5b. Smallest technically justified next investigation
 
 Not another learning-rate sweep, and not another gate.
 
-**One controlled architecture comparison, on the fixed protocol.** Take the exact M21
-protocol — same corpus, same split, same 8,000-step budget, same held-out in-distribution
-measurement, same generation suite — and change only the width and depth:
+**Change the context length, holding everything else fixed.** Every experiment from M19
+through M21 used context 128. The corpus is code, mathematics and multi-section documents,
+where 128 tokens cannot span a function signature, its body and a call site. It is the one
+structural parameter never varied, and it is consistent with a model that memorises short
+spans (overfit probe: 1.26 bits on 4,288 tokens) yet never predicts a real continuation.
 
-| variant | d_model | layers | params (approx) | purpose |
-|---|---|---|---|---|
-| control | 64 | 3 | 224k | reproduces M21's 5.26 bits |
-| wider | 128 | 3 | ~500k | does width alone break the 5-bit floor? |
-| wider+deeper | 128 | 6 | ~800k | is depth or width the binding axis? |
+If widening context to 256 or 512 does not bring held-out in-distribution loss below about
+4.5 bits, then this machine's throughput (~6.7 tokens/ms) makes a usable model impractical
+at this corpus size. That is a resource finding and belongs in the resource report rather
+than being answered with more short runs.
 
-Decision rule fixed **before** running: if held-out in-distribution bits do not fall below
-~4.0 with either variant, the limitation is the objective or the data, and the next
-question is whether prediction-only training on 2.1M tokens can ever produce usable text
-at this scale. If it does fall, the recommendation is a full-scale run at the winning shape.
-
-Cost estimate at the measured 6.7 tokens/ms: roughly 20 minutes per variant for 8,000
-steps, so the whole comparison is under 90 minutes on the existing 2-core box. No new
-hardware, no paid resources.
+Cost: one 8,000-step run per context length at the d=128 L=3 shape, roughly 70 minutes each
+on the existing 2-core box. No new hardware, no paid resources.
 
 **What must not be concluded from M21:** that SKYLA's native model is competitive, that
 continued training improves it usefully, or that the improvement pipeline has produced a
