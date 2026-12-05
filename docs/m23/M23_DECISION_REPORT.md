@@ -170,7 +170,11 @@ averaging **improves** the champion by 0.029 bits).
 | tests added | `tests/m23/` — 13 tests, all passing; `tests/m22/` 14 unchanged |
 | registry | `docs/m19/M19_EXPERIMENT_REGISTRY.json` updated, `n_approved` = 0 |
 | recovery bundle | `docs/m23/` — 12 documents + 22 measurement JSONs; scripts reproduced in `tests/m23/` |
-| publication | **NOT PUBLISHED** — see §1 |
+| M23 commit | `de058f25b0a4d8006f181af5f703a42550816e7c` |
+| M23 tree | `69b1660b5e8933aa9d151030ec4e9b6d2c82a77d` |
+| remote SHA at time of writing | `0512758dfdfec2588dd48b2b1b6dfd30499c8247` (M21) |
+| remote tree at time of writing | `de1c4eca52584786e0b3b59d5c973588a5e808bc` (M21) |
+| publication | **NOT PUBLISHED** — five attempts; remote independently confirmed still at M21 |
 
 Negative results are preserved in full, including the two methodological errors I made and
 corrected (an invalid "control" task, and an n-gram baseline that scored itself only on
