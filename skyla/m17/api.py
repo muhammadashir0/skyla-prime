@@ -705,3 +705,61 @@ def pipeline_run(body: PipelineRequest, authorization: str | None = Header(None)
             "meaning": ("'deployed' here means a deployment record was written after a "
                         "named reviewer approved a measured improvement. It does not "
                         "mean the model is better at tasks the holdout does not test.")}
+
+
+# ------------------------------------------------------------------ M20: tools (§6)
+class ToolCall(BaseModel):
+    name: str = Field(min_length=1, max_length=64)
+    args: dict = Field(default_factory=dict)
+
+
+@router.get("/tools")
+def tools_status():
+    """What tools exist, what they need, and what is deliberately unavailable.
+
+    Unauthenticated: it exposes capability, not data, and a user deciding whether to
+    trust the product needs this before they sign in.
+    """
+    from . import tools as T
+    return T.status()
+
+
+@router.get("/tools/{name}")
+def tool_describe(name: str):
+    from . import tools as T
+    try:
+        return T.get(name).describe()
+    except T.ToolError as exc:
+        raise HTTPException(404, detail={"error": exc.code, "message": str(exc)}) from exc
+
+
+@router.post("/tools/call", dependencies=[Depends(_limit_general)])
+def tool_call(body: ToolCall, authorization: str | None = Header(None)):
+    """Execute one tool as the authenticated principal.
+
+    Authorisation goes through the same capability model as the rest of the API: the
+    tool's declared capability is checked against the caller's real grants, so a viewer
+    cannot run code because a tool exists.
+    """
+    from . import tools as T
+    from skyla.api.app import _resolve_user
+    from skyla.auth import AuthService
+
+    user, scopes = _resolve_user(authorization)
+    result = T.run_tool(
+        body.name, body.args, principal=user,
+        # has_capability is a static method on AuthService, not a module function.
+        # Calling it as skyla.auth.has_capability raised AttributeError, which the tool
+        # layer correctly wrapped as internal_error -- but a 500 on every tool call is
+        # indistinguishable from a broken tool, so it is fixed at the call site.
+        has_capability=lambda cap: AuthService.has_capability(user, cap, scopes))
+    payload = result.as_dict()
+    payload["requested_by"] = user.get("username")
+    if not result.ok:
+        # 403 for permission, 422 for bad input, 500 for an internal failure: a caller
+        # needs to be able to tell "I may not" from "I asked wrong".
+        status = {"unauthorised": 403, "unknown_tool": 404}.get(
+            result.code or "", 422 if result.code in
+            {"invalid_input", "not_found"} else 500)
+        raise HTTPException(status, detail=payload)
+    return payload
