@@ -1,0 +1,216 @@
+{
+ "split": {
+  "train": {
+   "docs": 319,
+   "chars": 3581229
+  },
+  "val": {
+   "docs": 79,
+   "chars": 428231
+  },
+  "test": {
+   "docs": 53,
+   "chars": 563034
+  }
+ },
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "champion": {
+  "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+  "sha_ok": true,
+  "n_params": 224320
+ },
+ "tokenizer_ok": true,
+ "degenerate_candidates": [
+  {
+   "tag": "api-003",
+   "lr": 0.05,
+   "steps": 40,
+   "parent_bits": 5.089,
+   "cand_bits": 0.9601,
+   "improvement": 4.1289,
+   "gen_pass": false,
+   "cross_share": 0.563
+  },
+  {
+   "tag": "api-004",
+   "lr": 0.05,
+   "steps": 20,
+   "parent_bits": 5.089,
+   "cand_bits": 2.4869,
+   "improvement": 2.6021,
+   "gen_pass": false,
+   "cross_share": 0.326
+  },
+  {
+   "tag": "api-24031",
+   "lr": 0.05,
+   "steps": 40,
+   "parent_bits": 5.0932,
+   "cand_bits": 0.9663,
+   "improvement": 4.1268,
+   "gen_pass": false,
+   "cross_share": 0.534
+  },
+  {
+   "tag": "gate-001",
+   "lr": 0.05,
+   "steps": 60,
+   "parent_bits": 5.1027,
+   "cand_bits": 0.4829,
+   "improvement": 4.6198,
+   "gen_pass": false,
+   "cross_share": 0.393
+  },
+  {
+   "tag": "gate-22846",
+   "lr": 0.05,
+   "steps": 60,
+   "parent_bits": 5.1045,
+   "cand_bits": 0.4922,
+   "improvement": 4.6123,
+   "gen_pass": false,
+   "cross_share": 0.651
+  },
+  {
+   "tag": "lr0.005-s200-4098",
+   "lr": 0.005,
+   "steps": 200,
+   "parent_bits": 6.2411,
+   "cand_bits": 5.8786,
+   "improvement": 0.3624,
+   "gen_pass": false,
+   "cross_share": 0.078
+  },
+  {
+   "tag": "lr0.02-s200-4147",
+   "lr": 0.02,
+   "steps": 200,
+   "parent_bits": 6.2411,
+   "cand_bits": 5.5022,
+   "improvement": 0.7389,
+   "gen_pass": false,
+   "cross_share": 0.094
+  },
+  {
+   "tag": "nr-24042",
+   "lr": 0.05,
+   "steps": 20,
+   "parent_bits": 5.0932,
+   "cand_bits": 2.4931,
+   "improvement": 2.6001,
+   "gen_pass": false,
+   "cross_share": 0.215
+  },
+  {
+   "tag": "pipe-001",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-002",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-003",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-004",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-005",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-006",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-007",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "pipe-008",
+   "lr": 0.05,
+   "steps": 120,
+   "parent_bits": 5.7376,
+   "cand_bits": 4.9251,
+   "improvement": 0.8125,
+   "gen_pass": false,
+   "cross_share": 0.172
+  },
+  {
+   "tag": "real-24073",
+   "lr": 0.05,
+   "steps": 60,
+   "parent_bits": 6.2756,
+   "cand_bits": 5.6011,
+   "improvement": 0.6746,
+   "gen_pass": false,
+   "cross_share": 0.183
+  },
+  {
+   "tag": "smoke-001",
+   "lr": 0.05,
+   "steps": 150,
+   "parent_bits": 6.104,
+   "cand_bits": 5.8482,
+   "improvement": 0.2557,
+   "gen_pass": false,
+   "cross_share": 0.456
+  },
+  {
+   "tag": "status-24055",
+   "lr": 0.05,
+   "steps": 40,
+   "parent_bits": 5.1978,
+   "cand_bits": 0.5877,
+   "improvement": 4.6101,
+   "gen_pass": false,
+   "cross_share": 0.857
+  }
+ ]
+}
