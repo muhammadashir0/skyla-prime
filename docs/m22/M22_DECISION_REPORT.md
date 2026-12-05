@@ -199,7 +199,10 @@ hypothesis, which is their only value.
 |---|---|
 | branch | `arena/2a497c0e-skyla-prime` |
 | parent commit | `7cbe909` (M21 published tip) |
-| published commit / remote SHA | recorded in the publish step of this milestone |
+| milestone commit | `e415bd2b0638b3ea7dca8920e52899c5c1413eca` |
+| tree | `f94f7129829b8dd456cdf6b5666fda8e5bfb887a` |
+| push to `origin` | **FAILED — GitHub unreachable from the sandbox** (`Failed to connect to github.com port 443`, three attempts, ~130 s each). The commit exists only in the local checkout. |
+| remote verification | **NOT PERFORMED** — `git ls-remote` returned no refs, so remote commit and tree identity could not be confirmed. No publish is claimed. |
 | tests added | `tests/m22/` — 12 tests, all passing |
 | pre-existing suite | 2243 passed, 86 skipped (unchanged) |
 | recovery location | `/tmp/m22/` — `ctx/`, `gen-s1.json`, `gen-s2.json`, `sequence_audit.json`, `context_use.json`, `ngram.json`, `throughput.json`, `eos.json`, `vocab.json`, `tailcheck.json` |
