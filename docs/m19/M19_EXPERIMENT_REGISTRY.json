@@ -26,7 +26,7 @@
   "production_approved": [],
   "note": "research approval means 'this result is usable as evidence'. It is not production approval, and none of these models is production-approved."
  },
- "n_experiments": 16,
+ "n_experiments": 19,
  "n_approved": 0,
  "experiments": [
   {
@@ -1232,6 +1232,89 @@
     "78% of training tokens come from one biology textbook",
     "rejected: held-out loss worse than champion and generation unchanged"
    ]
+  },
+  {
+   "id": "M23-audit-implementation",
+   "parent": "ckpt-8593",
+   "state": "REJECTED",
+   "role": "code audit: is M22's failure an implementation defect?",
+   "architecture": "d64 L3 ctx128 vocab512 (audited as-is)",
+   "parameters": 224320,
+   "findings": [
+    "C kernel == Python reference to 1e-16 on attention-dependent sequences",
+    "analytic gradients == central differences to 5.6e-7",
+    "attention entropy in layers 1-2 == uniform bound (5.24 vs 5.25)",
+    "layers 1-2 numerically indistinguishable from untrained initialisation",
+    "replacing attention with uniform averaging IMPROVES held-out by 0.0293 bits",
+    "model has ONE attention head, not four as all prior reports state"
+   ],
+   "verdict": "IMPLEMENTATION_CORRECT",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": []
+  },
+  {
+   "id": "M23-synthetic-contextual",
+   "parent": "M23-audit-implementation",
+   "state": "REJECTED",
+   "role": "can the architecture learn any contextual task a local n-gram cannot?",
+   "architecture": "d64 L2 ctx6-18 vocab512",
+   "parameters": 166528,
+   "tasks": [
+    "associative retrieval (2/4/8 keys)",
+    "copy/induction",
+    "controls: constant-after-SEP, fixed bigram"
+   ],
+   "results": {
+    "controls_acc": 1.0,
+    "retrieval_acc_best_over_all_configs": 0.383,
+    "retrieval_acc_typical": 0.26,
+    "chance": [
+     0.5,
+     0.25,
+     0.125
+    ],
+    "query_switch_KL_bits": 0.00729,
+    "predictions_changed_by_query_switch": "0/40",
+    "one_line_rule_acc": 1.0
+   },
+   "ruled_out": [
+    "head count (multi-head 0.36/0.30)",
+    "init scale 8x (0.383)",
+    "learning rate 0.02-0.2",
+    "depth 1-3",
+    "value-path gradient dominance (damping to 0 changed nothing)"
+   ],
+   "verdict": "NO_CONTEXTUAL_CAPABILITY",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": []
+  },
+  {
+   "id": "M23-context-distance",
+   "parent": "M23-synthetic-contextual",
+   "state": "REJECTED",
+   "role": "does accuracy depend on the DISTANCE of the relevant information?",
+   "architecture": "d64 L2 ctx4-66 vocab512",
+   "parameters": 166528,
+   "distances_tested": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+   ],
+   "native_acc_by_distance": [
+    0.113,
+    0.14,
+    0.153,
+    0.107,
+    0.113,
+    0.123
+   ],
+   "interpretation": "flat at chance from 2 to 64 positions: the model never reads the distant information, rather than forgetting it",
+   "verdict": "DISTANCE_IRRELEVANT_BECAUSE_INFORMATION_NEVER_USED",
+   "human_eval_status": "NOT_PERFORMED",
+   "approval_evidence": []
   }
  ],
  "milestones": {
@@ -1244,6 +1327,23 @@
     "EOS 0/12 is structurally guaranteed: <eos> is never a target under plain encoding"
    ],
    "n_approved_after": 0
+  },
+  "M23": {
+   "question": "can the native transformer learn contextual patterns beyond local n-grams?",
+   "answer": "NO - and the implementation is not at fault; the architecture does not attend",
+   "deciding_evidence": [
+    "replacing attention with uniform averaging improves held-out by 0.0293 bits",
+    "switching only the query key changes 0 of 40 predictions (0.007 bits KL)",
+    "layers 1-2 attention entropy 5.24 vs uniform 5.25, identical to untrained init",
+    "controls at 1.000 prove the harness works; retrieval never exceeds 0.383 (chance 0.50)",
+    "distance from 2 to 64 positions is flat at chance"
+   ],
+   "documented_corrections": [
+    "model has one attention head, not four",
+    "context beyond ~16 tokens is unusable because attention contributes nothing"
+   ],
+   "n_approved_after": 0,
+   "publication": "NOT PUBLISHED - github.com:443 unreachable; API shows remote at M21 tip"
   }
  }
 }
