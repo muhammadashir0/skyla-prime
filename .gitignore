@@ -123,3 +123,8 @@ benchmarks/m19/trajectory/*/*.f64
 # fingerprint, the seed, the steps, the learning rate and the measured holdout loss.
 # Regenerable from those plus skyla/native/manifests/ and the corpus fingerprint.
 benchmarks/m20/candidates/*/*.f64
+
+# M21: trained checkpoint blobs are not committed (same rule as m15-m20). The measured
+# results ARE committed in docs/m21/*.json: held-out bits per step, generation metrics,
+# the experiment matrix and the baseline reproduction, all with seeds and fingerprints.
+benchmarks/m21/runs/*/*.f64
