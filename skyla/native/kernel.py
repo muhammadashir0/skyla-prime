@@ -62,17 +62,30 @@ def _dim(token: str, V: int, d: int, T: int) -> int:
     return {"V": V, "d": d, "T": T, "3d": 3 * d, "4d": 4 * d}[token]
 
 
-def param_spec(V: int, d: int, L: int, T: int) -> list[tuple[str, int, tuple[int, ...]]]:
-    """(name, flat_offset, shape) in the kernel's order."""
+def param_spec(V: int, d: int, L: int, T: int,
+               pos_kind: int = 0) -> list[tuple[str, int, tuple[int, ...]]]:
+    """(name, flat_offset, shape) in the kernel's order.
+
+    `pos_kind` (M24) must match the kernel's POS_* layout: relative allocates a bias vector
+    of 2T-1 entries, and none/rope allocate no positional parameters at all. Getting this
+    wrong would silently reinterpret every subsequent parameter, so the kernel and this
+    function are kept in step deliberately and tested against each other.
+    """
     spec: list[tuple[str, int, tuple[int, ...]]] = []
     off = 0
     for _which, _layer, name, shape in _GLOBAL:
+        if name == "pos_emb" and pos_kind != 0:
+            continue                      # none / relative / rope carry no absolute table
         dims = tuple(_dim(s, V, d, T) for s in shape)
         n = 1
         for x in dims:
             n *= x
         spec.append((name, off, dims))
         off += n
+        if name == "tok_emb" and pos_kind == 2:
+            # relative bias: 2T-1 learned scalars, inserted exactly where the kernel puts them
+            spec.append(("rel_bias", off, (2 * T - 1,)))
+            off += 2 * T - 1
     for l in range(L):
         for _which, name, shape in _LAYER:
             dims = tuple(_dim(s, V, d, T) for s in shape)
@@ -84,8 +97,8 @@ def param_spec(V: int, d: int, L: int, T: int) -> list[tuple[str, int, tuple[int
     return spec
 
 
-def total_params(V: int, d: int, L: int, T: int) -> int:
-    return sum(int(_prod(s)) for _n, _o, s in param_spec(V, d, L, T))
+def total_params(V: int, d: int, L: int, T: int, pos_kind: int = 0) -> int:
+    return sum(int(_prod(s)) for _n, _o, s in param_spec(V, d, L, T, pos_kind))
 
 
 def _prod(shape) -> int:
@@ -137,6 +150,10 @@ def load():
     lib = ctypes.CDLL(str(path))
     lib.nlp_create.restype = ctypes.c_void_p
     lib.nlp_create.argtypes = [ctypes.c_int] * 4
+    # M24: positional schemes (see POS_* in skyla_native.c).
+    if hasattr(lib, "nlp_create_pos"):
+        lib.nlp_create_pos.restype = ctypes.c_void_p
+        lib.nlp_create_pos.argtypes = [ctypes.c_int] * 5
     lib.nlp_destroy.argtypes = [ctypes.c_void_p]
     lib.nlp_num_params.restype = ctypes.c_int
     lib.nlp_num_params.argtypes = [ctypes.c_void_p]
@@ -154,6 +171,14 @@ def load():
     lib.nlp_backward.argtypes = [ctypes.c_void_p, dp, dp, ip, ctypes.c_int, ip,
                                  ctypes.c_double]
     lib.nlp_zero_grad.argtypes = [ctypes.c_void_p, dp]
+    # M24: optional per-position loss mask. Present in kernels built from this source;
+    # guarded so an older .so still loads (forward/backward simply expose no mask).
+    if hasattr(lib, "nlp_forward_masked"):
+        lib.nlp_forward_masked.restype = ctypes.c_double
+        lib.nlp_forward_masked.argtypes = [ctypes.c_void_p, dp, ip, ctypes.c_int, ip, dp]
+        lib.nlp_backward_masked.restype = ctypes.c_double
+        lib.nlp_backward_masked.argtypes = [ctypes.c_void_p, dp, dp, ip, ctypes.c_int, ip,
+                                            ctypes.c_double, dp]
     lib.nlp_eval_loss.restype = ctypes.c_double
     lib.nlp_eval_loss.argtypes = [ctypes.c_void_p, dp, ip, ctypes.c_int, ip]
     _lib = lib
@@ -191,12 +216,28 @@ def verify_layout(V: int, d: int, L: int, T: int) -> None:
 class NativeKernel:
     """A model handle over a flat parameter vector."""
 
-    def __init__(self, V: int, d: int, L: int, T: int):
+    # M24: positional scheme selector.
+    POS_ABSOLUTE, POS_NONE, POS_RELATIVE, POS_ROPE = 0, 1, 2, 3
+    POS_NAMES = {"absolute": 0, "none": 1, "relative": 2, "rope": 3}
+
+    def __init__(self, V: int, d: int, L: int, T: int, pos: str = "absolute"):
         self.lib = load()
         self.V, self.d, self.L, self.T = V, d, L, T
-        self.spec = param_spec(V, d, L, T)
-        self.n_params = total_params(V, d, L, T)
-        handle = self.lib.nlp_create(V, d, L, T)
+        if pos not in self.POS_NAMES:
+            raise ValueError(f"unknown positional scheme {pos!r}; "
+                             f"expected one of {sorted(self.POS_NAMES)}")
+        self.pos = pos
+        self.pos_kind = self.POS_NAMES[pos]
+        # Parameter layout depends on the scheme (relative adds a bias vector, none/rope
+        # drop the absolute table), so the spec must be built with the scheme in hand.
+        self.spec = param_spec(V, d, L, T, pos_kind=self.pos_kind)
+        self.n_params = total_params(V, d, L, T, pos_kind=self.pos_kind)
+        if hasattr(self.lib, "nlp_create_pos"):
+            handle = self.lib.nlp_create_pos(V, d, L, T, self.pos_kind)
+        else:
+            if self.pos_kind != 0:
+                raise KernelUnavailable("kernel build lacks nlp_create_pos; rebuild it")
+            handle = self.lib.nlp_create(V, d, L, T)
         if not handle:
             raise KernelUnavailable("nlp_create returned NULL")
         self._handle = ctypes.c_void_p(handle)
@@ -242,8 +283,18 @@ class NativeKernel:
 
     # -- computation
     def forward(self, tokens: list[int], targets: list[int] | None = None,
-                want_logits: bool = True):
+                want_logits: bool = True, loss_weights: list[float] | None = None):
+        """Forward pass. `loss_weights` (M24) weights each position's loss.
+
+        Weights are normalised, so the loss is sum_t w_t*CE_t / sum_t w_t. Passing None is
+        bit-identical to the pre-M24 behaviour (a plain mean over positions). This exists
+        because the kernel previously had no way to express a masked objective: on a
+        retrieval example the only informative position was 1/6 of the loss.
+        """
         T = len(tokens)
+        if loss_weights is not None and len(loss_weights) != T:
+            raise ValueError(
+                f"forward(): {T} tokens but {len(loss_weights)} loss weights")
         # M22: length guard. `(ctypes.c_int * T)(*targets)` silently truncates or
         # reads past the end when len(targets) != T, so a caller that passed one target
         # for a k-token sequence got a meaningless loss with no error -- which is exactly
@@ -256,10 +307,20 @@ class NativeKernel:
         ip = (ctypes.c_int * T)(*tokens)
         tp = (ctypes.c_int * T)(*targets) if targets else None
         lp = (ctypes.c_double * ((T * self.V) if want_logits else 1))()
-        loss = self.lib.nlp_forward(self._handle, self.params, ip, T,
-                                    lp if want_logits else None, tp)
+        wp = (ctypes.c_double * T)(*loss_weights) if loss_weights is not None else None
+        if wp is not None and hasattr(self.lib, "nlp_forward_masked"):
+            loss = self.lib.nlp_forward_masked(self._handle, self.params, ip, T,
+                                               tp, wp)
+        else:
+            loss = self.lib.nlp_forward(self._handle, self.params, ip, T,
+                                        lp if want_logits else None, tp)
+        if wp is not None:
+            # masked entry point does not fill the logits buffer; refill if wanted
+            if want_logits:
+                self.lib.nlp_forward(self._handle, self.params, ip, T, lp, tp)
         if targets is not None:
-            self._pending = (tuple(tokens), tuple(targets))
+            self._pending = (tuple(tokens), tuple(targets), tuple(loss_weights)
+                             if loss_weights is not None else None)
         else:
             self._pending = None
         if targets is None:
@@ -267,13 +328,15 @@ class NativeKernel:
         return loss
 
     def backward(self, tokens: list[int], targets: list[int],
-                 scale: float = 1.0) -> float:
+                 scale: float = 1.0, loss_weights: list[float] | None = None) -> float:
         if self._pending is None:
             raise RuntimeError(
                 "backward() requires a preceding forward() with targets; the "
                 "kernel backpropagates through the forward caches and would "
                 "otherwise use stale activations")
-        if self._pending != (tuple(tokens), tuple(targets)):
+        want = (tuple(tokens), tuple(targets),
+                tuple(loss_weights) if loss_weights is not None else None)
+        if self._pending != want:
             raise RuntimeError(
                 "backward() arguments differ from the preceding forward(); "
                 "the caches belong to a different input")
@@ -281,6 +344,10 @@ class NativeKernel:
         T = len(tokens)
         ip = (ctypes.c_int * T)(*tokens)
         tp = (ctypes.c_int * T)(*targets)
+        wp = (ctypes.c_double * T)(*loss_weights) if loss_weights is not None else None
+        if wp is not None and hasattr(self.lib, "nlp_backward_masked"):
+            return self.lib.nlp_backward_masked(self._handle, self.params, self.grad,
+                                                ip, T, tp, scale, wp)
         return self.lib.nlp_backward(self._handle, self.params, self.grad, ip, T,
                                      tp, scale)
 

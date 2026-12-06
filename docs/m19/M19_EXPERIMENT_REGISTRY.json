@@ -1344,6 +1344,61 @@
    ],
    "n_approved_after": 0,
    "publication": "NOT PUBLISHED - github.com:443 unreachable; API shows remote at M21 tip"
+  },
+  "M24": {
+   "title": "Attention learning, positional encoding and query-conditioned retrieval",
+   "gate": "NOT PASSED",
+   "publication": "NOT PUBLISHED",
+   "headline": {
+    "answer_only_mask_vs_all_position_loss": {
+     "chance": 0.5,
+     "all": [
+      0.225,
+      0.26,
+      0.225
+     ],
+     "answer": [
+      0.495,
+      0.385,
+      0.55
+     ],
+     "ngram_order5": 0.695,
+     "note": "mask helps, but result is below the 0.500 floor"
+    },
+    "positional_schemes": {
+     "absolute": 0.5,
+     "none": 0.445,
+     "relative": 0.468,
+     "rope": 0.478,
+     "query_kl_bits": {
+      "absolute": 0.004,
+      "none": 0.016,
+      "relative": 0.005,
+      "rope": 0.023
+     },
+     "note": "no scheme produces query conditioning; position is not the lever"
+    },
+    "generalisation": {
+     "seen": 0.633,
+     "heldout_keys": 0.66,
+     "heldout_values": 0.0,
+     "both": 0.0,
+     "note": "model learns copy-the-first-value, which is query-free and key-independent"
+    }
+   },
+   "defect_found": "kernel had no loss mask; only informative position was 1/6 of the loss at ctx 6, 1/66 at ctx 64",
+   "measurement_error_corrected": "retrieval generator sampled values with replacement, inflating a query-agnostic model to 0.625; all 'above chance' claims were compared to the wrong floor",
+   "adopted": [
+    "loss mask (bit-identical when unused; FD-verified)"
+   ],
+   "rejected": [
+    "relative position bias",
+    "RoPE",
+    "no position"
+   ],
+   "n_approved": 0,
+   "tests": "tests/m24/ (27 passing, 58 s)",
+   "bundle": "docs/m24/"
   }
  }
 }

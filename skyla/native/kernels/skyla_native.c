@@ -47,8 +47,20 @@ enum {
     PL_LN2_G, PL_LN2_B, PL_W1, PL_B1, PL_W2, PL_B2, PL_NTENSORS
 };
 
+/* M24: positional schemes.
+ *
+ * M23 found the trained model's output does not depend on the query, and that position
+ * dominated token identity in key space (same token at two positions: cosine -0.063).
+ * These are the four schemes the M24 brief asks to compare, behind one flag so that a
+ * paired comparison differs in exactly one thing.
+ */
+enum { POS_ABSOLUTE = 0, POS_NONE = 1, POS_RELATIVE = 2, POS_ROPE = 3 };
+
 typedef struct {
     int V, d, L, T;
+    int pos_kind;      /* POS_* */
+    int n_rel;         /* POS_RELATIVE: number of distinct relative offsets */
+    int off_rel;       /* POS_RELATIVE: offset of the learned bias vector */
     int n_params;
 
     int off_tok, off_pos, off_lnf_g, off_lnf_b, off_Whead, off_bhead;
@@ -103,7 +115,17 @@ static void setup_offsets(Model *m) {
     int c = 0;
 #define TAKE(dst, count) do { (dst) = c; c += (count); } while (0)
     TAKE(m->off_tok, V * d);
-    TAKE(m->off_pos, T * d);
+    if (m->pos_kind == POS_RELATIVE) {
+        m->n_rel = 2 * T - 1;
+        TAKE(m->off_rel, m->n_rel);
+        m->off_pos = m->off_rel;          /* no absolute table at all */
+    } else if (m->pos_kind == POS_NONE || m->pos_kind == POS_ROPE) {
+        m->off_pos = c;                   /* placeholder, zero params */
+        m->n_rel = 0;
+    } else {
+        TAKE(m->off_pos, T * d);
+        m->n_rel = 0;
+    }
     TAKE(m->off_lnf_g, d);
     TAKE(m->off_lnf_b, d);
     TAKE(m->off_Whead, V * d);
@@ -126,11 +148,12 @@ static void setup_offsets(Model *m) {
     m->n_params = c;
 }
 
-Model *nlp_create(int V, int d, int L, int T) {
+Model *nlp_create_pos(int V, int d, int L, int T, int pos_kind) {
     if (V <= 0 || d <= 0 || L <= 0 || T <= 0 || L > MAX_LAYERS) return NULL;
+    if (pos_kind < POS_ABSOLUTE || pos_kind > POS_ROPE) return NULL;
     Model *m = (Model *)calloc(1, sizeof(Model));
     if (!m) return NULL;
-    m->V = V; m->d = d; m->L = L; m->T = T;
+    m->V = V; m->d = d; m->L = L; m->T = T; m->pos_kind = pos_kind;
     setup_offsets(m);
 
     long Td = (long)T * d, TV = (long)T * V, LTd = (long)L * T * d;
@@ -312,6 +335,37 @@ static inline void softmax_inplace(double *z, int n) {
     for (int i = 0; i < n; i++) z[i] *= inv;
 }
 
+/* M24: rotary position embedding, applied to q and k (not to the residual stream).
+ * Rotates each adjacent pair (2i, 2i+1) by pos * theta_i with theta_i = 10000^(-2i/d).
+ * exp/cos/sin of small angles are cheap relative to the matvecs, and correctness matters
+ * more than the constant here. */
+static void rope_apply(double *vec, int d, int pos) {
+    for (int i = 0; i < d / 2; i++) {
+        double theta = pow(10000.0, -2.0 * i / (double)d);
+        double ang = pos * theta;
+        double c = cos(ang), s = sin(ang);
+        double a = vec[2 * i], b = vec[2 * i + 1];
+        vec[2 * i]     = a * c - b * s;
+        vec[2 * i + 1] = a * s + b * c;
+    }
+}
+
+/* Transpose of rope_apply, for the backward pass. */
+static void rope_apply_t(double *vec, int d, int pos) {
+    for (int i = 0; i < d / 2; i++) {
+        double theta = pow(10000.0, -2.0 * i / (double)d);
+        double ang = pos * theta;
+        double c = cos(ang), s = sin(ang);
+        double a = vec[2 * i], b = vec[2 * i + 1];
+        vec[2 * i]     = a * c + b * s;
+        vec[2 * i + 1] = -a * s + b * c;
+    }
+}
+
+static double m22_weighted_loss(Model *m, const int *targets, int T, const double *w);
+double m22_backward_weighted(Model *m, const double *P, double *grad, const int *toks,
+                             int T, const int *targets, double scale, const double *w);
+
 /* ----------------------------------------------------------------- forward */
 double nlp_forward(Model *m, const double *P, const int *toks, int T,
                    double *logits_out, const int *targets) {
@@ -324,9 +378,14 @@ double nlp_forward(Model *m, const double *P, const int *toks, int T,
 
     for (int t = 0; t < T; t++) {
         const double *te = tok_emb + (long)toks[t] * d;
-        const double *pe = pos_emb + (long)t * d;
         double *xo = m->x + (long)t * d;
-        for (int i = 0; i < d; i++) xo[i] = te[i] + pe[i];
+        if (m->pos_kind == POS_ABSOLUTE) {
+            const double *pe = pos_emb + (long)t * d;
+            for (int i = 0; i < d; i++) xo[i] = te[i] + pe[i];
+        } else {
+            /* NONE, RELATIVE and ROPE carry no input position vector. */
+            for (int i = 0; i < d; i++) xo[i] = te[i];
+        }
     }
 
     for (int l = 0; l < L; l++) {
@@ -356,6 +415,7 @@ double nlp_forward(Model *m, const double *P, const int *toks, int T,
         double *inv2     = m->inv2     + (long)l * T;
         double *f1       = m->f1       + (long)l * T * 4 * d;
         double *act      = m->act      + (long)l * T * 4 * d;
+        const double *relb = (m->pos_kind == POS_RELATIVE) ? (P + m->off_rel) : NULL;
 
         for (int t = 0; t < T; t++)
             ln_fwd(m->x + (long)t * d, ln1_g, ln1_b, h + (long)t * d,
@@ -372,6 +432,10 @@ double nlp_forward(Model *m, const double *P, const int *toks, int T,
                     kk[(long)t * d + i] = priv[d + i];
                     vv[(long)t * d + i] = priv[2 * d + i];
                 }
+                if (m->pos_kind == POS_ROPE) {
+                    rope_apply(q + (long)t * d, d, t);
+                    rope_apply(kk + (long)t * d, d, t);
+                }
             }
         }
 
@@ -383,6 +447,8 @@ double nlp_forward(Model *m, const double *P, const int *toks, int T,
                 double dot = 0.0;
                 for (int i = 0; i < d; i++) dot += qt[i] * ks[i];
                 sc[s] = dot * inv_sqrt_d;
+                if (m->pos_kind == POS_RELATIVE)
+                    sc[s] += relb[(t - s) + m->T - 1];   /* offset by distance */
             }
             softmax_inplace(sc, t + 1);
             memcpy(aW + (long)t * T, sc, sizeof(double) * (t + 1));
@@ -440,30 +506,65 @@ double nlp_forward(Model *m, const double *P, const int *toks, int T,
         memcpy(logits_out, m->logits, sizeof(double) * (long)T * V);
 
     if (!targets) return 0.0;
+    return m22_weighted_loss(m, targets, T, NULL);
+}
 
-    double loss = 0.0;
+/* M24: loss with a per-position weight vector.
+ *
+ * The kernel previously had no loss mask at all, which meant every objective had to be a
+ * plain mean over the whole sequence. That made "supervise the answer position" literally
+ * inexpressible: on a 6-token retrieval example the only informative position is 1/6 of the
+ * loss, and at distance 64 it is 1/66. This adds the mask so that hypothesis can be tested
+ * instead of assumed either way.
+ *
+ * `w` may be NULL, which reproduces the original behaviour exactly: the mean over all T
+ * positions. With weights, the loss is sum_t w_t * CE_t / sum_t w_t, i.e. still normalised,
+ * so learning rates remain comparable between masked and unmasked runs.
+ */
+static double m22_weighted_loss(Model *m, const int *targets, int T, const double *w) {
+    const int V = m->V;
+    double loss = 0.0, wsum = 0.0;
     for (int t = 0; t < T; t++) {
         double *p = m->probs + (long)t * V;
         memcpy(p, m->logits + (long)t * V, sizeof(double) * V);
         softmax_inplace(p, V);
+        double wt = w ? w[t] : 1.0;
+        if (wt == 0.0) continue;           /* masked: contributes neither loss nor grad */
         double pt = p[targets[t]];
         if (pt < 1e-12) pt = 1e-12;
-        loss += -log(pt);
+        loss += wt * -log(pt);
+        wsum += wt;
     }
-    return loss / T;
+    if (wsum <= 0.0) return 0.0;
+    return loss / wsum;
 }
 
 /* ---------------------------------------------------------------- backward */
 double nlp_backward(Model *m, const double *P, double *grad, const int *toks,
                     int T, const int *targets, double scale) {
+    return m22_backward_weighted(m, P, grad, toks, T, targets, scale, NULL);
+}
+
+/* M24: backward with a per-position loss weight vector (see m22_weighted_loss).
+ *
+ * With w == NULL this is bit-identical to the original: k = scale / T. With weights,
+ * k_t = scale * w_t / sum(w), so the masked positions receive zero gradient exactly. The
+ * normalisation matches the forward, which is what makes a masked run and an unmasked run
+ * comparable at the same learning rate.
+ */
+double m22_backward_weighted(Model *m, const double *P, double *grad, const int *toks,
+                             int T, const int *targets, double scale, const double *w) {
     const int V = m->V, d = m->d, L = m->L;
     const double inv_sqrt_d = 1.0 / sqrt((double)d);
-    const double k = scale / T;
+    double wsum = 0.0;
+    for (int t = 0; t < T; t++) wsum += w ? w[t] : 1.0;
+    if (wsum <= 0.0) wsum = 1.0;
 
     #pragma omp parallel for schedule(static)
     for (int t = 0; t < T; t++) {
         double *dl = m->dlogits + (long)t * V;
         const double *p = m->probs + (long)t * V;
+        double k = scale * (w ? w[t] : 1.0) / wsum;
         for (int i = 0; i < V; i++) dl[i] = p[i] * k;
         dl[targets[t]] -= k;
     }
@@ -556,6 +657,8 @@ double nlp_backward(Model *m, const double *P, double *grad, const int *toks,
             for (int s = 0; s <= t; s++) sdot += aw[s] * dw[s];
             double *dqt = dq + (long)t * d;
             for (int s = 0; s <= t; s++) {
+                if (m->pos_kind == POS_RELATIVE)
+                    grad[m->off_rel + (t - s) + m->T - 1] += aw[s] * (dw[s] - sdot);
                 double ds = aw[s] * (dw[s] - sdot) * inv_sqrt_d;
                 if (ds == 0.0) continue;
                 const double *ks = kk + (long)s * d;
@@ -564,6 +667,15 @@ double nlp_backward(Model *m, const double *P, double *grad, const int *toks,
                     dqt[i] += ds * ks[i];
                     dks[i] += ds * qt[i];
                 }
+            }
+        }
+
+        /* M24: q and k were rotated after projection, so their gradients must be rotated
+         * back with the transpose before reaching Wqkv. V was never rotated. */
+        if (m->pos_kind == POS_ROPE) {
+            for (int t = 0; t < T; t++) {
+                rope_apply_t(dq + (long)t * d, d, t);
+                rope_apply_t(dk + (long)t * d, d, t);
             }
         }
 
@@ -601,8 +713,11 @@ double nlp_backward(Model *m, const double *P, double *grad, const int *toks,
     for (int t = 0; t < T; t++) {
         const double *g = m->dx + (long)t * d;
         double *te = grad + m->off_tok + (long)toks[t] * d;
-        double *pe = grad + m->off_pos + (long)t * d;
-        for (int i = 0; i < d; i++) { te[i] += g[i]; pe[i] += g[i]; }
+        for (int i = 0; i < d; i++) te[i] += g[i];
+        if (m->pos_kind == POS_ABSOLUTE) {
+            double *pe = grad + m->off_pos + (long)t * d;
+            for (int i = 0; i < d; i++) pe[i] += g[i];
+        }
     }
 
     double norm = 0.0;
@@ -610,9 +725,27 @@ double nlp_backward(Model *m, const double *P, double *grad, const int *toks,
     return sqrt(norm);
 }
 
+/* M24: backward-compatible constructor, absolute position (pre-M24 behaviour). */
+Model *nlp_create(int V, int d, int L, int T) {
+    return nlp_create_pos(V, d, L, T, POS_ABSOLUTE);
+}
+
 /* Zero the gradient vector. */
 void nlp_zero_grad(Model *m, double *grad) {
     memset(grad, 0, sizeof(double) * m->n_params);
+}
+
+/* M24 public entry points: forward/backward with a per-position loss mask. */
+double nlp_forward_masked(Model *m, const double *P, const int *toks, int T,
+                          const int *targets, const double *w) {
+    if (T > m->T) return -1.0;
+    nlp_forward(m, P, toks, T, NULL, targets);
+    return m22_weighted_loss(m, targets, T, w);
+}
+
+double nlp_backward_masked(Model *m, const double *P, double *grad, const int *toks,
+                           int T, const int *targets, double scale, const double *w) {
+    return m22_backward_weighted(m, P, grad, toks, T, targets, scale, w);
 }
 
 /* Loss on a batch without touching gradients; used for evaluation. */

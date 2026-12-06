@@ -58,7 +58,14 @@ def init_kernel_weights(k: NativeKernel, seed: int, res_scale: float | None = No
         return [rng.gauss(0.0, scale) for _ in range(rows * cols)]
 
     k.set("tok_emb", gauss(k.V, d, sigma))
-    k.set("pos_emb", gauss(k.T, d, sigma))
+    # M24: positional scheme changes which positional parameters exist at all. Absolute
+    # (the default) keeps the pre-M24 layout exactly; the others add or omit tensors, so
+    # this must branch rather than assume a pos_emb is always present.
+    names = {n for n, _o, _s in k.spec}
+    if "pos_emb" in names:
+        k.set("pos_emb", gauss(k.T, d, sigma))
+    if "rel_bias" in names:
+        k.set("rel_bias", [0.0] * (2 * k.T - 1))
     for l in range(L):
         p = f"l{l}."
         k.set(p + "ln1_g", [1.0] * d)
