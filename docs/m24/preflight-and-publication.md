@@ -95,6 +95,19 @@ git rev-parse HEAD HEAD^{tree}
 
 Publication is only claimable when the two pairs of SHAs match.
 
+## M24 commit
+
+Research and publication recovery are separate commits, as required.
+
+```
+a8bb595  M24: loss mask, four positional schemes, and the correction of M24's own measurement
+b4d60a8  (inherited) M23 tip
+```
+
+Push attempted once after committing; it failed after 131 s with
+`Failed to connect to github.com port 443`. Remote re-checked afterwards: still `0512758d` /
+tree `de1c4eca` (M21). **Unpublished, and the failure mode is reproducible.**
+
 ## Preservation steps taken
 
 - No force-push, no history rewrite, no branch rename at any point in M22–M24.
