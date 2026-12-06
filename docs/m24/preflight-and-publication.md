@@ -100,6 +100,7 @@ Publication is only claimable when the two pairs of SHAs match.
 Research and publication recovery are separate commits, as required.
 
 ```
+2f95b54  M24: final commit/tree record
 65d4e02  M24: finalise the recorded commit and tree
 e9384fc  M24: record the verified local commit/tree and the confirmed remote state
 a8bb595  M24: loss mask, four positional schemes, and the correction of M24's own measurement

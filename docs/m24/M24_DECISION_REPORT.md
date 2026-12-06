@@ -17,7 +17,7 @@ they were wrong, because the error is more instructive than the numbers.
 
 | check | value |
 |---|---|
-| local HEAD | **`65d4e02`**, tree **`f0bce418`** |
+| local HEAD | **`2f95b54`**, tree **`0f8a2985`** (recorded at close; `git log -1` for the current tip) |
 | working tree | clean at start; M24 work committed on top |
 | `git fsck` | clean |
 | remote commit | `0512758d` |
@@ -230,7 +230,7 @@ incentive or mechanism to bind a key to a value, so it falls back on a positiona
 | item | value |
 |---|---|
 | branch | `arena/2a497c0e-skyla-prime` |
-| M24 commits | `a8bb595` (research), `e9384fc`, `65d4e02`; HEAD tree `f0bce418` |
+| M24 commits | `a8bb595` (research + tests + bundle), then `e9384fc`, `65d4e02`, `2f95b54` (state records) |
 | parent commit | `b4d60a8` |
 | tests | `tests/m24/` — 27 tests, all passing (58 s) |
 | recovery bundle | `docs/m24/` — reports, measurement JSONs, scripts, logs |
