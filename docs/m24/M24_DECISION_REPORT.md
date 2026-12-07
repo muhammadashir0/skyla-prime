@@ -13,6 +13,13 @@ they were wrong, because the error is more instructive than the numbers.
 
 ---
 
+> **Correction notice (added by M25).** The retrieval benchmarks in this report were produced
+> with a generator that sampled values with replacement, and with an n-gram baseline whose context
+> windows were one token shorter than it looked up. The retrieval accuracy figures and the
+> "n-gram parity" claim below are therefore **invalid as capability measures**. The conclusions
+> about the loss mask, the positional schemes and the architecture survive and are re-measured
+> on a valid benchmark. See `docs/m25/M24_HISTORICAL_CORRECTION.md`.
+
 ## 1. Publication status — NOT PUBLISHED
 
 | check | value |

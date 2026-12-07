@@ -1399,6 +1399,61 @@
    "n_approved": 0,
    "tests": "tests/m24/ (27 passing, 58 s)",
    "bundle": "docs/m24/"
+  },
+  "M25": {
+   "title": "Query-conditioned learning: benchmark validation, learning signals, generalization",
+   "gate": {
+    "gate0_benchmark_validity": "PASSED after repair",
+    "gate1_basic_learning": "PASSED",
+    "gate2_query_conditioned_relational": "FAILED",
+    "gate3_language": "OUT OF SCOPE"
+   },
+   "final_status": "BASIC LEARNING ONLY",
+   "publication": "NOT ATTEMPTED (excluded from this milestone by instruction)",
+   "headline": {
+    "basic_learning": {
+     "constant": 1.0,
+     "read_slot0": 1.0,
+     "copy_last": 1.0,
+     "single_pair": 1.0
+    },
+    "heldout_bindings_A_novel": {
+     "mean": 0.047,
+     "seeds": [
+      0.053,
+      0.065,
+      0.022
+     ],
+     "floor": 0.52
+    },
+    "memorized_map": {
+     "mean": 1.0,
+     "train_loss": 0.0,
+     "new_bindings": 0.115
+    },
+    "permutation": {
+     "D_permutation": 1.0,
+     "note": "order-invariant where the table applies"
+    },
+    "unseen_values": 0.0,
+    "unseen_keys": 0.482,
+    "query_mechanism": {
+     "acc_correct_query": 0.012,
+     "acc_corrupted_query": 0.463,
+     "sensitivity_bits": 6.43,
+     "directed": 0.809,
+     "tracking": 0.0,
+     "note": "answers from a memorised table, not from the context"
+    }
+   },
+   "defects_fixed": [
+    "n-gram stored order-1 and looked up order (M24, mislabelled every reported order)",
+    "loss mask was never used in train_kernel.train() (production pathway gap)",
+    "M25's own first 'unseen bindings' split had 47% binding overlap with training"
+   ],
+   "new_finding": "layer-1 Q/K receive ~1/80th of the layer-0 gradient",
+   "tests": "tests/m25 (32) + tests/m24 (27) = 59 passing",
+   "n_approved": 0
   }
  }
 }
