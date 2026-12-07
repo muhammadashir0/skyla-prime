@@ -1453,7 +1453,38 @@
    ],
    "new_finding": "layer-1 Q/K receive ~1/80th of the layer-0 gradient",
    "tests": "tests/m25 (32) + tests/m24 (27) = 59 passing",
-   "n_approved": 0
+   "n_approved": 0,
+   "reconciliation": {
+    "date": "M25 final reconciliation pass",
+    "refs_verified": {
+     "local_head": "b592863",
+     "local_tree": "883dc41",
+     "remote_head": "b592863",
+     "remote_tree": "883dc41",
+     "identical": true
+    },
+    "discrepancy_resolved": "68960c3/77c50e5 is the direct parent of b592863; it was the tip at PR creation and b592863 adds only tools/m25_api_publish.py",
+    "corrections": [
+     "query sensitivity is 2.4-17.2 bits across split/seed, not a single 6.43; the stable finding is the directed-vs-tracking decomposition",
+     "the table-fallback mechanism belongs to the fixed-map model (0.012 correct vs 0.463 corrupted); the random-map model that produced 0.047 shows only 0.128 vs 0.110 and does not fall back on a table",
+     "every headline result now carries split/config/seed/checkpoint/evaluator in docs/m25/RESULTS_LEDGER.md"
+    ],
+    "independent_reproduction": {
+     "config": "d32 L1 ctx6 6000 steps",
+     "seed": 7,
+     "A_novel": 0.012,
+     "memorized": 1.0,
+     "floor": 0.513,
+     "note": "different architecture and seed; corroborates rather than replicates"
+    },
+    "tests": {
+     "new": "tests/m25/test_production_path.py (8)",
+     "total": "67 passing",
+     "note": "episode_train previously had no pytest coverage"
+    },
+    "decision": "BASIC LEARNING ONLY \u2014 QUERY-CONDITIONED GENERALIZATION NOT DEMONSTRATED",
+    "n_approved": 0
+   }
   }
  }
 }

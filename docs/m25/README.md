@@ -7,6 +7,7 @@ Start with `M25_RESEARCH_REPORT.md`. Final status: **BASIC LEARNING ONLY**.
 | `M25_RESEARCH_REPORT.md` | all deliverables, sections A–M, gate decisions |
 | `M24_HISTORICAL_CORRECTION.md` | what M24's retrieval numbers were, and why they are invalid |
 | `benchmark_spec.md` | generator invariants, splits, baselines, counterfactual requirement |
+| `RESULTS_LEDGER.md` | every result with split/config/seed/checkpoint/evaluator + validity class |
 
 ## Code
 
@@ -19,6 +20,7 @@ Start with `M25_RESEARCH_REPORT.md`. Final status: **BASIC LEARNING ONLY**.
 | `tests/m25/exp_phase_d.py` | counterfactual / permutation / distractor / corruption probes |
 | `tests/m25/exp_final.py` | 12-run 3-seed paired confirmation |
 | `tests/m25/test_benchmark_invariants.py` | 32 Gate 0 assertions |
+| `tests/m25/test_production_path.py` | 8 tests: update-rule equivalence, mask liveness, Q/K/V split |
 
 ## Data
 
@@ -28,6 +30,14 @@ Start with `M25_RESEARCH_REPORT.md`. Final status: **BASIC LEARNING ONLY**.
 **Note on the long run:** `phaseD_longrun.json` was produced before defect D4 was found, i.e. on
 a split with binding overlap. Its 0.31→0.47 trajectory is therefore *not* a held-out result and
 must not be cited as one. It is kept because it documents why more training was tried.
+
+## Reconciliation pass
+
+The final pass corrected three statements in the report (query sensitivity is a range, not a
+single value; the table-fallback mechanism belongs to the fixed-map model, not the random-map one
+that produced 0.047; every headline now carries its configuration). It also reproduced the
+headline on a different architecture and seed (0.012 vs 0.047, both far below the 0.51–0.52
+floor) and added the missing production-path test coverage. The decision is unchanged.
 
 ## Caveats
 

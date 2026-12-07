@@ -8,6 +8,28 @@
 
 ---
 
+## Reconciliation status (M25 final reconciliation pass)
+
+This report was re-audited against the actual refs, objects and code. Three statements in the
+original version were **corrected**, and are marked inline:
+
+1. **"the analysis is confirmed valid" for the A_novel split was over-corrected.** The 0.047
+   figure is sound, but the associated prefix "answers from a memorised table, not from the
+   context" is true of the *fixed-map* model, not of the *random-map* model that produced 0.047.
+   On the random-map task there is no table to fall back on, and the corrupted-query probe does
+   not show a table fallback (seed 7: 0.128 correct query vs 0.110 corrupted — no effect). The
+   two are different failure modes. Corrected in §E.
+2. **Query sensitivity is not a single number.** It ranges from 2.4 to 17.2 bits across split
+   and seed. What is stable is the *decomposition*: on the random-map task the movement is not
+   directed (≈0), and on the fixed-map task it is strongly directed but the prediction still
+   never tracks. The original report quoted one seed's value as if it were the phenomenon.
+3. **Every headline number now carries its configuration.** The two 0.047 measurements come from
+   different architectures (recorded: d=64/L=2/4000 steps; reproduction: d=32/L=1/6000 steps,
+   seed 7). They agree in magnitude but are not replicates and are not pooled.
+
+The research decision (BASIC LEARNING ONLY, Gate 2 failed, `n_approved` = 0) is unchanged, and
+is now supported by a reproduction on a different architecture in addition to the original runs.
+
 ## A. What was independently reproduced
 
 | M24 claim | M25 re-derivation | verdict |
@@ -31,7 +53,14 @@ Four defects were found. Two were inherited from M24, one was new, and **one was
 scored 0.625 on a task labelled "chance 0.5". Confirmed absent from the M25 generator and
 pinned by `test_values_are_never_duplicated_within_an_episode`.
 
-**D2 — the n-gram order was mislabelled (inherited from M24, NOT fixed in M24).** `ngram_eval`
+**D2 — the n-gram order was mislabelled (inherited from M24, NOT fixed in M24).**
+*Verified in the reconciliation pass against an independently written reference model and
+hand-constructed examples:* on training rows `[10,20,90]`, `[10,30,91]`, `[40,20,92]`, a
+definition-following order-2 model predicts `91` for the context `[10,30]` and `92` for
+`[40,20]`; the M25 implementation agrees on both, while M24's indexing returns `None` and `90`
+respectively. Structurally, M24's table can hold at most `order-1` tokens, so its reported
+"order-5" was order-4 — every order it printed was one lower than claimed.
+ `ngram_eval`
 stored windows of length `order-1` and looked them up at length `order`. The longest stored
 window was structurally unreachable, so every table silently fell back one order; the reported
 "order-5 n-gram = 0.695" was really order-4, evaluated on a generator that also inflated
@@ -108,6 +137,23 @@ diagnosis than M24's, and it also explains why distractors destroy it (0.000): t
 keyed on a position-free table, and any change to the context invalidates the assumption that
 the table's answer is admissible.
 
+**Correction (reconciliation pass).** The table-fallback mechanism above belongs to the model
+trained on a **fixed** map, and the probe that measured it was run on that model. The separate
+model trained on **random-map** episodes — the one that produced the primary 0.047 — has no
+table to fall back on, and a reproduction at d=32/L=1/seed 7 shows the corrupted-query probe
+barely moves there (0.128 correct query vs 0.110 corrupted). So there are two distinct failure
+modes, and the original report conflated them:
+
+| model | trained on | correct query | corrupted query | reading |
+|---|---|---:|---:|---|
+| fixed-map | one memorised table | 0.012 | 0.463 | **indexes a table, ignores context** |
+| random-map | novel bindings each episode | 0.128 | 0.110 | **query only faintly used at all** |
+
+Both are failures, for different reasons. Neither is retrieval. The distinction matters for M26:
+the fixed-map failure is an inductive-bias problem (it prefers a table), while the random-map
+failure is a stronger statement — asked to use the query on data it cannot memorise, the model
+barely conditions on it.
+
 **Sensitivity is defined as** mean KL(P(answer | context, q₁) ‖ P(answer | context, q₂)) in
 bits over paired episodes differing only in the query token. It is reported alongside
 **directed movement** precisely because a large sensitivity with zero tracking is a warning, not
@@ -119,18 +165,22 @@ d=64, L=2, ctx=6, batch 32, lr 0.05, 4000 steps, 2000 training episodes, 3 seeds
 Every cell shows mean accuracy over seeds; floors are computed per episode from 1/n_pairs and
 measured empirically, never assumed.
 
-| training | test split | seed 1 | seed 2 | seed 3 | mean | floor |
-|---|---|---:|---:|---:|---:|---:|
-| random map (novel bindings) | memorized | 0.525 | 0.447 | 0.528 | 0.500 | 0.508 |
-| random map | **A_novel (held-out bindings)** | 0.053 | 0.065 | 0.022 | **0.047** | **0.520** |
-| random map | B unseen keys | 0.462 | 0.532 | 0.453 | 0.482 | 0.542 |
-| random map | C unseen values | 0.000 | 0.000 | 0.000 | 0.000 | 0.522 |
-| random map | D permutation | 0.603 | 0.460 | 0.578 | 0.547 | 0.527 |
-| fixed map (memorised) | memorized | 1.000 | 1.000 | 1.000 | **1.000** | 0.508 |
-| fixed map | **A_novel** | 0.115 | 0.115 | 0.115 | **0.115** | 0.520 |
-| fixed map | B unseen keys | 0.103 | 0.105 | 0.120 | 0.109 | 0.542 |
-| fixed map | C unseen values | 0.000 | 0.000 | 0.000 | 0.000 | 0.522 |
-| fixed map | D permutation | 1.000 | 1.000 | 1.000 | **1.000** | 0.527 |
+| # | training split | test split | seeds | mean acc | floor | config |
+|---|---|---|---:|---:|---:|---|
+| R1 | random map (`A_novel_train`) | **`A_novel` (held out)** | 1,2,3 | **0.047** (0.053/0.065/0.022) | 0.520 | d64 L2 ctx6 · 4000 steps · batch 32 · lr 0.05 |
+| R2 | fixed map (`memorized`) | `memorized` | 1,2,3 | **1.000** | 0.508 | same |
+| R3 | fixed map | **`A_novel`** | 1,2,3 | **0.115** | 0.520 | same |
+| R4 | fixed map | `D_permutation` | 1,2,3 | **1.000** | 0.527 | same |
+| R5 | random map | `D_permutation` | 1,2,3 | 0.547 | 0.527 | same |
+| R6 | random map | `B_unseen_keys` | 1,2,3 | 0.482 | 0.542 | same |
+| R7 | either | `C_unseen_vals` | 1,2,3 | **0.000** | 0.522 | same; structurally unreachable |
+| **R8** | random map | **`A_novel`** | **7** | **0.012** | 0.513 | **d32 L1 ctx6 · 6000 steps** (independent reproduction) |
+| R9 | fixed map | `A_novel` | 7 | 0.128 | 0.513 | d32 L1 ctx6 · 6000 steps |
+| R10 | fixed map | `memorized` | 7 | 1.000 (train loss 1.8e-4) | 0.513 | d32 L1 ctx6 · 6000 steps |
+
+All `A_novel` rows are scored on the evaluator seeded 777; `memorized`/`D_permutation` likewise.
+R8–R10 use seed 7 and a different architecture, so they corroborate R1/R2 rather than replicate
+them; the two were deliberately not pooled.
 
 All-position supervision, for the same cells: random map 0.000 / 0.000 / 0.000 (seeds 1–3) on
 A_novel; fixed map 1.000 on memorized and 0.115 on A_novel. The mask is worth +0.331 on the
@@ -225,9 +275,13 @@ nothing about generation quality, and no model is promoted.
 ## J. Tests and repository integrity
 
 - `tests/m25/test_benchmark_invariants.py` — 32 tests, **32 passing, 0.5 s**.
+- `tests/m25/test_production_path.py` — 8 tests (added in reconciliation), **8 passing, 0.5 s**.
+  These close a real gap: before them, `episode_train` was exercised only by experiment scripts
+  and `train_kernel.train()` by nothing, so the claim "the M25 trainer applies the production
+  update rule" was verified by hand but not by any test.
 - `tests/m24/` — 27 tests, still passing (mask bit-identity, four positional schemes,
   champion load).
-- Total suite for M24+M25: **59 passing**.
+- Total suite for M24+M25: **67 passing** (59 before the reconciliation tests).
 - The champion checkpoint is unchanged and still loads with 224,320 parameters at ctx 128; no
   architecture, tokenizer, corpus or inference default was touched.
 - The mask default remains backward-compatible (all-ones/`None` bit-identical), pinned by test.
@@ -248,6 +302,8 @@ nothing about generation quality, and no model is promoted.
 | `docs/m25/data/*.json` | every number in this report |
 | `docs/m25/M24_HISTORICAL_CORRECTION.md` | what M24 got wrong and what survives |
 | `docs/m25/benchmark_spec.md` | generator invariants and split definitions |
+| `docs/m25/RESULTS_LEDGER.md` | every result with split/config/seed/source and a validity class |
+| `tests/m25/test_production_path.py` | 8 tests pinning update-rule equivalence and mask liveness |
 | registry | M25 record added, `n_approved` **0** |
 
 ## L. Remaining uncertainties
