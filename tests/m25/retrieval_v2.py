@@ -40,6 +40,7 @@ and `query_independent_baseline()` measures the best query-agnostic strategy emp
 from __future__ import annotations
 
 import random
+import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -185,7 +186,12 @@ def make_episode(rng: random.Random, key_pool, val_pool, n_pairs=2, n_distractor
 
 def build(split: str, n: int, seed: int, n_pairs=2, n_distractors=0, **kw) -> list[Episode]:
     """Deterministic episodes from (split, seed). Same seed => byte-identical episodes."""
-    rng = random.Random((hash(split) & 0xFFFF) ^ seed)
+    # M26 DEFECT FIX: this was `hash(split)`, and Python string hashing is randomised per
+    # process (PYTHONHASHSEED), so every run produced DIFFERENT episodes for the same
+    # (split, seed). Fingerprints were not reproducible across processes, two experiments
+    # nominally sharing a test set did not share one, and `test_generation_is_reproducible`
+    # passed only because it compared two calls inside the SAME process.
+    rng = random.Random((zlib.crc32(split.encode()) & 0xFFFF) ^ seed)
     fixed_map = kw.pop("fixed_map", None)
     binding_pool = kw.pop("binding_pool", None)
     kp = kw.pop("key_pool", KEY_POOL)      # popped ONCE: popping inside the comprehension

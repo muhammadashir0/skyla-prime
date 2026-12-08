@@ -1,0 +1,6 @@
+{
+ "base_acc": 1.0,
+ "cf_continuation_flip_rate": 0.825,
+ "cf_query_change_rate": 0.465,
+ "n": 400
+}

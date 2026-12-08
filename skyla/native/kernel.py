@@ -292,6 +292,13 @@ class NativeKernel:
         retrieval example the only informative position was 1/6 of the loss.
         """
         T = len(tokens)
+        # M26: the kernel returns -1.0 when T > ctx and leaves the logits buffer untouched.
+        # Callers then read stale memory and the process can segfault (it did, in the first
+        # M26 curriculum run, on a 19-token induction sequence with ctx=16). Raise instead.
+        if T > self.T:
+            raise ValueError(
+                f"forward(): {T} tokens exceeds the model's context {self.T}; "
+                "build the kernel with a larger ctx or shorten the sequence")
         if loss_weights is not None and len(loss_weights) != T:
             raise ValueError(
                 f"forward(): {T} tokens but {len(loss_weights)} loss weights")
@@ -329,6 +336,11 @@ class NativeKernel:
 
     def backward(self, tokens: list[int], targets: list[int],
                  scale: float = 1.0, loss_weights: list[float] | None = None) -> float:
+        # M26: length first. An over-long sequence can never have a valid cache, so this is
+        # more informative than the cache-pairing error it would otherwise raise.
+        if len(tokens) > self.T:
+            raise ValueError(
+                f"backward(): {len(tokens)} tokens exceeds the model's context {self.T}")
         if self._pending is None:
             raise RuntimeError(
                 "backward() requires a preceding forward() with targets; the "
