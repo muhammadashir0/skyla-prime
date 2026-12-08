@@ -1,0 +1,165 @@
+{
+ "schema": "m17-recovery-manifest-v1",
+ "generated_at": "2026-12-04T02:05:00+00:00",
+ "published": {
+  "final_commit": "0dbf94e1d8b2a065ee6cbc73d63726b268bc5aba",
+  "work_commit": "a479d84793756f72a42ac0a18ec323e5c99335b2",
+  "branch": "arena/2a497c0e-skyla-prime",
+  "method": "GitHub REST git-data API (github.com:443 unreachable); tree verified identical; ref PATCHed with force:false",
+  "remote_verified": true,
+  "bundle": "/home/user/v170-m17-preserved/ (m17.bundle, docs-m17.tar.gz, weights-m17.tar.gz, tests-m17.tar.gz, SHA256SUMS.txt)",
+  "bundle_checksums": "verified OK"
+ },
+ "purpose": "Everything needed to reconstruct the M17 state from the repository plus the preserved bundles. Records what to verify, in what order, and what cannot be recovered.",
+ "predecessor": {
+  "milestone": "M16",
+  "commit": "38e64a0533f8a740abecd4cb48358bd88cf5c0e8",
+  "branch_base": "cb4cfce02c65f7085c7e42beb40361f8d3ac1331",
+  "bundle_dir": "/home/user/v150-m16-preserved/",
+  "bundle_checksums": "SHA256SUMS.txt",
+  "bundle_status": "verified OK during M17 preflight",
+  "bundle_contents": [
+   "m16.bundle",
+   "docs-m16.tar.gz",
+   "weights-m16.tar.gz",
+   "tokenizers-m16.tar.gz"
+  ]
+ },
+ "m17_new_artifacts": {
+  "source": [
+   "skyla/m17/__init__.py",
+   "skyla/m17/api.py",
+   "skyla/m17/arena.py",
+   "skyla/m17/baseline.py",
+   "skyla/m17/corpus_manifest.py",
+   "skyla/m17/engine.py",
+   "skyla/m17/evaluation.py",
+   "skyla/m17/learning_verify.py",
+   "skyla/m17/pipeline.py",
+   "skyla/m17/reference_impl.py",
+   "skyla/m17/store.py"
+  ],
+  "ui": [
+   "apps/web/static/chat/index.html",
+   "apps/web/static/chat/style.css",
+   "apps/web/static/chat/app.js"
+  ],
+  "tests": [
+   "tests/m17/conftest.py",
+   "tests/m17/test_api_and_manifest.py",
+   "tests/m17/test_arena_pipeline.py",
+   "tests/m17/test_engine_streaming.py",
+   "tests/m17/test_essential_data.py",
+   "tests/m17/test_kernel_verification.py",
+   "tests/m17/test_store_consent.py"
+  ],
+  "docs": [
+   "docs/m17/M17_REPORT.md",
+   "docs/m17/M17_PRODUCT_ARCHITECTURE.md",
+   "docs/m17/M17_MODEL_FAILURE_ANALYSIS.md",
+   "docs/m17/M17_TRAINING_DATA_MANIFEST.json",
+   "docs/m17/M17_MODEL_EVALUATION.json",
+   "docs/m17/M17_GENERATION_AUDIT.md",
+   "docs/m17/M17_ARENA_ARCHITECTURE.md",
+   "docs/m17/M17_ARENA_DATA_SCHEMA.md",
+   "docs/m17/M17_LEARNING_PIPELINE.md",
+   "docs/m17/M17_PRIVACY_AND_CONSENT.md",
+   "docs/m17/M17_SECURITY_REPORT.md",
+   "docs/m17/M17_GAP_REGISTER.md",
+   "docs/m17/M17_BASELINE_MANIFEST.json",
+   "docs/m17/M17_ENVIRONMENT_AND_REPRODUCTION.md",
+   "docs/m17/GETTING_STARTED.md",
+   "docs/m17/ADMIN_GUIDE.md"
+  ],
+  "runtime_data": [
+   "data/m17.sqlite (conversations, consent, memory, arena; not committed)",
+   "benchmarks/m17/runs/lvl4-english/final.json + final.f64 (convergence weights)",
+   "benchmarks/m17/pipeline/ (datasets and deployment records; not committed)"
+  ]
+ },
+ "modified_existing_files": [
+  {
+   "path": "skyla/api/app.py",
+   "change": "mounts the M17 router and serves /chat/ from apps/web/static/chat",
+   "reversible": true,
+   "note": "wrapped in try/except so a broken M17 import cannot take down the operational API"
+  }
+ ],
+ "untouched_historical_artifacts": [
+  "docs/m16/*",
+  "benchmarks/m16/*",
+  "skyla/native/checkpoints/registry.json (29 records, 0 APPROVED)",
+  "docs/m14*, docs/m15*, all root-level milestone reports",
+  "skyla/native/manifests/nvtok-v1.json (retained; M17 did not change the tokenizer)"
+ ],
+ "verification_sequence": [
+  {
+   "step": 1,
+   "command": "git log --oneline -3",
+   "expect": "HEAD is 0dbf94e1 (M17 report), parent a479d84 (M17 work), parent 38e64a0 (M16)"
+  },
+  {
+   "step": 2,
+   "command": "sha256sum -c /home/user/v150-m16-preserved/SHA256SUMS.txt",
+   "expect": "all OK; M16 artifacts unchanged by M17"
+  },
+  {
+   "step": 3,
+   "command": "python -m pytest tests/ -q",
+   "expect": "no failures; skips limited to the documented environmental set (namespaces, cgroups, network)"
+  },
+  {
+   "step": 4,
+   "command": "python -m skyla.m17.reference_impl",
+   "expect": "forward max|diff| < 1e-12, gradients PASS"
+  },
+  {
+   "step": 5,
+   "command": "python -m skyla.m17.corpus_manifest",
+   "expect": "319 train / 79 val / 53 test, 0 cross-partition duplicates"
+  },
+  {
+   "step": 6,
+   "command": "python -m skyla.m17.baseline --verify docs/m17/M17_BASELINE_MANIFEST.json",
+   "expect": "matches: true on the original host"
+  },
+  {
+   "step": 7,
+   "command": "python -m skyla.m17.learning_verify --quick",
+   "expect": "L1 PASS, L3 decided by numbers"
+  },
+  {
+   "step": 8,
+   "command": "python -m skyla.m17.evaluation --out /tmp/eval.json",
+   "expect": "six axes present; unmeasured axes are null, not zero"
+  },
+  {
+   "step": 9,
+   "command": "GET /api/m17/status with a valid token",
+   "expect": "state ready|unavailable with an explicit reason"
+  }
+ ],
+ "irrecoverable": [
+  {
+   "item": "M16 destroyed checkpoints",
+   "detail": "12 checkpoints lost to the save_weights header/blob collision in M16 remain unrecoverable. M17 verified the fix (refuses .f64 paths) and added hash verification at load, but the lost runs were not re-executed.",
+   "impact": "M16 arms cannot be regenerated bit-for-bit; their recorded metrics stand as measured."
+  },
+  {
+   "item": "User conversations",
+   "detail": "data/m17.sqlite is intentionally not committed (contains user content). A restore cannot recover conversations deleted without a backup.",
+   "impact": "Deployment must establish its own backup schedule (ADMIN_GUIDE §5)."
+  },
+  {
+   "item": "Human generation-quality review",
+   "detail": "L5 requires a named reviewer. There is no reviewer record in this milestone, so L5 stands at UNVERIFIED and cannot be reconstructed from artifacts.",
+   "impact": "Generation quality cannot be claimed as verified; see the gap register."
+  }
+ ],
+ "assumptions_that_must_hold": [
+  "The repository is available at the M17 commit; checkpoints are NOT committed and must come from a bundle or be regenerated.",
+  "The host has gcc with OpenMP; the C kernel is compiled at import time.",
+  "No PyPI access is assumed: numpy and torch are absent and nothing M17 depends on them.",
+  "tests/conftest.py sets SKYLA_EGRESS_MODE=legacy for the test suite only; production must set policy or enforce."
+ ]
+}

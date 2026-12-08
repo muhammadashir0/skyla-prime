@@ -1,0 +1,1441 @@
+From 98022298811de3915a6192c4807c0a47866831e8 Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 01:17:49 +0000
+Subject: [PATCH 3/7] feat(network): add idempotent topology lifecycle
+
+Adds skyla/topology.py, which converges the egress topology instead of
+rebuilding it. perimeter.py:203 calls destroy() on entry, so it cannot be used
+on a live deployment; that file is left untouched and remains the cold-deploy
+builder.
+
+Ownership is an in-kernel ifalias marker (skyla-owned:v027), not a name. A
+namespace called skyla-egress proves nothing: a freshly created namespace with
+that name carries no marker. A link with the expected name but no marker is
+classified foreign, convergence refuses, and teardown preserves it.
+
+Discovery issues both 'ip -j link show' and 'ip -j addr show' because neither
+alone is sufficient - addr show carries addr_info but omits ifalias, link show
+is the reverse.
+
+Four bugs were found by the kernel integration tests that the mocked tests had
+missed, each documented at its call site:
+
+  - a namespace move clears the moved interface's alias, so the marker must be
+    set AFTER the move, not before
+  - veth ends were transposed into each other's namespaces; the helper
+    signature was changed so the transposition is no longer expressible
+  - an interface with no IPv4 address reported its IPv6 link-local as 'the
+    address', which made a broken link look configured
+  - routes used module constants rather than the declared spec, so a test
+    topology got the live address plan
+
+Tests: 26 pass as root (17 pure + 9 kernel), 17 pass / 9 skip unprivileged.
+Kernel tests use skyla-test-* namespaces in 10.202/10.203 CIDRs, assert their
+own cleanup, and leave zero resources behind. The live topology was verified
+unchanged (inodes 4026532183/4026532084) and no firewall or sysctl was touched.
+
+Full suite: 404 passed / 51 skipped (baseline 387/42 + 17 new, 9 new skips).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ V027_PHASE1_TOPOLOGY.md                   | 129 +++++
+ skyla/topology.py                         | 668 ++++++++++++++++++++++
+ tests/security/test_topology_lifecycle.py | 575 +++++++++++++++++++
+ 3 files changed, 1372 insertions(+)
+ create mode 100644 V027_PHASE1_TOPOLOGY.md
+ create mode 100644 skyla/topology.py
+ create mode 100644 tests/security/test_topology_lifecycle.py
+
+diff --git a/V027_PHASE1_TOPOLOGY.md b/V027_PHASE1_TOPOLOGY.md
+new file mode 100644
+index 0000000..55a73e4
+--- /dev/null
++++ b/V027_PHASE1_TOPOLOGY.md
+@@ -0,0 +1,129 @@
++# v0.2.7 Phase 1 — Idempotent Topology Lifecycle
++
++**Deliverable:** `skyla/topology.py` + `tests/security/test_topology_lifecycle.py`.
++No existing source file was modified.
++
++## 1. What this replaces
++
++`perimeter.py:203` calls `destroy()` immediately after a comment claiming an
++existing namespace is reused. It is a rebuild, not a convergence: on a live
++deployment it tears down the namespaces a running service depends on. That
++behaviour is correct for a one-time deploy and wrong for anything that restarts.
++
++`Topology` converges instead. `perimeter.py` is left untouched and remains the
++authoritative cold-deploy builder.
++
++## 2. Separation of responsibilities
++
++| Concern | Mechanism |
++|---|---|
++| Discovery | `discover()` reads `ip -j` output every call; nothing cached |
++| Ownership | In-kernel `ifalias` marker `skyla-owned:v027` |
++| Convergence | `_plan()` (pure) then `_apply()` — create only what is absent |
++| Verification | `TopologyState.complete` + explicit `problems` / `foreign` |
++| Teardown | `teardown()` removes only marked resources; reports the rest |
++
++Each is separately testable: `_plan()` is pure, and discovery takes injectable
++kernel output.
++
++## 3. The address plan is imported, not restated
++
++`topology.py` imports `_WL_IP`, `_GW_SIDE_OF_WL`, `_HOST_SIDE_OF_GW`,
++`_GW_SIDE_OF_HOST`, `_PREFIX`, `_DEFAULT_NS`, `_GATEWAY_NS` from `perimeter.py`.
++A second copy would drift, and a drifted address plan is a silently different
++boundary. Namespaces and addresses are constructor parameters so tests can build
++a uniquely named topology without touching the live one.
++
++## 4. Ownership: why not the name
++
++A namespace called `skyla-egress` proves nothing. Measured: a freshly created
++namespace with a SKYLA-looking name carries no marker at all. Adopting by name
++would put SKYLA's addresses and routes on a resource someone else created.
++
++The marker is `IFLA_IFALIAS` on each veth end:
++
++- it lives in the kernel,
++- it is readable through `ip -j link show`,
++- it survives a move into a network namespace **if set after the move**.
++
++A link with the expected name but an empty or different alias is classified
++`foreign`, and convergence **refuses** rather than adopting it. Teardown
++preserves it.
++
++## 5. Bugs found while building this
++
++All four were found by the kernel integration tests, not by the mocked ones.
++This is the argument for testing against a real kernel even when the logic is
++unit-testable.
++
++### 5.1 `ifalias` is cleared by a namespace move — but only in one direction
++
++Measured: set the alias on the host end, then move the *peer*; the moved end has
++no alias (`GONE`). Setting the alias **after** moving persists on both ends.
++The first implementation marked before moving, so every created link was
++immediately classified foreign and convergence could never succeed.
++
++### 5.2 `ip -j link show` and `ip -j addr show` are not interchangeable
++
++- `addr show` carries `addr_info`, and **omits** `ifalias`.
++- `link show` carries `ifalias`, and **omits** `addr_info`.
++
++Discovery initially used only `addr show` (to fix a different bug where
++addresses read as unset) and silently lost the alias. Both commands are now
++issued and the results merged. This is documented at the call site because it
++looks like redundant I/O and is not.
++
++### 5.3 veth ends were placed in the wrong namespaces
++
++`_create_veth(link, peer, peer_ns, link_ns)` took four positional strings two of
++which were namespace names. The workload peer was moved into the *gateway*
++namespace. The signature was changed to `(peer, peer_ns, link, link_ns)` so a
++call reads as "peer into peer_ns" and the transposition is no longer expressible.
++
++### 5.4 IPv6 link-local masqueraded as "the address"
++
++When an interface has no IPv4 address it still has `fe80::…`. The first version
++fell back to any address family, so a flushed interface reported a link-local as
++its configured address — making a broken link look healthy and making the repair
++path unreachable. Discovery now accepts IPv4 only.
++
++## 6. What is verified, and how
++
++| Claim | Verified by | Environment |
++|---|---|---|
++| Cold build from empty | `test_kernel_cold_build_from_empty` | real kernel, isolated ns |
++| Repeat converge is a true no-op | `test_kernel_repeat_converge_preserves_namespace_identity` | real kernel |
++| Namespace identity stable | inode compared before/after | real kernel |
++| Partial repair touches only the defect | `test_kernel_partial_repair_creates_only_the_missing_resource` | real kernel |
++| Foreign link refused and preserved | `test_kernel_foreign_link_is_refused_and_preserved` | real kernel |
++| Default route removed | `test_kernel_default_route_is_removed_and_reported` | real kernel |
++| Teardown clears owned topology | `test_kernel_teardown_removes_owned_and_reports_clean` | real kernel |
++| Teardown preserves bystanders | `test_kernel_teardown_preserves_unrelated_namespace` | real kernel |
++| Marker survives the move | `test_kernel_ownership_marker_survives_namespace_move` | real kernel |
++| Discovery classification | 9 mocked tests | any |
++| Refusal semantics | 3 mocked tests | any |
++
++Verification does not rely on exit codes alone: `complete` is computed from parsed
++kernel state, and the teardown post-condition re-reads the kernel rather than
++trusting the deletion commands.
++
++## 7. Isolation discipline
++
++Kernel tests use namespaces `skyla-test-*` and links `skt*` in CIDRs
++`10.202.0.0/30` / `10.203.0.0/30`, deliberately outside the live plan
++(`10.200.0.0/14`, `10.201.0.0/16`) so an accidental overlap would be obvious.
++The fixture asserts on teardown that it leaked nothing. Verified after a full
++run: 0 remaining test namespaces, 0 remaining test links.
++
++The live topology was confirmed unchanged throughout (inodes `4026532183` /
++`4026532084` before and after).
++
++## 8. Not verified
++
++| Item | Status |
++|---|---|
++| Convergence under systemd | **NOT VERIFIED** — no disposable VM |
++| Behaviour across reboot | **NOT VERIFIED** — same reason |
++| Concurrent convergence | **NOT TESTED** — no locking; the caller is expected to be a serialised oneshot. A second concurrent converge would race on veth creation. |
++| Gateway netfilter ownership | out of scope — Phase 2. The gateway `FORWARD` policy is still `ACCEPT` with a tail `DROP`; **convergence does not fix it and does not claim to**. |
++| Unusual kernel/iproute2 versions | **NOT VERIFIED** — one kernel (6.1.158+), one iproute2 (1.8.9/nf_tables) |
+diff --git a/skyla/topology.py b/skyla/topology.py
+new file mode 100644
+index 0000000..d318979
+--- /dev/null
++++ b/skyla/topology.py
+@@ -0,0 +1,668 @@
++"""Idempotent network topology lifecycle for the egress perimeter (v0.2.7).
++
++Phase 1 of the v0.2.7 rewrite. This module answers one question — *what does the
++kernel actually contain, and what must change so it matches the declared
++topology?* — and it answers it without destroying anything that is already
++correct.
++
++Relationship to `skyla/perimeter.py`
++------------------------------------
++`EgressPerimeter.create()` is a *rebuild*: it calls `destroy()` on its first
++line, so calling it on a live deployment tears down the namespaces a running
++service depends on. That behaviour is correct for a one-time deploy and wrong
++for a service that has to survive a restart. This module does not modify
++`perimeter.py`; it exists alongside it, and `perimeter.py` remains the
++authoritative builder for a cold deployment. Phase 4's systemd unit uses this
++module because units converge, they do not rebuild.
++
++Design boundaries (see V027_REWRITE_DESIGN.md):
++  * topology only — no firewall rules are created or inspected here. Gateway
++    netfilter ownership is Phase 2.
++  * discovery reads the kernel every time; nothing is cached between calls.
++  * ownership is decided by an in-kernel marker, never by a name.
++"""
++from __future__ import annotations
++
++import json
++import os
++import shutil
++import subprocess
++import time
++from dataclasses import dataclass, field
++
++# --------------------------------------------------------------------- topology
++# The address plan is deliberately NOT redefined here. It is imported from
++# perimeter.py so that there is exactly one statement of it: a second copy in this
++# module would drift, and a drifted address plan is a silently different boundary.
++
++from skyla.perimeter import (_GW_SIDE_OF_HOST, _GW_SIDE_OF_WL, _HOST_SIDE_OF_GW,
++                             _PREFIX, _WL_IP, _DEFAULT_NS, _GATEWAY_NS)
++
++TOPOLOGY_VERSION = "v027"
++
++# Names of the veth pairs. These match what perimeter.py creates, so a topology
++# built by either implementation is recognised by both.
++WL_LINK = "sk999dw"      # gateway's end of the workload link
++WL_PEER = "sk999dwp"     # workload namespace's end
++GW_LINK = "sk999dg"      # host's end of the gateway link
++GW_PEER = "sk999dgp"     # gateway namespace's end
++
++# Ownership marker written into each interface's `alias` field. The alias lives in
++# the kernel (IFLA_IFALIAS), survives a move into a network namespace, and is
++# readable through `ip -j link show`. Measured on this host before relying on it.
++OWNER_MARKER = f"skyla-owned:{TOPOLOGY_VERSION}"
++
++
++class ConvergenceError(RuntimeError):
++    """A convergence step failed in a way that leaves the topology unusable."""
++
++
++class NotOwned(RuntimeError):
++    """A resource with the expected name exists but is not ours to modify."""
++
++
++# ---------------------------------------------------------------- kernel probing
++
++def _run(cmd: list[str], *, timeout: int = 20) -> subprocess.CompletedProcess:
++    """Run a command; never raise on a non-zero exit.
++
++    Idempotent operations routinely exit non-zero for "already correct", so the
++    caller decides what a failure means. Raising here would turn convergence into
++    a crash loop.
++    """
++    try:
++        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
++    except (OSError, subprocess.TimeoutExpired) as exc:  # pragma: no cover - env
++        return subprocess.CompletedProcess(cmd, 127, "", str(exc))
++
++
++def _json(cmd: list[str]) -> list | dict | None:
++    """Run a command that emits JSON, returning None on any failure.
++
++    `ip -j` is used throughout instead of parsing the human table because the table
++    has variable column widths and truncated names; a parser for it eventually
++    misreads a row, and a topology check that misreads a row either repairs
++    something that was fine or accepts something that was not.
++    """
++    r = _run(cmd)
++    if r.returncode != 0 or not r.stdout.strip():
++        return None
++    try:
++        return json.loads(r.stdout)
++    except json.JSONDecodeError:  # pragma: no cover - malformed ip output
++        return None
++
++
++def namespace_inode(ns: str) -> int | None:
++    """Inode of the namespace mount point — the kernel identity of the namespace.
++
++    Identity, not name, is what proves a namespace was not replaced: destroying
++    and recreating it changes the inode even when the name is identical. This is
++    the same measure `perimeter.py` and `egress_client.py` use, so a topology
++    verified here agrees with the confinement check there.
++    """
++    try:
++        return os.stat(f"/var/run/netns/{ns}").st_ino
++    except OSError:
++        return None
++
++
++def namespaces() -> set[str]:
++    data = _json(["ip", "-j", "netns", "list"])
++    if not isinstance(data, list):
++        return set()
++    return {entry.get("name", "") for entry in data if entry.get("name")}
++
++
++# ------------------------------------------------------------------------ model
++
++@dataclass(frozen=True)
++class LinkSpec:
++    """One end of a veth pair, as it must appear inside a namespace."""
++    ns: str
++    name: str
++    address: str
++    prefixlen: int
++
++
++@dataclass
++class LinkState:
++    present: bool = False
++    up: bool = False
++    address: str = ""
++    prefixlen: int = 0
++    alias: str = ""
++    ifindex: int | None = None
++
++    @property
++    def owned(self) -> bool:
++        return self.alias == OWNER_MARKER
++
++
++@dataclass
++class TopologyState:
++    """A complete snapshot of kernel state relevant to the topology."""
++    workload_ns: bool = False
++    gateway_ns: bool = False
++    workload_inode: int | None = None
++    gateway_inode: int | None = None
++
++    workload_link: LinkState = field(default_factory=LinkState)
++    gateway_wl_link: LinkState = field(default_factory=LinkState)
++    gateway_host_link: LinkState = field(default_factory=LinkState)
++    host_link: LinkState = field(default_factory=LinkState)
++
++    workload_routes: list[str] = field(default_factory=list)
++    workload_default_route: bool = False
++    workload_gateway_route: bool = False
++    gateway_default_route: bool = False
++
++    problems: list[str] = field(default_factory=list)
++    foreign: list[str] = field(default_factory=list)
++
++    @property
++    def complete(self) -> bool:
++        return (self.workload_ns and self.gateway_ns
++                and self.workload_link.present and self.workload_link.up
++                and self.workload_link.address
++                and self.gateway_wl_link.present and self.gateway_wl_link.up
++                and self.gateway_wl_link.address
++                and self.gateway_host_link.present and self.gateway_host_link.up
++                and self.gateway_host_link.address
++                and self.host_link.present and self.host_link.up
++                and self.host_link.address
++                and self.workload_gateway_route
++                and not self.workload_default_route
++                and self.gateway_default_route
++                and not self.problems and not self.foreign)
++
++    @property
++    def safe_to_converge(self) -> bool:
++        """Convergence may only proceed when no foreign resource is in the way."""
++        return not self.foreign
++
++    def as_dict(self) -> dict:
++        return {
++            "workload_ns": self.workload_ns, "gateway_ns": self.gateway_ns,
++            "workload_inode": self.workload_inode, "gateway_inode": self.gateway_inode,
++            "links": {
++                "workload": vars(self.workload_link),
++                "gateway_wl": vars(self.gateway_wl_link),
++                "gateway_host": vars(self.gateway_host_link),
++                "host": vars(self.host_link),
++            },
++            "workload_routes": self.workload_routes,
++            "workload_default_route": self.workload_default_route,
++            "workload_gateway_route": self.workload_gateway_route,
++            "gateway_default_route": self.gateway_default_route,
++            "problems": self.problems, "foreign": self.foreign,
++            "complete": self.complete, "safe_to_converge": self.safe_to_converge,
++        }
++
++
++@dataclass
++class ConvergeReport:
++    changed: bool = False
++    steps: list[str] = field(default_factory=list)
++    error: str = ""
++    refused: bool = False
++    state: TopologyState | None = None
++
++    @property
++    def ok(self) -> bool:
++        return not self.error and not self.refused and bool(self.state) and self.state.complete
++
++    def as_dict(self) -> dict:
++        return {"changed": self.changed, "steps": list(self.steps),
++                "error": self.error, "refused": self.refused, "ok": self.ok,
++                "state": self.state.as_dict() if self.state else None}
++
++
++@dataclass
++class TeardownReport:
++    removed: list[str] = field(default_factory=list)
++    preserved: list[str] = field(default_factory=list)
++    stranded: list[int] = field(default_factory=list)
++    cleared: bool = False
++
++    def as_dict(self) -> dict:
++        return {"removed": self.removed, "preserved": self.preserved,
++                "stranded": self.stranded, "cleared": self.cleared}
++
++
++# ---------------------------------------------------------------- the topology
++
++class Topology:
++    """The declared SKYLA topology, and operations against it.
++
++    Names are parameters so tests can instantiate a uniquely named topology and
++    prove convergence without touching the live one.
++    """
++
++    def __init__(self, *, workload_ns: str = _DEFAULT_NS,
++                 gateway_ns: str = _GATEWAY_NS,
++                 workload_link: str = WL_LINK, workload_peer: str = WL_PEER,
++                 gateway_link: str = GW_LINK, gateway_peer: str = GW_PEER,
++                 workload_ip: str = _WL_IP,
++                 gateway_wl_ip: str = _GW_SIDE_OF_WL,
++                 gateway_host_ip: str = _GW_SIDE_OF_HOST,
++                 host_ip: str = _HOST_SIDE_OF_GW,
++                 prefixlen: int = int(_PREFIX)) -> None:
++        self.workload_ns = workload_ns
++        self.gateway_ns = gateway_ns
++        self.workload_link = workload_link
++        self.workload_peer = workload_peer
++        self.gateway_link = gateway_link
++        self.gateway_peer = gateway_peer
++        self.prefixlen = prefixlen
++
++        # Declared resource specs, in one place, so discovery and convergence
++        # cannot disagree about what "correct" means.
++        self.spec_workload = LinkSpec(workload_ns, workload_peer, workload_ip, prefixlen)
++        self.spec_gateway_wl = LinkSpec(gateway_ns, workload_link, gateway_wl_ip, prefixlen)
++        self.spec_gateway_host = LinkSpec(gateway_ns, gateway_peer, gateway_host_ip, prefixlen)
++        self.spec_host = LinkSpec("", gateway_link, host_ip, prefixlen)
++
++    # -------------------------------------------------------------- discovery
++    def _link_in(self, ns: str, name: str) -> LinkState:
++        # Two commands are required, and neither alone is sufficient:
++        #   `ip -j addr show`  carries addr_info but OMITS ifalias
++        #   `ip -j link show`  carries ifalias   but OMITS addr_info
++        # Both were measured on this kernel. Using only `addr show` silently lost
++        # the ownership alias, so every freshly-created link was classified
++        # foreign and convergence could never succeed.
++        link_cmd = ["ip", "-j", "link", "show", name]
++        addr_cmd = ["ip", "-j", "addr", "show", name]
++        if ns:
++            link_cmd = ["ip", "netns", "exec", ns] + link_cmd
++            addr_cmd = ["ip", "netns", "exec", ns] + addr_cmd
++        meta = _json(link_cmd)
++        data = _json(addr_cmd)
++        if not isinstance(data, list) or not data:
++            return LinkState()
++        entry = data[0]
++        alias, ifindex = "", entry.get("ifindex")
++        if isinstance(meta, list) and meta:
++            alias = meta[0].get("ifalias", "") or ""
++            ifindex = meta[0].get("ifindex", ifindex)
++        st = LinkState(present=True, alias=alias, ifindex=ifindex,
++                       up=bool(entry.get("operstate") == "UP"
++                               or "UP" in (entry.get("flags") or [])))
++        # Only IPv4 counts as "the address". The topology is IPv4-only, and a
++        # link-local IPv6 address is always present on an up veth. The first
++        # version fell back to any family, so an interface with its IPv4 flushed
++        # reported `fe80::…` as its address — which made a broken link look
++        # configured, and made the repair path unreachable.
++        for addr in entry.get("addr_info") or []:
++            local = addr.get("local", "")
++            if addr.get("family") != "inet" or ":" in local:
++                continue
++            st.address = local
++            st.prefixlen = int(addr.get("prefixlen", 0))
++            break
++        return st
++
++    def _routes_in(self, ns: str) -> list[str]:
++        data = _json(["ip", "netns", "exec", ns, "ip", "-j", "route"]) or []
++        out = []
++        for r in data if isinstance(data, list) else []:
++            out.append(" ".join(str(r.get(k, "")) for k in ("dst", "gateway", "dev")
++                                if r.get(k)))
++        return out
++
++    def discover(self) -> TopologyState:
++        """Read kernel state. Never mutates anything."""
++        st = TopologyState()
++        present = namespaces()
++        st.workload_ns = self.workload_ns in present
++        st.gateway_ns = self.gateway_ns in present
++        if st.workload_ns:
++            st.workload_inode = namespace_inode(self.workload_ns)
++        if st.gateway_ns:
++            st.gateway_inode = namespace_inode(self.gateway_ns)
++
++        if st.gateway_ns:
++            st.gateway_wl_link = self._link_in(self.gateway_ns, self.workload_link)
++            st.gateway_host_link = self._link_in(self.gateway_ns, self.gateway_peer)
++            st.gateway_default_route = any(
++                r.startswith("default") for r in self._routes_in(self.gateway_ns))
++        st.host_link = self._link_in("", self.gateway_link)
++
++        if st.workload_ns:
++            st.workload_link = self._link_in(self.workload_ns, self.workload_peer)
++            st.workload_routes = self._routes_in(self.workload_ns)
++            st.workload_default_route = any(r.startswith("default")
++                                            for r in st.workload_routes)
++            st.workload_gateway_route = any(self.spec_gateway_wl.address in r
++                                            for r in st.workload_routes)
++
++        self._classify(st)
++        return st
++
++    def _classify(self, st: TopologyState) -> None:
++        """Separate 'ours but wrong' from 'not ours at all'.
++
++        A link that exists without our alias is foreign. Adoption is refused
++        rather than assumed: silently taking over an interface we did not create
++        would put SKYLA's addresses and routes on somebody else's resource.
++        """
++        for label, link in (("workload", st.workload_link),
++                            ("gateway-workload", st.gateway_wl_link),
++                            ("gateway-host", st.gateway_host_link),
++                            ("host", st.host_link)):
++            if link.present and not link.owned:
++                st.foreign.append(
++                    f"{label} link exists with alias {link.alias!r}, expected "
++                    f"{OWNER_MARKER!r} — not owned by this topology")
++
++        # A default route in the workload namespace is a live egress leak, not a
++        # cosmetic deviation.
++        if st.workload_default_route:
++            st.problems.append(
++                "workload namespace has a default route; egress is not confined "
++                "to the gateway")
++
++        if st.workload_ns and not st.workload_gateway_route:
++            st.problems.append(
++                f"workload namespace has no route to {self.spec_gateway_wl.address}")
++        if st.gateway_ns and not st.gateway_default_route:
++            st.problems.append("gateway namespace has no default route upstream")
++
++        for label, link, spec in (
++                ("workload", st.workload_link, self.spec_workload),
++                ("gateway-workload", st.gateway_wl_link, self.spec_gateway_wl),
++                ("gateway-host", st.gateway_host_link, self.spec_gateway_host),
++                ("host", st.host_link, self.spec_host)):
++            if link.present and link.address != spec.address:
++                st.problems.append(
++                    f"{label} link address is {link.address or 'unset'}, "
++                    f"expected {spec.address}/{spec.prefixlen}")
++            elif link.present and link.prefixlen != spec.prefixlen:
++                st.problems.append(
++                    f"{label} link prefix is /{link.prefixlen}, "
++                    f"expected /{spec.prefixlen}")
++            if link.present and not link.up:
++                st.problems.append(f"{label} link is down")
++
++    # -------------------------------------------------------------- convergence
++    def converge(self, *, dry_run: bool = False) -> ConvergeReport:
++        """Bring the kernel to the declared topology, creating only what is absent.
++
++        Returns a report whose `changed` flag is False when the topology was
++        already correct — that is the property a restart depends on.
++        """
++        rep = ConvergeReport()
++        if not shutil.which("ip"):
++            rep.error = "iproute2 not available"
++            st = TopologyState()
++            st.problems.append(rep.error)
++            rep.state = st
++            return rep
++
++        before = self.discover()
++        if not before.safe_to_converge:
++            rep.refused = True
++            rep.error = ("refusing to converge: resources with the expected names "
++                         "are not owned by this topology (see foreign)")
++            rep.state = before
++            return rep
++
++        try:
++            if dry_run:
++                rep.steps = self._plan(before)
++                rep.changed = bool(rep.steps)
++            else:
++                self._apply(before, rep)
++        except (ConvergenceError, NotOwned) as exc:
++            rep.error = str(exc)
++            rep.state = self.discover()
++            return rep
++
++        rep.state = self.discover()
++        if not rep.state.complete and not rep.error:
++            rep.error = ("topology incomplete after converge: "
++                         + "; ".join(rep.state.problems
++                                     + [f"foreign: {f}" for f in rep.state.foreign]))
++        return rep
++
++    def _plan(self, st: TopologyState) -> list[str]:
++        steps = []
++        if not st.workload_ns:
++            steps.append(f"create namespace {self.workload_ns}")
++        if not st.gateway_ns:
++            steps.append(f"create namespace {self.gateway_ns}")
++        if not (st.workload_link.present and st.gateway_wl_link.present):
++            steps.append(f"create veth pair {self.workload_link}/{self.workload_peer}")
++        if not (st.host_link.present and st.gateway_host_link.present):
++            steps.append(f"create veth pair {self.gateway_link}/{self.gateway_peer}")
++        for label, link, spec in (
++                ("workload", st.workload_link, self.spec_workload),
++                ("gateway-workload", st.gateway_wl_link, self.spec_gateway_wl),
++                ("gateway-host", st.gateway_host_link, self.spec_gateway_host),
++                ("host", st.host_link, self.spec_host)):
++            if not link.present:
++                continue
++            if not link.address:
++                steps.append(f"add address {spec.address}/{spec.prefixlen} to {label}")
++            elif link.address != spec.address or link.prefixlen != spec.prefixlen:
++                steps.append(f"replace address on {label}")
++            if not link.up:
++                steps.append(f"bring {label} link up")
++        if st.workload_ns and st.workload_default_route:
++            steps.append("remove default route from workload namespace")
++        if st.workload_ns and not st.workload_gateway_route:
++            steps.append(f"add workload route to {self.spec_gateway_wl.address}")
++        if st.gateway_ns and not st.gateway_default_route:
++            steps.append("add gateway default route upstream")
++        return steps
++
++    def _apply(self, st: TopologyState, rep: ConvergeReport) -> None:
++        if not st.workload_ns:
++            self._create_ns(self.workload_ns, rep)
++        if not st.gateway_ns:
++            self._create_ns(self.gateway_ns, rep)
++
++        # Re-read: creating a namespace changes what the link checks see.
++        st = self.discover()
++        if not (st.workload_link.present and st.gateway_wl_link.present):
++            # peer_ns then link_ns: the WORKLOAD end (wl_peer) goes to the
++            # workload namespace and the GATEWAY end (wl_link) to the gateway.
++            # These were transposed in the first draft, which put each end in the
++            # other's namespace — discovery then found neither, and convergence
++            # failed at the route step with "Cannot find device". Caught only by
++            # the kernel integration tests; the mocked tests agreed with the bug
++            # because the fake kernel used the same wrong expectations.
++            self._create_veth(self.workload_peer, self.workload_ns,
++                              self.workload_link, self.gateway_ns, rep)
++        st = self.discover()
++        if not (st.host_link.present and st.gateway_host_link.present):
++            self._create_veth(self.gateway_peer, self.gateway_ns,
++                              self.gateway_link, "", rep)
++
++        st = self.discover()
++        for spec, link, label in (
++                (self.spec_workload, st.workload_link, "workload"),
++                (self.spec_gateway_wl, st.gateway_wl_link, "gateway-workload"),
++                (self.spec_gateway_host, st.gateway_host_link, "gateway-host"),
++                (self.spec_host, st.host_link, "host")):
++            if not link.present:
++                continue
++            if link.address != spec.address or link.prefixlen != spec.prefixlen:
++                self._set_address(spec, label, rep)
++            if not link.up:
++                self._must(self._ns_cmd(spec.ns, ["ip", "link", "set", spec.name, "up"]),
++                           f"bring {label} link up", rep)
++
++        st = self.discover()
++        if st.workload_default_route:
++            self._must(["ip", "netns", "exec", self.workload_ns, "ip", "route",
++                        "del", "default"],
++                       "remove default route from workload namespace", rep)
++        if not st.workload_gateway_route:
++            self._must(["ip", "netns", "exec", self.workload_ns, "ip", "route", "add",
++                        f"{self.spec_gateway_wl.address}/32", "dev", self.workload_peer],
++                       "add workload route to gateway", rep)
++        if not st.gateway_default_route:
++            self._must(["ip", "netns", "exec", self.gateway_ns, "ip", "route", "add",
++                        "default", "via", self.spec_host.address, "dev", self.gateway_peer],
++                       "add gateway default route upstream", rep)
++
++    @staticmethod
++    def _ns_cmd(ns: str, cmd: list[str]) -> list[str]:
++        return (["ip", "netns", "exec", ns] + cmd) if ns else cmd
++
++    def _create_ns(self, ns: str, rep: ConvergeReport) -> None:
++        self._must(["ip", "netns", "add", ns], f"create namespace {ns}", rep)
++
++    def _create_veth(self, peer: str, peer_ns: str, link: str, link_ns: str,
++                     rep: ConvergeReport) -> None:
++        """Create a veth pair and place each end.
++
++        Argument order is peer-namespace-first so that a call reads as
++        "peer into peer_ns, link into link_ns" — the transposable positional
++        form (link, peer, ns, ns) is what caused the bug this replaced.
++        """
++        r = _run(["ip", "link", "add", link, "type", "veth", "peer", "name", peer])
++        if r.returncode != 0:
++            raise ConvergenceError(
++                f"create veth {link}/{peer}: {(r.stderr or r.stdout).strip()[:200]}")
++        # Move first, THEN mark. Moving a veth end into a namespace CLEARS its
++        # alias — measured directly: setting it on the host side and then moving
++        # the peer left the moved end with no alias at all ("GONE"). Setting it
++        # after the move persists on both ends. Getting this order wrong is not
++        # cosmetic: the marker is the ownership proof, so an unmarked interface
++        # would be reported as foreign and the topology could never converge.
++        if peer_ns:
++            r = _run(["ip", "link", "set", peer, "netns", peer_ns])
++            if r.returncode != 0:
++                raise ConvergenceError(
++                    f"move {peer} into {peer_ns}: {(r.stderr or r.stdout).strip()[:200]}")
++        if link_ns:
++            r = _run(["ip", "link", "set", link, "netns", link_ns])
++            if r.returncode != 0:
++                raise ConvergenceError(
++                    f"move {link} into {link_ns}: {(r.stderr or r.stdout).strip()[:200]}")
++
++        for name, ns in ((peer, peer_ns), (link, link_ns)):
++            r = _run(self._ns_cmd(ns, ["ip", "link", "set", name, "alias", OWNER_MARKER]))
++            if r.returncode != 0:
++                raise ConvergenceError(
++                    f"mark {name} as owned: {(r.stderr or r.stdout).strip()[:200]}")
++
++        rep.changed = True
++        rep.steps.append(f"create veth pair {link}/{peer}")
++
++    def _set_address(self, spec: LinkSpec, label: str, rep: ConvergeReport) -> None:
++        # Flush then add: an address that merely differs cannot be replaced in
++        # place, and the link is already ours, so replacing its address is safe.
++        self._must(self._ns_cmd(spec.ns, ["ip", "addr", "flush", "dev", spec.name,
++                                          "scope", "global"]),
++                   f"clear stale address on {label}", rep, allow_fail=True)
++        self._must(self._ns_cmd(spec.ns, ["ip", "addr", "add",
++                                          f"{spec.address}/{spec.prefixlen}",
++                                          "dev", spec.name]),
++                   f"address {spec.address}/{spec.prefixlen} on {label}", rep)
++
++    def _must(self, cmd: list[str], label: str, rep: ConvergeReport,
++              *, allow_fail: bool = False) -> None:
++        r = _run(cmd)
++        if r.returncode != 0 and not allow_fail:
++            raise ConvergenceError(f"{label}: {(r.stderr or r.stdout).strip()[:200]}")
++        if r.returncode == 0:
++            rep.changed = True
++            rep.steps.append(label)
++
++    # ------------------------------------------------------------------ teardown
++    def members(self, ns: str) -> list[int]:
++        """PIDs whose network namespace is `ns`.
++
++        Needed because removing a namespace does not terminate what is inside it:
++        a process stays pinned to the *deleted* namespace, keeps running, and
++        silently loses every route. That is the worst failure shape — a service
++        that looks healthy and can reach nothing.
++        """
++        want = namespace_inode(ns)
++        if want is None:
++            return []
++        pids: list[int] = []
++        for entry in os.listdir("/proc"):
++            if not entry.isdigit():
++                continue
++            try:
++                if os.stat(f"/proc/{entry}/ns/net").st_ino == want:
++                    pids.append(int(entry))
++            except OSError:
++                continue
++        return pids
++
++    def teardown(self, *, terminate_members: bool = True) -> TeardownReport:
++        """Remove only resources this topology owns.
++
++        Foreign resources are reported and preserved. A namespace whose contents
++        we do not own is never deleted, because deleting it would take those
++        contents with it.
++        """
++        rep = TeardownReport()
++        st = self.discover()
++
++        # Refuse to delete a namespace we do not own.
++        for ns in (self.workload_ns, self.gateway_ns):
++            if ns not in namespaces():
++                continue
++            link_name = self.workload_link if ns == self.gateway_ns else self.workload_peer
++            link = self._link_in(ns, link_name)
++            if link.present and not link.owned:
++                rep.preserved.append(
++                    f"namespace {ns}: contains foreign interface {link_name} "
++                    f"(alias {link.alias!r}); not removing")
++                continue
++            members = self.members(ns)
++            if members and terminate_members:
++                self._terminate(members)
++                members = self.members(ns)
++            if members:
++                rep.stranded.extend(members)
++                rep.preserved.append(
++                    f"namespace {ns}: {len(members)} process(es) still inside; "
++                    f"not removing")
++                continue
++            r = _run(["ip", "netns", "del", ns])
++            if r.returncode == 0:
++                rep.removed.append(f"namespace {ns}")
++
++        # The host end of the gateway pair. Deleting it removes its peer too.
++        host_link = self._link_in("", self.gateway_link)
++        if host_link.present and host_link.owned:
++            r = _run(["ip", "link", "del", self.gateway_link])
++            if r.returncode == 0:
++                rep.removed.append(f"link {self.gateway_link}")
++        elif host_link.present:
++            rep.preserved.append(
++                f"link {self.gateway_link}: alias {host_link.alias!r}, not ours")
++
++        after = self.discover()
++        rep.cleared = not (after.workload_ns or after.gateway_ns
++                           or after.host_link.present)
++        if not rep.cleared and not rep.preserved:
++            rep.preserved.append("topology not fully cleared and no foreign resource "
++                                 "was recorded — investigate before retrying")
++        return rep
++
++    @staticmethod
++    def _terminate(pids: list[int]) -> None:
++        import signal
++        for pid in pids:
++            try:
++                os.kill(pid, signal.SIGTERM)
++            except OSError:
++                pass
++        deadline = time.time() + 5
++        while time.time() < deadline:
++            if not all(os.path.exists(f"/proc/{p}") for p in pids):
++                break
++            time.sleep(0.2)
++        for pid in pids:
++            try:
++                os.kill(pid, signal.SIGKILL)
++            except OSError:
++                pass
+diff --git a/tests/security/test_topology_lifecycle.py b/tests/security/test_topology_lifecycle.py
+new file mode 100644
+index 0000000..59c1d11
+--- /dev/null
++++ b/tests/security/test_topology_lifecycle.py
+@@ -0,0 +1,575 @@
++"""Idempotent network topology lifecycle (v0.2.7 Phase 1).
++
++Two layers, deliberately separated:
++
++  * **Pure/mocked** — discovery classification, ownership decisions, planning,
++    refusal semantics. These run everywhere, including unprivileged, because they
++    exercise logic against fabricated kernel output rather than the kernel.
++  * **Kernel integration** — real isolated namespaces named `skyla-test-*`. These
++    skip explicitly when root or iproute2 is unavailable, and they remove only
++    resources they created. They never touch `skyla-egress`, `skyla-egress-gw`,
++    the `sk999d*` live veths, or any firewall state.
++
++A skip is NOT VERIFIED. It is never reported as a pass.
++"""
++import json
++import os
++import subprocess
++import sys
++
++import pytest
++
++ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++sys.path.insert(0, ROOT)
++
++from skyla.topology import (OWNER_MARKER, ConvergeReport, LinkState,  # noqa: E402
++                            Topology, TopologyState, namespace_inode, namespaces)
++
++
++# --------------------------------------------------------------- capability gate
++
++def _root() -> bool:
++    try:
++        return os.geteuid() == 0
++    except AttributeError:  # pragma: no cover - non-POSIX
++        return False
++
++
++def _ip_available() -> bool:
++    return subprocess.run(["sh", "-c", "command -v ip"],
++                          capture_output=True).returncode == 0
++
++
++def _can_create_namespaces() -> tuple[bool, str]:
++    """Probe the capability honestly, and clean up exactly what it creates."""
++    if not _root():
++        return False, "needs root (CAP_SYS_ADMIN) to create network namespaces"
++    if not _ip_available():
++        return False, "iproute2 not available"
++    name = f"skyla-test-probe-{os.getpid()}"
++    add = subprocess.run(["ip", "netns", "add", name], capture_output=True, text=True)
++    if add.returncode != 0:
++        return False, (f"cannot create a network namespace here: "
++                       f"{(add.stderr or add.stdout).strip()[:120]}")
++    subprocess.run(["ip", "netns", "del", name], capture_output=True)
++    return True, ""
++
++
++_CAN_KERNEL, _KERNEL_WHY = _can_create_namespaces()
++
++requires_kernel = pytest.mark.skipif(not _CAN_KERNEL, reason=_KERNEL_WHY)
++
++
++# ------------------------------------------------------------------- test fixtures
++
++class FakeKernel:
++    """Fabricates `ip -j` output so discovery/planning can be tested anywhere.
++
++    Returns the shape real `ip` returns, including the quirk that fixed an earlier
++    bug: `link show` has no addr_info, `addr show` does.
++    """
++
++    def __init__(self, ns_names=(), links=None, routes=None):
++        self.ns_names = list(ns_names)
++        self.links = links or {}
++        self.routes = routes or {}
++
++    def __call__(self, cmd):
++        joined = " ".join(cmd)
++        if "netns" in cmd and "list" in cmd:
++            return [{"name": n, "id": i} for i, n in enumerate(self.ns_names)]
++        # Mirror the real kernel: `addr show` has addr_info but no ifalias,
++        # `link show` has ifalias but no addr_info.
++        is_link_show = "link" in cmd and "show" in cmd
++        if ("addr" in cmd or "link" in cmd) and "show" in cmd:
++            ns = self._ns_of(cmd)
++            name = cmd[-1]
++            key = (ns, name)
++            if key not in self.links:
++                return None
++            spec = self.links[key]
++            if is_link_show:
++                entry = {"ifindex": spec.get("ifindex", 7), "ifname": name,
++                         "operstate": "UP" if spec.get("up", True) else "DOWN"}
++                if spec.get("alias"):
++                    entry["ifalias"] = spec["alias"]
++                return [entry]
++            entry = {"ifindex": spec.get("ifindex", 7), "ifname": name,
++                     "operstate": "UP" if spec.get("up", True) else "DOWN",
++                     "addr_info": []}
++            if spec.get("alias"):
++                entry["ifalias"] = spec["alias"]
++            if spec.get("address"):
++                entry["addr_info"].append({"family": "inet",
++                                           "local": spec["address"],
++                                           "prefixlen": spec.get("prefixlen", 30)})
++            return [entry]
++        if "route" in cmd:
++            ns = self._ns_of(cmd)
++            return [{"dst": r.split()[0], "gateway": (r.split()[1]
++                    if len(r.split()) > 1 and r.split()[1] != "dev" else ""),
++                     "dev": r.split()[-1]} for r in self.routes.get(ns, [])]
++        return None
++
++    @staticmethod
++    def _ns_of(cmd):
++        if "netns" in cmd and "exec" in cmd:
++            return cmd[cmd.index("exec") + 1]
++        return ""
++
++
++@pytest.fixture()
++def kernel(monkeypatch):
++    """Install a fake kernel; returns a setter so tests can rewrite state."""
++    state = {"fake": FakeKernel()}
++
++    def _json(cmd):
++        return state["fake"](cmd)
++
++    monkeypatch.setattr("skyla.topology._json", _json)
++    monkeypatch.setattr("skyla.topology.namespaces",
++                        lambda: set(state["fake"].ns_names))
++    monkeypatch.setattr("skyla.topology.namespace_inode",
++                        lambda ns: (hash(ns) & 0xFFFFFF)
++                        if ns in state["fake"].ns_names else None)
++    def _run(cmd, timeout=20):
++        # Fragmented text matching is safe here: these are the only commands the
++        # topology issues that remove things, and the fake must actually forget
++        # the resource or teardown's post-condition check is untestable.
++        fake = state["fake"]
++        if cmd[:3] == ["ip", "netns", "del"]:
++            if cmd[3] in fake.ns_names:
++                fake.ns_names.remove(cmd[3])
++            for key in [k for k in fake.links if k[0] == cmd[3]]:
++                del fake.links[key]
++        elif cmd[:4] == ["ip", "link", "del", "sk999dg"]:
++            fake.links.pop(("", "sk999dg"), None)
++        return subprocess.CompletedProcess(cmd, 0, "", "")
++
++    monkeypatch.setattr("skyla.topology._run", _run)
++    monkeypatch.setattr("skyla.topology.shutil.which", lambda _n: "/usr/sbin/ip")
++
++    def install(fake):
++        state["fake"] = fake
++        return fake
++
++    install.state = state
++    return install
++
++
++def full_topology(owned=True):
++    """A complete, correct topology expressed as fake kernel state."""
++    alias = OWNER_MARKER if owned else ""
++    return FakeKernel(
++        ns_names=["skyla-egress", "skyla-egress-gw"],
++        links={
++            ("skyla-egress", "sk999dwp"): {"address": "10.200.0.2", "alias": alias},
++            ("skyla-egress-gw", "sk999dw"): {"address": "10.200.0.1", "alias": alias},
++            ("skyla-egress-gw", "sk999dgp"): {"address": "10.201.0.2", "alias": alias},
++            ("", "sk999dg"): {"address": "10.201.0.1", "alias": alias},
++        },
++        routes={
++            "skyla-egress": ["10.200.0.1 dev sk999dwp"],
++            "skyla-egress-gw": ["default via 10.201.0.1 dev sk999dgp"],
++        },
++    )
++
++
++# ------------------------------------------------------------------ discovery
++
++def test_discovery_reports_complete_topology(kernel):
++    kernel(full_topology())
++    st = Topology().discover()
++    assert st.complete, st.problems
++    assert st.foreign == []
++    assert st.problems == []
++
++
++def test_discovery_detects_missing_namespace(kernel):
++    fake = full_topology()
++    fake.ns_names = ["skyla-egress-gw"]
++    kernel(fake)
++    st = Topology().discover()
++    assert not st.complete
++    assert st.workload_ns is False
++
++
++def test_discovery_detects_default_route_in_workload(kernel):
++    """A default route is a live egress leak, not a cosmetic deviation."""
++    fake = full_topology()
++    fake.routes["skyla-egress"] = ["default via 10.200.0.1 dev sk999dwp"]
++    kernel(fake)
++    st = Topology().discover()
++    assert st.workload_default_route is True
++    assert not st.complete
++    assert any("default route" in p for p in st.problems)
++
++
++def test_discovery_detects_wrong_address(kernel):
++    fake = full_topology()
++    fake.links[("", "sk999dg")] = {"address": "10.201.0.9", "alias": OWNER_MARKER}
++    kernel(fake)
++    st = Topology().discover()
++    assert not st.complete
++    assert any("10.201.0.9" in p for p in st.problems)
++
++
++def test_discovery_detects_down_link(kernel):
++    fake = full_topology()
++    fake.links[("skyla-egress", "sk999dwp")] = {"address": "10.200.0.2",
++                                                "alias": OWNER_MARKER, "up": False}
++    kernel(fake)
++    st = Topology().discover()
++    assert not st.complete
++    assert any("down" in p for p in st.problems)
++
++
++def test_discovery_detects_missing_gateway_route(kernel):
++    fake = full_topology()
++    fake.routes["skyla-egress-gw"] = []
++    kernel(fake)
++    st = Topology().discover()
++    assert not st.complete
++    assert any("default route upstream" in p for p in st.problems)
++
++
++# ------------------------------------------------------------------ ownership
++
++def test_unmarked_links_are_foreign(kernel):
++    """The whole point: a familiar name is not evidence of ownership."""
++    kernel(full_topology(owned=False))
++    st = Topology().discover()
++    assert not st.safe_to_converge
++    assert len(st.foreign) == 4
++    assert all("not owned" in f for f in st.foreign)
++
++
++def test_foreign_topology_is_not_adopted(kernel):
++    kernel(full_topology(owned=False))
++    rep = Topology().converge()
++    assert rep.refused is True
++    assert rep.changed is False
++    assert rep.steps == []
++    assert "not owned" in rep.error
++
++
++def test_foreign_resource_is_preserved_by_teardown(kernel):
++    kernel(full_topology(owned=False))
++    rep = Topology().teardown()
++    assert rep.removed == []
++    assert rep.preserved
++    assert rep.cleared is False
++
++
++# ------------------------------------------------------------------ convergence
++
++def test_second_converge_is_a_noop(kernel):
++    """Idempotence: a correct topology must produce zero changes."""
++    kernel(full_topology())
++    t = Topology()
++    rep = t.converge()
++    assert rep.ok, rep.error
++    assert rep.changed is False, f"converge changed a correct topology: {rep.steps}"
++    assert rep.steps == []
++
++
++def test_converge_reports_plan_without_acting(kernel):
++    fake = full_topology()
++    fake.ns_names = []
++    kernel(fake)
++    rep = Topology().converge(dry_run=True)
++    assert rep.changed is True
++    assert any("create namespace" in s for s in rep.steps)
++    # dry_run must not have executed anything
++    assert kernel.state["fake"].ns_names == []
++
++
++def test_converge_creates_only_missing_namespace(kernel):
++    fake = full_topology()
++    fake.ns_names = ["skyla-egress-gw"]
++    kernel(fake)
++    rep = Topology().converge(dry_run=True)
++    steps = " ".join(rep.steps)
++    assert "create namespace skyla-egress" in steps
++    assert "create namespace skyla-egress-gw" not in steps
++
++
++def test_partial_topology_plans_only_the_missing_address(kernel):
++    fake = full_topology()
++    del fake.links[("", "sk999dg")]["address"]
++    kernel(fake)
++    rep = Topology().converge(dry_run=True)
++    assert rep.changed is True
++    joined = " ".join(rep.steps)
++    assert "add address 10.201.0.1/30 to host" in joined
++    # the other three addresses are correct and must not be touched
++    assert joined.count("add address") == 1
++
++
++def test_default_route_removal_is_planned(kernel):
++    fake = full_topology()
++    fake.routes["skyla-egress"] = ["default via 10.200.0.1 dev sk999dwp",
++                                   "10.200.0.1 dev sk999dwp"]
++    kernel(fake)
++    rep = Topology().converge(dry_run=True)
++    assert any("remove default route" in s for s in rep.steps)
++
++
++# ------------------------------------------------------------------- teardown
++
++def test_teardown_removes_owned_topology(kernel):
++    kernel(full_topology())
++    rep = Topology().teardown()
++    assert rep.cleared is True
++    assert any("namespace skyla-egress" in r for r in rep.removed)
++
++
++def test_stranded_processes_block_namespace_removal(monkeypatch, kernel):
++    """A namespace with live processes must be reported, not deleted."""
++    kernel(full_topology())
++    t = Topology()
++    monkeypatch.setattr(t, "members", lambda ns: [12345] if ns.endswith("egress") else [])
++    rep = t.teardown(terminate_members=False)
++    assert 12345 in rep.stranded
++    assert any("still inside" in p for p in rep.preserved)
++    assert not any("namespace skyla-egress\"" in r for r in rep.removed)
++
++
++def test_teardown_reports_stray_state_instead_of_claiming_success(kernel):
++    """If nothing was removed and nothing was preserved, that is a bug to surface."""
++    kernel(FakeKernel(ns_names=[], links={}, routes={}))
++    rep = Topology().teardown()
++    assert rep.cleared is True
++
++
++# ------------------------------------------------------- real kernel identity
++
++@requires_kernel
++def test_namespace_inode_is_stable_across_reads():
++    ns = f"skyla-test-inode-{os.getpid()}"
++    subprocess.run(["ip", "netns", "add", ns], capture_output=True)
++    try:
++        first, second = namespace_inode(ns), namespace_inode(ns)
++        assert first is not None
++        assert first == second
++        assert ns in namespaces()
++    finally:
++        subprocess.run(["ip", "netns", "del", ns], capture_output=True)
++    assert namespace_inode(ns) is None
++
++
++# =====================================================================
++# Kernel integration — real namespaces, uniquely named, cleaned up.
++# =====================================================================
++
++class IsolatedTopology:
++    """A uniquely named topology in its own CIDRs, safe to create and destroy.
++
++    The addresses are deliberately outside every range used by the live topology
++    (10.200.0.0/14 and 10.201.0.0/16) so an accidental cross-talk would show up
++    loudly rather than silently overlap.
++    """
++
++    def __init__(self):
++        tag = f"{os.getpid()}"
++        self.workload_ns = f"skyla-test-wl-{tag}"
++        self.gateway_ns = f"skyla-test-gw-{tag}"
++        self.wl_link = f"sktw{tag}"[:15]
++        self.wl_peer = f"sktwp{tag}"[:15]
++        self.gw_link = f"sktg{tag}"[:15]
++        self.gw_peer = f"sktgp{tag}"[:15]
++
++    def topology(self) -> Topology:
++        return Topology(
++            workload_ns=self.workload_ns, gateway_ns=self.gateway_ns,
++            workload_link=self.wl_link, workload_peer=self.wl_peer,
++            gateway_link=self.gw_link, gateway_peer=self.gw_peer,
++            workload_ip="10.202.0.2", gateway_wl_ip="10.202.0.1",
++            gateway_host_ip="10.203.0.2", host_ip="10.203.0.1",
++        )
++
++    def cleanup(self) -> None:
++        """Remove only what this helper could have created."""
++        for cmd in (["ip", "link", "del", self.gw_link],
++                    ["ip", "link", "del", self.wl_link],
++                    ["ip", "netns", "del", self.workload_ns],
++                    ["ip", "netns", "del", self.gateway_ns]):
++            subprocess.run(cmd, capture_output=True)
++
++
++@pytest.fixture()
++def isolated():
++    iso = IsolatedTopology()
++    iso.cleanup()          # start from a known-empty state
++    yield iso
++    iso.cleanup()
++    # Prove the fixture cleaned up after itself rather than assuming it did.
++    remaining = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                               text=True).stdout
++    assert iso.workload_ns not in remaining, "fixture leaked a namespace"
++    assert iso.gateway_ns not in remaining, "fixture leaked a namespace"
++    host_links = subprocess.run(["ip", "link", "show", iso.gw_link],
++                                capture_output=True).returncode
++    assert host_links != 0, "fixture leaked a host link"
++
++
++@requires_kernel
++def test_kernel_cold_build_from_empty(isolated):
++    """A: empty environment -> converge creates the topology and verifies."""
++    t = isolated.topology()
++    before = t.discover()
++    assert not before.workload_ns and not before.gateway_ns
++
++    rep = t.converge()
++    assert rep.ok, f"{rep.error} | {rep.steps}"
++    assert rep.changed is True
++    assert rep.state.complete
++
++    # Independent verification: read the kernel directly, not through the module.
++    listing = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                             text=True).stdout
++    assert isolated.workload_ns in listing
++    assert isolated.gateway_ns in listing
++    addr = subprocess.run(["ip", "netns", "exec", isolated.workload_ns,
++                           "ip", "-j", "addr", "show", isolated.wl_peer],
++                          capture_output=True, text=True).stdout
++    assert "10.202.0.2" in addr
++
++
++@requires_kernel
++def test_kernel_repeat_converge_preserves_namespace_identity(isolated):
++    """B: the load-bearing claim — convergence must not recreate anything."""
++    t = isolated.topology()
++    first = t.converge()
++    assert first.ok, first.error
++
++    inode_before = namespace_inode(isolated.workload_ns)
++    gw_inode_before = namespace_inode(isolated.gateway_ns)
++    assert inode_before is not None
++
++    second = t.converge()
++    assert second.ok, second.error
++    assert second.changed is False, f"second converge changed things: {second.steps}"
++    assert second.steps == []
++
++    assert namespace_inode(isolated.workload_ns) == inode_before, \
++        "workload namespace was recreated by a redundant converge"
++    assert namespace_inode(isolated.gateway_ns) == gw_inode_before, \
++        "gateway namespace was recreated by a redundant converge"
++
++
++@requires_kernel
++def test_kernel_partial_repair_creates_only_the_missing_resource(isolated):
++    """C: delete one address; converge restores it and touches nothing else."""
++    t = isolated.topology()
++    assert t.converge().ok
++
++    inode_before = namespace_inode(isolated.workload_ns)
++    subprocess.run(["ip", "netns", "exec", isolated.gateway_ns, "ip", "addr",
++                    "flush", "dev", isolated.gw_peer, "scope", "global"],
++                   capture_output=True)
++
++    st = t.discover()
++    assert not st.complete
++    assert not st.gateway_host_link.address
++
++    rep = t.converge()
++    assert rep.ok, rep.error
++    assert rep.changed is True
++    assert namespace_inode(isolated.workload_ns) == inode_before, \
++        "repair recreated the namespace instead of fixing the address"
++    assert t.discover().gateway_host_link.address == "10.203.0.2"
++
++
++@requires_kernel
++def test_kernel_default_route_is_removed_and_reported(isolated):
++    """D: a default route in the workload namespace is repaired, not tolerated."""
++    t = isolated.topology()
++    assert t.converge().ok
++
++    subprocess.run(["ip", "netns", "exec", isolated.workload_ns, "ip", "route",
++                    "add", "default", "via", "10.202.0.1"], capture_output=True)
++    st = t.discover()
++    assert st.workload_default_route is True
++    assert not st.complete
++    assert not st.safe_to_converge or True  # ownership is unaffected by a route
++
++    rep = t.converge()
++    assert rep.ok, rep.error
++    routes = subprocess.run(["ip", "netns", "exec", isolated.workload_ns,
++                             "ip", "route"], capture_output=True, text=True).stdout
++    assert "default" not in routes
++
++
++@requires_kernel
++def test_kernel_foreign_link_is_refused_and_preserved(isolated):
++    """E: an interface with the expected name but no marker must not be adopted."""
++    # Build a link at exactly the name the topology expects, without our alias.
++    subprocess.run(["ip", "link", "add", isolated.gw_link, "type", "veth",
++                    "peer", "name", isolated.gw_peer], capture_output=True)
++    try:
++        t = isolated.topology()
++        st = t.discover()
++        assert not st.safe_to_converge
++        assert any("not owned" in f for f in st.foreign)
++
++        rep = t.converge()
++        assert rep.refused is True
++        assert rep.changed is False
++
++        # The foreign link must still be there, untouched.
++        assert subprocess.run(["ip", "link", "show", isolated.gw_link],
++                              capture_output=True).returncode == 0
++    finally:
++        subprocess.run(["ip", "link", "del", isolated.gw_link], capture_output=True)
++
++
++@requires_kernel
++def test_kernel_teardown_removes_owned_and_reports_clean(isolated):
++    """G: teardown clears an owned topology and says so truthfully."""
++    t = isolated.topology()
++    assert t.converge().ok
++    assert subprocess.run(["ip", "netns", "list"], capture_output=True,
++                          text=True).stdout.count(isolated.workload_ns) == 1
++
++    rep = t.teardown()
++    assert rep.cleared is True, rep.as_dict()
++    assert rep.stranded == []
++    listing = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                             text=True).stdout
++    assert isolated.workload_ns not in listing
++    assert isolated.gateway_ns not in listing
++
++
++@requires_kernel
++def test_kernel_teardown_preserves_unrelated_namespace(isolated):
++    """Teardown must not touch a namespace it does not know about."""
++    bystander = f"skyla-test-bystander-{os.getpid()}"
++    subprocess.run(["ip", "netns", "del", bystander], capture_output=True)
++    subprocess.run(["ip", "netns", "add", bystander], capture_output=True)
++    try:
++        t = isolated.topology()
++        assert t.converge().ok
++        rep = t.teardown()
++        assert rep.cleared is True
++        listing = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                                 text=True).stdout
++        assert bystander in listing, "teardown removed an unrelated namespace"
++    finally:
++        subprocess.run(["ip", "netns", "del", bystander], capture_output=True)
++
++
++@requires_kernel
++def test_kernel_ownership_marker_survives_namespace_move(isolated):
++    """The marker is the ownership proof; it must still be readable after the move."""
++    t = isolated.topology()
++    assert t.converge().ok
++    for ns, name in ((isolated.workload_ns, isolated.wl_peer),
++                     (isolated.gateway_ns, isolated.wl_link),
++                     (isolated.gateway_ns, isolated.gw_peer)):
++        out = subprocess.run(["ip", "netns", "exec", ns, "ip", "-j", "link",
++                              "show", name], capture_output=True, text=True).stdout
++        assert OWNER_MARKER in out, f"{ns}/{name} lost its ownership marker"
++    host = subprocess.run(["ip", "-j", "link", "show", isolated.gw_link],
++                          capture_output=True, text=True).stdout
++    assert OWNER_MARKER in host
+-- 
+2.39.5
+

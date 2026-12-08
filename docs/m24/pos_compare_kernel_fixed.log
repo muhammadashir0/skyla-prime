@@ -1,0 +1,10 @@
+retrieval 2 pairs / 4 keys / ctx 6 | answer-only mask | d=64 L=2 | 2500 steps | batch 32
+chance 0.500 | qKL = bits of change when only the query key changes
+
+scheme         s1     s2     s3   mean    bits     qKL  params     s
+absolute   0.505  0.495  0.500   1.639   0.004 166,528   212
+none       0.395  0.495  0.445   1.466   0.016 166,144   213
+relative   0.460  0.475  0.468   1.502   0.005 166,155   231
+rope       0.405  0.550  0.478   1.508   0.023 166,144   239
+
+peak RSS 31 MB

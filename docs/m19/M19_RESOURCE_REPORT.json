@@ -1,0 +1,356 @@
+{
+ "schema": "m19-resource-report-v1",
+ "environment": {
+  "cpu_cores": 2,
+  "ram_total_mb": 641,
+  "accelerator": "none - CPU only, as required",
+  "cuda": false,
+  "cloud": false,
+  "spend_usd": 0.0,
+  "precision": "float64 throughout (see M19_OPTIMIZER_ANALYSIS.json)",
+  "note": "2 cores, ~3 GB RAM. Every run holds one full core, so runs are sequential; parallelism would halve throughput per run and change nothing about the results."
+ },
+ "measured": {
+  "screening_run_2148": {
+   "n": 5,
+   "wall_clock_s_mean": 1200.5,
+   "wall_clock_s_sd": 1245.9,
+   "peak_rss_mb": 738.9,
+   "throughput_tokens_per_s": 3220.8
+  },
+  "full_run_8593": {
+   "n": 6,
+   "wall_clock_min_mean": 37.5,
+   "peak_rss_mb": 738.6,
+   "throughput_tokens_per_s": 3974.7
+  }
+ },
+ "runs": [
+  {
+   "tag": "lr0.01-h2148",
+   "horizon": 2148,
+   "steps_completed": 2148,
+   "wall_clock_s": 731.1,
+   "peak_rss_mb": 739.1,
+   "throughput_tokens_per_s": 3008.4,
+   "throughput_updates_per_s": 2.9379,
+   "tokens_seen": 2199552
+  },
+  {
+   "tag": "lr0.02-h2148",
+   "horizon": 2148,
+   "steps_completed": 2148,
+   "wall_clock_s": 519.9,
+   "peak_rss_mb": 739.2,
+   "throughput_tokens_per_s": 4230.4,
+   "throughput_updates_per_s": 4.1313,
+   "tokens_seen": 2199552
+  },
+  {
+   "tag": "lr0.04-h2148",
+   "horizon": 2148,
+   "steps_completed": 2148,
+   "wall_clock_s": 534.0,
+   "peak_rss_mb": 738.8,
+   "throughput_tokens_per_s": 4119.3,
+   "throughput_updates_per_s": 4.0227,
+   "tokens_seen": 2199552
+  },
+  {
+   "tag": "lr0.08-h2148",
+   "horizon": 2148,
+   "steps_completed": 2148,
+   "wall_clock_s": 3687.4,
+   "peak_rss_mb": 738.7,
+   "throughput_tokens_per_s": 596.5,
+   "throughput_updates_per_s": 0.5825,
+   "tokens_seen": 2199552
+  },
+  {
+   "tag": "lr0.16-h2148",
+   "horizon": 2148,
+   "steps_completed": 2148,
+   "wall_clock_s": 530.1,
+   "peak_rss_mb": 738.6,
+   "throughput_tokens_per_s": 4149.2,
+   "throughput_updates_per_s": 4.0519,
+   "tokens_seen": 2199552
+  },
+  {
+   "tag": "seed1-h8593-lr0.02",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2157.0,
+   "peak_rss_mb": 738.8,
+   "throughput_tokens_per_s": 4079.5,
+   "throughput_updates_per_s": 3.9838,
+   "tokens_seen": 8799232
+  },
+  {
+   "tag": "seed1-h8593-lr0.16",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2112.0,
+   "peak_rss_mb": 739.0,
+   "throughput_tokens_per_s": 4166.3,
+   "throughput_updates_per_s": 4.0686,
+   "tokens_seen": 8799232
+  },
+  {
+   "tag": "seed2-h8593-lr0.02",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2136.1,
+   "peak_rss_mb": 738.5,
+   "throughput_tokens_per_s": 4119.2,
+   "throughput_updates_per_s": 4.0227,
+   "tokens_seen": 8799232
+  },
+  {
+   "tag": "seed2-h8593-lr0.16",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2101.8,
+   "peak_rss_mb": 738.1,
+   "throughput_tokens_per_s": 4186.4,
+   "throughput_updates_per_s": 4.0883,
+   "tokens_seen": 8799232
+  },
+  {
+   "tag": "seed3-h8593-lr0.02",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2937.4,
+   "peak_rss_mb": 738.2,
+   "throughput_tokens_per_s": 2995.6,
+   "throughput_updates_per_s": 2.9254,
+   "tokens_seen": 8799232
+  },
+  {
+   "tag": "seed3-h8593-lr0.16",
+   "horizon": 8593,
+   "steps_completed": 8593,
+   "wall_clock_s": 2045.7,
+   "peak_rss_mb": 738.9,
+   "throughput_tokens_per_s": 4301.4,
+   "throughput_updates_per_s": 4.2006,
+   "tokens_seen": 8799232
+  }
+ ],
+ "storage": {
+  "checkpoints": [
+   {
+    "path": "benchmarks/m19/trajectory/lr0.01-h2148/ckpt-1074.json",
+    "bytes": 1248,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.01-h2148/ckpt-2148.json",
+    "bytes": 1234,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.02-h2148/ckpt-1074.json",
+    "bytes": 1248,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.02-h2148/ckpt-2148.json",
+    "bytes": 1233,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.04-h2148/ckpt-1074.json",
+    "bytes": 1247,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.04-h2148/ckpt-2148.json",
+    "bytes": 1231,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.08-h2148/ckpt-1074.json",
+    "bytes": 1247,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.08-h2148/ckpt-2148.json",
+    "bytes": 1233,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.16-h2148/ckpt-1074.json",
+    "bytes": 1247,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/lr0.16-h2148/ckpt-2148.json",
+    "bytes": 1233,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/pilot/ckpt-200.json",
+    "bytes": 1121,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.02/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.02/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.02/ckpt-4296.json",
+    "bytes": 1254,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.02/ckpt-8593.json",
+    "bytes": 1239,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-4296.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+    "bytes": 1238,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.02/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.02/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.02/ckpt-4296.json",
+    "bytes": 1254,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.02/ckpt-8593.json",
+    "bytes": 1239,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.16/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.16/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.16/ckpt-4296.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed2-h8593-lr0.16/ckpt-8593.json",
+    "bytes": 1238,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.02/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.02/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.02/ckpt-4296.json",
+    "bytes": 1254,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.02/ckpt-8593.json",
+    "bytes": 1239,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.16/ckpt-1074.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.16/ckpt-2148.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.16/ckpt-4296.json",
+    "bytes": 1253,
+    "mb": 0.001
+   },
+   {
+    "path": "benchmarks/m19/trajectory/seed3-h8593-lr0.16/ckpt-8593.json",
+    "bytes": 1239,
+    "mb": 0.001
+   }
+  ],
+  "checkpoint_count": 35,
+  "total_checkpoint_mb": 0.035,
+  "largest_mb": 0.001,
+  "git_tracking": "checkpoints are NOT committed; the repository stores configs, raw curves and scores, and the checkpoints can be regenerated from the recorded config within the time budget below",
+  "regeneration_cost": "one 8593-step run reproduces any checkpoint at a recorded step, at the measured wall-clock above"
+ },
+ "budget_decisions": [
+  {
+   "decision": "screen at horizon 2148 before committing to 8593",
+   "reasoning": "a screen costs about 20.0 min against roughly 37.5 min for a full run, so five rates were screened for about the price of one and a half full runs",
+   "outcome": "the sweep found lr 0.02 was far too low, which would otherwise have been discovered only after a full-horizon run"
+  },
+  {
+   "decision": "confirm on 3 paired seeds rather than 1",
+   "reasoning": "\u00a76 forbids presenting the best seed as the result; three seeds give a paired mean and sd",
+   "outcome": "in progress at the time of writing; see the report for the completed set"
+  },
+  {
+   "decision": "no capacity increase",
+   "reasoning": "the trajectory shows the model is exposure- and recipe-limited, not capacity-limited; gradient norms fall with learning rate and the curve is still descending, which is what a model that has not yet been trained properly looks like",
+   "outcome": "parameters stay at 224,320; \u00a7\"do not increase parameters without an evidence-backed reason\" holds"
+  },
+  {
+   "decision": "no optimizer change",
+   "reasoning": "see M19_OPTIMIZER_ANALYSIS.json - clipping is load-bearing, momentum is not checkpointed, and the LR axis was not exhausted when the milestone started",
+   "outcome": "compute spent on the LR axis instead"
+  }
+ ],
+ "constraints_hit": [
+  "2 CPU cores means a full 8593-step run takes tens of minutes and the confirmation sweep is serialised; this is the binding constraint on how many seeds can be run, not data or willingness",
+  "the 10 MB and 30 MB corpus study points remain unattainable - the corpus is 3.38 MB and acquiring more is outside M19's scope"
+ ],
+ "what_was_not_spent": {
+  "usd": 0.0,
+  "gpu_hours": 0.0,
+  "cloud_instances": 0,
+  "note": "no paid resource was used at any point in M19"
+ }
+}

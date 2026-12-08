@@ -1,0 +1,146 @@
+{
+ "schema": "m17-learning-verification-v1",
+ "generated_at": "2026-12-04T00:45:59+00:00",
+ "seed": 1,
+ "quick": false,
+ "uniform_loss": 6.2383,
+ "levels": [
+  {
+   "level": "L1",
+   "name": "tiny-corpus memorisation",
+   "status": "PASS",
+   "criteria": [
+    {
+     "check": "final_val_loss < 0.50",
+     "value": 0.0777,
+     "pass": true
+    },
+    {
+     "check": "greedy prefix reproduction >= 0.80",
+     "value": 1.0,
+     "pass": true
+    },
+    {
+     "check": "loss fell from uniform baseline",
+     "value": 6.238,
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "final_val_loss": 0.0777,
+    "reproduction_fraction": 1.0,
+    "produced": "on the mat and looked at the dog. The cat sat on the mat and looked at the dog. The cat sat on the mat and looked at the",
+    "steps": 300,
+    "tokens": 153600,
+    "duration_s": 44.5
+   },
+   "notes": "Same data on both sides; this measures optimisation capacity only."
+  },
+  {
+   "level": "L2",
+   "name": "held-out continuation",
+   "status": "PASS",
+   "criteria": [
+    {
+     "check": "held-out loss < uniform ln(512)",
+     "value": 0.7471,
+     "pass": true
+    },
+    {
+     "check": "held-out bits/token < bigram baseline",
+     "value": "1.078 vs 2.463",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "held_out_loss": 0.7471,
+    "held_out_bits_per_token": 1.078,
+    "bigram_bits_per_token": 2.463,
+    "uniform_loss": 6.2383
+   },
+   "notes": "Held-out tail of a single synthetic dialect."
+  },
+  {
+   "level": "L3",
+   "name": "context utilisation",
+   "status": "PASS",
+   "criteria": [
+    {
+     "check": "context-present class accuracy >= 0.85",
+     "value": 1.0,
+     "pass": true
+    },
+    {
+     "check": "accuracy falls to <= 0.65 when the control token is removed",
+     "value": "1.000 -> 0.500",
+     "pass": true
+    },
+    {
+     "check": "accuracy falls to <= 0.35 when the control token is replaced by the other dialect's",
+     "value": "1.000 -> 0.000",
+     "pass": true
+    },
+    {
+     "check": "reordered control token (informational; not a gate)",
+     "value": 0.5,
+     "pass": true,
+     "informational": true
+    }
+   ],
+   "metrics": {
+    "accuracy_present": 1.0,
+    "accuracy_removed": 0.5,
+    "accuracy_replaced": 0.0,
+    "accuracy_reordered": 0.5,
+    "chance": 0.5,
+    "final_train_loss": 0.3465
+   },
+   "notes": "Control token is the only dialect signal by construction."
+  },
+  {
+   "level": "L4",
+   "name": "natural-language modelling (English)",
+   "status": "FAIL",
+   "criteria": [
+    {
+     "check": "val bits/token < token-bigram baseline",
+     "value": "8.044 vs 6.245",
+     "pass": false
+    },
+    {
+     "check": "val loss < uniform",
+     "value": 5.5758,
+     "pass": true
+    },
+    {
+     "check": "val - train < 1.0 nat (no severe overfitting)",
+     "value": 1.999,
+     "pass": false
+    }
+   ],
+   "metrics": {
+    "val_loss": 5.5758,
+    "val_bits_per_token": 8.044,
+    "bigram_bits_per_token": 6.245,
+    "train_loss": 3.577,
+    "generalisation_gap_val_minus_train": 1.9988,
+    "checkpoint": "benchmarks/m17/runs/lvl4-english/final.json",
+    "steps": null,
+    "tokens": 11999232,
+    "epochs": 6.71,
+    "duration_s": 0.4
+   },
+   "notes": "English train split only; val split never trained on."
+  },
+  {
+   "level": "L5",
+   "name": "level5",
+   "status": "BLOCKED",
+   "criteria": [],
+   "metrics": {},
+   "notes": "lower level did not pass: L4 FAIL"
+  }
+ ],
+ "highest_passing_level": "L3",
+ "promotion_rule": "a FAIL blocks all higher levels; they report BLOCKED"
+}

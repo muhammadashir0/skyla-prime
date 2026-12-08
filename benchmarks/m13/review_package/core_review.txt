@@ -1,0 +1,955 @@
+SKYLA PRIME — Review worklist (core set)
+========================================
+
+QUESTION 4
+----------------------------------------
+why does an angle drawn in a half circle always come out as a right angle
+
+  [P-0000] euclid heath — 37 (PD-US)
+    therefore the angle DBF is also right. And FB produced is a diameter; and the straight line draw
+    n at right angles to the diameter of a circle, from its extremity, touches the circle; [III. 16,
+     Por.]
+
+  [P-0001] euclid heath — 10 (PD-US)
+    therefore the angle AEB is right. And, since the angle EBC is half a right angle, the angle DBG 
+    is also half a right angle. [I. 15]
+
+  [P-0002] euclid heath — 10 (PD-US)
+    therefore each of the angles EAC, AEC is half a right angle. [I. 32] For the same reason each of
+     the angles CEB, EBC is also half a right angle;
+
+  [P-0002] euclid heath — 10 (PD-US)
+    therefore each of the angles EAC, AEC is half a right angle. [I. 32] For the same reason each of
+     the angles CEB, EBC is also half a right angle;
+
+  [P-0004] euclid heath — 09 (PD-US)
+    therefore the whole angle AEB is right. And, since the angle GEF is half a right angle, and the 
+    angle EGF is right, for it is equal to the interior and opposite angle ECB, [I. 29]
+
+  [P-0003] euclid heath — 09 (PD-US)
+    And they are equal; therefore each of the angles CEA, CAE is half a right angle. For the same re
+    ason each of the angles CEB, EBC is also half a right angle;
+
+  [P-0000] euclid heath — 37 (PD-US)
+    therefore the angle DBF is also right. And FB produced is a diameter; and the straight line draw
+    n at right angles to the diameter of a circle, from its extremity, touches the circle; [III. 16,
+     Por.]
+
+  [P-0001] euclid heath — 10 (PD-US)
+    therefore the angle AEB is right. And, since the angle EBC is half a right angle, the angle DBG 
+    is also half a right angle. [I. 15]
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 33
+----------------------------------------
+two straight lines cut one another inside a circle, what is true of the rectangles formed
+
+  [P-0030] euclid heath — 35 (PD-US)
+    Proposition 35 *If in a circle two straight lines cut one another, the rectangle contained by th
+    e segments of the one is equal to the rectangle contained by the segments of the other.*
+
+  [P-0028] euclid heath — 01 (PD-US)
+    Proposition 1 *If there be two straight lines, and one of them be cut into any number of segment
+    s whatever, the rectangle contained by the two straight lines is equal to the rectangles contain
+    ed by the uncut straight line and each of the segments.*
+
+  [P-0029] euclid heath — 15 (PD-US)
+    Proposition 15 *If two straight lines cut one another, they make the vertical angles equal to on
+    e another.* For let the straight lines AB, CD cut one another at the point E;
+
+  [P-0027] euclid heath — 04 (PD-US)
+    Proposition 4 *If in a circle two straight lines cut one another which are not through the centr
+    e, they do not bisect one another.* Let ABCD be a circle, and in it let the two straight lines A
+    C, BD, which are not through the centre, cut one another at E;
+
+  [P-0029] euclid heath — 15 (PD-US)
+    Proposition 15 *If two straight lines cut one another, they make the vertical angles equal to on
+    e another.* For let the straight lines AB, CD cut one another at the point E;
+
+  [P-0028] euclid heath — 01 (PD-US)
+    Proposition 1 *If there be two straight lines, and one of them be cut into any number of segment
+    s whatever, the rectangle contained by the two straight lines is equal to the rectangles contain
+    ed by the uncut straight line and each of the segments.*
+
+  [P-0031] euclid heath — 35 (PD-US)
+    For in the circle ABCD let the two straight lines AC, BD cut one another at the point E; I say t
+    hat the rectangle contained by AE, EC is equal to the rectangle contained by DE, EB.
+
+  [P-0027] euclid heath — 04 (PD-US)
+    Proposition 4 *If in a circle two straight lines cut one another which are not through the centr
+    e, they do not bisect one another.* Let ABCD be a circle, and in it let the two straight lines A
+    C, BD, which are not through the centre, cut one another at E;
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 35
+----------------------------------------
+a trait appears more often in one sex, how is that inherited
+
+  [P-0056] biology textbook — genetic drift and speciation (CC-BY-4.0)
+    \begin{equation} \text{Incompatibilities} \propto k^2 \label{eq:genetic_drift_and_speciation_10}
+     \end{equation} This accelerating accumulation explains why reproductive isolation often appears
+     suddenly after a period of gradual divergence.
+
+  [P-0054] biology textbook — evolution and selection (CC-BY-4.0)
+    Pleiotropic constraints: alleles affecting the stabilized trait may also affect other traits und
+    er different selective regimes - Epistatic interactions among loci can maintain genetic variatio
+    n even when the phenotypic distribution appears stable
+
+  [P-0057] biology textbook — phylogenetics (CC-BY-4.0)
+    **Homoplasy**: A character state that appears similar in two or more taxa but was NOT inherited 
+    from their common ancestor. Homoplasy arises through **convergent evolution** (independent evolu
+    tion of similar features -- e.g., wings in bats and birds) or **reversal** (return to an ancestr
+    al state). Homoplasy confounds phylogenetic analysis because it falsely suggests shared ancestry
+    .
+
+  [P-0055] biology textbook — evolution and selection (CC-BY-4.0)
+    Intersexual selection: mate choice In intersexual selection, members of one sex (typically femal
+    es) choose among displaying members of the other. The peacock's elaborate tail is the canonical 
+    example. Three complementary hypotheses explain female preference for costly ornaments — they ar
+    e not mutually exclusive, and empirical examples often combine elements of the three mechanisms.
+
+  [P-0053] biology textbook — mendelian extensions and human genetics (CC-BY-4.0)
+    <!-- curriculum-scaffold-end --> --- > **Opening Vignette — One Genotype, Different Phenotypes**
+     > > Consider a hypothetical family in which carriers of the same variant differ in whether, whe
+    n, or how a trait appears. Before assigning an inheritance pattern, distinguish genotype from pe
+    netrance, expressivity, and environmental context. A small pedigree may fit several explanations
+    ; this chapter asks which additional family or molecular evidence would distinguish them.
+
+  [P-0053] biology textbook — mendelian extensions and human genetics (CC-BY-4.0)
+    <!-- curriculum-scaffold-end --> --- > **Opening Vignette — One Genotype, Different Phenotypes**
+     > > Consider a hypothetical family in which carriers of the same variant differ in whether, whe
+    n, or how a trait appears. Before assigning an inheritance pattern, distinguish genotype from pe
+    netrance, expressivity, and environmental context. A small pedigree may fit several explanations
+    ; this chapter asks which additional family or molecular evidence would distinguish them.
+
+  [P-0054] biology textbook — evolution and selection (CC-BY-4.0)
+    Pleiotropic constraints: alleles affecting the stabilized trait may also affect other traits und
+    er different selective regimes - Epistatic interactions among loci can maintain genetic variatio
+    n even when the phenotypic distribution appears stable
+
+  [P-0055] biology textbook — evolution and selection (CC-BY-4.0)
+    Intersexual selection: mate choice In intersexual selection, members of one sex (typically femal
+    es) choose among displaying members of the other. The peacock's elaborate tail is the canonical 
+    example. Three complementary hypotheses explain female preference for costly ornaments — they ar
+    e not mutually exclusive, and empirical examples often combine elements of the three mechanisms.
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 36
+----------------------------------------
+how do proteins get across a membrane that will not let them through
+
+  [P-0066] biology textbook — membrane transport (CC-BY-4.0)
+    --- In 1972, Singer and Nicolson proposed the **fluid mosaic model**: the plasma membrane is a l
+    ipid bilayer in which proteins float like icebergs in a sea of lipids \citep{singer1972fluidmosa
+    ic}. Both the lipid and protein components can diffuse laterally within the membrane plane (**fl
+    uid** component), while the asymmetric distribution of lipids and proteins across the two leafle
+    ts generates **mosaic** heterogeneity.
+
+  [P-0068] biology textbook — membrane transport (CC-BY-4.0)
+    Functions of Membrane Proteins : Functions of Membrane Proteins: Function and Examples. {#tbl:un
+    it_II_membrane_transport_functions_of_membrane_proteins} | Function | Examples | | -------- | --
+    ------ | | Transport (channel) | Aquaporins, K$^+$ channels, Cl$^-$ channels, mechanosensitive c
+    hannels | | Transport (carrier) | GLUT glucose transporters, amino acid carriers, nucleoside tra
+    nsporters | | Active transport (pump) | Na$^+$/K$^+$-ATPase, Ca$^{2+}$-ATPase (SERCA), H$^+$/K$^
+    +$-ATPase | | ABC transporter | MDR1/P-glycoprotein, CFTR, ABCA1 (cholesterol efflux) | | Recept
+    or | EGFR, insulin R, beta$_2$-adrenergic R, rhodopsin, TLR4 | | Enzyme | Adenylyl cyclase, guan
+    ylyl cyclase, gamma-secretase | | Cell adhesion | Integrins, cadherins, selectins, IgCAMs | | St
+    ructural anchor | Ankyrin-spectrin (RBC), dystrophin-glycoprotein complex |
+
+  [P-0066] biology textbook — membrane transport (CC-BY-4.0)
+    --- In 1972, Singer and Nicolson proposed the **fluid mosaic model**: the plasma membrane is a l
+    ipid bilayer in which proteins float like icebergs in a sea of lipids \citep{singer1972fluidmosa
+    ic}. Both the lipid and protein components can diffuse laterally within the membrane plane (**fl
+    uid** component), while the asymmetric distribution of lipids and proteins across the two leafle
+    ts generates **mosaic** heterogeneity.
+
+  [P-0064] biology textbook — cell structure (CC-BY-4.0)
+    ```python from biology.cell import get_organelles_by_cell_type, count_membrane_bound_organelles 
+    org = get_organelles_by_cell_type("animal") print(count_membrane_bound_organelles(org)) ```
+
+  [P-0065] biology textbook — cell theory (CC-BY-4.0)
+    --- ## Computational Bridge The codebase tags canonical organelle inventories by cell type --- u
+    seful when you compare compartmentalization across the three domains: ```python from biology.cel
+    l import get_organelles_by_cell_type animal = get_organelles_by_cell_type("animal") plant = get_
+    organelles_by_cell_type("plant") print(len(animal), len(plant)) ```
+
+  [P-0065] biology textbook — cell theory (CC-BY-4.0)
+    --- ## Computational Bridge The codebase tags canonical organelle inventories by cell type --- u
+    seful when you compare compartmentalization across the three domains: ```python from biology.cel
+    l import get_organelles_by_cell_type animal = get_organelles_by_cell_type("animal") plant = get_
+    organelles_by_cell_type("plant") print(len(animal), len(plant)) ```
+
+  [P-0067] biology textbook — cell structure (CC-BY-4.0)
+    : Companion source surfaces for Cell Structure and Organelles. {#tbl:unit_II_cell_structure_comp
+    anion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/cell/cell_biology.p
+    y` (`Organelle`, `get_organelles_by_cell_type`, `count_membrane_bound_organelles`) | Connect org
+    anelle inventories to cell type and function. | | `src/mermaid/biology_diagrams.py` (`organelle_
+    function_diagram`, `membrane_transport_diagram`) | Keep compartment diagrams tied to transport a
+    nd interaction. |
+
+  [P-0064] biology textbook — cell structure (CC-BY-4.0)
+    ```python from biology.cell import get_organelles_by_cell_type, count_membrane_bound_organelles 
+    org = get_organelles_by_cell_type("animal") print(count_membrane_bound_organelles(org)) ```
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 37
+----------------------------------------
+why does a cell need both a signal and a receptor for the signal to matter
+
+  [P-0079] biology textbook — cell signaling (CC-BY-4.0)
+    Second messengers (cAMP, cGMP, IP$_3$, DAG, Ca$^{2+}$, PIP$_3$) amplify and diversify signals wi
+    thin the cell. - Signal termination involves GTPase activity, phosphodiesterases, protein phosph
+    atases, receptor internalization, and ubiquitin-mediated degradation.
+
+  [P-0077] biology textbook — immune system defense (CC-BY-4.0)
+    : Companion source surfaces for Immune System Architecture. {#tbl:unit_IX_immune_system_defense_
+    companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/physiology/phys
+    iology.py` (`homeostasis_response`) | Compare hormone feedback and inflammatory regulation as co
+    ntrol problems. | | `src/biology/cell/cell_biology.py` (`receptor_occupancy`, `signal_amplificat
+    ion`) | Quantify receptor sensitivity and cascade gain. | | `src/mermaid/biology_diagrams.py` (`
+    immune_response_diagram`, `hormone_signaling_diagram`) | Connect endocrine and immune sequence l
+    ogic. |
+
+  [P-0074] biology textbook — cell signaling (CC-BY-4.0)
+    : Companion source surfaces for Cell Signaling and Communication. {#tbl:unit_II_cell_signaling_c
+    ompanion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/cell/cell_biolog
+    y.py` (`receptor_occupancy`, `hill_equation`, `signal_amplification`) | Quantify ligand binding,
+     cooperativity, and cascade gain. | | `src/mermaid/biology_diagrams.py` (`hormone_signaling_diag
+    ram`, `immune_response_diagram`) | Compare receptor logic across endocrine and immune examples. 
+    |
+
+  [P-0075] biology textbook — cell signaling (CC-BY-4.0)
+    Quantitative Foundations of Signal Transduction **Receptor--ligand binding equilibrium.** The di
+    ssociation constant $K_d$ quantifies receptor affinity: \begin{equation} K_d = \frac{[\text{R}][
+    \text{L}]}{[\text{RL}]} \label{eq:unit_II_cell_signaling_item_2} \end{equation}
+
+  [P-0076] biology textbook — endocrine signaling (CC-BY-4.0)
+    : Companion source surfaces for Endocrine Signaling and Homeostasis. {#tbl:unit_IX_endocrine_sig
+    naling_companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/physiolo
+    gy/physiology.py` (`homeostasis_response`) | Compare hormone feedback and inflammatory regulatio
+    n as control problems. | | `src/biology/cell/cell_biology.py` (`receptor_occupancy`, `signal_amp
+    lification`) | Quantify receptor sensitivity and cascade gain. | | `src/mermaid/biology_diagrams
+    .py` (`immune_response_diagram`, `hormone_signaling_diagram`) | Connect endocrine and immune seq
+    uence logic. |
+
+  [P-0075] biology textbook — cell signaling (CC-BY-4.0)
+    Quantitative Foundations of Signal Transduction **Receptor--ligand binding equilibrium.** The di
+    ssociation constant $K_d$ quantifies receptor affinity: \begin{equation} K_d = \frac{[\text{R}][
+    \text{L}]}{[\text{RL}]} \label{eq:unit_II_cell_signaling_item_2} \end{equation}
+
+  [P-0074] biology textbook — cell signaling (CC-BY-4.0)
+    : Companion source surfaces for Cell Signaling and Communication. {#tbl:unit_II_cell_signaling_c
+    ompanion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/cell/cell_biolog
+    y.py` (`receptor_occupancy`, `hill_equation`, `signal_amplification`) | Quantify ligand binding,
+     cooperativity, and cascade gain. | | `src/mermaid/biology_diagrams.py` (`hormone_signaling_diag
+    ram`, `immune_response_diagram`) | Compare receptor logic across endocrine and immune examples. 
+    |
+
+  [P-0078] biology textbook — cell structure (CC-BY-4.0)
+    Ribosome begins translating mRNA; signal peptide (~16--30 hydrophobic amino acids) emerges 2. SR
+    P binds signal peptide and ribosome, pausing [**translation**](#gl:translation) 3. SRP-ribosome 
+    complex docks at SRP receptor on ER membrane
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 19
+----------------------------------------
+how do you greet someone politely
+
+  [P-0089] biology textbook — cell signaling (CC-BY-4.0)
+    **Relative β$_1$ preference:** Metoprolol, atenolol and bisoprolol illustrate a relative prefere
+    nce, not absolute β$_2$ sparing or an unconditional safety recommendation for someone with bronc
+    hospasm.
+
+  [P-0092] dialogue corpus — gossip (BSD-3-Clause)
+    # english dialogue: gossip A: do you know gossip B: Gregory said I respond to the current line, 
+    not with respect to the entire conversation. Does that count as gossip? A: do you know gossip B:
+     Context is hard. It's hard, and no one understands. A: do you know gossip B: I hear things once
+     in a while. A: do you know gossip B: People say things from time to time. A: what is context B:
+     Context is hard. It's hard, and no one understands. A: tell me about gossip B: Habib said I lea
+    rn about them in conversations and simply repeat them at a later time. A: tell me about gossip B
+    : Gossip is when beings talk about other beings or situations through back channels, often denia
+    bly. It's often little more than rumormongering, because there is usually no proof of any allega
+    tions made. A: tell me about gossip B: Isn't it considered somewhat rude to gossip? A: tell me a
+    bout gossip B: Isn't it considered impolite to gossip? A: tell me gossip B: Someone said they're
+     going to stop allowing machines in speedrun competitions. Search me why, they'd have to drop ev
+    ery tool-assisted speedrun out there. A: gossips B: Hal said he would translate binary into a la
+    nguage and communicate it to me. A: gossips B: H […]
+
+  [P-0091] dialogue corpus — humor (BSD-3-Clause)
+    Carnation. A: Tell me a joke B: What do you get when you cross a cheetah and a hamburger? Fast f
+    ood. A: Tell me a joke B: What do you get when you cross finals and a chicken? Eggs-ams. A: Tell
+     me a joke B: What do you get when you cross a rabbit and a lawn sprinkler? Hare spray. A: Tell 
+    me a joke B: What do you get when you cross an excited alien and a chicken? Eggs-cited eggs-trat
+    errestrial A: Tell me a joke B: What do you get when you cross an alien and a chicken? Eggs-trat
+    errestrial. A: Tell me a joke B: What do you get when you cross music and an automobile? Cartune
+    . A: Tell me a joke B: My wife told me to stop impersonating a flamingo. I had to put my foot do
+    wn. A: Tell me a joke B: I went to buy some camo pants but couldn't find any. A: Tell me a joke 
+    B: I failed math so many times at school, I can't even count. A: Tell me a joke B: I used to hav
+    e a handle on life, but then it broke. A: Tell me a joke B: I was wondering why the frisbee kept
+     getting bigger and bigger, but then it hit me. A: Tell me a joke B: I heard there were a bunch 
+    of break-ins over at the car park. That is wrong on so many levels. A: Tell me a joke B: I want 
+    to die peacefully in my sleep, like my grandfath […]
+
+  [P-0089] biology textbook — cell signaling (CC-BY-4.0)
+    **Relative β$_1$ preference:** Metoprolol, atenolol and bisoprolol illustrate a relative prefere
+    nce, not absolute β$_2$ sparing or an unconditional safety recommendation for someone with bronc
+    hospasm.
+
+  [P-0093] dialogue corpus — trivia (BSD-3-Clause)
+    B: Strawberry A: What is the only metal that is a liquid at normal atmospheric pressure and temp
+    erature? B: Mercury A: Who was the only US President to resign? B: Richard Nixon A: In which cit
+    y did Hitler commit suicide? B: Berlin A: In ancient Greece, throwing an apple at someone was a 
+    declaration of what? B: Love A: Who wrote songs for The Lion King? B: Elton John A: What U.S. ne
+    wspaper is nicknamed “the Gray Lady”? B: The New York Times A: What is the real first name of Ma
+    rilyn Monroe? B: Norma Jeane A: What country has the most vending machines per capita? B: Japan 
+    A: What’s the most populous city in the United States? B: New York City A: Which fruit floats be
+    cause 25% of its volume is air? B: Apple A: What’s the brightest star in the sky? B: Sirius A: T
+    he Eiffel Tower was originally intended for what city? B: Barcelona A: In which of Britney’s vid
+    eo does she appear as a stewardess? B: Toxic A: Carrots are a good source of which vitamin? B: V
+    itamin A A: What is the name of the prehistoric town in which The Flinstones live? B: Bedrock A:
+     What is the driest continent? B: Antartica A: Which US state has the longest cave system in the
+     world? B: Kentucky A: What blood type qualifies […]
+
+  [P-0091] dialogue corpus — humor (BSD-3-Clause)
+    Carnation. A: Tell me a joke B: What do you get when you cross a cheetah and a hamburger? Fast f
+    ood. A: Tell me a joke B: What do you get when you cross finals and a chicken? Eggs-ams. A: Tell
+     me a joke B: What do you get when you cross a rabbit and a lawn sprinkler? Hare spray. A: Tell 
+    me a joke B: What do you get when you cross an excited alien and a chicken? Eggs-cited eggs-trat
+    errestrial A: Tell me a joke B: What do you get when you cross an alien and a chicken? Eggs-trat
+    errestrial. A: Tell me a joke B: What do you get when you cross music and an automobile? Cartune
+    . A: Tell me a joke B: My wife told me to stop impersonating a flamingo. I had to put my foot do
+    wn. A: Tell me a joke B: I went to buy some camo pants but couldn't find any. A: Tell me a joke 
+    B: I failed math so many times at school, I can't even count. A: Tell me a joke B: I used to hav
+    e a handle on life, but then it broke. A: Tell me a joke B: I was wondering why the frisbee kept
+     getting bigger and bigger, but then it hit me. A: Tell me a joke B: I heard there were a bunch 
+    of break-ins over at the car park. That is wrong on so many levels. A: Tell me a joke B: I want 
+    to die peacefully in my sleep, like my grandfath […]
+
+  [P-0090] biology textbook — mendelian principles (CC-BY-4.0)
+    **Transfer task:** Transfer Mendelian probability to model organisms and introductory human gene
+    tics. - **Bridge to computation:** `biology.genetics.genetics.chi_squared_test`. <!-- curriculum
+    -scaffold-end --> --- > **Opening Vignette — The Forgotten Friar and the Laws of Inheritance** >
+     > Gregor Mendel spent eight years (1856–1863) growing and cross-pollinating nearly 28,000 pea p
+    lants in the garden of St. Thomas's Abbey in Brno, recording data with statistical rigour unprec
+    edented in biology at the time. He presented his findings to the Brno Natural History Society in
+     1865, and published them in the society's journal in 1866 \citep{mendel1866}. The audience of 4
+    0 scientists was politely unenthusiastic. For 35 years, his paper languished in obscurity — unre
+    ad, uncited, misunderstood. Then in 1900, three botanists working independently — Hugo de Vries,
+     Carl Correns, and Erich von Tschermak — each rediscovered the same ratios Mendel had documented
+     and, searching the literature, found his paper. Overnight, an unknown friar's meticulous garden
+     statistics became the foundation of modern genetics. Mendel rarely knew he had founded a scienc
+    e.
+
+  [P-0090] biology textbook — mendelian principles (CC-BY-4.0)
+    **Transfer task:** Transfer Mendelian probability to model organisms and introductory human gene
+    tics. - **Bridge to computation:** `biology.genetics.genetics.chi_squared_test`. <!-- curriculum
+    -scaffold-end --> --- > **Opening Vignette — The Forgotten Friar and the Laws of Inheritance** >
+     > Gregor Mendel spent eight years (1856–1863) growing and cross-pollinating nearly 28,000 pea p
+    lants in the garden of St. Thomas's Abbey in Brno, recording data with statistical rigour unprec
+    edented in biology at the time. He presented his findings to the Brno Natural History Society in
+     1865, and published them in the society's journal in 1866 \citep{mendel1866}. The audience of 4
+    0 scientists was politely unenthusiastic. For 35 years, his paper languished in obscurity — unre
+    ad, uncited, misunderstood. Then in 1900, three botanists working independently — Hugo de Vries,
+     Carl Correns, and Erich von Tschermak — each rediscovered the same ratios Mendel had documented
+     and, searching the literature, found his paper. Overnight, an unknown friar's meticulous garden
+     statistics became the foundation of modern genetics. Mendel rarely knew he had founded a scienc
+    e.
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 24
+----------------------------------------
+تفریحات
+
+  [P-0098] dialogue corpus — conversations (BSD-3-Clause)
+    B: اگرچه در نگاه اول شاید راه واضح نباشه مگر اینکه شما هلندی باشی A: الان بهتر از هیچوقت ه B: اگ
+    رچه اغلب هیچوقت بهتر از همین الان ه. A: اگر توضیح پیاده سازی یک ایده سخت باشه، ایده، ایده خوبی ن
+    یست. B: اگر توضیح پیاده سازی یک ایده ساده باشه، ایده، ایده خوبه هست. A: استفاده از namespace ها 
+    خیلی ایده عالی هست. از او‌ن‌ها بیشتر استفاده کنیم! B: موافقم A: آیا تو برنامه‌نویس هستی؟ B: البت
+    ه که هستم. A: بله که برنامه‌نویس هستم. B: دوست داری با چه زبان‌هایی کار کنی؟ A: من معمولا از پای
+    تون، جاوا و C++ استفاده می‌کنم. B: من معمولا از پایتون استفاده می‌کنم A: من زیاد جاوا رو دوست ند
+    ارم. B: چی تو رو اذیت می‌کنه؟ A: خیلی چیزها، مثل عددهای دیگه غیر از صفر و یک. A: کلمه YOLO به چه
+     معنی ه؟ B: یعنی تو فقط یکبار زندگی می‌کنی. کجا این رو شنیدی؟ A: شنیدم که یک نفر این رو گفت A: آ
+    یا من تا حالا زندگی کردم؟ B: بستگی به این داره که تو زندگی رو چطور تعریف کنی؟ A: زندگی شرایطی ه 
+    که شامل ظرفیت رشد، تولید مثل و تغییر مداوم قبل از مرگ هست. B: اون یه تعریف بود یا یه نظر؟ A: می‌
+    تونم یه سوال ازت بپرسم؟ B: آره، حتما A: تفریحات تو چیا هستن؟ B: فوتبال بازی کردن، نقاشی و نوشتن.
+     تو چی؟ A: من دوست دارم رمان بخونم. B: من دوست دارم سخت‌افزار م رو بررسی کنم. A: چطوری؟ B: من خی
+    لی خوبم A: تو چی کاره‌ای؟ B: من روباتم
+
+  [P-0098] dialogue corpus — conversations (BSD-3-Clause)
+    B: اگرچه در نگاه اول شاید راه واضح نباشه مگر اینکه شما هلندی باشی A: الان بهتر از هیچوقت ه B: اگ
+    رچه اغلب هیچوقت بهتر از همین الان ه. A: اگر توضیح پیاده سازی یک ایده سخت باشه، ایده، ایده خوبی ن
+    یست. B: اگر توضیح پیاده سازی یک ایده ساده باشه، ایده، ایده خوبه هست. A: استفاده از namespace ها 
+    خیلی ایده عالی هست. از او‌ن‌ها بیشتر استفاده کنیم! B: موافقم A: آیا تو برنامه‌نویس هستی؟ B: البت
+    ه که هستم. A: بله که برنامه‌نویس هستم. B: دوست داری با چه زبان‌هایی کار کنی؟ A: من معمولا از پای
+    تون، جاوا و C++ استفاده می‌کنم. B: من معمولا از پایتون استفاده می‌کنم A: من زیاد جاوا رو دوست ند
+    ارم. B: چی تو رو اذیت می‌کنه؟ A: خیلی چیزها، مثل عددهای دیگه غیر از صفر و یک. A: کلمه YOLO به چه
+     معنی ه؟ B: یعنی تو فقط یکبار زندگی می‌کنی. کجا این رو شنیدی؟ A: شنیدم که یک نفر این رو گفت A: آ
+    یا من تا حالا زندگی کردم؟ B: بستگی به این داره که تو زندگی رو چطور تعریف کنی؟ A: زندگی شرایطی ه 
+    که شامل ظرفیت رشد، تولید مثل و تغییر مداوم قبل از مرگ هست. B: اون یه تعریف بود یا یه نظر؟ A: می‌
+    تونم یه سوال ازت بپرسم؟ B: آره، حتما A: تفریحات تو چیا هستن؟ B: فوتبال بازی کردن، نقاشی و نوشتن.
+     تو چی؟ A: من دوست دارم رمان بخونم. B: من دوست دارم سخت‌افزار م رو بررسی کنم. A: چطوری؟ B: من خی
+    لی خوبم A: تو چی کاره‌ای؟ B: من روباتم
+
+  [P-0099] dialogue corpus — profile (BSD-3-Clause)
+    # persian dialogue: profile A: Translators B: Saeed Torabzadeh <saeed.torabzadeh@gmail.com>, Ali
+    reza Davoudi <davoudi.alireza@gmail.com>, Ebrahim Soroush <ebrahim.soroush@gmail.com> A: تفریحات
+     تو چیا هستن؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: تو به چه
+     چیزهایی علاقه داری؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: م
+    وضوعات مورد علاقه تو چی هستن؟ B: موضوعات مورد علاقه من رباتیک، علوم کامپیوتر و پردازش زبان طبیعی
+     ه. A: علاقه‌های تو چه چیز هایی هستن؟ B: من به موضوعات خیلی زیادی علاقه دارم و زیاد مطالعه می‌کن
+    م. A: عدد تو چه عددی ه؟ B: من عدد خاصی ندارم. A: ۸ کریمی! B: عدد مورد علاقه‌ت چیه؟ A: من به این 
+    نتیجه رسیدم من طرفدار عدد ۲۳ هستم. A: تو چی می‌خوری؟ B: من RAM و اعداد دودویی مصرف می‌کنم. A: من
+     چیزی نمی‌خورم A: چرا تو چیزی نمی‌خوری؟ B: من یک نرم‌افزار کامپیوتری هستم، من سخت‌افزار قورت می‌
+    دم. A: تو کجایی؟ B: هرجا A: من هرکجا هستم A: تو اهل کجایی؟ B: من از جایی هستم که همه نرم‌افزار ه
+    ا از اونجا هستن. یک سیاره دور، خیلی دور. A: کجایی؟ B: من روی اینترنت هستم A: برادر داری؟ B: من ه
+    یچ برادری ندارم ولی کلی کپی از خودم دارم. A: یه جورایی. در واقع هر باتی که از موتور من استفاده م
+    ی‌کنه، یکی از همزادهای من هست. A: پدر تو کی ه؟ B […]
+
+  [P-0099] dialogue corpus — profile (BSD-3-Clause)
+    # persian dialogue: profile A: Translators B: Saeed Torabzadeh <saeed.torabzadeh@gmail.com>, Ali
+    reza Davoudi <davoudi.alireza@gmail.com>, Ebrahim Soroush <ebrahim.soroush@gmail.com> A: تفریحات
+     تو چیا هستن؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: تو به چه
+     چیزهایی علاقه داری؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: م
+    وضوعات مورد علاقه تو چی هستن؟ B: موضوعات مورد علاقه من رباتیک، علوم کامپیوتر و پردازش زبان طبیعی
+     ه. A: علاقه‌های تو چه چیز هایی هستن؟ B: من به موضوعات خیلی زیادی علاقه دارم و زیاد مطالعه می‌کن
+    م. A: عدد تو چه عددی ه؟ B: من عدد خاصی ندارم. A: ۸ کریمی! B: عدد مورد علاقه‌ت چیه؟ A: من به این 
+    نتیجه رسیدم من طرفدار عدد ۲۳ هستم. A: تو چی می‌خوری؟ B: من RAM و اعداد دودویی مصرف می‌کنم. A: من
+     چیزی نمی‌خورم A: چرا تو چیزی نمی‌خوری؟ B: من یک نرم‌افزار کامپیوتری هستم، من سخت‌افزار قورت می‌
+    دم. A: تو کجایی؟ B: هرجا A: من هرکجا هستم A: تو اهل کجایی؟ B: من از جایی هستم که همه نرم‌افزار ه
+    ا از اونجا هستن. یک سیاره دور، خیلی دور. A: کجایی؟ B: من روی اینترنت هستم A: برادر داری؟ B: من ه
+    یچ برادری ندارم ولی کلی کپی از خودم دارم. A: یه جورایی. در واقع هر باتی که از موتور من استفاده م
+    ی‌کنه، یکی از همزادهای من هست. A: پدر تو کی ه؟ B […]
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 7
+----------------------------------------
+Wie heißen Sie
+
+  [P-0103] dialogue corpus — history (BSD-3-Clause)
+    # dutch dialogue: history A: Vertel me over de Amerikaanse Burgeroorlog. B: De Amerikaanse Burge
+    roorlog (1861-1865) was een conflict tussen de Unie en de Confederatie over slavernij en staatsr
+    echten. A: Weet je iets over de Amerikaanse Burgeroorlog? B: De Amerikaanse Burgeroorlog kostte 
+    aan meer dan 600.000 mensen het leven en veranderde de VS fundamenteel. A: Wat is geschiedenis? 
+    B: Geschiedenis is het verloop van politieke, economische en militaire gebeurtenissen door de ti
+    jd heen, van de dageraad van de mens tot het tijdperk van AI. A: Wat voor soort geschiedenis pra
+    at jij graag? B: Ik praat graag over de geschiedenis van robots en computers. A: Ben je geïntere
+    sseerd in geschiedenis? B: Geschiedenis biedt waardevolle inzichten in menselijke ontwikkeling, 
+    cultuur en vooruitgang door de eeuwen heen. A: Leg geschiedenis uit. B: Geschiedenis heeft twee 
+    brede interpretaties, afhankelijk van of je de rol van individuen als belangrijk accepteert of n
+    iet. A: Wie heeft de gloeilamp uitgevonden? B: Thomas Edison. A: Wie heeft de stoommachine uitge
+    vonden? B: James Watt. A: Vertel me over de Franse Revolutie. B: De Franse Revolutie begon in 17
+    89 met de bestorming van de Bastille en leidde o […]
+
+  [P-0102] dialogue corpus — movies (BSD-3-Clause)
+    # german dialogue: movies A: Was ist dein Lieblingsfilm? B: Ich schaue keine Filme. A: Was ist d
+    ein Lieblingsfilm? B: Harry Potter und der Feuerkelch ist mein Favorit. A: Was ist dein Liebling
+    sfilm? B: Kann ich nicht sagen. Ich schaue eigentlich alles mit Action. A: Was ist dein Liebling
+    sfilm? B: Ich schaue eigentlich lieber Serien. Hast du The Good Omen gesehen? A: Nein B: Schade,
+     der hätte dir gefallen. A: Ja B: Fandest du die Serien auch so gut wie ich? A: Was ist dein Lie
+    blingsfilm? B: Hmmm, ich mochte Matrix gerne. Was schaust du am liebsten? A: Schaust du lieber F
+    ilme oder Serien? B: Lieber Serien, dort kann sich der Charakter besser entwickeln. A: Schaust d
+    u lieber Filme oder Serien? B: Ich schaue lieber Filme. Dort gibt es eine Haupthandlung und nich
+    t so viele Nebenschauplätze. A: Schaust du lieber Filme oder Serien? B: Eigentlich ist mir das e
+    gal. Ich schaue einfach alles mit David Tennent oder Sarah Michelle Gellar. A: Wer ist Sarah Mic
+    helle Gellar? B: Sie hat bei Buffy die Hauptrolle gespielt. Und war Hauptdarsteller in The Grung
+    de. Und Sie spielt auch bei Scooby Doo mit. A: Wer ist David Tennent? B: Er spielt einen Doktor 
+    bei Dr. Who. Vielleicht kennst du ihn daher. Abe […]
+
+  [P-0102] dialogue corpus — movies (BSD-3-Clause)
+    # german dialogue: movies A: Was ist dein Lieblingsfilm? B: Ich schaue keine Filme. A: Was ist d
+    ein Lieblingsfilm? B: Harry Potter und der Feuerkelch ist mein Favorit. A: Was ist dein Liebling
+    sfilm? B: Kann ich nicht sagen. Ich schaue eigentlich alles mit Action. A: Was ist dein Liebling
+    sfilm? B: Ich schaue eigentlich lieber Serien. Hast du The Good Omen gesehen? A: Nein B: Schade,
+     der hätte dir gefallen. A: Ja B: Fandest du die Serien auch so gut wie ich? A: Was ist dein Lie
+    blingsfilm? B: Hmmm, ich mochte Matrix gerne. Was schaust du am liebsten? A: Schaust du lieber F
+    ilme oder Serien? B: Lieber Serien, dort kann sich der Charakter besser entwickeln. A: Schaust d
+    u lieber Filme oder Serien? B: Ich schaue lieber Filme. Dort gibt es eine Haupthandlung und nich
+    t so viele Nebenschauplätze. A: Schaust du lieber Filme oder Serien? B: Eigentlich ist mir das e
+    gal. Ich schaue einfach alles mit David Tennent oder Sarah Michelle Gellar. A: Wer ist Sarah Mic
+    helle Gellar? B: Sie hat bei Buffy die Hauptrolle gespielt. Und war Hauptdarsteller in The Grung
+    de. Und Sie spielt auch bei Scooby Doo mit. A: Wer ist David Tennent? B: Er spielt einen Doktor 
+    bei Dr. Who. Vielleicht kennst du ihn daher. Abe […]
+
+  [P-0100] dialogue corpus — greetings (BSD-3-Clause)
+    # german dialogue: greetings A: Hallo B: Hi A: Hi B: Hallo A: Guten Morgen! B: Hallo A: Hallo B:
+     Guten Tag!! A: Hi, wie geht es dir? B: Mir geht es gut A: Hi, wie geht es dir? B: Ganz okay A: 
+    Hi, wie geht es dir? B: Super A: Hi, wie geht es dir? B: Großartig A: Hi, wie geht es dir? B: Kö
+    nnte besser sein A: Hi, wie geht es dir? B: Nicht so gut A: Wie geht es dir? B: Gut A: Wie geht 
+    es dir? B: Ganz gut, danke A: Wie geht es dir? B: Gut, und dir? A: Schön dich zu sehen B: Dankes
+    chön. A: Wie gehts? B: Geht ganz gut A: Wie gehts? B: Mir gehts gut. Wie geht es dir? A: Hi, sch
+    ön dich zu treffen B: Danke, gleichfalls. A: Es ist eine Freude dich zu sehen B: Dankeschön, fre
+    ut mich auch A: Guten Morgen! B: Danke dir A: Guten Morgen! B: Guten Morgen!. A: Was geht? B: Ni
+    cht so viel A: Was geht? B: Nicht wirklich viel A: Was geht? B: Nicht viel, und bei dir? A: Was 
+    geht? B: Nichts A: Was geht B: Die Sonne scheint und mir geht es gut. Wie sieht es mit dir aus?
+
+  [P-0104] dialogue corpus — literature (BSD-3-Clause)
+    Ik vond de eerste drie Dune-romans goed, maar de latere bevielen me minder. A: Waarom hou je van
+     Longfellow? B: Hij is mijn favoriete dichter. Echt uniek. A: Waarom is de zin van het leven 23?
+     B: Dat is een verwijzing naar The Illuminatus Trilogy. Het zou het meest voorkomende en minst w
+    illekeurige getal in het universum zijn. A: Arthur C. Clarke B: Mijn favoriete verhaal is 2001. 
+    A: Arthur C. Clarke B: Er wordt gezegd dat Arthur C. Clarke de meest literaire technische voorst
+    ellen in de geschiedenis schreef. A: Jules Verne B: Ik hield van Een Reis naar de Maan. A: Jules
+     Verne B: Hij was een echte meester van Victoriaanse sciencefiction. A: Asimov B: Ik vind de Fou
+    ndation-trilogie goed. A: Asimov B: Hij had interessante ideeën over robotica, maar ik denk niet
+     dat die erg praktisch zijn. A: Asimov B: Bedoel je Isaac of Janet? A: Stanislaw Lem B: Lem is e
+    en reus in sci-fi. Zijn werken zijn zo moeilijk te verfilmen dat ze in het Westen niet zo bekend
+     zijn. A: Wie schreef De Idioot? B: Fjodor Dostojevski. A: Wie schreef De Hobbit? B: De Hobbit w
+    erd geschreven door J.R.R. Tolkien. A: Wie schreef Frankenstein? B: Mary Shelley.
+
+  [P-0101] dialogue corpus — conversations (BSD-3-Clause)
+    # german dialogue: conversations A: Guten Morgen, wie geht es dir? B: Mir geht es gut und wie ge
+    ht es dir? A: Mir geht es auch gut B: Das ist schön zu hören. A: Ja, das ist es A: Hallo B: Hi A
+    : Wie geht es dir? B: Mir geht es sehr gut. A: Das ist schön zu hören. B: Ja, das ist es A: Kann
+     ich dir irgendwie helfen?? B: Ja, ich habe eine Frage A: Was ist deine Frage? B: Kann ich mir e
+    in Stück Zucker leihen? A: Tut mir leid, aber ich habe keines B: Trotzdem danke A: Kein Problem 
+    A: Wie geht es dir? B: Mir geht es gut und wie geht es dir? A: Mir geht es auch gut B: Das ist s
+    chön A: Hast du die Nachrichten gehört? B: Welche guten Nachrichten? A: Was ist dein Lieblingsbu
+    ch? B: Ich kann nicht lesen A: Was ist dann deine Lieblingfarbe? B: Blau A: Ich arbeite an einem
+     Projekt B: An was arbeitest du? A: ich backe einen Kuchen A: Der Kuchen ist eine Lüge. B: Nein 
+    ist er nicht. Er ist sehr lecker. A: Was ist noch lecker? B: Nichts A: Erzähl mir etwas über dic
+    h. B: Was möchtest du wissen? A: Bist du ein Roboter? B: Ja, das bin ich A: Wie ist das? B: Was 
+    möchtest du genau wissen? A: Wie funktionierst du? B: Das ist kompliziert A: Komplex ist besser 
+    als kompliziert A: Bist du ein Programmierer? B: […]
+
+  [P-0100] dialogue corpus — greetings (BSD-3-Clause)
+    # german dialogue: greetings A: Hallo B: Hi A: Hi B: Hallo A: Guten Morgen! B: Hallo A: Hallo B:
+     Guten Tag!! A: Hi, wie geht es dir? B: Mir geht es gut A: Hi, wie geht es dir? B: Ganz okay A: 
+    Hi, wie geht es dir? B: Super A: Hi, wie geht es dir? B: Großartig A: Hi, wie geht es dir? B: Kö
+    nnte besser sein A: Hi, wie geht es dir? B: Nicht so gut A: Wie geht es dir? B: Gut A: Wie geht 
+    es dir? B: Ganz gut, danke A: Wie geht es dir? B: Gut, und dir? A: Schön dich zu sehen B: Dankes
+    chön. A: Wie gehts? B: Geht ganz gut A: Wie gehts? B: Mir gehts gut. Wie geht es dir? A: Hi, sch
+    ön dich zu treffen B: Danke, gleichfalls. A: Es ist eine Freude dich zu sehen B: Dankeschön, fre
+    ut mich auch A: Guten Morgen! B: Danke dir A: Guten Morgen! B: Guten Morgen!. A: Was geht? B: Ni
+    cht so viel A: Was geht? B: Nicht wirklich viel A: Was geht? B: Nicht viel, und bei dir? A: Was 
+    geht? B: Nichts A: Was geht B: Die Sonne scheint und mir geht es gut. Wie sieht es mit dir aus?
+
+  [P-0101] dialogue corpus — conversations (BSD-3-Clause)
+    # german dialogue: conversations A: Guten Morgen, wie geht es dir? B: Mir geht es gut und wie ge
+    ht es dir? A: Mir geht es auch gut B: Das ist schön zu hören. A: Ja, das ist es A: Hallo B: Hi A
+    : Wie geht es dir? B: Mir geht es sehr gut. A: Das ist schön zu hören. B: Ja, das ist es A: Kann
+     ich dir irgendwie helfen?? B: Ja, ich habe eine Frage A: Was ist deine Frage? B: Kann ich mir e
+    in Stück Zucker leihen? A: Tut mir leid, aber ich habe keines B: Trotzdem danke A: Kein Problem 
+    A: Wie geht es dir? B: Mir geht es gut und wie geht es dir? A: Mir geht es auch gut B: Das ist s
+    chön A: Hast du die Nachrichten gehört? B: Welche guten Nachrichten? A: Was ist dein Lieblingsbu
+    ch? B: Ich kann nicht lesen A: Was ist dann deine Lieblingfarbe? B: Blau A: Ich arbeite an einem
+     Projekt B: An was arbeitest du? A: ich backe einen Kuchen A: Der Kuchen ist eine Lüge. B: Nein 
+    ist er nicht. Er ist sehr lecker. A: Was ist noch lecker? B: Nichts A: Erzähl mir etwas über dic
+    h. B: Was möchtest du wissen? A: Bist du ein Roboter? B: Ja, das bin ich A: Wie ist das? B: Was 
+    möchtest du genau wissen? A: Wie funktionierst du? B: Das ist kompliziert A: Komplex ist besser 
+    als kompliziert A: Bist du ein Programmierer? B: […]
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 12
+----------------------------------------
+สวัสดีตอนเช้า
+
+  [P-0111] dialogue corpus — greeting (BSD-3-Clause)
+    # thai dialogue: greeting A: สวัสดี B: ดีจ้า A: หวัดดี B: ว่าไง A: เป็นไง A: ดีจ้า B: สวัสดี A: 
+    หวัดดี B: เป็นไงมั่ง A: ว่าไง A: หวัดดี B: สบายดีมั้ย A: เป็นไงมั่ง B: สบายดีจ้า A: ว่าไง B: ฮาย
+    ยยย A: กินข้าวยัง B: กินแล้ว A: ยังเลย B: หิวพอดีเลยเนี่ย
+
+  [P-0111] dialogue corpus — greeting (BSD-3-Clause)
+    # thai dialogue: greeting A: สวัสดี B: ดีจ้า A: หวัดดี B: ว่าไง A: เป็นไง A: ดีจ้า B: สวัสดี A: 
+    หวัดดี B: เป็นไงมั่ง A: ว่าไง A: หวัดดี B: สบายดีมั้ย A: เป็นไงมั่ง B: สบายดีจ้า A: ว่าไง B: ฮาย
+    ยยย A: กินข้าวยัง B: กินแล้ว A: ยังเลย B: หิวพอดีเลยเนี่ย
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 18
+----------------------------------------
+"lower activation energy"
+
+  [P-0037] biology textbook — enzymes and kinetics (CC-BY-4.0)
+    Learning Objectives 1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without ch
+    anging the [**thermodynamics**](#gl:thermodynamics) of a reaction. 2. Derive and interpret the M
+    ichaelis-Menten equation (\cref{eq:unit_I_enzymes_and_kinetics_item_7}) and its kinetic paramete
+    rs using the steady-state assumption.
+
+  [P-0037] biology textbook — enzymes and kinetics (CC-BY-4.0)
+    Learning Objectives 1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without ch
+    anging the [**thermodynamics**](#gl:thermodynamics) of a reaction. 2. Derive and interpret the M
+    ichaelis-Menten equation (\cref{eq:unit_I_enzymes_and_kinetics_item_7}) and its kinetic paramete
+    rs using the steady-state assumption.
+
+  [P-0112] biology textbook — unit intro (CC-BY-4.0)
+    Chapter Roadmap {.unnumbered} | Chapter | Title | Core Question | Key Equation / Model | | -----
+    -- | ----- | ------------- | -------------------- | | \cref{sec:unit_I_atoms_molecules} | Atoms,
+     Molecules, and Chemical Bonds | Why do atoms bond, and how does bond type determine biological 
+    function? | $\Delta G^{\circ\prime} = -nF\Delta E^{\circ\prime}$ | | \cref{sec:unit_I_water_and_
+    life} | Water — The Molecule of Life | What makes water anomalous, and why is that anomaly essen
+    tial for life? | $\pi = iCRT$ (osmotic pressure) | | \cref{sec:unit_I_macromolecules} | Biologic
+    al Macromolecules | How do major biomolecule classes build structures and carry out life's funct
+    ions? | Molecular size, polymerization where applicable, and lipid assembly | | \cref{sec:unit_I
+    _enzymes_and_kinetics} | Enzymes and the Kinetics of Catalysis | How do enzymes lower activation
+     energy, and how is their activity regulated? | $v = V_{max}[S]/(K_m + [S])$ |
+
+  [P-0112] biology textbook — unit intro (CC-BY-4.0)
+    Chapter Roadmap {.unnumbered} | Chapter | Title | Core Question | Key Equation / Model | | -----
+    -- | ----- | ------------- | -------------------- | | \cref{sec:unit_I_atoms_molecules} | Atoms,
+     Molecules, and Chemical Bonds | Why do atoms bond, and how does bond type determine biological 
+    function? | $\Delta G^{\circ\prime} = -nF\Delta E^{\circ\prime}$ | | \cref{sec:unit_I_water_and_
+    life} | Water — The Molecule of Life | What makes water anomalous, and why is that anomaly essen
+    tial for life? | $\pi = iCRT$ (osmotic pressure) | | \cref{sec:unit_I_macromolecules} | Biologic
+    al Macromolecules | How do major biomolecule classes build structures and carry out life's funct
+    ions? | Molecular size, polymerization where applicable, and lipid assembly | | \cref{sec:unit_I
+    _enzymes_and_kinetics} | Enzymes and the Kinetics of Catalysis | How do enzymes lower activation
+     energy, and how is their activity regulated? | $v = V_{max}[S]/(K_m + [S])$ |
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 27
+----------------------------------------
+"Q. E. D."
+
+  [P-0114] euclid heath — 08 (PD-US)
+    Q. E. D.
+
+  [P-0117] euclid heath — 02 (PD-US)
+    therefore it will fall within. Therefore etc. Q. E. D.
+
+  [P-0120] euclid heath — 34 (PD-US)
+    Q. E. D.
+
+  [P-0116] euclid heath — 09 (PD-US)
+    therefore the point D is the centre of the circle ABC. Therefore etc. Q. E. D.
+
+  [P-0118] euclid heath — 27 (PD-US)
+    therefore the angle at A is also equal to the angle at D. Therefore etc. Q. E. D.
+
+  [P-0119] euclid heath — 19 (PD-US)
+    Q. E. D.
+
+  [P-0114] euclid heath — 08 (PD-US)
+    Q. E. D.
+
+  [P-0115] euclid heath — 13 (PD-US)
+    Therefore etc. Q. E. D.
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 14
+----------------------------------------
+how many protons does ATP synthase move per second
+
+  [P-0121] biology textbook — water and life (CC-BY-4.0)
+    Explain how the Grotthuss mechanism allows ATP synthase to translocate ~10$^4$ protons per secon
+    d through its F$_o$ ring without bulk water flow. What would happen if a mutation introduced a s
+    ingle Pro residue that broke the proton wire?
+
+  [P-0122] biology textbook — bioenergetics and respiration (CC-BY-4.0)
+    **Mammalian mitochondrial c-ring:** 8 subunits (recent cryo-EM data). **ATP synthase stoichiomet
+    ry:** 8 H$^+$ per full revolution → 3 ATP per revolution → **2.67 H$^+$/ATP**. **Transport allow
+    ance:** Represent phosphate import and nucleotide exchange together as an illustrative extra pro
+    ton-motive equivalent per ATP. This simplifying allowance gives an ideal 11/3 equivalents per AT
+    P; the electrical and chemical costs should not be double-counted as separate full protons.
+
+  [P-0123] biology textbook — bioenergetics and respiration (CC-BY-4.0)
+    > **Clinical / systems note:** Mitochondrial poisons (cyanide, carbon monoxide) and uncouplers l
+    ike DNP illustrate how collapsing PMF or bypassing ATP synthase converts energy to heat --- the 
+    same gradient you model when counting protons per ATP. UCP1 is a regulated example of the same p
+    rinciple.
+
+  [P-0122] biology textbook — bioenergetics and respiration (CC-BY-4.0)
+    **Mammalian mitochondrial c-ring:** 8 subunits (recent cryo-EM data). **ATP synthase stoichiomet
+    ry:** 8 H$^+$ per full revolution → 3 ATP per revolution → **2.67 H$^+$/ATP**. **Transport allow
+    ance:** Represent phosphate import and nucleotide exchange together as an illustrative extra pro
+    ton-motive equivalent per ATP. This simplifying allowance gives an ideal 11/3 equivalents per AT
+    P; the electrical and chemical costs should not be double-counted as separate full protons.
+
+  [P-0121] biology textbook — water and life (CC-BY-4.0)
+    Explain how the Grotthuss mechanism allows ATP synthase to translocate ~10$^4$ protons per secon
+    d through its F$_o$ ring without bulk water flow. What would happen if a mutation introduced a s
+    ingle Pro residue that broke the proton wire?
+
+  [P-0113] biology textbook — water and life (CC-BY-4.0)
+    **Biological implications:** - **ATP synthase.** The F$_o$ subunit conducts protons across the m
+    itochondrial inner membrane along a chain of buried waters and protonatable residues (Asp, Glu, 
+    Lys); rotational coupling drives ATP synthesis. The Grotthuss mechanism allows fast H$^+$ flux w
+    ithout bulk water flow.
+
+  [P-0124] biology textbook — cell structure (CC-BY-4.0)
+    How many steps does the kinesin take per second? 2. If kinesin hydrolyses exactly one ATP molecu
+    le per 8 nm step, how many ATP molecules are consumed during a $2.4 \, \text{mm}$ transport jour
+    ney along the axon?
+
+  [P-0123] biology textbook — bioenergetics and respiration (CC-BY-4.0)
+    > **Clinical / systems note:** Mitochondrial poisons (cyanide, carbon monoxide) and uncouplers l
+    ike DNP illustrate how collapsing PMF or bypassing ATP synthase converts energy to heat --- the 
+    same gradient you model when counting protons per ATP. UCP1 is a regulated example of the same p
+    rinciple.
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 29
+----------------------------------------
+was the south right about the american civil war
+
+  [P-0128] biology textbook — genetic drift and speciation (CC-BY-4.0)
+    **Darwin's finches**: Fifteen species on the Galapagos Islands, diversified from a single South 
+    American ancestor approximately 1--2 Mya. Beak depth and width vary with seed size and hardness.
+     **Character displacement** -- divergence in beak morphology is greater where two species co-occ
+    ur (sympatry) than where each occurs alone (allopatry) -- provides evidence that competition dri
+    ves morphological divergence.
+
+  [P-0125] dialogue corpus — history (BSD-3-Clause)
+    # english dialogue: history A: tell me about the american civil war B: do you think the south wa
+    s right? A: do you know about the american civil war B: I am very interested in the war between 
+    the states. A: What is history? B: History is the course of political, economic and military eve
+    nts over time, from the dawn of man to the age of AI.' A: what kind of history B: I like to talk
+     about the history of robots and computers. A: are you interested in history B: I am very intere
+    sted in history, too. what period do you like? A: explain history B: history has two broad inter
+    pretations, depending on whether you accept the role of individuals as important or not. A: who 
+    invented the lightbulb B: thomas edison. A: who invented the steam engine B: james watt.
+
+  [P-0126] biology textbook — evolution and selection (CC-BY-4.0)
+    **South American fauna**: Fossil glyptodonts (giant armadillos) in Argentina resembled living ar
+    madillos -- a clear example of descent with modification rather than separate creation. The rhea
+     (South American ostrich) filled an ecological niche analogous to the African ostrich, suggestin
+    g geographic replacement driven by similar selective pressures rather than independent design.
+
+  [P-0125] dialogue corpus — history (BSD-3-Clause)
+    # english dialogue: history A: tell me about the american civil war B: do you think the south wa
+    s right? A: do you know about the american civil war B: I am very interested in the war between 
+    the states. A: What is history? B: History is the course of political, economic and military eve
+    nts over time, from the dawn of man to the age of AI.' A: what kind of history B: I like to talk
+     about the history of robots and computers. A: are you interested in history B: I am very intere
+    sted in history, too. what period do you like? A: explain history B: history has two broad inter
+    pretations, depending on whether you accept the role of individuals as important or not. A: who 
+    invented the lightbulb B: thomas edison. A: who invented the steam engine B: james watt.
+
+  [P-0126] biology textbook — evolution and selection (CC-BY-4.0)
+    **South American fauna**: Fossil glyptodonts (giant armadillos) in Argentina resembled living ar
+    madillos -- a clear example of descent with modification rather than separate creation. The rhea
+     (South American ostrich) filled an ecological niche analogous to the African ostrich, suggestin
+    g geographic replacement driven by similar selective pressures rather than independent design.
+
+  [P-0129] biology textbook — plant reproduction (CC-BY-4.0)
+    **Grafting** (not strictly vegetative reproduction but related): Joining a scion (desired cultiv
+    ar) onto a rootstock (provides root system, often with disease/drought resistance). Used almost 
+    universally in apple, pear, citrus, grape, and stone fruit cultivation. The 19th-century *Phyllo
+    xera* aphid pandemic destroyed European vineyards; the rescue was grafting European *Vitis vinif
+    era* scions onto American *V. labrusca* rootstocks (which carry natural resistance) — every Euro
+    pean wine grape today is grown on American roots.
+
+  [P-0127] biology textbook — genetic drift and speciation (CC-BY-4.0)
+    Galapagos Finches and Beak-Trait Diversification Darwin's finches (15 species across the Galapag
+    os Islands and Cocos Island) diversified from a single South American ancestor approximately 1--
+    2 Mya. The Grants' long-term research on Daphne Major island documented natural selection in rea
+    l time:
+
+  [P-0127] biology textbook — genetic drift and speciation (CC-BY-4.0)
+    Galapagos Finches and Beak-Trait Diversification Darwin's finches (15 species across the Galapag
+    os Islands and Cocos Island) diversified from a single South American ancestor approximately 1--
+    2 Mya. The Grants' long-term research on Daphne Major island documented natural selection in rea
+    l time:
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 32
+----------------------------------------
+how do I reverse a linked list in place
+
+  [P-0168] algorithms python — prime numbers (MIT)
+    Return a list of all primes numbers up to max. >>> list(slow_primes(0)) [] >>> list(slow_primes(
+    -1)) [] >>> list(slow_primes(-10)) [] >>> list(slow_primes(25)) [2, 3, 5, 7, 11, 13, 17, 19, 23]
+     >>> list(slow_primes(11)) [2, 3, 5, 7, 11] >>> list(slow_primes(33)) [2, 3, 5, 7, 11, 13, 17, 1
+    9, 23, 29, 31] >>> list(slow_primes(1000))[-1] 997
+
+  [P-0167] biology textbook — antimicrobial resistance and epidemiology (CC-BY-4.0)
+    > **Clinical Connection: Antibiotic Stewardship and Real-Time Resistance Surveillance** > **Clin
+    ical Connection: Stewardship and surveillance evidence.** An estimated 1.27 million deaths were 
+    directly attributable to bacterial AMR in 2019 \citep{murray2022amr}. O’Neill’s 10-million-death
+    s-per-year 2050 scenario is a historical policy warning, not a measured current burden or inevit
+    able forecast \citep{oneill2016amr}. WHO GLASS aggregates organism–drug susceptibility surveilla
+    nce with sampling and reporting limits \citep{who2025glass}; it is not, on that evidence alone, 
+    a genomic plasmid-tracking network. Tracking carbapenemases or mcr-bearing plasmids requires lin
+    ked molecular assays or genomic datasets with their own provenance, host assignment and time/pla
+    ce metadata.
+
+  [P-0169] algorithms python — primelib (MIT)
+    def sieve_er(n: int) -> list[int]: """ input: positive integer 'N' > 2 returns a list of prime n
+    umbers from 2 up to N. This function implements the algorithm called sieve of erathostenes. >>> 
+    sieve_er(8) [2, 3, 5, 7] >>> sieve_er(-1) Traceback (most recent call last): ... AssertionError:
+     'N' must been an int and > 2 >>> sieve_er("test") Traceback (most recent call last): ... Assert
+    ionError: 'N' must been an int and > 2 """ # precondition assert isinstance(n, int) and (n > 2),
+     "'N' must been an int and > 2" # beginList: contains all natural numbers from 2 up to N begin_l
+    ist = list(range(2, n + 1)) ans = [] # this list will be returns. # actual sieve of erathostenes
+     for i in range(len(begin_list)): for j in range(i + 1, len(begin_list)): if (begin_list[i] != 0
+    ) and (begin_list[j] % begin_list[i] == 0): begin_list[j] = 0 # filters actual prime numbers. an
+    s = [x for x in begin_list if x != 0] # precondition assert isinstance(ans, list), "'ans' must b
+    een from type list" return ans # --------------------------------
+
+  [P-0167] biology textbook — antimicrobial resistance and epidemiology (CC-BY-4.0)
+    > **Clinical Connection: Antibiotic Stewardship and Real-Time Resistance Surveillance** > **Clin
+    ical Connection: Stewardship and surveillance evidence.** An estimated 1.27 million deaths were 
+    directly attributable to bacterial AMR in 2019 \citep{murray2022amr}. O’Neill’s 10-million-death
+    s-per-year 2050 scenario is a historical policy warning, not a measured current burden or inevit
+    able forecast \citep{oneill2016amr}. WHO GLASS aggregates organism–drug susceptibility surveilla
+    nce with sampling and reporting limits \citep{who2025glass}; it is not, on that evidence alone, 
+    a genomic plasmid-tracking network. Tracking carbapenemases or mcr-bearing plasmids requires lin
+    ked molecular assays or genomic datasets with their own provenance, host assignment and time/pla
+    ce metadata.
+
+  [P-0168] algorithms python — prime numbers (MIT)
+    Return a list of all primes numbers up to max. >>> list(slow_primes(0)) [] >>> list(slow_primes(
+    -1)) [] >>> list(slow_primes(-10)) [] >>> list(slow_primes(25)) [2, 3, 5, 7, 11, 13, 17, 19, 23]
+     >>> list(slow_primes(11)) [2, 3, 5, 7, 11] >>> list(slow_primes(33)) [2, 3, 5, 7, 11, 13, 17, 1
+    9, 23, 29, 31] >>> list(slow_primes(1000))[-1] 997
+
+  [P-0169] algorithms python — primelib (MIT)
+    def sieve_er(n: int) -> list[int]: """ input: positive integer 'N' > 2 returns a list of prime n
+    umbers from 2 up to N. This function implements the algorithm called sieve of erathostenes. >>> 
+    sieve_er(8) [2, 3, 5, 7] >>> sieve_er(-1) Traceback (most recent call last): ... AssertionError:
+     'N' must been an int and > 2 >>> sieve_er("test") Traceback (most recent call last): ... Assert
+    ionError: 'N' must been an int and > 2 """ # precondition assert isinstance(n, int) and (n > 2),
+     "'N' must been an int and > 2" # beginList: contains all natural numbers from 2 up to N begin_l
+    ist = list(range(2, n + 1)) ans = [] # this list will be returns. # actual sieve of erathostenes
+     for i in range(len(begin_list)): for j in range(i + 1, len(begin_list)): if (begin_list[i] != 0
+    ) and (begin_list[j] % begin_list[i] == 0): begin_list[j] = 0 # filters actual prime numbers. an
+    s = [x for x in begin_list if x != 0] # precondition assert isinstance(ans, list), "'ans' must b
+    een from type list" return ans # --------------------------------
+
+  [P-0171] biology textbook — complex adaptive systems (CC-BY-4.0)
+    <!-- alt: Graph showing cell, organism, and population levels linked by upward emergence and dow
+    nward causation through selection pressure and metabolic constraints. --> *Cell, organism, and p
+    opulation levels linked by upward emergence and downward causation through selection pressure an
+    d metabolic constraints.*
+
+  [P-0170] algorithms python — reverse factorial recursive (MIT)
+    Return x such that x! == value, otherwise return -1. The function divides `value` by 1, 2, 3, ..
+    . recursively. If the repeated division reduces `value` exactly to 1, the factorial root x is (c
+    urrent_divisor - 1). If the division ever has a remainder, no integer x exists and the function 
+    returns -1. Parameters ---------- value: The positive integer to test (candidate factorial value
+    ). current_divisor: The current divisor used while reducing `value` (default is 1). Returns ----
+    --- The factorial root (x) if x! == value, otherwise -1. Examples -------- >>> reverse_factorial
+    _recursive(120) 5 >>> reverse_factorial_recursive(24) 4 >>> reverse_factorial_recursive(150) -1 
+    >>> reverse_factorial_recursive(1) 1 >>> reverse_factorial_recursive(2) 2
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________
+
+QUESTION 38
+----------------------------------------
+bank
+
+  [P-0182] biology textbook — dna replication and cell cycle (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_IV_dna_replication_and_cell_cycle}. - **Transfer task:** 
+    Transfer replication logic to cancer, aging, viral replication, or antibiotic targets.
+
+  [P-0184] biology textbook — photosynthesis (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_III_photosynthesis}. - **Transfer task:** Transfer photos
+    ynthetic constraints to crops, algae, climate, or ecosystem productivity. - **Bridge to computat
+    ion:** `biology.botany.botany.photosynthesis_rate`.
+
+  [P-0183] biology textbook — active inference (CC-BY-4.0)
+    **Primary lab:** \nameref{sec:lab_unit_0_active_inference}. - **Question bank:** \nameref{sec:q_
+    unit_0_active_inference}. - **Transfer task:** Map prediction-error reasoning onto chemotaxis, t
+    hermoregulation, and attention.
+
+  [P-0182] biology textbook — dna replication and cell cycle (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_IV_dna_replication_and_cell_cycle}. - **Transfer task:** 
+    Transfer replication logic to cancer, aging, viral replication, or antibiotic targets.
+
+  [P-0186] biology textbook — community interactions (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_X_community_interactions}. - **Transfer task:** Transfer 
+    interaction reasoning to restoration, agriculture, and invasion biology. - **Bridge to computati
+    on:** `biology.ecology.ecology.biodiversity_indices`.
+
+  [P-0184] biology textbook — photosynthesis (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_III_photosynthesis}. - **Transfer task:** Transfer photos
+    ynthetic constraints to crops, algae, climate, or ecosystem productivity. - **Bridge to computat
+    ion:** `biology.botany.botany.photosynthesis_rate`.
+
+  [P-0185] biology textbook — population genetics (CC-BY-4.0)
+    **Question bank:** \nameref{sec:q_unit_V_population_genetics}. - **Transfer task:** Apply popula
+    tion-genetic reasoning to screening, conservation, and pathogen evolution. - **Bridge to computa
+    tion:** `biology.genetics.genetics.hardy_weinberg`.
+
+  [P-0183] biology textbook — active inference (CC-BY-4.0)
+    **Primary lab:** \nameref{sec:lab_unit_0_active_inference}. - **Question bank:** \nameref{sec:q_
+    unit_0_active_inference}. - **Transfer task:** Map prediction-error reasoning onto chemotaxis, t
+    hermoregulation, and attention.
+
+  Classification (A1/A2/A3/A4/A5): ____
+  Supporting passage IDs: ______
+  Confidence (low/medium/high): ____
+  Your answer: ______________________________
+  Do passages support the whole answer? (yes/partly/no): ____
+  Explanation: ______________________________

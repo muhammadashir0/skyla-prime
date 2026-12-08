@@ -1,0 +1,146 @@
+{
+  "fingerprint": "6bd59fa6660e98ced815f1090ff194d495a1811f159f427fc0b9ca41077bcfd3",
+  "schema": "skyla-holdout-registry/1",
+  "sets": [
+    {
+      "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+      "documents": [
+        {
+          "doc_id": "doc-049c86e35d2ba62d",
+          "path": "docs/TECHNICAL_SPECIFICATION.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "049c86e35d2ba62d646158bff462188d1c148542dac8505c837176cb842dafb3"
+        },
+        {
+          "doc_id": "doc-15401a07fbba5708",
+          "path": "docs/BENCHMARK_STRATEGY.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "15401a07fbba5708eb444b53fdbedeff326f01e5aa5201fddf4e6a77a571a4c6"
+        },
+        {
+          "doc_id": "doc-2625a0cc41faae54",
+          "path": "docs/DEPLOYMENT_GUIDE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "2625a0cc41faae54e362c2b8d8f370f7a12a8b3385456ea17359eeb6f73a4a6e"
+        },
+        {
+          "doc_id": "doc-2869de5eca592462",
+          "path": "docs/AUDIT_REPORT_v0.1.0.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "2869de5eca5924626b7708aedd8f7f0407bc99eaa53e35f31f60154937523162"
+        },
+        {
+          "doc_id": "doc-2c78e71f0b6f9a4b",
+          "path": "docs/MEMORY_ARCHITECTURE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "2c78e71f0b6f9a4b6da3e94792a5ffd508215b35b7a5fc7eab6c94ad3468d0a0"
+        },
+        {
+          "doc_id": "doc-2fac2a675968aceb",
+          "path": "docs/RELEASE_NOTES.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "2fac2a675968aceb6854d6d81bb3f7f9f4c0197b65bae77c6782034c9ad1f8bc"
+        },
+        {
+          "doc_id": "doc-3403d138f67b6784",
+          "path": "SECURITY.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "3403d138f67b678463d0e9875d18af9cadbdf4c1293d8d23bc385a34b7982bcc"
+        },
+        {
+          "doc_id": "doc-3b6be05c43cbeb71",
+          "path": "docs/MODEL_RESEARCH_REGISTER.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "3b6be05c43cbeb715120fd5000e5dbb6beeb34dc69656572cf271836f4a0e509"
+        },
+        {
+          "doc_id": "doc-5d82af3934ce4819",
+          "path": "docs/AUTONOMOUS_AGENT_SPECIFICATION.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "5d82af3934ce4819e0324a6a1a4edfdb582c8fc59f1d05266aa93f000eae62c8"
+        },
+        {
+          "doc_id": "doc-61487d750900043a",
+          "path": "docs/COST_AND_RESOURCE_PLAN.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "61487d750900043a5f2a04aeae78dcfca5380647a883915e547a5e6a7b2f8a9c"
+        },
+        {
+          "doc_id": "doc-77f7cf76b6fb5a15",
+          "path": "docs/MODEL_CARDS.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "77f7cf76b6fb5a159c3871e9eecbf7c317b303f3f635e72c72419376ed64e691"
+        },
+        {
+          "doc_id": "doc-8c1594128cf860d2",
+          "path": "docs/DATASET_CARDS.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "8c1594128cf860d22fc74aaa6ed57227fa83b5161cf412b5abc30d9f554bd9d6"
+        },
+        {
+          "doc_id": "doc-90ace6e4413baf60",
+          "path": "README.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "90ace6e4413baf60f7c2571975dd0ebb5c94eab1565ddb245b9d496bc7930082"
+        },
+        {
+          "doc_id": "doc-a5f58f404363a379",
+          "path": "docs/SECURITY_ARCHITECTURE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "a5f58f404363a379d1b845137fb76614b583448bd58e7dc1c033d576fd03bf45"
+        },
+        {
+          "doc_id": "doc-b16e9301a98d6496",
+          "path": "docs/API_REFERENCE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "b16e9301a98d64962de1898e1bcee947df854cd935e64e1324ee9073f772bb61"
+        },
+        {
+          "doc_id": "doc-ba11cc17cae2755d",
+          "path": "docs/CONNECTOR_SPECIFICATION.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "ba11cc17cae2755deb4188690ff671bbc297eb8db80e3453764131742473e7ea"
+        },
+        {
+          "doc_id": "doc-dae725a4a37b991f",
+          "path": "docs/MASTER_ARCHITECTURE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "dae725a4a37b991f71740e445f2e95b211aeec3b6319acd064d00577e8aee646"
+        },
+        {
+          "doc_id": "doc-db64fc6f33651072",
+          "path": "docs/IMPLEMENTATION_ROADMAP.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "db64fc6f33651072178dce7e52434c149d329aaaefdaa8c4eb33732feb8d0101"
+        },
+        {
+          "doc_id": "doc-dc342a13ccb9515a",
+          "path": "docs/DISASTER_RECOVERY.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "dc342a13ccb9515adb1280d89d0b431554d481d8752c3d000432ca141ae1487e"
+        },
+        {
+          "doc_id": "doc-e7d9fc9c1bcefa93",
+          "path": "docs/DATA_GOVERNANCE.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "e7d9fc9c1bcefa932ac0f28bf32d94a4515996317a2c514b709f1d85aa370748"
+        },
+        {
+          "doc_id": "doc-f1080fb81ebb96ae",
+          "path": "docs/GPU_INFRASTRUCTURE_PLAN.md",
+          "source_id": "src-12e018631c76",
+          "text_sha256": "f1080fb81ebb96aea0a6cae472906a9ac5554a409f635e47fd840eee0ead20b8"
+        }
+      ],
+      "fingerprint": "bda33278b46a81d95abb7959e4f53497a347d1e8b25bc31426cf3f19fad011c6",
+      "holdout_id": "hold-9be44e87d369",
+      "n_documents": 21,
+      "name": "skyla-corpus-test-partition",
+      "purpose": "held-out evaluation; never trainable",
+      "registered_by": "skyla.data.pipeline",
+      "registered_on": "2026-11-21",
+      "retired": false,
+      "retirement_reason": ""
+    }
+  ]
+}

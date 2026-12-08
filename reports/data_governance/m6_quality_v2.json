@@ -1,0 +1,508 @@
+{
+  "completeness": {
+    "fraction_fully_attributed": 1.0,
+    "fully_attributed": true,
+    "n_documents": 132,
+    "n_sources": 4,
+    "provenance_problems": {}
+  },
+  "coverage": {
+    "areas": [
+      {
+        "area": "language",
+        "documents": 3,
+        "empty_leaves": [
+          "language.grammar",
+          "language.vocabulary",
+          "language.writing",
+          "language.reading",
+          "language.dialogue",
+          "language.translation"
+        ],
+        "leaves": 8,
+        "leaves_covered": 2,
+        "name": "Language and communication",
+        "share_of_corpus": 0.0227
+      },
+      {
+        "area": "mathematics",
+        "documents": 0,
+        "empty_leaves": [
+          "mathematics.arithmetic",
+          "mathematics.algebra",
+          "mathematics.geometry",
+          "mathematics.statistics",
+          "mathematics.probability",
+          "mathematics.reasoning",
+          "mathematics.logic",
+          "mathematics.problem_solving"
+        ],
+        "leaves": 8,
+        "leaves_covered": 0,
+        "name": "Mathematics and formal reasoning",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "science",
+        "documents": 0,
+        "empty_leaves": [
+          "science.physics",
+          "science.chemistry",
+          "science.biology",
+          "science.computer_science",
+          "science.engineering",
+          "science.method"
+        ],
+        "leaves": 6,
+        "leaves_covered": 0,
+        "name": "Science",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "programming",
+        "documents": 122,
+        "empty_leaves": [
+          "programming.algorithms",
+          "programming.debugging",
+          "programming.security"
+        ],
+        "leaves": 8,
+        "leaves_covered": 5,
+        "name": "Programming",
+        "share_of_corpus": 0.9242
+      },
+      {
+        "area": "general_knowledge",
+        "documents": 0,
+        "empty_leaves": [
+          "general_knowledge.history",
+          "general_knowledge.geography",
+          "general_knowledge.culture",
+          "general_knowledge.economics",
+          "general_knowledge.institutions",
+          "general_knowledge.everyday"
+        ],
+        "leaves": 6,
+        "leaves_covered": 0,
+        "name": "General knowledge",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "instruction_following",
+        "documents": 7,
+        "empty_leaves": [
+          "instruction_following.qa",
+          "instruction_following.step_by_step",
+          "instruction_following.summarization",
+          "instruction_following.task_planning"
+        ],
+        "leaves": 6,
+        "leaves_covered": 2,
+        "name": "Instruction following",
+        "share_of_corpus": 0.053
+      },
+      {
+        "area": "multilingual",
+        "documents": 0,
+        "empty_leaves": [
+          "multilingual.english",
+          "multilingual.german",
+          "multilingual.french",
+          "multilingual.spanish"
+        ],
+        "leaves": 4,
+        "leaves_covered": 0,
+        "name": "Multilingual capability",
+        "share_of_corpus": 0.0
+      }
+    ],
+    "n_documents": 132,
+    "note": "Counts of labelled documents per area. This measures how much of the taxonomy the corpus touches, not how well it covers any domain's content, and not factual accuracy.",
+    "schema": "skyla-domain-coverage/1",
+    "taxonomy_version": "1"
+  },
+  "dataset": "skyla-corpus",
+  "documents": {
+    "by_area": {
+      "general_knowledge": 0,
+      "instruction_following": 7,
+      "language": 3,
+      "mathematics": 0,
+      "multilingual": 0,
+      "programming": 122,
+      "science": 0
+    },
+    "by_domain": {
+      "instruction_following.multi_step": 2,
+      "instruction_following.structured_output": 5,
+      "language.explanation": 2,
+      "language.general": 1,
+      "programming.architecture": 8,
+      "programming.data_structures": 6,
+      "programming.documentation": 20,
+      "programming.languages": 44,
+      "programming.testing": 44
+    },
+    "by_licence": {
+      "by_licence": {
+        "MIT": 132
+      },
+      "n_unverified": 0,
+      "unverified_fraction": 0.0
+    },
+    "by_source": {
+      "by_source": {
+        "skyla-docs": {
+          "documents": 21,
+          "share": 0.1591
+        },
+        "skyla-scripts": {
+          "documents": 12,
+          "share": 0.0909
+        },
+        "skyla-source": {
+          "documents": 56,
+          "share": 0.4242
+        },
+        "skyla-tests": {
+          "documents": 43,
+          "share": 0.3258
+        }
+      },
+      "n_sources": 4
+    },
+    "bytes": 1208619,
+    "labelling_confidence_fraction": 0.4924,
+    "language": {
+      "caveat": "Scripts present is not multilingual competency. Only English can be claimed for this corpus, and only because every document is English.",
+      "documents_with_letters": 132,
+      "dominant_script_per_document": {
+        "latin": 132
+      },
+      "method": "Unicode script profile per document; approximate, cannot separate languages sharing a script",
+      "script_share_percent": {
+        "latin": 100.0
+      }
+    },
+    "length": {
+      "buckets": {
+        "200-599": 42,
+        "50-199": 23,
+        "600-1999": 48,
+        "<50": 4,
+        ">=2000": 15
+      },
+      "bytes": {
+        "max": 54616,
+        "mean": 9156.2,
+        "median": 6290.0,
+        "min": 109
+      },
+      "bytes_total": 1208619,
+      "n": 132,
+      "words": {
+        "max": 5571,
+        "mean": 935.55,
+        "median": 569.5,
+        "min": 18
+      },
+      "words_total": 123493
+    },
+    "n": 132
+  },
+  "duplication": {
+    "exact": {
+      "n_duplicate_groups": 0,
+      "n_redundant_documents": 0,
+      "n_unique_texts": 132,
+      "redundant_fraction": 0.0
+    },
+    "near": {
+      "largest_cluster": 1,
+      "n_clusters": 132,
+      "n_clusters_multi": 0,
+      "n_documents": 132,
+      "num_perm": 128,
+      "redundant_documents": 0,
+      "redundant_fraction": 0.0,
+      "schema": "skyla-duplication/1",
+      "shingle_k": 5,
+      "threshold_jaccard": 0.8
+    }
+  },
+  "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+  "governance_score": {
+    "composite": {
+      "assessed": [
+        "language",
+        "diversity",
+        "document",
+        "duplication",
+        "formatting",
+        "completeness",
+        "source",
+        "licence",
+        "contamination"
+      ],
+      "method": "weighted geometric mean over assessed dimensions",
+      "not_assessed": [
+        "technical_accuracy",
+        "domain_expertise"
+      ],
+      "score": 0.9611,
+      "status": "SCORED",
+      "weights": {
+        "completeness": 0.08,
+        "contamination": 0.15,
+        "diversity": 0.12,
+        "document": 0.12,
+        "duplication": 0.16,
+        "formatting": 0.06,
+        "language": 0.08,
+        "licence": 0.15,
+        "source": 0.08
+      }
+    },
+    "note": "This score measures automated governance and data-quality properties: licence clarity, provenance completeness, duplication, secret contamination, formatting. It says nothing about semantic correctness, factual accuracy or general intelligence, and must not be read as if it did."
+  },
+  "human_review": {
+    "n_reviews": 0,
+    "reason": "no qualified reviewer or factual oracle is available in this environment; semantic correctness, pedagogical value and factual accuracy are therefore unmeasured",
+    "status": "NOT_ASSESSED"
+  },
+  "quarantine": {
+    "documents": [
+      {
+        "disposition": null,
+        "doc_id": "doc-b16e9301a98d6496",
+        "lines": [
+          8
+        ],
+        "path": "docs/API_REFERENCE.md",
+        "reviewed": false,
+        "rules": [
+          "http_header_auth"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-5b6eba99c1e0675e",
+        "lines": [
+          158,
+          226,
+          253,
+          261
+        ],
+        "path": "skyla/api/app.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted",
+          "ini_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-d80affa6eeee4920",
+        "lines": [
+          186
+        ],
+        "path": "skyla/auth.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted",
+          "ini_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-8c829e0498e3baa7",
+        "lines": [
+          223,
+          286
+        ],
+        "path": "skyla/egress.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-505b3c61d97e2614",
+        "lines": [
+          22
+        ],
+        "path": "skyla/integrations/telegram.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-100dbdbda8e64c71",
+        "lines": [
+          42
+        ],
+        "path": "skyla/security.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-ab2b48adb087404c",
+        "lines": [
+          30
+        ],
+        "path": "tests/conftest.py",
+        "reviewed": false,
+        "rules": [
+          "env_example_value"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-11b3dc2414471303",
+        "lines": [
+          236,
+          246
+        ],
+        "path": "tests/security/test_api_egress.py",
+        "reviewed": false,
+        "rules": [
+          "http_header_auth"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-5e606a8329030593",
+        "lines": [
+          133,
+          142
+        ],
+        "path": "tests/security/test_connector_reliability.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-ee864eef89a7fa5c",
+        "lines": [
+          21
+        ],
+        "path": "tests/security/test_memory_tenant.py",
+        "reviewed": false,
+        "rules": [
+          "json_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-7b077f2f585cfb3f",
+        "lines": [
+          44
+        ],
+        "path": "tests/security/test_ssrf.py",
+        "reviewed": false,
+        "rules": [
+          "basic_auth_url"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-522ce180e7f2dcc7",
+        "lines": [
+          34
+        ],
+        "path": "tests/security/test_trust_boundary.py",
+        "reviewed": false,
+        "rules": [
+          "json_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-92a9e5aa470f2525",
+        "lines": [
+          37,
+          59,
+          77,
+          84,
+          92,
+          155
+        ],
+        "path": "tests/unit/test_auth.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted",
+          "ini_secret",
+          "json_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "doc-4e7353ecea6cbbfe",
+        "lines": [
+          20,
+          121,
+          122,
+          123,
+          124
+        ],
+        "path": "tests/unit/test_observability_providers.py",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted",
+          "http_header_auth"
+        ],
+        "trainable": false
+      }
+    ],
+    "excluded_from_training": [
+      "doc-100dbdbda8e64c71",
+      "doc-11b3dc2414471303",
+      "doc-4e7353ecea6cbbfe",
+      "doc-505b3c61d97e2614",
+      "doc-522ce180e7f2dcc7",
+      "doc-5b6eba99c1e0675e",
+      "doc-5e606a8329030593",
+      "doc-7b077f2f585cfb3f",
+      "doc-8c829e0498e3baa7",
+      "doc-92a9e5aa470f2525",
+      "doc-ab2b48adb087404c",
+      "doc-b16e9301a98d6496",
+      "doc-d80affa6eeee4920",
+      "doc-ee864eef89a7fa5c"
+    ],
+    "n_documents": 14,
+    "n_findings": 19,
+    "n_reviewed": 0,
+    "n_unreviewed": 14,
+    "note": "A document appears here if its scan produced any REVIEW finding. `trainable` is true only when a named reviewer recorded an `accepted` disposition binding this exact text."
+  },
+  "schema": "skyla-data-quality-v2/1",
+  "taxonomy_id": "tax-e9c6235dc371",
+  "taxonomy_version": "1",
+  "version": "skyla-corpus-dfa32f8b7cb6",
+  "volume_is_not_quality": {
+    "bytes_total": 1208619,
+    "note": "Byte and token counts are reported as cost. No quality dimension in this report is a volume measure, and the composite score does not contain one."
+  }
+}

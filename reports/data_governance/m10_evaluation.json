@@ -1,0 +1,911 @@
+{
+ "benchmark_digests": {
+  "dev": "40147720f75bed7497a0e64a5988a4d3bced825aa1c4890804ed1fdbc199bccc",
+  "holdout": "13494255ff8843109853d620dcc7188b5d1bb3ce9c5c30edc10ade77ccabb709",
+  "regression": "11600fc1127b6c68f9984bc4ff9dfa02cb7efb2f6bef1214b2326e5d6e4c412d"
+ },
+ "corpus": {
+  "chunks": 10336,
+  "documents": 451,
+  "fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "index_memory": {
+   "bytes": 40738622,
+   "bytes_per_chunk": 3941,
+   "chunk_text_mb": 4.57,
+   "chunks": 10336,
+   "mb": 40.74,
+   "position_lists": 481526,
+   "prefix_entries": 0,
+   "terms": 65852,
+   "with_positions": true
+  },
+  "versions": "skyla-mathematics-v7-c8b4ff0b5f5d,skyla-science-v7-91be3fbd0ed1,skyla-language-v7-6cc5f70696c7,skyla-multilingual-v7-7728a31858c5"
+ },
+ "gate": {
+  "coverage_threshold": 0.8,
+  "distinctive_idf": 2.0,
+  "query_modifiers": [
+   "actually",
+   "bad",
+   "best",
+   "better",
+   "big",
+   "calculate",
+   "called",
+   "complete",
+   "completely",
+   "compute",
+   "define",
+   "defined",
+   "definition",
+   "derive",
+   "describe",
+   "described",
+   "determine",
+   "differ",
+   "difference",
+   "differences",
+   "different",
+   "exactly",
+   "explain",
+   "far",
+   "find",
+   "full",
+   "fully",
+   "function",
+   "generally",
+   "give",
+   "good",
+   "importance",
+   "important",
+   "known",
+   "large",
+   "list",
+   "long",
+   "main",
+   "many",
+   "mean",
+   "meaning",
+   "means",
+   "more",
+   "most",
+   "much",
+   "often",
+   "precisely",
+   "primary",
+   "produce",
+   "produced",
+   "produces",
+   "purpose",
+   "quickly",
+   "really",
+   "referred",
+   "role",
+   "show",
+   "significance",
+   "similar",
+   "slowly",
+   "small",
+   "state",
+   "tell",
+   "term",
+   "termed",
+   "thing",
+   "things",
+   "together",
+   "usually",
+   "way",
+   "ways",
+   "worse",
+   "worst"
+  ],
+  "unknown_dominance": 0.5
+ },
+ "generation_status": {
+  "checkpoint": "",
+  "detail": "no deployable SKYLA checkpoint exists in this workspace. The model registry records withdrawn checkpoints (training-split leak) and no replacement has been trained. Generation is therefore reported as unavailable rather than attempted, and `evidence_context` is returned instead.",
+  "mode": "model",
+  "status": "UNAVAILABLE"
+ },
+ "m9_diagnostic_benchmark": {
+  "accuracy": 0.5366,
+  "false_abstentions": 18,
+  "false_answers": 1,
+  "negatives": 13,
+  "negatives_correct": 12,
+  "note": "diagnostic only; labels were corrected after measurement in M9 and are not an untouched test set. Not used for tuning.",
+  "positives": 28
+ },
+ "milestone": "M10",
+ "performance": {
+  "cold_load_ms": 12248,
+  "index_mb": 40.74,
+  "rss_mb": 177,
+  "warm_max_ms": 599.2,
+  "warm_median_ms": 42.0,
+  "warm_p95_ms": 264.3
+ },
+ "sets": {
+  "dev": {
+   "accuracy": 0.7857,
+   "correct": 11,
+   "digest": "7956e43c29067db9c0cdf0045e76f6c6e7adc8e2181a716bd22eed5b9bfac45b",
+   "false_abstentions": 2,
+   "false_answers": 1,
+   "label_status": "author-evaluated; NOT independently verified",
+   "n": 14,
+   "per_case": [
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "dev-a01",
+     "query": "why do enzymes lower activation energy",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "dev-a02",
+     "query": "what is the role of atp synthase in oxidative phosphorylation",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-a03",
+     "query": "why does an angle drawn in a half circle come out as a right angle",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [
+      "1930"
+     ],
+     "qid": "dev-a04",
+     "query": "who won the fifa world cup in 1930",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.429,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-a05",
+     "query": "how does sodium entering a neuron change the voltage across its membrane",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [
+      "2018"
+     ],
+     "qid": "dev-n01",
+     "query": "who won the 2018 world cup",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n02",
+     "query": "how do I reverse a linked list in place",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n03",
+     "query": "what is the load factor of a hash table",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "hash"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.25,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n04",
+     "query": "quantum chromodynamics coupling constant",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "chromodynamics"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 5,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n05",
+     "query": "what is the capital of Mongolia",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "mongolia"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": false,
+     "diagnostic_candidates": 0,
+     "expect_abstain": true,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "dev-n06",
+     "query": "bank",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.4,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n07",
+     "query": "comment fonctionne un moteur a reaction",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "fonctionne"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n08",
+     "query": "what is the halting problem proof",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "dev-n09",
+     "query": "what is the refractive index of a diamond",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    }
+   ]
+  },
+  "holdout": {
+   "accuracy": 0.6923,
+   "correct": 9,
+   "digest": "b82cd05b0495977cfda279af6a70a167f9c0a4732caae8920dbc269c567ce2cc",
+   "false_abstentions": 4,
+   "false_answers": 0,
+   "label_status": "author-evaluated; NOT independently verified",
+   "n": 13,
+   "per_case": [
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-a01",
+     "query": "what does the unweighted unifrac distance measure",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "hol-a02",
+     "query": "why is water described as anomalous",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "hol-a03",
+     "query": "what is the difference between mitosis and meiosis",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-a04",
+     "query": "how does the sieve of eratosthenes find primes",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "eratosthenes"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 0.8,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "hol-a05",
+     "query": "what is the euclidean algorithm for the greatest common divisor",
+     "reason": "",
+     "unknown_terms": [
+      "euclidean"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-a06",
+     "query": "what are the four bases of dna",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-a07",
+     "query": "what is the significance of the pythagorean theorem",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "pythagorean"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n01",
+     "query": "what is the population of reykjavik",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "reykjavik"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.333,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n02",
+     "query": "who directed the film parasite",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n03",
+     "query": "how do i configure nginx as a reverse proxy",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "configure",
+      "nginx"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.5,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n04",
+     "query": "what is the boiling point of mercury in celsius",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "celsius"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.333,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n05",
+     "query": "explain the trolley problem in ethics",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "trolley"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.333,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "hol-n06",
+     "query": "what is the current interest rate set by the federal reserve",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    }
+   ]
+  },
+  "regression": {
+   "accuracy": 0.8636,
+   "correct": 19,
+   "digest": "c88bf1ee97f326720651002ef256ad913d062495571d4fa64ae4953036a6dcf8",
+   "false_abstentions": 2,
+   "false_answers": 1,
+   "label_status": "author-evaluated; NOT independently verified",
+   "n": 22,
+   "per_case": [
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [
+      "2018"
+     ],
+     "qid": "reg-A1",
+     "query": "who won the 2018 world cup",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [
+      "1930"
+     ],
+     "qid": "reg-A2",
+     "query": "which country won the 1930 fifa world cup",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.333,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-B1",
+     "query": "what is the best way to make a cup of tea",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "tea"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-B2",
+     "query": "how do people usually celebrate a birthday",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "celebrate",
+      "birthday"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-C1",
+     "query": "what is the melting point of gallium",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "gallium"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.25,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-C2",
+     "query": "who wrote the novel bleeding edge",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "reg-D1",
+     "query": "how do I cure a bacterial infection with antibiotics",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.4,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-D2",
+     "query": "what is the memory layout of a hash map in the jvm",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "hash",
+      "jvm"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 0.8,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "reg-E1",
+     "query": "how do sodium channels and potassium channels together produce an action potential",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-F1",
+     "query": "how many enzyme classes exist",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": false,
+     "diagnostic_candidates": 15,
+     "expect_abstain": false,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-G1",
+     "query": "why is the angle inscribed in a semicircle right",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "inscribed"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.667,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-G2",
+     "query": "how do catalysts speed up reactions",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 2,
+     "numerals": [],
+     "qid": "reg-H1",
+     "query": "\uc548\ub155\ud558\uc138\uc694",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 1,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-H2",
+     "query": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "\u0e35\u0e15",
+      "\u0e15\u0e2d",
+      "\u0e2d\u0e19",
+      "\u0e19\u0e40",
+      "\u0e40\u0e0a",
+      "\u0e0a\u0e49"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 2,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-H3",
+     "query": "\u043a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u044f\u0434\u0435\u0440\u043d\u044b\u0439 \u0440\u0435\u0430\u043a\u0442\u043e\u0440",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442",
+      "\u044f\u0434\u0435\u0440\u043d\u044b\u0439",
+      "\u0440\u0435\u0430\u043a\u0442\u043e\u0440"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "reg-H4",
+     "query": "\u3053\u3093\u306b\u3061\u306f",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-H5",
+     "query": "\u0645\u0631\u062d\u0628\u0627",
+     "reason": "no_matching_documents",
+     "unknown_terms": [
+      "\u0645\u0631\u062d\u0628\u0627"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": false,
+     "diagnostic_candidates": 0,
+     "expect_abstain": true,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "reg-I1",
+     "query": "bank",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.0,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-I2",
+     "query": "what does cell mean in a spreadsheet",
+     "reason": "unknown_content_terms_dominate",
+     "unknown_terms": [
+      "spreadsheet"
+     ]
+    },
+    {
+     "abstained": false,
+     "admissible": true,
+     "best_passage_coverage": 1.0,
+     "correct": true,
+     "diagnostic_candidates": 0,
+     "expect_abstain": false,
+     "n_citations": 5,
+     "numerals": [],
+     "qid": "reg-J1",
+     "query": "what is the complete reaction mechanism of glycolysis",
+     "reason": "",
+     "unknown_terms": []
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.25,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [],
+     "qid": "reg-K1",
+     "query": "quantum chromodynamics coupling constant",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": [
+      "chromodynamics"
+     ]
+    },
+    {
+     "abstained": true,
+     "admissible": false,
+     "best_passage_coverage": 0.75,
+     "correct": true,
+     "diagnostic_candidates": 15,
+     "expect_abstain": true,
+     "n_citations": 0,
+     "numerals": [
+      "2018"
+     ],
+     "qid": "reg-L1",
+     "query": "who won the 2018 world cup",
+     "reason": "passage_coverage_below_threshold",
+     "unknown_terms": []
+    }
+   ]
+  }
+ }
+}

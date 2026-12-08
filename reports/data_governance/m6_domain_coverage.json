@@ -1,0 +1,132 @@
+{
+  "coverage": {
+    "areas": [
+      {
+        "area": "language",
+        "documents": 3,
+        "empty_leaves": [
+          "language.grammar",
+          "language.vocabulary",
+          "language.writing",
+          "language.reading",
+          "language.dialogue",
+          "language.translation"
+        ],
+        "leaves": 8,
+        "leaves_covered": 2,
+        "name": "Language and communication",
+        "share_of_corpus": 0.0227
+      },
+      {
+        "area": "mathematics",
+        "documents": 0,
+        "empty_leaves": [
+          "mathematics.arithmetic",
+          "mathematics.algebra",
+          "mathematics.geometry",
+          "mathematics.statistics",
+          "mathematics.probability",
+          "mathematics.reasoning",
+          "mathematics.logic",
+          "mathematics.problem_solving"
+        ],
+        "leaves": 8,
+        "leaves_covered": 0,
+        "name": "Mathematics and formal reasoning",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "science",
+        "documents": 0,
+        "empty_leaves": [
+          "science.physics",
+          "science.chemistry",
+          "science.biology",
+          "science.computer_science",
+          "science.engineering",
+          "science.method"
+        ],
+        "leaves": 6,
+        "leaves_covered": 0,
+        "name": "Science",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "programming",
+        "documents": 122,
+        "empty_leaves": [
+          "programming.algorithms",
+          "programming.debugging",
+          "programming.security"
+        ],
+        "leaves": 8,
+        "leaves_covered": 5,
+        "name": "Programming",
+        "share_of_corpus": 0.9242
+      },
+      {
+        "area": "general_knowledge",
+        "documents": 0,
+        "empty_leaves": [
+          "general_knowledge.history",
+          "general_knowledge.geography",
+          "general_knowledge.culture",
+          "general_knowledge.economics",
+          "general_knowledge.institutions",
+          "general_knowledge.everyday"
+        ],
+        "leaves": 6,
+        "leaves_covered": 0,
+        "name": "General knowledge",
+        "share_of_corpus": 0.0
+      },
+      {
+        "area": "instruction_following",
+        "documents": 7,
+        "empty_leaves": [
+          "instruction_following.qa",
+          "instruction_following.step_by_step",
+          "instruction_following.summarization",
+          "instruction_following.task_planning"
+        ],
+        "leaves": 6,
+        "leaves_covered": 2,
+        "name": "Instruction following",
+        "share_of_corpus": 0.053
+      },
+      {
+        "area": "multilingual",
+        "documents": 0,
+        "empty_leaves": [
+          "multilingual.english",
+          "multilingual.german",
+          "multilingual.french",
+          "multilingual.spanish"
+        ],
+        "leaves": 4,
+        "leaves_covered": 0,
+        "name": "Multilingual capability",
+        "share_of_corpus": 0.0
+      }
+    ],
+    "n_documents": 132,
+    "note": "Counts of labelled documents per area. This measures how much of the taxonomy the corpus touches, not how well it covers any domain's content, and not factual accuracy.",
+    "schema": "skyla-domain-coverage/1",
+    "taxonomy_version": "1"
+  },
+  "labelling": {
+    "by_area": {
+      "general_knowledge": 0,
+      "instruction_following": 7,
+      "language": 3,
+      "mathematics": 0,
+      "multilingual": 0,
+      "programming": 122,
+      "science": 0
+    },
+    "confidence_fraction": 0.4924
+  },
+  "schema": "skyla-domain-coverage/1",
+  "taxonomy_id": "tax-e9c6235dc371",
+  "taxonomy_version": "1"
+}

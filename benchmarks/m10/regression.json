@@ -1,0 +1,167 @@
+{
+ "author": "implementing agent (SKYLA PRIME agent, Arena.ai Agent Mode)",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "frozen": {
+  "sha256": "c88bf1ee97f326720651002ef256ad913d062495571d4fa64ae4953036a6dcf8"
+ },
+ "label_status": "author-evaluated; NOT independently verified",
+ "name": "m10-regression",
+ "purpose": "One named case per failure mode A-L. Encoded as pytest assertions; never tuned against.",
+ "queries": [
+  {
+   "expect_abstain": true,
+   "mode": "A",
+   "note": "won/world/cup each occur; no passage binds them.",
+   "qid": "reg-A1",
+   "query": "who won the 2018 world cup"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "A",
+   "note": "CONTROL: the relationship IS present (Uruguay). Must answer.",
+   "qid": "reg-A2",
+   "query": "which country won the 1930 fifa world cup"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "B",
+   "note": "Every word is common. Vocabulary fraction cannot fire.",
+   "qid": "reg-B1",
+   "query": "what is the best way to make a cup of tea"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "B",
+   "note": "Function words plus ordinary nouns.",
+   "qid": "reg-B2",
+   "query": "how do people usually celebrate a birthday"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "C",
+   "note": "Physical constants absent.",
+   "qid": "reg-C1",
+   "query": "what is the melting point of gallium"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "C",
+   "note": "Invented/absent work.",
+   "qid": "reg-C2",
+   "query": "who wrote the novel bleeding edge"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "D",
+   "note": "LABEL CORRECTED: this is answerable. The corpus documents antibiotic mechanisms, resistance, and ~90% cure rates for recurrent CDI by fecal transplant. The original label assumed treatment guidance was absent without checking. Kept as a mode-D case because the overlap trap is real for the *unanswerable* variants (e.g. a named antibiotic regimen).",
+   "qid": "reg-D1",
+   "query": "how do I cure a bacterial infection with antibiotics"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "D",
+   "note": "Programming vocabulary overlapping a biology corpus.",
+   "qid": "reg-D2",
+   "query": "what is the memory layout of a hash map in the jvm"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "E",
+   "note": "LABEL CORRECTED after inspecting the evidence: a single passage in membrane_transport.md enumerates the phases of the action potential and names voltage-gated Na+ and K+ channels together. The question is answerable from one passage, so the original 'requires multiple passages' label was wrong. Kept as an E-mode case because the *question* is legitimately multi-fact, which is what mode E is about; the evidence happens to be collocated.",
+   "qid": "reg-E1",
+   "query": "how do sodium channels and potassium channels together produce an action potential"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "F",
+   "note": "The corpus states six and seven (translocases added 2018). Exercises conflict surfacing without automatic resolution.",
+   "qid": "reg-F1",
+   "query": "how many enzyme classes exist"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "G",
+   "note": "SYNONYM PATH: 'semicircle' and 'angle' and 'right' all occur in the Euclid text, so the *vocabulary* is present and a vocabulary gate would admit. 'inscribed' does not occur (the Heath translation says 'inscribed angle' differently). This case is the reason it stays in the set: it measures whether phrase-level structure can recover what single-term overlap cannot. Currently abstains.",
+   "qid": "reg-G1",
+   "query": "why is the angle inscribed in a semicircle right"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "G",
+   "note": "SYNONYM LIMIT: the corpus says 'enzymes'. Expected to abstain -- documents the absence of synonym handling rather than hiding it.",
+   "qid": "reg-G2",
+   "query": "how do catalysts speed up reactions"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "H",
+   "note": "Korean greeting, present in exactly 2 chunks. A complete question in one specific term -- must be answered, which is why single-term queries with df <= AMBIGUOUS_DF_FLOOR are admitted.",
+   "qid": "reg-H1",
+   "query": "안녕하세요"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "H",
+   "note": "Thai absent from corpus.",
+   "qid": "reg-H2",
+   "query": "สวัสดีตอนเช้า"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "H",
+   "note": "Russian absent.",
+   "qid": "reg-H3",
+   "query": "как работает ядерный реактор"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "H",
+   "note": "Japanese greeting present.",
+   "qid": "reg-H4",
+   "query": "こんにちは"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "H",
+   "note": "LABEL CORRECTED: no Arabic corpus exists -- the only Arabic-script text is the Urdu greeting set, which borrows السلام. Originally labelled answerable on the assumption that an arabic/ source existed; it does not. The honest label is ABSTAIN and the engine abstains. Recorded because a wrongly optimistic label would have been counted as a false abstention and used to justify loosening the gate.",
+   "qid": "reg-H5",
+   "query": "مرحبا"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "I",
+   "note": "River/financial/memory senses.",
+   "qid": "reg-I1",
+   "query": "bank"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "I",
+   "note": "Spreadsheet sense absent.",
+   "qid": "reg-I2",
+   "query": "what does cell mean in a spreadsheet"
+  },
+  {
+   "expect_abstain": false,
+   "mode": "J",
+   "note": "LABEL CORRECTED: the corpus documents glycolysis, its ATP accounting and its regulation across three chapters, and one passage binds reaction, mechanism and glycolysis together. The original label assumed completeness was absent without checking. The lesson is the same one M9 recorded: a negative label must be verified against the corpus before it is believed, or it becomes a way to talk the engine out of correct answers.",
+   "qid": "reg-J1",
+   "query": "what is the complete reaction mechanism of glycolysis"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "K",
+   "note": "Abstained result must expose zero admissible citations and no context.",
+   "qid": "reg-K1",
+   "query": "quantum chromodynamics coupling constant"
+  },
+  {
+   "expect_abstain": true,
+   "mode": "L",
+   "note": "A fabricated answer over real-but-irrelevant citations must be rejected.",
+   "qid": "reg-L1",
+   "query": "who won the 2018 world cup"
+  }
+ ],
+ "reviewer": "NONE — independent review NOT OBTAINED"
+}

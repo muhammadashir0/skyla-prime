@@ -1,0 +1,189 @@
+{
+  "audit": {
+    "categories": [
+      "documentation",
+      "source_code",
+      "synthetic",
+      "public_domain_text",
+      "standards_and_specs",
+      "reference_data",
+      "evaluation_only"
+    ],
+    "categories_covered": [
+      "documentation",
+      "evaluation_only",
+      "public_domain_text",
+      "reference_data",
+      "source_code",
+      "standards_and_specs",
+      "synthetic"
+    ],
+    "categories_missing": [],
+    "n_candidates": 8,
+    "n_collected": 0,
+    "note": "All entries are proposals. No source was downloaded, no licence was purchased, and no private data was collected. Collection requires explicit authorisation.",
+    "ok": true,
+    "problems": {},
+    "schema": "skyla-acquisition-plan/1"
+  },
+  "candidates": [
+    {
+      "attribution": "required: PSF copyright notice per page",
+      "candidate_id": "cand-docs-python",
+      "category": "documentation",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "CC-BY-4.0",
+      "modification": "permitted with attribution",
+      "name": "Python standard library documentation",
+      "notes": "Fits the environment: the documentation is available as a single downloadable bundle of a few tens of MB. Not downloaded in this milestone.",
+      "origin": "https://docs.python.org/3/ (PSF)",
+      "provenance_hash": "",
+      "redistribution": "permitted with attribution",
+      "restrictions": [
+        "trademark: Python and the logo are PSF trademarks",
+        "some pages embed third-party examples; check per page"
+      ],
+      "status": "proposed",
+      "volume_estimate": "~15 MB of prose"
+    },
+    {
+      "attribution": "required",
+      "candidate_id": "cand-docs-mdn",
+      "category": "documentation",
+      "collection_date": "not collected",
+      "commercial": "no",
+      "licence_id": "CC-BY-SA-4.0",
+      "modification": "permitted under share-alike",
+      "name": "MDN Web Docs (selected areas)",
+      "notes": "Share-alike means the licence registry flags it for review; it is research-eligible and not commercial-eligible.",
+      "origin": "https://github.com/mdn/content",
+      "provenance_hash": "",
+      "redistribution": "permitted under share-alike",
+      "restrictions": [
+        "share-alike propagates to derived text",
+        "some pages carry CC0-licensed examples"
+      ],
+      "status": "proposed",
+      "volume_estimate": ">100 MB; would need selective extraction"
+    },
+    {
+      "attribution": "required: PSF licence notice",
+      "candidate_id": "cand-code-python-stdlib",
+      "category": "source_code",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "PSF-2.0",
+      "modification": "permitted",
+      "name": "CPython standard library source",
+      "notes": "Not eligible until PSF-2.0 is registered. The build path refuses an unregistered licence, which is the intended behaviour and the reason this entry stays proposed.",
+      "origin": "https://github.com/python/cpython (Lib/)",
+      "provenance_hash": "",
+      "redistribution": "permitted",
+      "restrictions": [
+        "PSF licence is not in the registry yet; must be added with its rights audited before collection"
+      ],
+      "status": "proposed",
+      "volume_estimate": "~10 MB"
+    },
+    {
+      "attribution": "not required",
+      "candidate_id": "cand-synth-generated",
+      "category": "synthetic",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "SKYLA-SYNTHETIC",
+      "modification": "permitted",
+      "name": "Synthetic documents generated from the licence registry",
+      "notes": "The only category that can be scaled without acquisition risk. Useful for infrastructure testing, not for measuring language ability.",
+      "origin": "generated in-repository, no external origin",
+      "provenance_hash": "",
+      "redistribution": "permitted",
+      "restrictions": [
+        "must be reproducible from a committed seed",
+        "must not be presented as natural text"
+      ],
+      "status": "proposed",
+      "volume_estimate": "unbounded but of low value"
+    },
+    {
+      "attribution": "not legally required in the US; customary",
+      "candidate_id": "cand-pd-gutenberg",
+      "category": "public_domain_text",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "PD-US",
+      "modification": "permitted",
+      "name": "Project Gutenberg (US public domain subset)",
+      "notes": "PD-US carries 0.90 confidence, not 1.0, because a US determination does not travel. Acceptable for research training at the default threshold, refused above it.",
+      "origin": "https://www.gutenberg.org/",
+      "provenance_hash": "",
+      "redistribution": "permitted for US public domain works",
+      "restrictions": [
+        "copyright status differs outside the US",
+        "the Project Gutenberg trademark and header must be stripped; its licence applies to the header"
+      ],
+      "status": "proposed",
+      "volume_estimate": "large; a curated subset is the sane scope"
+    },
+    {
+      "attribution": "required: IETF Trust notice",
+      "candidate_id": "cand-spec-ietf",
+      "category": "standards_and_specs",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "CC-BY-4.0",
+      "modification": "permitted with attribution",
+      "name": "IETF RFCs",
+      "notes": "Small, high-value, and unambiguous once the per-document boilerplate is checked.",
+      "origin": "https://www.rfc-editor.org/",
+      "provenance_hash": "",
+      "redistribution": "permitted with attribution",
+      "restrictions": [
+        "some RFCs predate the current trust licence and carry different terms; check the boilerplate"
+      ],
+      "status": "proposed",
+      "volume_estimate": "~100 MB of text"
+    },
+    {
+      "attribution": "not required",
+      "candidate_id": "cand-ref-iso-codes",
+      "category": "reference_data",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "PD-US",
+      "modification": "permitted",
+      "name": "ISO 3166 / 639 code lists as republished openly",
+      "notes": "An explicit example of the milestone's rule: the underlying standard is not free, and no purchase is authorised.",
+      "origin": "https://github.com/datasets/country-codes",
+      "provenance_hash": "",
+      "redistribution": "permitted (compilation is public domain)",
+      "restrictions": [
+        "the ISO standards themselves are paid documents; only the openly republished lists are usable"
+      ],
+      "status": "proposed",
+      "volume_estimate": "<1 MB"
+    },
+    {
+      "attribution": "not required",
+      "candidate_id": "cand-eval-heldout-synth",
+      "category": "evaluation_only",
+      "collection_date": "not collected",
+      "commercial": "yes",
+      "licence_id": "SKYLA-ORIGINAL",
+      "modification": "permitted",
+      "name": "Synthetic held-out evaluation set",
+      "notes": "An in-repository holdout is the only evaluation set that can be built inside the environment constraints. Its weakness is stated plainly: a synthetic benchmark measures whether the pipeline works, not whether the model understands language.",
+      "origin": "generated in-repository from a committed seed",
+      "provenance_hash": "",
+      "redistribution": "permitted",
+      "restrictions": [
+        "must be registered in the holdout registry",
+        "may never enter training; the access gate enforces this by document id and content hash"
+      ],
+      "status": "proposed",
+      "volume_estimate": "small"
+    }
+  ],
+  "schema": "skyla-acquisition-plan/1"
+}

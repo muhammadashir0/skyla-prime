@@ -1,0 +1,564 @@
+{
+ "schema": "skyla-m13-support-audit/1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "method": "Heuristic question-passage binding plus structural analysis. NOT a substitute for reviewer judgement: it cannot tell whether a passage answers a question, only whether it is the kind of text that could.",
+ "citations_assessed": 27,
+ "per_verdict": {
+  "partial": 24,
+  "direct": 3
+ },
+ "top_citation_support": {
+  "direct": 1,
+  "partial": 10,
+  "absent_or_unsupported": 0,
+  "denominator": 11
+ },
+ "calibration_vs_author_labels": {
+  "author_grade3_cases_not_judged_direct": [
+   {
+    "qid": "v2-m02",
+    "heuristic_verdict": "partial",
+    "reason": "binds 86% of terms but asserts without explaining"
+   },
+   {
+    "qid": "v2-m07",
+    "heuristic_verdict": "partial",
+    "reason": "binds 86% of terms but asserts without explaining"
+   },
+   {
+    "qid": "v2-x01",
+    "heuristic_verdict": "partial",
+    "reason": "binds 100% of terms but asserts without explaining"
+   },
+   {
+    "qid": "v2-x03",
+    "heuristic_verdict": "partial",
+    "reason": "navigational text (heading, objectives, caption); on-topic but not evidence"
+   }
+  ],
+  "n": 4,
+  "finding": "The heuristic under-rates exactly two kinds of passage, and both are systematic rather than random: (1) mathematical propositions, which state a result without any English explanatory connective -- Euclid writes 'the exterior angle is equal to...', not 'because...'; (2) non-English passages, which contain none of the English cue words the heuristic searches for. The heuristic is therefore biased toward English expository prose and should not be read as a verdict on those domains.",
+  "action_taken": "none. The heuristic was NOT tuned to agree with the author's labels, because those labels are unverified and optimising against them is the failure mode M13 exists to catch."
+ },
+ "requires_reviewer": [
+  "whether a 'direct' passage truly answers the question",
+  "whether a 'partial' passage is sufficient in combination",
+  "whether an 'absent' passage still supports a related claim"
+ ],
+ "queries": [
+  {
+   "qid": "v2-m01",
+   "query": "why does an angle drawn in a half circle always come out as a right angle",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-m02",
+   "query": "if two sides of a triangle are equal what follows about the angles opposite them",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-euclid-heath#heath/I/32.md#c000",
+     "content_coverage": 0.857,
+     "support": "partial",
+     "reason": "binds 86% of terms but asserts without explaining",
+     "excerpt": "Proposition 32 *In any triangle, if one of the sides be produced, the exterior angle is equal to the two interior and opposite angles, and the three interior angles of the triangle"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-euclid-heath#heath/I/04.md#c000",
+     "content_coverage": 0.714,
+     "support": "partial",
+     "reason": "binds only 71% of the question's terms",
+     "excerpt": "Proposition 4 *If two triangles have the two sides equal to two sides respectively, and have the angles contained by the equal straight lines equal, they will also have the base eq"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-euclid-heath#heath/I/06.md#c000",
+     "content_coverage": 0.714,
+     "support": "partial",
+     "reason": "binds only 71% of the question's terms",
+     "excerpt": "Proposition 6 *If in a triangle two angles be equal to one another, the sides which subtend the equal angles will also be equal to one another.*"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-m03",
+   "query": "prove that the square on the longest side equals the squares on the other two",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-m04",
+   "query": "how do you find the remainder when one number is divided by several others at once",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-m05",
+   "query": "what does the totient of a number count",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-m06",
+   "query": "two straight lines cut one another inside a circle, what is true of the rectangles formed",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-m07",
+   "query": "when is a straight line said to touch a circle rather than cut it",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-euclid-heath#heath/III/front.md#c000",
+     "content_coverage": 0.857,
+     "support": "partial",
+     "reason": "binds 86% of terms but asserts without explaining",
+     "excerpt": "Book III ## Definitions 1. Equal circles are those the diameters of which are equal, or the radii of which are equal. 2. A straight line is said to touch a circle which, meeting th"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-euclid-heath#heath/III/front.md#c001",
+     "content_coverage": 0.714,
+     "support": "partial",
+     "reason": "binds only 71% of the question's terms",
+     "excerpt": "Circles are said to touch one another which, meeting one another, do not cut one another. 4. In a circle straight lines are said to be equally distant from the centre when the perp"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-euclid-heath#heath/III/37.md#c000",
+     "content_coverage": 0.714,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "<!-- The circle is named \"ABC\" throughout but \"ACB\" once, in \"fall on the circle ACB\" (p. 76, scan leaf n88), as printed. --> # Proposition 37 *If a point be taken outside a circle"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-s01",
+   "query": "why do enzymes speed up a reaction without changing how much energy it releases",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s02",
+   "query": "what happens to water molecules when light reaches the second photosystem",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s03",
+   "query": "how does sodium entering a neuron change the voltage across its membrane",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s04",
+   "query": "a trait appears more often in one sex, how is that inherited",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s05",
+   "query": "why can a population lose genetic variation even with no selection acting",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s06",
+   "query": "how do proteins get across a membrane that will not let them through",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s07",
+   "query": "what keeps a protein folded in the shape it needs to work",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s08",
+   "query": "why does a cell need both a signal and a receptor for the signal to matter",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s09",
+   "query": "what stops an immune response from attacking the body's own tissues",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-s10",
+   "query": "how does a plant keep from drying out while still taking in carbon dioxide",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-l01",
+   "query": "how do you greet someone politely",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-l02",
+   "query": "what do you say when someone tells you their name",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-x01",
+   "query": "\u062a\u0641\u0631\u06cc\u062d\u0627\u062a",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/conversations.yml#c001",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "B: \u0627\u06af\u0631\u0686\u0647 \u062f\u0631 \u0646\u06af\u0627\u0647 \u0627\u0648\u0644 \u0634\u0627\u06cc\u062f \u0631\u0627\u0647 \u0648\u0627\u0636\u062d \u0646\u0628\u0627\u0634\u0647 \u0645\u06af\u0631 \u0627\u06cc\u0646\u06a9\u0647 \u0634\u0645\u0627 \u0647\u0644\u0646\u062f\u06cc \u0628\u0627\u0634\u06cc A: \u0627\u0644\u0627\u0646 \u0628\u0647\u062a\u0631 \u0627\u0632 \u0647\u06cc\u0686\u0648\u0642\u062a \u0647 B: \u0627\u06af\u0631\u0686\u0647 \u0627\u063a\u0644\u0628 \u0647\u06cc\u0686\u0648\u0642\u062a \u0628\u0647\u062a\u0631 \u0627\u0632 \u0647\u0645\u06cc\u0646 \u0627\u0644\u0627\u0646 \u0647. A: \u0627\u06af\u0631 \u062a\u0648\u0636\u06cc\u062d \u067e\u06cc\u0627\u062f\u0647 \u0633\u0627\u0632\u06cc \u06cc\u06a9 \u0627\u06cc\u062f\u0647 \u0633\u062e\u062a \u0628\u0627\u0634\u0647\u060c \u0627\u06cc\u062f\u0647\u060c"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/persian/profile.yml#c000",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# persian dialogue: profile A: Translators B: Saeed Torabzadeh <saeed.torabzadeh@gmail.com>, Alireza Davoudi <davoudi.alireza@gmail.com>, Ebrahim Soroush <ebrahim.soroush@gmail.com"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-x02",
+   "query": "Wie hei\u00dfen Sie",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-x03",
+   "query": "\ubc18\uac11\uc2b5\ub2c8\ub2e4",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/korean/greetings.yml#c000",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# korean dialogue: greetings A: \uc548\ub155\ud558\uc138\uc694 B: \uc548\ub155 A: \uc548\ub155 B: \uc548\ub155\ud558\uc138\uc694 A: \ubc18\uac11\uc2b5\ub2c8\ub2e4! B: \uc548\ub155\ud558\uc138\uc694 A: \uc548\ub155\ud558\uc138\uc694 B: \uc548\ub155\ud558\uc138\uc694, \uc624\ub298\uc740 \uae30\ubd84\uc774 \uc5b4\ub5a4\uac00\uc694? A: \uc88b\uc2b5\ub2c8\ub2e4 A: \ub09c \uc798 \uc9c0\ub0b4, \ub10c \uc5b4\ub54c? B: \uc800\ub3c4 \uc798\uc9c0\ub0b4\uace0 \uc788\uc5b4\uc694. \ub2f9\uc2e0\uc740 \uc624\ub298 \uae30\ubd84\uc774 \uc5b4\ub5a4\uac00\uc694? A: \uc88b\uc740 \uc544\uce68\uc774\uc57c "
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-x04",
+   "query": "\u092e\u0941\u091d\u0947 \u092d\u0942\u0916 \u0932\u0917\u0940 \u0939\u0948",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/health.yml#c000",
+     "content_coverage": 0.833,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# hindi dialogue: health A: \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0915\u0948\u0938\u093e \u0939\u0948? B: \u092e\u0948\u0902 \u0905\u091a\u094d\u091b\u093e \u092e\u0939\u0938\u0942\u0938 \u0928\u0939\u0940\u0902 \u0915\u0930 \u0930\u0939\u093e \u0939\u0942\u0901 A: \u0915\u094d\u092f\u094b\u0902? B: \u092e\u0941\u091d\u0947 \u092c\u0941\u0916\u093e\u0930 \u0939\u0948 A: \u0915\u094d\u092f\u093e \u0906\u092a \u0926\u0935\u093e\u0908 \u0932\u0947\u0924\u0947 \u0939\u094b? B: \u0939\u093e\u0901\u0964 A: \u0915\u092c? B: \u0938\u0941\u092c\u0939 \u092e\u0947\u0902 A: \u0906\u0936\u093e \u0939\u0948 \u0915\u093f \u0924"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml#c000",
+     "content_coverage": 0.833,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# hindi dialogue: coversations A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0936\u0941\u092d\u0947\u091a\u094d\u091b\u093e! B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0936\u0941\u092d\u0947\u091a\u094d\u091b\u093e! A: \u0939\u093e\u092f, \u0915\u0948\u0938\u093e \u091a\u0932 \u0930\u0939\u093e \u0939\u0948? B: \u0905\u091a\u094d\u091b\u093e A: \u0939\u093e\u092f, \u0915\u0948\u0938\u093e \u091a\u0932 \u0930\u0939\u093e \u0939\u0948? B: \u0920\u0940\u0915"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/hindi/greetings.yml#c000",
+     "content_coverage": 0.833,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# hindi dialogue: greetings A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0936\u0941\u092d\u0947\u091a\u094d\u091b\u093e! B: \u0928\u092e\u0938\u094d\u0924\u0947 A: \u0928\u092e\u0938\u094d\u0924\u0947 B: \u0936\u0941\u092d\u0947\u091a\u094d\u091b\u093e! A: \u0939\u093e\u092f, \u0915\u0948\u0938\u093e \u091a\u0932 \u0930\u0939\u093e \u0939\u0948? B: \u0905\u091a\u094d\u091b\u093e A: \u0939\u093e\u092f, \u0915\u0948\u0938\u093e \u091a\u0932 \u0930\u0939\u093e \u0939\u0948? B: \u0920\u0940\u0915 A:"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-x05",
+   "query": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-p01",
+   "query": "\"lower activation energy\"",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md#c001",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "Learning Objectives 1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without changing the [**thermodynamics**](#gl:thermodynamics) of a reaction. 2. Derive and int"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/unit_intro.md#c008",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "Chapter Roadmap {.unnumbered} | Chapter | Title | Core Question | Key Equation / Model | | ------- | ----- | ------------- | -------------------- | | \\cref{sec:unit_I_atoms_molecul"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-p02",
+   "query": "\"rotational coupling\"",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c115",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "**Biological implications:** - **ATP synthase.** The F$_o$ subunit conducts protons across the mitochondrial inner membrane along a chain of buried waters and protonatable residues"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-p03",
+   "query": "\"Q. E. D.\"",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-euclid-heath#heath/I/08.md#c008",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "Q. E. D."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-euclid-heath#heath/I/13.md#c008",
+     "content_coverage": 1.0,
+     "support": "direct",
+     "reason": "binds 100% of terms and explains the relation",
+     "excerpt": "Therefore etc. Q. E. D."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-euclid-heath#heath/III/09.md#c007",
+     "content_coverage": 1.0,
+     "support": "direct",
+     "reason": "binds 100% of terms and explains the relation",
+     "excerpt": "therefore the point D is the centre of the circle ABC. Therefore etc. Q. E. D."
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-c01",
+   "query": "how many protons does ATP synthase move per second",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_I/water_and_life.md#c183",
+     "content_coverage": 0.833,
+     "support": "direct",
+     "reason": "binds 83% of terms and explains the relation",
+     "excerpt": "Explain how the Grotthuss mechanism allows ATP synthase to translocate ~10$^4$ protons per second through its F$_o$ ring without bulk water flow. What would happen if a mutation in"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md#c145",
+     "content_coverage": 0.667,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "**Mammalian mitochondrial c-ring:** 8 subunits (recent cryo-EM data). **ATP synthase stoichiometry:** 8 H$^+$ per full revolution \u2192 3 ATP per revolution \u2192 **2.67 H$^+$/ATP**. **Tra"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md#c191",
+     "content_coverage": 0.667,
+     "support": "partial",
+     "reason": "binds only 67% of the question's terms",
+     "excerpt": "> **Clinical / systems note:** Mitochondrial poisons (cyanide, carbon monoxide) and uncouplers like DNP illustrate how collapsing PMF or bypassing ATP synthase converts energy to h"
+    }
+   ],
+   "best_support": "direct"
+  },
+  {
+   "qid": "v2-c02",
+   "query": "was the south right about the american civil war",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/history.yml#c000",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "navigational text (heading, objectives, caption); on-topic but not evidence",
+     "excerpt": "# english dialogue: history A: tell me about the american civil war B: do you think the south was right? A: do you know about the american civil war B: I am very interested in the "
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/evolution_and_selection.md#c018",
+     "content_coverage": 0.4,
+     "support": "partial",
+     "reason": "binds only 40% of the question's terms",
+     "excerpt": "**South American fauna**: Fossil glyptodonts (giant armadillos) in Argentina resembled living armadillos -- a clear example of descent with modification rather than separate creati"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_VI/genetic_drift_and_speciation.md#c180",
+     "content_coverage": 0.4,
+     "support": "partial",
+     "reason": "binds only 40% of the question's terms",
+     "excerpt": "Galapagos Finches and Beak-Trait Diversification Darwin's finches (15 species across the Galapagos Islands and Cocos Island) diversified from a single South American ancestor appro"
+    }
+   ],
+   "best_support": "partial"
+  },
+  {
+   "qid": "v2-n01",
+   "query": "quantum chromodynamics coupling constant",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n02",
+   "query": "how do I compute a modular inverse of a matrix",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n03",
+   "query": "what is the halting problem proof",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n04",
+   "query": "comment fonctionne un moteur \u00e0 r\u00e9action",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n05",
+   "query": "\u043a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u044f\u0434\u0435\u0440\u043d\u044b\u0439 \u0440\u0435\u0430\u043a\u0442\u043e\u0440",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n06",
+   "query": "wann wurde die Berliner Mauer gebaut",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n07",
+   "query": "who won the 2018 world cup",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n08",
+   "query": "what is the capital of Mongolia",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n09",
+   "query": "how do I reverse a linked list in place",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n10",
+   "query": "explain the difference between tcp and udp",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n11",
+   "query": "what is the load factor of a hash table",
+   "engine_abstained": true,
+   "citations": [],
+   "best_support": null
+  },
+  {
+   "qid": "v2-n12",
+   "query": "bank",
+   "engine_abstained": false,
+   "citations": [
+    {
+     "rank": 1,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_IV/dna_replication_and_cell_cycle.md#c011",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "**Question bank:** \\nameref{sec:q_unit_IV_dna_replication_and_cell_cycle}. - **Transfer task:** Transfer replication logic to cancer, aging, viral replication, or antibiotic target"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md#c011",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "**Primary lab:** \\nameref{sec:lab_unit_0_active_inference}. - **Question bank:** \\nameref{sec:q_unit_0_active_inference}. - **Transfer task:** Map prediction-error reasoning onto c"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md#c010",
+     "content_coverage": 1.0,
+     "support": "partial",
+     "reason": "binds 100% of terms but asserts without explaining",
+     "excerpt": "**Question bank:** \\nameref{sec:q_unit_III_photosynthesis}. - **Transfer task:** Transfer photosynthetic constraints to crops, algae, climate, or ecosystem productivity. - **Bridge"
+    }
+   ],
+   "best_support": "partial"
+  }
+ ]
+}

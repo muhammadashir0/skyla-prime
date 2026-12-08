@@ -1,0 +1,38 @@
+{
+ "admission": {
+  "COVERAGE_THRESHOLD": 0.8,
+  "DISTINCTIVE_IDF": 2.0,
+  "MAX_BINDING_WINDOW": 25,
+  "query_modifier_count": 73
+ },
+ "corpus": {
+  "chunks": 10336,
+  "documents": 451,
+  "fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189"
+ },
+ "engine": {
+  "available_scorers": [
+   "bm25",
+   "exact",
+   "phrase",
+   "tfidf"
+  ],
+  "default_scorer": "bm25",
+  "file_sha256": {
+   "skyla/knowledge/chunk.py": "6daaf28023e3e15a7077b88e0cde8929ef5dd5adff37ef2b379d4fe8703604c4",
+   "skyla/knowledge/corpus.py": "edc5eaedc0caf3843669d990c8b38a0228aec273e5e11625cca5b50aad30f5d3",
+   "skyla/knowledge/evidence/admission.py": "c4b6d903cc7123c753f77d4b1f1839741b4930bcb72b5af299333fca67cadc77",
+   "skyla/knowledge/evidence/assemble.py": "bc20d70d327363b4365bdc7a922c7e1bee5358531da416a7a2e1a8f997cfbb54",
+   "skyla/knowledge/retrieval/score.py": "24782a8e42efb193479b5cb522e0127879cf7981b9e767305391487154ed012b",
+   "skyla/knowledge/search.py": "ab4c249ab694265e70739bd850bf817c4b8b068b419fd854313c7e857a293ef5",
+   "skyla/knowledge/text.py": "b37b1820dc8431e36cf9b7d0df27dc4531d7fa6a466cf5fa1ddec8dae538d51d"
+  },
+  "git_head": "37bd826dc08d6301c14b93a99cc13c7e3affab0f"
+ },
+ "environment": {
+  "cpu_count": 2,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2"
+ },
+ "schema": "skyla-m12-frozen-baseline/1"
+}

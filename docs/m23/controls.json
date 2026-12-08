@@ -1,0 +1,26 @@
+[
+ {
+  "task": "C1 constant-after-SEP",
+  "ctx": 6,
+  "L": 2,
+  "steps": 600,
+  "lr": 0.05,
+  "native_acc": 1.0,
+  "native_bits": 0.0026873234798966694,
+  "unigram_acc": 0.0,
+  "train_s": 23.6,
+  "params": 166528
+ },
+ {
+  "task": "C2 fixed bigram",
+  "ctx": 8,
+  "L": 2,
+  "steps": 600,
+  "lr": 0.05,
+  "native_acc": 1.0,
+  "native_bits": 0.005384625359582872,
+  "unigram_acc": 0.0,
+  "train_s": 24.6,
+  "params": 166656
+ }
+]

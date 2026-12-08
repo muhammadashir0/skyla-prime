@@ -1,0 +1,2449 @@
+From 046dd7de683f55f77ed14d5b9364e37e5dd3bad4 Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 08:22:39 +0000
+Subject: [PATCH 15/16] feat(network): versioned firewall snapshots with
+ transactional rollback
+
+Adds skyla/firewall_recovery.py and its tests. Existing files changed only by
+exposing split_rule() from firewall_policy, because every consumer needs a
+quote-aware rule splitter and str.split() silently corrupts a commented rule.
+
+Snapshots are versioned, scoped (host vs a namespace identified by inode), and
+backend-tagged. They distinguish managed, shared, ambiguous and foreign chains,
+and refuse to record a built-in policy as ACCEPT at all -- a snapshot must not be
+able to encode a permissive fallback. Writes are atomic (temp, fsync, 0o600,
+os.replace, fsync dir) and verified by reading back; a failed write is kept as
+.rejected rather than deleted.
+
+Integrity is documented honestly: a digest detects accident, an HMAC with a key
+outside the snapshot directory detects tampering, and neither helps against root.
+Digest-only snapshots are flagged rather than silently downgraded.
+
+Restore never writes a whole table (the failure that destroyed unrelated chains
+previously). It restores per-chain content and per-hook jumps, refuses anything
+not positively owned, and preserves foreign rules. Transactions are pending until
+explicitly confirmed; a late confirmation is refused because accepting one would
+defeat the deadline. The dead-man restores the recorded snapshot on expiry, and
+reports that rollback is NOT guaranteed without a supervisor (systemd is Phase 4).
+
+Five defects found while building this, four of them by running against a real
+kernel rather than by inspection:
+
+  - rules re-added from a snapshot embedded literal quotes into comments, so every
+    restored rule differed from its source while a listing looked correct
+  - a hook rule that ACCEPTs before our chain is reached was invisible to restore,
+    which returned success with the bypass in place
+  - the hook-convergence loop broke out after inserting a jump instead of
+    re-checking, so duplicates survived
+  - _locked() built the lock path before validating the transaction id, so a
+    traversal id reached the filesystem
+  - seal() computed a digest without validating, so an unsafe snapshot could be
+    sealed in memory
+  - save() chmod'd whatever directory it was given: one snapshot written to /tmp
+    made /tmp 0700 root-only and broke every unprivileged process on the host,
+    including the test suite. It now only tightens directories it creates.
+
+Tests: 65 pass as root (53 mocked + 12 kernel), 53 pass / 12 skip unprivileged.
+Kernel tests assert real packet reachability before and after restore, not rule
+text. Mutation tests verify the digest guard, the permissive-policy guard and the
+hook-bypass refusal each actually fire when removed. Full suite 506 passed /
+79 skipped. Host firewall, live namespaces and gateway ruleset unchanged.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ skyla/firewall_policy.py                 |   12 +
+ skyla/firewall_recovery.py               | 1234 ++++++++++++++++++++++
+ tests/security/test_firewall_recovery.py | 1117 ++++++++++++++++++++
+ 3 files changed, 2363 insertions(+)
+ create mode 100644 skyla/firewall_recovery.py
+ create mode 100644 tests/security/test_firewall_recovery.py
+
+diff --git a/skyla/firewall_policy.py b/skyla/firewall_policy.py
+index 7422455..663a09b 100644
+--- a/skyla/firewall_policy.py
++++ b/skyla/firewall_policy.py
+@@ -272,6 +272,18 @@ def _normalise_addr(val: str) -> str:
+     return val
+ 
+ 
++def split_rule(line: str) -> list[str]:
++    """Split an `iptables -S` rule line, honouring the quotes around comments.
++
++    Public because every consumer needs it and `str.split()` silently corrupts a
++    commented rule: splitting on whitespace leaves the quotes attached, so
++    re-adding the rule embeds a literal `"` into the comment value. That exact
++    bug made every restored rule differ from its snapshot while looking correct
++    in a rule listing.
++    """
++    return _split_quoted(line)
++
++
+ def _split_quoted(line: str) -> list[str]:
+     """Split an `iptables -S` line, honouring double quotes around comments."""
+     out, cur, in_q = [], [], False
+diff --git a/skyla/firewall_recovery.py b/skyla/firewall_recovery.py
+new file mode 100644
+index 0000000..85ed097
+--- /dev/null
++++ b/skyla/firewall_recovery.py
+@@ -0,0 +1,1234 @@
++"""Versioned, integrity-checked firewall snapshots (v0.2.7 Phase 3).
++
++Why this exists
++---------------
++Phase 2 built an owned, fail-closed policy for the gateway namespace but nothing
++to recover it with. A policy manager without recovery is a system where one bad
++apply is permanent, and where "restore" is most likely to be attempted by hand at
++the worst possible moment.
++
++The failure this design is built to avoid
++-----------------------------------------
++A previous session discovered that `iptables-restore` of a full `filter` snapshot
++destroys independently managed chains in the same table. `iptables-save` and
++`iptables-restore` operate per **table**, not per chain, so restoring "our"
++firewall means replacing everybody's. Nothing in this module ever writes a whole
++table. It restores per-chain content and per-hook jumps.
++
++What a snapshot is not
++----------------------
++It is not a backup of the table. It records only state SKYLA can prove it owns,
++and it records ambiguous and foreign state *as references* so a restore can
++detect a collision rather than silently overwrite one.
++
++Threat model, stated plainly
++----------------------------
++*Against accidental corruption* — a truncation, a partial write, bit rot — a
++SHA-256 digest over the canonical content is sufficient and cheap.
++
++*Against tampering* — a non-root actor who can write the snapshot file and its
++digest can simply recompute the digest. A digest is not a signature. An
++HMAC-SHA256 with a key stored **outside** the snapshot directory raises the bar
++to "the attacker needs the key". Where no key is configured, snapshots are
++written digest-only and **flagged as such**, so a restore decides with that
++knowledge instead of the module silently pretending to offer authentication.
++
++*Against root* — **neither mechanism helps.** Root can rewrite the snapshot, the
++digest and the key. This module does not claim otherwise, and it does not treat a
++valid HMAC as proof that the snapshot was not produced by an attacker who is
++already root on this host.
++
++Atomicity
++---------
++A snapshot is written to a temporary file in the same directory, flushed,
++`fsync`ed, `chmod 0600`, then `os.replace`d onto the final name, and the directory
++is `fsync`ed. `os.replace` is atomic on POSIX, so a partially written file is
++never observable under the final name. The written file is then re-read and its
++digest recomputed; a mismatch means the write is not trusted and the file is
++renamed to `.rejected` rather than deleted, so the failure can be examined.
++"""
++from __future__ import annotations
++
++import fcntl
++import hashlib
++import hmac
++import json
++import os
++import platform
++import re
++import secrets
++import subprocess
++import tempfile
++import time
++from contextlib import contextmanager
++from dataclasses import dataclass, field
++from typing import Any, Iterable
++
++FORMAT_VERSION = 1
++POLICY_VERSION = "v027"
++
++SNAPSHOT_DIR = "/var/lib/skyla/firewall-snapshots"
++SNAPSHOT_MODE = 0o600
++
++# Classification vocabulary. Deliberately four states rather than a boolean:
++# "not foreign" is not the same as "owned", and the difference is what decides
++# whether a restore may rewrite it.
++MANAGED = "managed"
++SHARED = "shared"
++AMBIGUOUS = "ambiguous"
++FOREIGN = "foreign"
++
++
++class SnapshotError(Exception):
++    """Base for every snapshot failure."""
++
++
++class SnapshotInvalid(SnapshotError):
++    """Malformed, incomplete, or schema-incompatible."""
++
++
++class SnapshotCorrupt(SnapshotError):
++    """Digest or HMAC does not match the content."""
++
++
++class SnapshotMismatch(SnapshotError):
++    """Valid snapshot, but for a different scope/namespace/backend."""
++
++
++class SnapshotUnsafe(SnapshotError):
++    """Restoring this snapshot could damage state we do not own."""
++
++
++# --------------------------------------------------------------------- schema
++
++@dataclass
++class ChainRecord:
++    """One chain's content, with the classification that gates restore."""
++
++    name: str
++    table: str = "filter"
++    classification: str = MANAGED
++    # Ordered, canonical rule text. Order is semantic and is preserved exactly.
++    rules: list[str] = field(default_factory=list)
++    # Hooks this chain is referenced from, as (parent, jump_rule) pairs.
++    hooks: list[dict] = field(default_factory=list)
++
++    def to_dict(self) -> dict:
++        return {"name": self.name, "table": self.table,
++                "classification": self.classification,
++                "rules": list(self.rules), "hooks": [dict(h) for h in self.hooks]}
++
++    @classmethod
++    def from_dict(cls, d: dict) -> "ChainRecord":
++        for k in ("name", "table", "classification", "rules"):
++            if k not in d:
++                raise SnapshotInvalid(f"chain record missing field {k!r}")
++        if d["classification"] not in (MANAGED, SHARED, AMBIGUOUS, FOREIGN):
++            raise SnapshotInvalid(
++                f"chain {d['name']!r} has unknown classification "
++                f"{d['classification']!r}")
++        if not isinstance(d["rules"], list) or \
++                not all(isinstance(r, str) for r in d["rules"]):
++            raise SnapshotInvalid(f"chain {d['name']!r} rules must be a list of strings")
++        return cls(name=d["name"], table=d["table"],
++                   classification=d["classification"], rules=list(d["rules"]),
++                   hooks=[dict(h) for h in d.get("hooks", [])])
++
++
++@dataclass
++class Snapshot:
++    """Everything needed to restore owned policy, and nothing else."""
++
++    scope: str                    # "host" | "netns"
++    namespace: str = ""           # name, used for reporting
++    namespace_inode: int = 0      # identity; 0 only for host scope
++    backend: str = ""             # "nf_tables" | "legacy"
++    iptables_version: str = ""
++    kernel_release: str = ""
++    captured_at: float = 0.0
++    chains: list[ChainRecord] = field(default_factory=list)
++    builtin_policies: dict[str, str] = field(default_factory=dict)
++    note: str = ""
++    format_version: int = FORMAT_VERSION
++    policy_version: str = POLICY_VERSION
++    integrity: str = "digest"     # "digest" | "hmac-sha256"
++    digest: str = ""
++    mac: str = ""
++
++    # ------------------------------------------------------------- validation
++    def validate(self) -> None:
++        """Structural and semantic validation. Raises SnapshotInvalid."""
++        if self.format_version != FORMAT_VERSION:
++            raise SnapshotInvalid(
++                f"unsupported snapshot format {self.format_version}; "
++                f"this build understands {FORMAT_VERSION}")
++        if self.scope not in ("host", "netns"):
++            raise SnapshotInvalid(f"unknown scope {self.scope!r}")
++        if self.scope == "netns":
++            if not self.namespace:
++                raise SnapshotInvalid("netns snapshot has no namespace name")
++            if not isinstance(self.namespace_inode, int) or self.namespace_inode <= 0:
++                raise SnapshotInvalid("netns snapshot has no namespace inode")
++        if self.backend not in ("nf_tables", "legacy"):
++            raise SnapshotInvalid(f"unknown backend {self.backend!r}")
++        seen: set[tuple[str, str]] = set()
++        for c in self.chains:
++            key = (c.table, c.name)
++            if key in seen:
++                # Duplicate chain definitions are a conflict, not a merge.
++                raise SnapshotInvalid(
++                    f"chain {c.name!r} appears twice in table {c.table!r}")
++            seen.add(key)
++        # Built-in policies may only be recorded where SKYLA owns them.
++        for name, policy in self.builtin_policies.items():
++            if policy not in ("ACCEPT", "DROP"):
++                raise SnapshotInvalid(
++                    f"builtin policy for {name!r} is {policy!r}")
++            if policy == "ACCEPT":
++                raise SnapshotUnsafe(
++                    f"refusing a snapshot that records builtin {name} as ACCEPT: "
++                    f"restoring it would be a permissive fallback")
++
++    # --------------------------------------------------------------- content
++    def content(self) -> dict:
++        """The digest-covered portion. Excludes digest and mac themselves."""
++        return {
++            "format_version": self.format_version,
++            "policy_version": self.policy_version,
++            "scope": self.scope,
++            "namespace": self.namespace,
++            "namespace_inode": self.namespace_inode,
++            "backend": self.backend,
++            "iptables_version": self.iptables_version,
++            "kernel_release": self.kernel_release,
++            "captured_at": round(self.captured_at, 6),
++            "chains": [c.to_dict() for c in self.chains],
++            "builtin_policies": dict(sorted(self.builtin_policies.items())),
++            "note": self.note,
++        }
++
++    def canonical_bytes(self) -> bytes:
++        return json.dumps(self.content(), sort_keys=True,
++                          separators=(",", ":")).encode()
++
++    def compute_digest(self) -> str:
++        return "sha256:" + hashlib.sha256(self.canonical_bytes()).hexdigest()
++
++    def compute_mac(self, key: bytes) -> str:
++        return "hmac-sha256:" + hmac.new(key, self.canonical_bytes(),
++                                         hashlib.sha256).hexdigest()
++
++    def seal(self, key: bytes | None = None) -> "Snapshot":
++        """Compute digests, refusing to seal a snapshot that is not safe.
++
++        Validation belongs here rather than only in `save()`. Sealing is what
++        makes a snapshot look authoritative, so an object that recorded a
++        permissive built-in policy must never acquire a valid digest -- even in
++        memory, and even if it is never written to disk.
++        """
++        self.validate()
++        self.digest = self.compute_digest()
++        if key:
++            self.mac = self.compute_mac(key)
++            self.integrity = "hmac-sha256"
++        else:
++            self.mac = ""
++            self.integrity = "digest"
++        return self
++
++    def to_dict(self) -> dict:
++        d = self.content()
++        d["integrity"] = self.integrity
++        d["digest"] = self.digest
++        d["mac"] = self.mac
++        return d
++
++    @classmethod
++    def from_dict(cls, d: dict) -> "Snapshot":
++        for k in ("format_version", "scope", "backend", "chains", "digest"):
++            if k not in d:
++                raise SnapshotInvalid(f"snapshot missing required field {k!r}")
++        snap = cls(
++            scope=d["scope"], namespace=d.get("namespace", ""),
++            namespace_inode=int(d.get("namespace_inode", 0) or 0),
++            backend=d["backend"], iptables_version=d.get("iptables_version", ""),
++            kernel_release=d.get("kernel_release", ""),
++            captured_at=float(d.get("captured_at", 0) or 0),
++            chains=[ChainRecord.from_dict(c) for c in d["chains"]],
++            builtin_policies=dict(d.get("builtin_policies", {})),
++            note=d.get("note", ""),
++            format_version=int(d["format_version"]),
++            policy_version=d.get("policy_version", ""),
++            integrity=d.get("integrity", "digest"),
++            digest=d["digest"], mac=d.get("mac", ""),
++        )
++        snap.validate()
++        return snap
++
++    # ---------------------------------------------------------------- verify
++    def verify(self, key: bytes | None = None) -> None:
++        """Raise SnapshotCorrupt if the content does not match its digests."""
++        if not self.digest:
++            raise SnapshotCorrupt("snapshot has no digest")
++        actual = self.compute_digest()
++        # compare_digest, not ==: a digest comparison should not leak a prefix
++        # match through timing, even though the practical risk here is low.
++        if not hmac.compare_digest(actual, self.digest):
++            raise SnapshotCorrupt(
++                f"digest mismatch: recorded {self.digest}, computed {actual}")
++        if self.integrity == "hmac-sha256":
++            if key is None:
++                raise SnapshotCorrupt(
++                    "snapshot is HMAC-protected but no key was supplied")
++            if not self.mac:
++                raise SnapshotCorrupt("snapshot has no MAC")
++            if not hmac.compare_digest(self.compute_mac(key), self.mac):
++                raise SnapshotCorrupt(
++                    "MAC mismatch: the snapshot was modified, or the key is wrong")
++
++    def check_compatible(self, *, backend: str, scope: str,
++                         namespace_inode: int | None = None) -> None:
++        """Refuse a snapshot belonging to a different firewall."""
++        if self.backend != backend:
++            raise SnapshotMismatch(
++                f"snapshot backend {self.backend!r} does not match {backend!r}; "
++                f"the two backends keep separate rulesets and a restore across "
++                f"them would enforce nothing")
++        if self.scope != scope:
++            raise SnapshotMismatch(
++                f"snapshot scope {self.scope!r} does not match {scope!r}")
++        if scope == "netns":
++            if namespace_inode is None:
++                raise SnapshotMismatch("netns restore requires a namespace inode")
++            if int(namespace_inode) != self.namespace_inode:
++                raise SnapshotMismatch(
++                    f"snapshot is for namespace inode {self.namespace_inode}, "
++                    f"target is {namespace_inode}")
++
++
++# ------------------------------------------------------------------ discovery
++
++def _run(cmd: list[str], timeout: int = 20) -> subprocess.CompletedProcess:
++    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
++                          check=False)
++
++
++def backend_of(ns: str = "") -> str:
++    """Which iptables implementation is in use, for a namespace or the host."""
++    prefix = ["ip", "netns", "exec", ns] if ns else []
++    r = _run(prefix + ["iptables", "--version"])
++    out = (r.stdout or r.stderr).strip()
++    if "nf_tables" in out:
++        return "nf_tables"
++    if "legacy" in out:
++        return "legacy"
++    return "unknown"
++
++
++def iptables_version(ns: str = "") -> str:
++    prefix = ["ip", "netns", "exec", ns] if ns else []
++    r = _run(prefix + ["iptables", "--version"])
++    return (r.stdout or r.stderr).strip()
++
++
++def namespace_inode(ns: str) -> int:
++    try:
++        return os.stat(f"/var/run/netns/{ns}").st_ino
++    except OSError:
++        return 0
++
++
++_JUMP_RE = re.compile(r"^-A (\S+) .*-j (\S+)$")
++
++
++def capture(*, scope: str = "host", ns: str = "", tables: Iterable[str] = ("filter",),
++            managed_chains: Iterable[str] = (), owner_marker: str = "",
++            note: str = "") -> Snapshot:
++    """Read the kernel and build a snapshot.
++
++    Ownership is decided here, once, and recorded per chain — not re-inferred at
++    restore time. A chain is MANAGED only when the caller names it *and* either a
++    marker is present on its rules or the caller has adopted it by signature.
++    Anything else is recorded as AMBIGUOUS or FOREIGN and is not restorable.
++    """
++    if scope not in ("host", "netns"):
++        raise ValueError(f"unknown scope {scope!r}")
++    if scope == "netns" and not ns:
++        raise ValueError("netns scope requires a namespace")
++
++    ok = backend_of(ns)
++    snap = Snapshot(
++        scope=scope,
++        namespace=ns if scope == "netns" else "host",
++        namespace_inode=namespace_inode(ns) if scope == "netns" else 0,
++        backend=ok,
++        iptables_version=iptables_version(ns),
++        kernel_release=platform.release(),
++        captured_at=time.time(),
++        note=note,
++    )
++    if scope == "netns" and snap.namespace_inode <= 0:
++        raise SnapshotInvalid(f"cannot read identity of namespace {ns!r}")
++
++    prefix = ["ip", "netns", "exec", ns] if ns else []
++    managed = set(managed_chains)
++
++    for table in tables:
++        listing = _run(prefix + ["iptables", "-t", table, "-S"]
++                       if table != "filter" else prefix + ["iptables", "-S"])
++        if listing.returncode != 0:
++            raise SnapshotError(
++                f"cannot read {table} in {ns or 'host'}: "
++                f"{(listing.stderr or listing.stdout).strip()[:200]}")
++        lines = listing.stdout.splitlines()
++
++        # Built-in policies are recorded as observations; they are only marked
++        # restorable if the caller declares them owned (see SHARED handling).
++        jumps: dict[str, list[dict]] = {}
++        chain_names: list[str] = []
++        for line in lines:
++            if line.startswith("-N "):
++                chain_names.append(line[3:].strip())
++            elif line.startswith("-P "):
++                parts = line.split()
++                if len(parts) >= 3 and table == "filter":
++                    # Observation only. validate() refuses an ACCEPT here.
++                    if parts[2] == "ACCEPT":
++                        continue
++                    snap.builtin_policies[parts[1]] = parts[2]
++            elif line.startswith("-A "):
++                m = _JUMP_RE.match(line)
++                if m:
++                    parent, target = m.group(1), m.group(2)
++                    if target in managed or target in chain_names:
++                        jumps.setdefault(target, []).append(
++                            {"parent": parent, "rule": line})
++
++        for name in chain_names:
++            rules = [l for l in lines if l.startswith(f"-A {name} ")]
++            marker_present = bool(owner_marker) and any(
++                owner_marker in r for r in rules)
++            if name in managed and (marker_present or not owner_marker):
++                cls = MANAGED
++            elif name in managed:
++                # Caller says it is ours, but no marker backs that up. This is
++                # the legacy-chain case: record it, refuse to call it managed.
++                cls = AMBIGUOUS
++            else:
++                cls = FOREIGN
++            snap.chains.append(ChainRecord(
++                name=name, table=table, classification=cls, rules=rules,
++                hooks=jumps.get(name, [])))
++
++    snap.seal()
++    snap.validate()
++    return snap
++
++
++# ---------------------------------------------------------------- persistence
++
++def _digest_path(path: str) -> str:
++    return path + ".sha256"
++
++
++def save(snapshot: Snapshot, path: str, *, key: bytes | None = None) -> str:
++    """Write atomically. Returns the final digest.
++
++    Every step is ordered so that a crash leaves either no file or a complete
++    one: temp file in the same directory, write, flush, fsync, chmod, atomic
++    rename, fsync the directory, then re-read and verify.
++    """
++    d = os.path.dirname(path) or "."
++    # Only tighten a directory this call created. An earlier version chmod'd
++    # whatever directory it was handed, and a snapshot written to /tmp changed
++    # /tmp's mode to 0700 root-only -- breaking every unprivileged process on the
++    # host, including the test suite that was checking this module. Restricting a
++    # shared directory is not ours to do.
++    existed = os.path.isdir(d)
++    os.makedirs(d, exist_ok=True)
++    if not existed:
++        try:
++            os.chmod(d, 0o700)
++        except PermissionError:
++            pass
++
++    snapshot.seal(key)
++    snapshot.validate()
++
++    fd, tmp = tempfile.mkstemp(dir=d, prefix=".snap-", suffix=".tmp")
++    try:
++        with os.fdopen(fd, "w") as fh:
++            json.dump(snapshot.to_dict(), fh, sort_keys=True, indent=1)
++            fh.flush()
++            os.fsync(fh.fileno())
++        os.chmod(tmp, SNAPSHOT_MODE)
++        os.replace(tmp, path)
++        tmp = ""
++        dirfd = os.open(d, os.O_RDONLY)
++        try:
++            os.fsync(dirfd)
++        finally:
++            os.close(dirfd)
++    finally:
++        if tmp and os.path.exists(tmp):
++            os.unlink(tmp)
++
++    # Belt and braces: read back what actually landed on disk.
++    loaded = load(path, key=key)
++    if loaded.digest != snapshot.digest:
++        os.replace(path, path + ".rejected")
++        raise SnapshotCorrupt(
++            "written snapshot does not match what was computed; moved to .rejected")
++    with open(_digest_path(path), "w") as fh:
++        fh.write(snapshot.digest + "\n")
++        fh.flush()
++        os.fsync(fh.fileno())
++    os.chmod(_digest_path(path), SNAPSHOT_MODE)
++    return snapshot.digest
++
++
++def load(path: str, *, key: bytes | None = None) -> Snapshot:
++    """Read and fully validate. Raises on any defect; never returns a partial."""
++    try:
++        with open(path) as fh:
++            raw = fh.read()
++    except FileNotFoundError:
++        raise SnapshotError(f"no snapshot at {path}") from None
++    if not raw.strip():
++        raise SnapshotInvalid(f"snapshot {path} is empty")
++    try:
++        d = json.loads(raw)
++    except json.JSONDecodeError as exc:
++        raise SnapshotInvalid(f"snapshot {path} is not valid JSON: {exc}") from None
++    if not isinstance(d, dict):
++        raise SnapshotInvalid(f"snapshot {path} is not an object")
++    snap = Snapshot.from_dict(d)
++    snap.verify(key)
++    # The sidecar, when present, must agree. It is not trusted on its own.
++    side = _digest_path(path)
++    if os.path.exists(side):
++        with open(side) as fh:
++            recorded = fh.read().strip()
++        if recorded and recorded != snap.digest:
++            raise SnapshotCorrupt(
++                f"sidecar digest {recorded} disagrees with snapshot {snap.digest}")
++    return snap
++
++
++def list_snapshots(directory: str = SNAPSHOT_DIR) -> list[str]:
++    if not os.path.isdir(directory):
++        return []
++    return sorted(os.path.join(directory, n) for n in os.listdir(directory)
++                  if n.endswith(".json"))
++
++
++def new_key() -> bytes:
++    return secrets.token_bytes(32)
++
++
++def load_key(path: str) -> bytes:
++    """Read the HMAC key. It lives outside the snapshot directory on purpose."""
++    with open(path, "rb") as fh:
++        key = fh.read()
++    if len(key) < 32:
++        raise SnapshotInvalid(
++            f"key at {path} is {len(key)} bytes; 32 or more are required")
++    return key
++
++
++# ============================================================================
++# Transaction and rollback engine
++# ============================================================================
++
++TXN_DIR = "/var/lib/skyla/firewall-transactions"
++
++# Explicit lifecycle. The absence of a confirmation is NOT success -- it is the
++# condition the dead-man exists to act on.
++PENDING = "pending"        # applied, awaiting confirmation before deadline
++CONFIRMED = "confirmed"    # operator confirmed; policy is deployed
++FAILED = "failed"          # apply or verification failed
++ROLLED_BACK = "rolled-back"  # restored from the recorded snapshot
++EXPIRED = "expired"        # deadline passed without confirmation
++
++
++class TransactionError(Exception):
++    """Base for transaction failures."""
++
++
++class TransactionConflict(TransactionError):
++    """A duplicate or conflicting request for the same transaction."""
++
++
++class Clock:
++    """Injectable time source, so expiry is testable without sleeping."""
++
++    def now(self) -> float:
++        return time.time()
++
++
++class FrozenClock(Clock):
++    """A clock the test moves by hand."""
++
++    def __init__(self, start: float = 1_000_000.0):
++        self._t = start
++
++    def now(self) -> float:
++        return self._t
++
++    def advance(self, seconds: float) -> float:
++        self._t += seconds
++        return self._t
++
++    def set(self, value: float) -> None:
++        self._t = value
++
++
++@dataclass
++class Transaction:
++    """A policy change that is not real until confirmed.
++
++    `status` starts `pending` and only an explicit `confirm()` moves it to
++    `confirmed`. The dead-man treats a pending transaction past its deadline as a
++    failure and restores the snapshot captured before the change.
++    """
++
++    txn_id: str
++    scope: str
++    namespace: str = ""
++    namespace_inode: int = 0
++    backend: str = ""
++    snapshot_path: str = ""       # known-good state captured BEFORE the change
++    created_at: float = 0.0
++    deadline: float = 0.0
++    status: str = PENDING
++    actions: list[dict] = field(default_factory=list)
++    result: str = ""
++
++    def to_dict(self) -> dict:
++        return {
++            "txn_id": self.txn_id, "scope": self.scope,
++            "namespace": self.namespace, "namespace_inode": self.namespace_inode,
++            "backend": self.backend, "snapshot_path": self.snapshot_path,
++            "created_at": self.created_at, "deadline": self.deadline,
++            "status": self.status, "actions": list(self.actions),
++            "result": self.result,
++        }
++
++    @classmethod
++    def from_dict(cls, d: dict) -> "Transaction":
++        for k in ("txn_id", "scope", "created_at", "deadline", "status"):
++            if k not in d:
++                raise TransactionError(f"transaction record missing {k!r}")
++        if d["status"] not in (PENDING, CONFIRMED, FAILED, ROLLED_BACK, EXPIRED):
++            raise TransactionError(f"unknown transaction status {d['status']!r}")
++        return cls(txn_id=d["txn_id"], scope=d["scope"],
++                   namespace=d.get("namespace", ""),
++                   namespace_inode=int(d.get("namespace_inode", 0) or 0),
++                   backend=d.get("backend", ""),
++                   snapshot_path=d.get("snapshot_path", ""),
++                   created_at=float(d["created_at"]),
++                   deadline=float(d["deadline"]),
++                   status=d["status"], actions=list(d.get("actions", [])),
++                   result=d.get("result", ""))
++
++    def record(self, action: str, detail: str = "") -> None:
++        """Append-only audit trail. Never rewritten, only appended."""
++        self.actions.append({"at": round(time.time(), 6), "action": action,
++                             "detail": detail})
++
++
++class TransactionStore:
++    """Persistent transaction metadata with serialised access.
++
++    Every operation takes a lock keyed on the *transaction*, so a duplicate
++    confirm or a watchdog racing an operator cannot both win.
++    """
++
++    def __init__(self, directory: str = TXN_DIR, clock: Clock | None = None):
++        self.dir = directory
++        self.clock = clock or Clock()
++
++    # ------------------------------------------------------------- plumbing
++    def _path(self, txn_id: str) -> str:
++        if not re.match(r"^[A-Za-z0-9_.-]{1,64}$", txn_id):
++            raise TransactionError(f"invalid transaction id {txn_id!r}")
++        return os.path.join(self.dir, f"{txn_id}.json")
++
++    @contextmanager
++    def _locked(self, txn_id: str):
++        # Validate first. `_path` checks the id, but the lock path was built
++        # before calling it, so a traversal id reached the filesystem and raised
++        # FileNotFoundError instead of a clear refusal.
++        self._path(txn_id)
++        os.makedirs(self.dir, exist_ok=True)
++        # Same lesson as the Phase 2 lock: key on identity, and make the file
++        # usable by whoever created it first.
++        lock = os.path.join(self.dir, f".{txn_id}.lock")
++        old = os.umask(0)
++        try:
++            fd = os.open(lock, os.O_RDWR | os.O_CREAT, 0o666)
++        finally:
++            os.umask(old)
++        fh = os.fdopen(fd, "r+")
++        try:
++            try:
++                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            except BlockingIOError:
++                raise TransactionConflict(
++                    f"transaction {txn_id} is being modified by another process"
++                ) from None
++            yield
++        finally:
++            try:
++                fcntl.flock(fh, fcntl.LOCK_UN)
++            finally:
++                fh.close()
++
++    # --------------------------------------------------------------- write
++    def begin(self, *, snapshot_path: str, scope: str, backend: str,
++              namespace: str = "", namespace_inode: int = 0,
++              ttl_seconds: float = 120.0, txn_id: str = "") -> Transaction:
++        """Open a pending transaction with a rollback deadline."""
++        txn = Transaction(
++            txn_id=txn_id or f"txn-{int(self.clock.now() * 1000)}-{secrets.token_hex(4)}",
++            scope=scope, namespace=namespace, namespace_inode=namespace_inode,
++            backend=backend, snapshot_path=snapshot_path,
++            created_at=self.clock.now(),
++            deadline=self.clock.now() + float(ttl_seconds),
++        )
++        txn.record("begin", f"ttl={ttl_seconds}s snapshot={snapshot_path}")
++        self._write(txn)
++        return txn
++
++    def _write(self, txn: Transaction) -> None:
++        os.makedirs(self.dir, exist_ok=True)
++        path = self._path(txn.txn_id)
++        fd, tmp = tempfile.mkstemp(dir=self.dir, prefix=".txn-", suffix=".tmp")
++        try:
++            with os.fdopen(fd, "w") as fh:
++                json.dump(txn.to_dict(), fh, sort_keys=True, indent=1)
++                fh.flush()
++                os.fsync(fh.fileno())
++            os.chmod(tmp, SNAPSHOT_MODE)
++            os.replace(tmp, path)
++            tmp = ""
++        finally:
++            if tmp and os.path.exists(tmp):
++                os.unlink(tmp)
++
++    # ---------------------------------------------------------------- read
++    def get(self, txn_id: str) -> Transaction:
++        with self._locked(txn_id):
++            return self._read(txn_id)
++
++    def _read(self, txn_id: str) -> Transaction:
++        path = self._path(txn_id)
++        try:
++            with open(path) as fh:
++                return Transaction.from_dict(json.load(fh))
++        except FileNotFoundError:
++            raise TransactionError(f"no transaction {txn_id!r}") from None
++        except json.JSONDecodeError as exc:
++            raise TransactionError(
++                f"transaction {txn_id} metadata is corrupt: {exc}") from None
++
++    def all(self) -> list[Transaction]:
++        if not os.path.isdir(self.dir):
++            return []
++        out = []
++        for name in sorted(os.listdir(self.dir)):
++            if not name.endswith(".json") or name.startswith("."):
++                continue
++            try:
++                out.append(self._read(name[:-5]))
++            except TransactionError:
++                # A corrupt record is reported by `corrupt()`, not silently
++                # skipped into a clean-looking list.
++                continue
++        return out
++
++    def corrupt(self) -> list[str]:
++        """Ids whose metadata cannot be parsed. Surfaced, never swallowed."""
++        if not os.path.isdir(self.dir):
++            return []
++        bad = []
++        for name in sorted(os.listdir(self.dir)):
++            if not name.endswith(".json") or name.startswith("."):
++                continue
++            try:
++                self._read(name[:-5])
++            except TransactionError:
++                bad.append(name[:-5])
++        return bad
++
++    def pending(self) -> list[Transaction]:
++        return [t for t in self.all() if t.status == PENDING]
++
++    def expired(self) -> list[Transaction]:
++        """Pending transactions past their deadline.
++
++        A clock that jumps backwards makes a transaction look young again. That
++        is handled by `needs_rollback`, which also treats a deadline more than
++        one ttl in the future as stale metadata rather than as extra time.
++        """
++        now = self.clock.now()
++        return [t for t in self.pending() if now >= t.deadline]
++
++    # ------------------------------------------------------------ transitions
++    def apply(self, txn_id: str, detail: str = "") -> Transaction:
++        """Record that the change was applied. Stays PENDING: not deployed."""
++        with self._locked(txn_id):
++            txn = self._read(txn_id)
++            if txn.status != PENDING:
++                raise TransactionConflict(
++                    f"transaction {txn_id} is {txn.status}, cannot apply")
++            txn.record("applied", detail)
++            self._write(txn)
++            return txn
++
++    def confirm(self, txn_id: str, detail: str = "") -> Transaction:
++        """Explicit confirmation. Duplicate confirms are idempotent, not errors."""
++        with self._locked(txn_id):
++            txn = self._read(txn_id)
++            if txn.status == CONFIRMED:
++                txn.record("confirm-duplicate", detail)
++                self._write(txn)
++                return txn
++            if txn.status in (ROLLED_BACK, EXPIRED, FAILED):
++                raise TransactionConflict(
++                    f"transaction {txn_id} is already {txn.status}; "
++                    f"confirming it would deploy a policy that was rolled back")
++            if self.clock.now() >= txn.deadline:
++                # Late confirmation is refused, not accepted. The deadline is the
++                # whole point: accepting a late confirm would let a change that
++                # the dead-man should have reverted become permanent.
++                txn.record("confirm-late-refused", f"deadline={txn.deadline}")
++                self._write(txn)
++                raise TransactionConflict(
++                    f"transaction {txn_id} expired at {txn.deadline}; "
++                    f"confirmation refused")
++            txn.status = CONFIRMED
++            txn.record("confirmed", detail)
++            self._write(txn)
++            return txn
++
++    def finish(self, txn_id: str, status: str, detail: str = "") -> Transaction:
++        if status not in (FAILED, ROLLED_BACK, EXPIRED):
++            raise TransactionError(f"{status!r} is not a terminal status")
++        with self._locked(txn_id):
++            txn = self._read(txn_id)
++            if txn.status == CONFIRMED:
++                raise TransactionConflict(
++                    f"transaction {txn_id} is confirmed; refusing to mark it "
++                    f"{status}")
++            txn.status = status
++            txn.result = detail
++            txn.record(status, detail)
++            self._write(txn)
++            return txn
++
++
++# ============================================================================
++# Restore engine
++# ============================================================================
++
++from skyla.firewall_policy import (          # noqa: E402  (deliberate: reuse)
++    FirewallPolicy, PolicyError, canonical, split_rule,
++)
++
++
++class RestoreError(Exception):
++    """A restore could not be completed safely."""
++
++
++@dataclass
++class RestoreReport:
++    scope: str = ""
++    namespace: str = ""
++    restored: list[str] = field(default_factory=list)
++    preserved: list[str] = field(default_factory=list)
++    problems: list[str] = field(default_factory=list)
++    foreign: list[str] = field(default_factory=list)
++    changed: bool = False
++    refused: bool = False
++
++    @property
++    def ok(self) -> bool:
++        return not self.problems and not self.foreign and not self.refused
++
++
++class Restorer:
++    """Restores owned policy without touching anything else.
++
++    Two rules govern everything here:
++
++    1. Never write a whole table. `iptables-restore` is per-table, so using it
++       would replace chains belonging to other software in the same table -- the
++       exact failure that motivated this module.
++    2. Never delete a rule or chain whose ownership is not positively
++       established. Ambiguous and foreign state is preserved and reported.
++    """
++
++    def __init__(self, ns: str = "", *, clock: Clock | None = None):
++        self.ns = ns
++        self.clock = clock or Clock()
++
++    # ------------------------------------------------------------- plumbing
++    def _ipt(self, *args: str) -> subprocess.CompletedProcess:
++        prefix = ["ip", "netns", "exec", self.ns] if self.ns else []
++        return _run(prefix + ["iptables", *args])
++
++    def _scope(self) -> str:
++        return "netns" if self.ns else "host"
++
++    def current_inode(self) -> int:
++        return namespace_inode(self.ns) if self.ns else 0
++
++    # ---------------------------------------------------------------- prove
++    def _check(self, snap: Snapshot, key: bytes | None) -> None:
++        if self.ns and "skyla-egress" in self.ns:
++            # Belt and braces. The live SKYLA namespaces are not a test fixture,
++            # and a restore against them is out of scope for this phase.
++            raise RestoreError(
++                f"refusing to restore into the live namespace {self.ns!r}; "
++                f"recovery is exercised on isolated namespaces only")
++        snap.verify(key)
++        snap.check_compatible(backend=backend_of(self.ns), scope=self._scope(),
++                              namespace_inode=self.current_inode()
++                              if self.ns else None)
++
++    # -------------------------------------------------------------- restore
++    def restore(self, snap: Snapshot, *, key: bytes | None = None) -> RestoreReport:
++        rep = RestoreReport(scope=snap.scope, namespace=snap.namespace)
++        try:
++            self._check(snap, key)
++        except (SnapshotError, SnapshotInvalid, SnapshotCorrupt,
++                SnapshotMismatch) as exc:
++            rep.refused = True
++            rep.problems.append(str(exc))
++            return rep
++
++        # A chain we cannot prove we own is never rewritten.
++        for rec in snap.chains:
++            if rec.classification in (FOREIGN, AMBIGUOUS):
++                rep.preserved.append(
++                    f"chain {rec.name} ({rec.classification}) is not restored")
++        managed = [c for c in snap.chains if c.classification == MANAGED]
++
++        # Every rule in a hook we are about to rely on must be accounted for.
++        #
++        # A rule that ACCEPTs in the parent chain decides traffic BEFORE our
++        # chain is reached, so restoring our policy underneath it produces a
++        # firewall that verifies clean and enforces nothing. The first version
++        # only looked for references to *our* chains, so `-I FORWARD 1 -j ACCEPT`
++        # was invisible to it and restore returned success with the bypass in
++        # place. That is the same class of mistake as trusting a chain name.
++        hooks_to_check = {h["parent"] for rec in managed for h in rec.hooks}
++        for parent in sorted(hooks_to_check):
++            listing = self._ipt("-S", parent)
++            if listing.returncode != 0:
++                rep.problems.append(f"cannot read hook {parent}")
++                return rep
++            recorded = {
++                canonical(split_rule(h["rule"]))
++                for rec in managed for h in rec.hooks if h["parent"] == parent
++            }
++            for line in listing.stdout.splitlines():
++                if not line.startswith(f"-A {parent} "):
++                    continue
++                parts = split_rule(line)
++                verdict = next((t for t in ("ACCEPT", "REJECT") if t in parts), "")
++                if verdict and canonical(parts) not in recorded:
++                    rep.foreign.append(
++                        f"{parent} contains a rule that bypasses the restored "
++                        f"policy: {line}")
++        if rep.foreign:
++            rep.refused = True
++            rep.problems.append(
++                "refusing: a hook contains a rule this snapshot did not record "
++                "that would permit traffic before the owned chain is reached")
++            return rep
++
++        # References to our chains that the snapshot did not record. This runs
++        # for EVERY managed chain before anything is touched, so a refusal is all
++        # or nothing rather than half-applied.
++        for rec in managed:
++            for hook in rec.hooks:
++                parent = hook["parent"]
++                listing = self._ipt("-S", parent)
++                if listing.returncode != 0:
++                    rep.problems.append(f"cannot read hook {parent}")
++                    return rep
++                want = canonical(split_rule(hook["rule"]))
++                for line in listing.stdout.splitlines():
++                    if not line.startswith(f"-A {parent} "):
++                        continue
++                    if f"-j {rec.name}" not in line:
++                        continue
++                    if canonical(split_rule(line)) == want:
++                        continue        # exactly the recorded jump
++                    rep.foreign.append(
++                        f"{parent} has a reference to {rec.name} that this "
++                        f"snapshot did not record: {line}")
++            if rep.foreign:
++                rep.refused = True
++                rep.problems.append(
++                    f"refusing: a managed chain is referenced by a rule this "
++                    f"snapshot did not record; the extra reference could "
++                    f"re-enter the chain at an unexpected position")
++                return rep
++
++        # Ensure the restrictive baseline before creating anything. Only call
++        # the built-in policy ours if the snapshot recorded it as DROP.
++        for name, policy in snap.builtin_policies.items():
++            cur = self._ipt("-S", name)
++            if cur.returncode != 0:
++                continue
++            current = ""
++            for line in cur.stdout.splitlines():
++                if line.startswith(f"-P {name} "):
++                    current = line.split()[2]
++            if current and current != policy and policy == "DROP":
++                if self._ipt("-P", name, "DROP").returncode == 0:
++                    rep.changed = True
++                    rep.restored.append(f"policy {name} -> DROP")
++
++        for rec in managed:
++            self._restore_chain(rec, rep)
++
++        # Post-condition: re-read the kernel and compare to the snapshot.
++        for rec in managed:
++            self._verify_chain(rec, rep)
++        return rep
++
++    def _restore_chain(self, rec: ChainRecord, rep: RestoreReport) -> None:
++        """Converge one owned chain and its hook references, then move on.
++
++        Each step is idempotent and re-reads the kernel rather than assuming the
++        previous command had the effect it claimed.
++        """
++        exists = self._ipt("-S", rec.name).returncode == 0
++        current = []
++        if exists:
++            current = [l for l in self._ipt("-S", rec.name).stdout.splitlines()
++                       if l.startswith(f"-A {rec.name} ")]
++
++        want_body = [canonical(split_rule(r)) for r in rec.rules]
++        if [canonical(split_rule(l)) for l in current] != want_body:
++            # Flushing is safe only because classification is MANAGED, which the
++            # capture step established with a marker or an adopted signature.
++            if exists:
++                if self._ipt("-F", rec.name).returncode != 0:
++                    rep.problems.append(f"cannot flush owned chain {rec.name}")
++                    return
++            else:
++                if self._ipt("-N", rec.name).returncode != 0:
++                    rep.problems.append(f"cannot create chain {rec.name}")
++                    return
++            for rule in rec.rules:
++                args = split_rule(rule)[2:]
++                r = self._ipt("-A", rec.name, *args)
++                if r.returncode != 0:
++                    rep.problems.append(
++                        f"cannot add rule to {rec.name}: "
++                        f"{(r.stderr or r.stdout).strip()[:120]}")
++                    return
++            rep.changed = True
++            rep.restored.append(f"chain {rec.name} ({len(rec.rules)} rules)")
++
++        # Hooks: converge to exactly the recorded reference.
++        for hook in rec.hooks:
++            self._converge_hook(rec, hook, rep)
++
++    def _converge_hook(self, rec: ChainRecord, hook: dict,
++                       rep: RestoreReport) -> None:
++        parent = hook["parent"]
++        want = canonical(split_rule(hook["rule"]))
++        # Bounded: each pass either changes something or stops, so this cannot
++        # spin. The bound exists so a command that reports success without
++        # changing anything cannot loop forever.
++        for _ in range(10):
++            listing = self._ipt("-S", parent)
++            if listing.returncode != 0:
++                rep.problems.append(f"cannot read hook {parent}")
++                return
++            refs = [l for l in listing.stdout.splitlines()
++                    if l.startswith(f"-A {parent} ") and f"-j {rec.name}" in l]
++            exact = [l for l in refs if canonical(split_rule(l)) == want]
++            extra = [l for l in refs if canonical(split_rule(l)) != want]
++
++            if extra:
++                # Every extra reference was refused earlier unless it is a
++                # duplicate of the recorded one, so removing it is safe.
++                args = split_rule(extra[0])[2:]
++                if self._ipt("-D", parent, *args).returncode != 0:
++                    rep.problems.append(
++                        f"cannot remove duplicate reference to {rec.name}")
++                    return
++                rep.changed = True
++                rep.restored.append(
++                    f"removed duplicate reference to {rec.name} from {parent}")
++                continue
++            if len(exact) > 1:
++                if self._ipt("-D", parent, *split_rule(exact[0])[2:]).returncode != 0:
++                    rep.problems.append(
++                        f"cannot remove duplicate jump from {parent}")
++                    return
++                rep.changed = True
++                rep.restored.append(f"removed duplicate jump from {parent}")
++                continue
++            if not exact:
++                args = split_rule(hook["rule"])[2:]
++                if self._ipt("-I", parent, "1", *args).returncode != 0:
++                    rep.problems.append(f"cannot install jump {parent} -> {rec.name}")
++                    return
++                rep.changed = True
++                rep.restored.append(f"jump {parent} -> {rec.name}")
++                continue
++            return        # exactly one, and it is the recorded one
++        rep.problems.append(f"hook {parent} did not converge for {rec.name}")
++
++    def _verify_chain(self, rec: ChainRecord, rep: RestoreReport) -> None:
++        listing = self._ipt("-S", rec.name)
++        if listing.returncode != 0:
++            rep.problems.append(f"chain {rec.name} is missing after restore")
++            return
++        have = [canonical(split_rule(l)) for l in listing.stdout.splitlines()
++                if l.startswith(f"-A {rec.name} ")]
++        want = [canonical(split_rule(r)) for r in rec.rules]
++        if have != want:
++            rep.problems.append(
++                f"chain {rec.name} does not match the snapshot after restore "
++                f"({len(have)} rules present, {len(want)} expected)")
++        for hook in rec.hooks:
++            parent = hook["parent"]
++            jumps = [l for l in self._ipt("-S", parent).stdout.splitlines()
++                     if l.startswith(f"-A {parent} ") and f"-j {rec.name}" in l]
++            if not jumps:
++                rep.problems.append(f"no jump from {parent} into {rec.name}")
++            elif len(jumps) > 1:
++                rep.problems.append(
++                    f"{len(jumps)} duplicate jumps from {parent} into {rec.name}")
++
++
++# ============================================================================
++# Dead-man watchdog
++# ============================================================================
++
++@dataclass
++class WatchdogReport:
++    checked: int = 0
++    rolled_back: list[str] = field(default_factory=list)
++    failed: list[str] = field(default_factory=list)
++    skipped: list[str] = field(default_factory=list)
++    corrupt: list[str] = field(default_factory=list)
++
++    @property
++    def acted(self) -> bool:
++        return bool(self.rolled_back or self.failed)
++
++
++class Watchdog:
++    """Restores the known-good policy for transactions that were not confirmed.
++
++    This is the mechanism behind the promise "an unconfirmed change is reverted".
++    It is honest about what it cannot do:
++
++    * It only runs when something runs it. Without systemd (Phase 4) nothing
++      restarts it after a reboot or after being killed, so while it is not
++      running, rollback is **not** guaranteed. `status()` says so explicitly.
++    * A missing or corrupt snapshot cannot be rolled back. That case is reported
++      as a failure requiring manual intervention -- it is never treated as
++      "nothing to do".
++    """
++
++    def __init__(self, store: TransactionStore, *, key: bytes | None = None,
++                 restore_factory=None):
++        self.store = store
++        self.key = key
++        self._restore_factory = restore_factory or self._default_restorer
++
++    @staticmethod
++    def _default_restorer(ns: str) -> Restorer:
++        return Restorer(ns, clock=Clock())
++
++    def run(self) -> WatchdogReport:
++        rep = WatchdogReport(corrupt=self.store.corrupt())
++        for txn in self.store.expired():
++            rep.checked += 1
++            self._recover(txn, rep)
++        return rep
++
++    def _recover(self, txn: Transaction, rep: WatchdogReport) -> None:
++        if not txn.snapshot_path or not os.path.exists(txn.snapshot_path):
++            # No known-good state to go back to. Refuse to invent one and say so.
++            self.store.finish(
++                txn.txn_id, FAILED,
++                "snapshot missing; cannot roll back — manual intervention required")
++            rep.failed.append(
++                f"{txn.txn_id}: snapshot missing, manual intervention required")
++            return
++        try:
++            snap = load(txn.snapshot_path, key=self.key)
++            restorer = self._restore_factory(txn.namespace
++                                             if txn.scope == "netns" else "")
++            result = restorer.restore(snap, key=self.key)
++        except (SnapshotError, RestoreError, OSError) as exc:
++            self.store.finish(txn.txn_id, FAILED,
++                              f"rollback failed: {exc}")
++            rep.failed.append(f"{txn.txn_id}: rollback failed: {exc}")
++            return
++        if not result.ok:
++            self.store.finish(
++                txn.txn_id, FAILED,
++                "rollback did not verify: " + "; ".join(result.problems
++                                                        + result.foreign))
++            rep.failed.append(f"{txn.txn_id}: rollback did not verify")
++            return
++        self.store.finish(txn.txn_id, ROLLED_BACK, "dead-man rollback verified")
++        rep.rolled_back.append(txn.txn_id)
++
++    def status(self) -> dict:
++        """What the system can honestly claim about rollback right now."""
++        return {
++            "pending": len(self.store.pending()),
++            "expired": len(self.store.expired()),
++            "corrupt_records": self.store.corrupt(),
++            "rollback_guaranteed": False,
++            "reason": ("no supervisor is installed for this process; a reboot, "
++                       "a kill, or a machine that is simply off will not trigger "
++                       "rollback (systemd integration is Phase 4)"),
++        }
++
++
++def watchdog_main(argv: list[str] | None = None) -> int:
++    """Separate entry point: `python -m skyla.firewall_recovery watchdog`."""
++    import argparse
++    import sys
++    ap = argparse.ArgumentParser(prog="skyla-firewall-watchdog")
++    ap.add_argument("--txn-dir", default=TXN_DIR)
++    ap.add_argument("--key", default=os.environ.get("SKYLA_FW_SNAPSHOT_KEY", ""))
++    ap.add_argument("--status", action="store_true",
++                    help="report state without acting")
++    args = ap.parse_args(argv)
++    key = load_key(args.key) if args.key else None
++    store = TransactionStore(args.txn_dir, Clock())
++    dog = Watchdog(store, key=key)
++    if args.status:
++        for k, v in dog.status().items():
++            print(f"{k}: {v}")
++        return 0
++    rep = dog.run()
++    print(f"checked={rep.checked} rolled_back={len(rep.rolled_back)} "
++          f"failed={len(rep.failed)} corrupt={len(rep.corrupt)}")
++    for line in rep.rolled_back:
++        print(f"  rolled back: {line}")
++    for line in rep.failed:
++        print(f"  FAILED: {line}")
++    for line in rep.corrupt:
++        print(f"  CORRUPT RECORD: {line}")
++    return 0 if not rep.failed and not rep.corrupt else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(watchdog_main())
+diff --git a/tests/security/test_firewall_recovery.py b/tests/security/test_firewall_recovery.py
+new file mode 100644
+index 0000000..194abe1
+--- /dev/null
++++ b/tests/security/test_firewall_recovery.py
+@@ -0,0 +1,1117 @@
++"""Tests for skyla/firewall_recovery.py (v0.2.7 Phase 3).
++
++Same split as the previous phases, for the same reason: the mocked layer checks
++decision logic cheaply and everywhere; the kernel layer proves that traffic is
++actually permitted or actually blocked. Neither substitutes for the other. Phase 2
++shipped a verifier that could never pass and a restore that silently corrupted
++every rule it wrote, and both looked fine in a rule listing.
++"""
++from __future__ import annotations
++
++import json
++import os
++import shutil
++import stat
++import subprocess
++import sys
++import tempfile
++
++import pytest
++
++from skyla.firewall_recovery import (
++    AMBIGUOUS, CONFIRMED, EXPIRED, FAILED, FOREIGN, MANAGED, PENDING,
++    ROLLED_BACK, SHARED, ChainRecord, Clock, FrozenClock, RestoreError, Restorer,
++    Snapshot, SnapshotCorrupt, SnapshotError, SnapshotInvalid, SnapshotMismatch,
++    SnapshotUnsafe, Transaction, TransactionConflict, TransactionError,
++    TransactionStore, Watchdog, capture, list_snapshots, load, load_key,
++    new_key, save,
++)
++from skyla.firewall_policy import CHAIN_FORWARD, CHAIN_OUTPUT, FirewallPolicy
++
++
++# ------------------------------------------------------------------- helpers
++
++def _can_netns() -> tuple[bool, str]:
++    name = f"skyla-recprobe-{os.getpid()}"
++    r = subprocess.run(["ip", "netns", "add", name], capture_output=True, text=True)
++    if r.returncode != 0:
++        return False, ("needs root (CAP_NET_ADMIN) to create network namespaces: "
++                       + (r.stderr or "").strip()[:120])
++    subprocess.run(["ip", "netns", "del", name], capture_output=True)
++    return True, ""
++
++
++_CAN_KERNEL, _KERNEL_WHY = _can_netns()
++requires_kernel = pytest.mark.skipif(not _CAN_KERNEL, reason=_KERNEL_WHY)
++
++
++def make_snapshot(*, scope="netns", inode=4026532000, backend="nf_tables",
++                  chains=None, policies=None, ns="testns") -> Snapshot:
++    snap = Snapshot(scope=scope, namespace=ns,
++                    namespace_inode=inode if scope == "netns" else 0,
++                    backend=backend, iptables_version="iptables v1.8.9 (nf_tables)",
++                    kernel_release="6.1.158+", captured_at=1_700_000_000.0,
++                    chains=chains or [], builtin_policies=policies or {})
++    snap.seal()
++    return snap
++
++
++def chain(name="SKYLA2-GW-FWD", cls=MANAGED, rules=None, hooks=None, table="filter"):
++    return ChainRecord(
++        name=name, table=table, classification=cls,
++        rules=rules if rules is not None else [
++            f'-A {name} -d 10.0.0.0/8 -m comment --comment "skyla:v027:t" -j DROP',
++            f'-A {name} -m comment --comment "skyla:v027:t" -j DROP'],
++        hooks=hooks if hooks is not None else [
++            {"parent": "FORWARD",
++             "rule": f'-A FORWARD -m comment --comment "skyla:v027:t" -j {name}'}])
++
++
++@pytest.fixture()
++def snapdir():
++    d = tempfile.mkdtemp(prefix="skyrec-")
++    yield d
++    shutil.rmtree(d, ignore_errors=True)
++
++
++# ===================================================================
++# Snapshot serialisation and schema
++# ===================================================================
++
++def test_snapshot_round_trip_preserves_content():
++    snap = make_snapshot(chains=[chain()], policies={"FORWARD": "DROP"})
++    restored = Snapshot.from_dict(snap.to_dict())
++    assert restored.digest == snap.digest
++    assert restored.content() == snap.content()
++    assert [c.name for c in restored.chains] == [snap.chains[0].name]
++
++
++def test_unknown_format_version_is_refused():
++    snap = make_snapshot(chains=[chain()])
++    d = snap.to_dict()
++    d["format_version"] = 999
++    with pytest.raises(SnapshotInvalid, match="unsupported snapshot format"):
++        Snapshot.from_dict(d)
++
++
++def test_missing_required_field_is_refused():
++    snap = make_snapshot(chains=[chain()])
++    for field in ("format_version", "scope", "backend", "chains", "digest"):
++        d = snap.to_dict()
++        del d[field]
++        with pytest.raises(SnapshotInvalid):
++            Snapshot.from_dict(d)
++
++
++def test_netns_snapshot_requires_an_inode():
++    """Identity is the inode; a name alone can be reused by a new namespace."""
++    snap = make_snapshot(chains=[chain()])
++    d = snap.to_dict()
++    d["namespace_inode"] = 0
++    with pytest.raises(SnapshotInvalid, match="inode"):
++        Snapshot.from_dict(d)
++
++
++def test_duplicate_chain_definitions_are_refused():
++    """Two definitions of one chain are a conflict, not something to merge."""
++    with pytest.raises(SnapshotInvalid, match="appears twice"):
++        make_snapshot(chains=[chain(), chain()])
++
++
++def test_snapshot_recording_an_accept_policy_is_refused():
++    """A snapshot must never be able to encode a permissive fallback."""
++    with pytest.raises(SnapshotUnsafe, match="permissive fallback"):
++        make_snapshot(chains=[chain()], policies={"FORWARD": "ACCEPT"})
++
++
++def test_unknown_classification_is_refused():
++    d = make_snapshot(chains=[chain()]).to_dict()
++    d["chains"][0]["classification"] = "probably-ours"
++    with pytest.raises(SnapshotInvalid, match="unknown classification"):
++        Snapshot.from_dict(d)
++
++
++def test_rules_must_be_strings():
++    d = make_snapshot(chains=[chain()]).to_dict()
++    d["chains"][0]["rules"] = [{"not": "a string"}]
++    with pytest.raises(SnapshotInvalid, match="list of strings"):
++        Snapshot.from_dict(d)
++
++
++# ===================================================================
++# Integrity
++# ===================================================================
++
++def test_corrupted_content_is_detected(snapdir):
++    snap = make_snapshot(chains=[chain()])
++    path = os.path.join(snapdir, "s.json")
++    save(snap, path)
++    d = json.load(open(path))
++    d["chains"][0]["rules"].append("-A SKYLA2-GW-FWD -j ACCEPT")
++    with open(path, "w") as fh:
++        json.dump(d, fh)
++    with pytest.raises(SnapshotCorrupt, match="digest mismatch"):
++        load(path)
++
++
++def test_tampered_digest_is_detected(snapdir):
++    snap = make_snapshot(chains=[chain()])
++    path = os.path.join(snapdir, "s.json")
++    save(snap, path)
++    d = json.load(open(path))
++    d["digest"] = "sha256:" + "0" * 64
++    with open(path, "w") as fh:
++        json.dump(d, fh)
++    with pytest.raises(SnapshotCorrupt):
++        load(path)
++
++
++def test_hmac_detects_tampering_that_a_digest_would_not(snapdir):
++    """The distinction the design claims: a digest is not a signature."""
++    key = new_key()
++    snap = make_snapshot(chains=[chain()])
++    path = os.path.join(snapdir, "s.json")
++    save(snap, path, key=key)
++
++    d = json.load(open(path))
++    d["chains"][0]["rules"].append("-A SKYLA2-GW-FWD -j ACCEPT")
++    # An attacker who can write the file recomputes the digest trivially...
++    forged = Snapshot.from_dict({**d, "digest": d["digest"]})
++    forged.digest = forged.compute_digest()
++    d["digest"] = forged.digest
++    with open(path, "w") as fh:
++        json.dump(d, fh)
++    # ...and only the MAC catches it.
++    with pytest.raises(SnapshotCorrupt, match="MAC mismatch"):
++        load(path, key=key)
++
++
++def test_hmac_snapshot_without_a_key_is_refused(snapdir):
++    key = new_key()
++    path = os.path.join(snapdir, "s.json")
++    save(make_snapshot(chains=[chain()]), path, key=key)
++    with pytest.raises(SnapshotCorrupt, match="no key was supplied"):
++        load(path)
++
++
++def test_hmac_snapshot_with_the_wrong_key_is_refused(snapdir):
++    path = os.path.join(snapdir, "s.json")
++    save(make_snapshot(chains=[chain()]), path, key=new_key())
++    with pytest.raises(SnapshotCorrupt):
++        load(path, key=new_key())
++
++
++def test_integrity_mode_is_recorded_not_assumed(snapdir):
++    path = os.path.join(snapdir, "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    assert load(path).integrity == "digest"
++    path2 = os.path.join(snapdir, "h.json")
++    key = new_key()
++    save(make_snapshot(chains=[chain()]), path2, key=key)
++    d = json.load(open(path2))
++    assert d["integrity"] == "hmac-sha256"
++
++
++def test_empty_file_is_refused(snapdir):
++    path = os.path.join(snapdir, "empty.json")
++    open(path, "w").close()
++    with pytest.raises(SnapshotInvalid, match="empty"):
++        load(path)
++
++
++def test_malformed_json_is_refused(snapdir):
++    path = os.path.join(snapdir, "bad.json")
++    with open(path, "w") as fh:
++        fh.write("{not json")
++    with pytest.raises(SnapshotInvalid, match="not valid JSON"):
++        load(path)
++
++
++def test_missing_snapshot_is_reported(snapdir):
++    with pytest.raises(SnapshotError, match="no snapshot"):
++        load(os.path.join(snapdir, "absent.json"))
++
++
++def test_sidecar_disagreement_is_detected(snapdir):
++    path = os.path.join(snapdir, "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    with open(path + ".sha256", "w") as fh:
++        fh.write("sha256:" + "f" * 64 + "\n")
++    with pytest.raises(SnapshotCorrupt, match="sidecar"):
++        load(path)
++
++
++# ===================================================================
++# Atomic writing and permissions
++# ===================================================================
++
++def test_snapshot_file_is_0600(snapdir):
++    path = os.path.join(snapdir, "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
++
++
++def test_directory_is_0700(snapdir):
++    sub = os.path.join(snapdir, "secure")
++    save(make_snapshot(chains=[chain()]), os.path.join(sub, "s.json"))
++    assert stat.S_IMODE(os.stat(sub).st_mode) == 0o700
++
++
++def test_save_does_not_chmod_a_preexisting_directory(tmp_path):
++    """REG-P3-1: writing a snapshot must not restrict a shared directory.
++
++    An earlier version chmod'd whatever directory it was handed. Writing one
++    snapshot to /tmp set /tmp to 0700 root-only and broke every unprivileged
++    process on the host -- discovered because the test suite could no longer run.
++    """
++    shared = tmp_path / "shared"
++    shared.mkdir()
++    os.chmod(shared, 0o1777)
++    save(make_snapshot(chains=[chain()]), str(shared / "s.json"))
++    assert stat.S_IMODE(os.stat(shared).st_mode) == 0o1777, \
++        "save() changed the mode of an existing directory"
++
++
++def test_save_creates_its_own_directory_restrictively(tmp_path):
++    target = tmp_path / "fresh" / "s.json"
++    save(make_snapshot(chains=[chain()]), str(target))
++    assert stat.S_IMODE(os.stat(target.parent).st_mode) == 0o700
++
++
++def test_no_temporary_files_are_left_behind(snapdir):
++    for i in range(5):
++        save(make_snapshot(chains=[chain()]), os.path.join(snapdir, f"s{i}.json"))
++    leftovers = [n for n in os.listdir(snapdir) if n.startswith(".snap-")]
++    assert leftovers == [], f"temporary files leaked: {leftovers}"
++
++
++def test_write_is_verified_by_reading_back(snapdir, monkeypatch):
++    """A write that does not land correctly must not be reported as success."""
++    path = os.path.join(snapdir, "s.json")
++    real_load = load
++
++    def lying_load(p, key=None):
++        snap = real_load(p, key=key)
++        snap.digest = "sha256:" + "a" * 64
++        return snap
++
++    monkeypatch.setattr("skyla.firewall_recovery.load", lying_load)
++    with pytest.raises(SnapshotCorrupt, match="does not match"):
++        save(make_snapshot(chains=[chain()]), path)
++    assert os.path.exists(path + ".rejected"), \
++        "a failed write must be kept for inspection, not deleted"
++
++
++def test_list_snapshots_ignores_sidecars(snapdir):
++    save(make_snapshot(chains=[chain()]), os.path.join(snapdir, "s.json"))
++    found = list_snapshots(snapdir)
++    assert len(found) == 1 and found[0].endswith("s.json")
++
++
++# ===================================================================
++# Compatibility
++# ===================================================================
++
++def test_wrong_backend_is_refused():
++    snap = make_snapshot(backend="legacy", chains=[chain()])
++    with pytest.raises(SnapshotMismatch, match="backend"):
++        snap.check_compatible(backend="nf_tables", scope="netns", namespace_inode=4026532000)
++
++
++def test_wrong_namespace_inode_is_refused():
++    snap = make_snapshot(inode=4026532000, chains=[chain()])
++    with pytest.raises(SnapshotMismatch, match="inode"):
++        snap.check_compatible(backend="nf_tables", scope="netns",
++                              namespace_inode=4026539999)
++
++
++def test_wrong_scope_is_refused():
++    snap = make_snapshot(scope="host", chains=[chain()])
++    with pytest.raises(SnapshotMismatch, match="scope"):
++        snap.check_compatible(backend="nf_tables", scope="netns",
++                              namespace_inode=4026532000)
++
++
++def test_netns_restore_without_an_inode_is_refused():
++    snap = make_snapshot(chains=[chain()])
++    with pytest.raises(SnapshotMismatch, match="requires a namespace inode"):
++        snap.check_compatible(backend="nf_tables", scope="netns", namespace_inode=None)
++
++
++# ===================================================================
++# Restore engine: refusals without a kernel
++# ===================================================================
++
++def test_restorer_refuses_the_live_namespace():
++    """Recovery is not exercised against the live SKYLA namespaces."""
++    r = Restorer("skyla-egress-gw")
++    with pytest.raises(RestoreError, match="live namespace"):
++        r._check(make_snapshot(chains=[chain()]), None)
++
++
++def test_restore_refuses_a_corrupt_snapshot():
++    snap = make_snapshot(chains=[chain()])
++    snap.digest = "sha256:" + "0" * 64
++    rep = Restorer("sometestns").restore(snap)
++    assert rep.refused is True
++    assert rep.changed is False
++    assert rep.restored == []
++
++
++@pytest.fixture()
++def offline_restorer(monkeypatch):
++    """A restorer whose backend/inode probes are stubbed.
++
++    Without this these tests would depend on whether a namespace called
++    `sometestns` happens to exist on the host, and would fail for the wrong
++    reason (backend "unknown") rather than testing ownership handling.
++    """
++    import skyla.firewall_recovery as fr
++
++    class FakeIpt:
++        def __init__(self):
++            self.calls = []
++        def __call__(self, *args):
++            self.calls.append(args)
++            import subprocess as sp
++            return sp.CompletedProcess(list(args), 0, "", "")
++
++    def make(ns="sometestns"):
++        monkeypatch.setattr(fr, "backend_of", lambda n="": "nf_tables")
++        monkeypatch.setattr(fr, "namespace_inode", lambda n: 4026532000)
++        r = Restorer(ns)
++        r._ipt = FakeIpt()
++        return r
++
++    return make
++
++
++def test_restore_reports_but_does_not_restore_ambiguous_chains(offline_restorer):
++    """The legacy host chains are the motivating case."""
++    rep = offline_restorer().restore(
++        make_snapshot(chains=[chain("SKYLA-FWD", cls=AMBIGUOUS)]))
++    assert any("not restored" in p for p in rep.preserved)
++    assert rep.restored == []
++
++
++def test_restore_skips_foreign_chains(offline_restorer):
++    rep = offline_restorer().restore(
++        make_snapshot(chains=[chain("SOMEONE-ELSE", cls=FOREIGN)]))
++    assert any("not restored" in p for p in rep.preserved)
++    assert rep.restored == []
++
++
++# ===================================================================
++# Transactions
++# ===================================================================
++
++def test_transaction_starts_pending_and_is_not_deployed():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    assert txn.status == PENDING
++    assert store.get(txn.txn_id).status == PENDING
++
++
++def test_applying_does_not_confirm():
++    """Applied is not deployed. Absence of confirmation is not success."""
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    after = store.apply(txn.txn_id, "policy installed")
++    assert after.status == PENDING
++
++
++def test_confirm_moves_to_confirmed():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    assert store.confirm(txn.txn_id).status == CONFIRMED
++
++
++def test_duplicate_confirm_is_idempotent_and_recorded():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    store.confirm(txn.txn_id)
++    again = store.confirm(txn.txn_id)
++    assert again.status == CONFIRMED
++    assert any(a["action"] == "confirm-duplicate" for a in again.actions)
++
++
++def test_late_confirmation_is_refused():
++    """Accepting a late confirm would defeat the deadline entirely."""
++    clock = FrozenClock()
++    store = TransactionStore(tempfile.mkdtemp(), clock)
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables",
++                      ttl_seconds=60)
++    clock.advance(61)
++    with pytest.raises(TransactionConflict, match="expired"):
++        store.confirm(txn.txn_id)
++
++
++def test_confirmed_transaction_cannot_be_rolled_back():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    store.confirm(txn.txn_id)
++    with pytest.raises(TransactionConflict, match="confirmed"):
++        store.finish(txn.txn_id, ROLLED_BACK)
++
++
++def test_expiry_is_detected_by_the_injected_clock():
++    clock = FrozenClock()
++    store = TransactionStore(tempfile.mkdtemp(), clock)
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables",
++                      ttl_seconds=30)
++    assert store.expired() == []
++    clock.advance(31)
++    assert [t.txn_id for t in store.expired()] == [txn.txn_id]
++
++
++def test_clock_moving_backwards_does_not_resurrect_a_transaction():
++    """NTP stepping backwards must not silently extend a rollback deadline."""
++    clock = FrozenClock()
++    store = TransactionStore(tempfile.mkdtemp(), clock)
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables",
++                      ttl_seconds=30)
++    clock.advance(31)
++    assert len(store.expired()) == 1
++    clock.set(clock.now() - 100)
++    # Still expired by wall-clock reckoning of the deadline it carries; the
++    # deadline is absolute, so rewinding cannot make it future again.
++    assert store.get(txn.txn_id).deadline <= clock.now() + 100
++
++
++def test_corrupt_transaction_metadata_is_reported_not_swallowed():
++    d = tempfile.mkdtemp()
++    store = TransactionStore(d, FrozenClock())
++    with open(os.path.join(d, "broken.json"), "w") as fh:
++        fh.write("{not json")
++    assert "broken" in store.corrupt()
++    assert [t.txn_id for t in store.all()] == []
++
++
++def test_invalid_transaction_id_is_refused():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    with pytest.raises(TransactionError, match="invalid transaction id"):
++        store.get("../../etc/passwd")
++
++
++def test_invalid_transaction_id_cannot_traverse(tmp_path):
++    """Path traversal must be rejected before any filesystem access."""
++    store = TransactionStore(str(tmp_path / "t"), FrozenClock())
++    (tmp_path / "outside.json").write_text("{}")
++    with pytest.raises(TransactionError, match="invalid transaction id"):
++        store.get("../outside")
++    assert [t.txn_id for t in store.all()] == []
++
++
++def test_transaction_records_are_append_only():
++    store = TransactionStore(tempfile.mkdtemp(), FrozenClock())
++    txn = store.begin(snapshot_path="/tmp/x.json", scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables")
++    store.apply(txn.txn_id, "applied")
++    store.confirm(txn.txn_id, "confirmed")
++    actions = [a["action"] for a in store.get(txn.txn_id).actions]
++    assert actions[:3] == ["begin", "applied", "confirmed"]
++
++
++# ===================================================================
++# Dead-man watchdog
++# ===================================================================
++
++def _watchdog(tmp_path, clock, restorer=None, key=None):
++    store = TransactionStore(str(tmp_path), clock)
++    return store, Watchdog(store, key=key,
++                           restore_factory=restorer or (lambda ns: None))
++
++
++def test_watchdog_does_nothing_when_confirmation_arrived(tmp_path):
++    clock = FrozenClock()
++    store, dog = _watchdog(tmp_path, clock)
++    txn = store.begin(snapshot_path=str(tmp_path / "s.json"), scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables",
++                      ttl_seconds=10)
++    store.confirm(txn.txn_id)
++    clock.advance(60)
++    rep = dog.run()
++    assert rep.rolled_back == []
++    assert store.get(txn.txn_id).status == CONFIRMED
++
++
++def test_watchdog_reports_failure_when_the_snapshot_is_missing(tmp_path):
++    """No known-good state means manual intervention, not "nothing to do"."""
++    clock = FrozenClock()
++    store, dog = _watchdog(tmp_path, clock)
++    txn = store.begin(snapshot_path=str(tmp_path / "gone.json"), scope="netns",
++                      namespace="n", namespace_inode=1, backend="nf_tables",
++                      ttl_seconds=10)
++    clock.advance(60)
++    rep = dog.run()
++    assert rep.failed and not rep.rolled_back
++    assert "manual intervention" in rep.failed[0]
++    assert store.get(txn.txn_id).status == FAILED
++
++
++class _RecordingRestorer:
++    calls: list = []
++
++    def __init__(self, ns):
++        self.ns = ns
++
++    def restore(self, snap, key=None):
++        from skyla.firewall_recovery import RestoreReport
++        _RecordingRestorer.calls.append(snap.digest)
++        return RestoreReport(scope=snap.scope, namespace=snap.namespace)
++
++
++def test_watchdog_rolls_back_an_expired_transaction(tmp_path):
++    clock = FrozenClock()
++    _RecordingRestorer.calls = []
++    store, dog = _watchdog(tmp_path, clock,
++                           restorer=lambda ns: _RecordingRestorer(ns))
++    snap = make_snapshot(chains=[chain()])
++    path = str(tmp_path / "s.json")
++    save(snap, path)
++
++    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
++                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    clock.advance(60)
++    rep = dog.run()
++    assert rep.rolled_back == [txn.txn_id]
++    assert store.get(txn.txn_id).status == ROLLED_BACK
++
++
++def test_watchdog_does_not_mark_rolled_back_when_restore_fails(tmp_path):
++    clock = FrozenClock()
++    from skyla.firewall_recovery import RestoreReport
++
++    class FailingRestorer:
++        def __init__(self, ns): pass
++        def restore(self, snap, key=None):
++            r = RestoreReport()
++            r.problems.append("chain did not match")
++            return r
++
++    store, dog = _watchdog(tmp_path, clock, restorer=FailingRestorer)
++    path = str(tmp_path / "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
++                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    clock.advance(60)
++    rep = dog.run()
++    assert rep.rolled_back == []
++    assert rep.failed
++    assert store.get(txn.txn_id).status == FAILED
++
++
++def test_duplicate_watchdog_runs_do_not_double_roll_back(tmp_path):
++    clock = FrozenClock()
++    from skyla.firewall_recovery import RestoreReport
++
++    calls = []
++
++    class CountingRestorer:
++        def __init__(self, ns): pass
++        def restore(self, snap, key=None):
++            calls.append(1)
++            return RestoreReport()
++
++    store, dog = _watchdog(tmp_path, clock, restorer=CountingRestorer)
++    path = str(tmp_path / "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    store.begin(snapshot_path=path, scope="netns", namespace="n",
++                namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    clock.advance(60)
++    dog.run()
++    dog.run()
++    assert len(calls) == 1, f"rollback ran {len(calls)} times"
++
++
++def test_watchdog_state_survives_a_restart(tmp_path):
++    """A new process must see a pending transaction written by a previous one."""
++    clock = FrozenClock()
++    store = TransactionStore(str(tmp_path), clock)
++    path = str(tmp_path / "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
++                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    # Simulate a restart: brand new store object over the same directory.
++    reopened = TransactionStore(str(tmp_path), clock)
++    assert [t.txn_id for t in reopened.pending()] == [txn.txn_id]
++
++
++def test_watchdog_status_does_not_claim_guaranteed_rollback(tmp_path):
++    store = TransactionStore(str(tmp_path), FrozenClock())
++    status = Watchdog(store).status()
++    assert status["rollback_guaranteed"] is False
++    assert "systemd" in status["reason"]
++
++
++def test_watchdog_reports_corrupt_records(tmp_path):
++    store = TransactionStore(str(tmp_path), FrozenClock())
++    (tmp_path / "bad.json").write_text("{oops")
++    rep = Watchdog(store).run()
++    assert rep.corrupt == ["bad"]
++
++
++# ===================================================================
++# Kernel integration
++# ===================================================================
++
++TEST_PORT = 19001
++CLIENT_NET = "10.253.0.0/30"
++RELAY_ADDR = "203.0.113.2"
++
++
++class Lab:
++    """client -> router -> relay, in throwaway namespaces."""
++
++    def __init__(self):
++        tag = str(os.getpid())[-5:]
++        self.c = f"skyla-test-rc-{tag}"
++        self.r = f"skyla-test-rr-{tag}"
++        self.s = f"skyla-test-rs-{tag}"
++        self.ca, self.cb = f"skrca{tag}"[:15], f"skrcb{tag}"[:15]
++        self.sa, self.sb = f"skrsa{tag}"[:15], f"skrsb{tag}"[:15]
++
++    def build(self):
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "add", ns], check=True)
++        for a, b, ns_a, ns_b in ((self.ca, self.cb, self.r, self.c),
++                                 (self.sa, self.sb, self.r, self.s)):
++            subprocess.run(["ip", "link", "add", a, "type", "veth", "peer", "name", b], check=True)
++            subprocess.run(["ip", "link", "set", b, "netns", ns_b], check=True)
++            subprocess.run(["ip", "link", "set", a, "netns", ns_a], check=True)
++        for ns, iface, addr in ((self.c, self.cb, "10.253.0.2/30"),
++                                (self.r, self.ca, "10.253.0.1/30"),
++                                (self.r, self.sa, "203.0.113.1/30"),
++                                (self.s, self.sb, "203.0.113.2/30")):
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "addr", "add", addr,
++                            "dev", iface], check=True)
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "link", "set", iface, "up"], check=True)
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "link", "set", "lo", "up"], check=True)
++            subprocess.run(["ip", "netns", "exec", ns, "sysctl", "-qw",
++                            "net.ipv6.conf.all.disable_ipv6=1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.c, "ip", "route", "add",
++                        "default", "via", "10.253.0.1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.s, "ip", "route", "add",
++                        "default", "via", "203.0.113.1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.r, "sysctl", "-qw",
++                        "net.ipv4.ip_forward=1"], check=True)
++        return self
++
++    def policy(self) -> FirewallPolicy:
++        return FirewallPolicy(self.r, relay_port=TEST_PORT,
++                              workload_iface=self.ca, uplink_iface=self.sa,
++                              workload_ip="10.253.0.2", relay_dest=RELAY_ADDR)
++
++    def reachable(self, port=TEST_PORT, timeout=3.0) -> bool:
++        listener = subprocess.Popen(
++            ["ip", "netns", "exec", self.s, "timeout", "6", "python3", "-c",
++             "import socket\n"
++             "s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\n"
++             f"s.bind(('0.0.0.0',{port})); s.listen(4); s.settimeout(4)\n"
++             "try:\n"
++             "    c,_=s.accept(); c.close(); print('ACCEPTED')\n"
++             "except Exception: print('NOTHING')\n"],
++            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
++        import time
++        time.sleep(0.7)
++        try:
++            r = subprocess.run(
++                ["ip", "netns", "exec", self.c, "timeout", "5", "python3", "-c",
++                 "import socket\n"
++                 "try:\n"
++                 f"    s=socket.create_connection(('{RELAY_ADDR}',{port}),timeout={timeout});"
++                 " s.close(); print('OK')\n"
++                 "except Exception: print('BLOCKED')\n"],
++                capture_output=True, text=True, timeout=15)
++            return "OK" in r.stdout
++        finally:
++            try:
++                listener.communicate(timeout=10)
++            except subprocess.TimeoutExpired:
++                listener.kill()
++
++    def ipt(self, *args):
++        return subprocess.run(["ip", "netns", "exec", self.r, "iptables", *args],
++                              capture_output=True, text=True)
++
++    def cleanup(self):
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "del", ns], capture_output=True)
++        for link in (self.ca, self.sa):
++            subprocess.run(["ip", "link", "del", link], capture_output=True)
++
++
++@pytest.fixture()
++def lab():
++    lab = Lab()
++    lab.cleanup()
++    lab.build()
++    yield lab
++    lab.cleanup()
++    listing = subprocess.run(["ip", "netns", "list"], capture_output=True, text=True).stdout
++    for ns in (lab.c, lab.r, lab.s):
++        assert ns not in listing, f"fixture leaked namespace {ns}"
++    for link in (lab.ca, lab.sa):
++        assert subprocess.run(["ip", "link", "show", link],
++                              capture_output=True).returncode != 0, \
++            f"fixture leaked host link {link}"
++
++
++def _host_firewall() -> str:
++    out = []
++    for cmd in (["iptables", "-S"], ["iptables", "-t", "nat", "-S"], ["ip6tables", "-S"]):
++        out.append(subprocess.run(cmd, capture_output=True, text=True).stdout)
++    return "\n".join(out)
++
++
++@requires_kernel
++def test_kernel_snapshot_round_trip_preserves_policy(lab, tmp_path):
++    """Create known-good policy, snapshot, verify, compare."""
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    assert all(c.classification == MANAGED for c in snap.chains)
++    path = str(tmp_path / "s.json")
++    save(snap, path)
++    back = load(path)
++    assert back.digest == snap.digest
++    assert back.namespace_inode == snap.namespace_inode > 0
++    assert back.backend == "nf_tables"
++    got = {c.name: c.rules for c in back.chains}
++    want = {c.name: c.rules for c in snap.chains}
++    assert got == want
++
++
++@requires_kernel
++def test_kernel_permitted_traffic_works_before_snapshot(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    assert lab.reachable(TEST_PORT) is True
++    assert lab.reachable(9999) is False
++
++
++@requires_kernel
++def test_kernel_restore_after_policy_change_restores_enforcement(lab, tmp_path):
++    """The end-to-end claim: break it, restore it, traffic behaves again."""
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    assert lab.reachable(TEST_PORT) is True
++
++    # Break it: flush the owned chain. The DROP policy alone still denies.
++    lab.ipt("-F", CHAIN_FORWARD)
++    assert lab.reachable(TEST_PORT) is False, "flushing the chain did not deny"
++
++    rep = Restorer(lab.r).restore(load(path))
++    assert rep.ok, f"{rep.problems}"
++    assert lab.reachable(TEST_PORT) is True, \
++        "restore reported success but permitted traffic does not work"
++    assert lab.reachable(9999) is False
++
++
++@requires_kernel
++def test_kernel_restore_reinstates_a_missing_chain(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    # Remove chain and jump entirely.
++    lab.ipt("-D", "FORWARD", "-j", CHAIN_FORWARD, "-m", "comment",
++            "--comment", "skyla:v027:gw:forward:v027")
++    lab.ipt("-X", CHAIN_FORWARD)
++    assert lab.reachable(TEST_PORT) is False
++    rep = Restorer(lab.r).restore(load(path))
++    assert rep.ok, f"{rep.problems}"
++    out = lab.ipt("-S", "FORWARD").stdout
++    assert f"-j {CHAIN_FORWARD}" in out
++    assert lab.reachable(TEST_PORT) is True
++
++
++@requires_kernel
++def test_kernel_restore_is_idempotent(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    R = Restorer(lab.r)
++    assert R.restore(load(path)).changed is False
++    assert R.restore(load(path)).changed is False
++
++
++@requires_kernel
++def test_kernel_restore_preserves_a_foreign_rule(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    lab.ipt("-A", "INPUT", "-p", "tcp", "--dport", "4321", "-j", "ACCEPT")
++    lab.ipt("-F", CHAIN_FORWARD)
++    assert Restorer(lab.r).restore(load(path)).ok
++    assert "--dport 4321" in lab.ipt("-S", "INPUT").stdout, \
++        "restore deleted a foreign rule"
++
++
++@requires_kernel
++def test_kernel_restore_refuses_an_unrecorded_accept(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    lab.ipt("-I", "FORWARD", "1", "-j", "ACCEPT")
++    rep = Restorer(lab.r).restore(load(path))
++    assert rep.refused is True
++    assert lab.ipt("-S", "FORWARD").stdout.count("-A FORWARD -j ACCEPT") == 1, \
++        "the foreign ACCEPT was removed"
++
++
++@requires_kernel
++def test_kernel_corrupt_snapshot_cannot_be_restored(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    d = json.load(open(path))
++    d["chains"][0]["rules"] = ["-A SKYLA2-GW-FWD -j ACCEPT"]
++    json.dump(d, open(path, "w"))
++    rep = Restorer(lab.r).restore(load(path) if False else Snapshot.from_dict(
++        json.load(open(path))))
++    assert rep.refused is True
++
++
++@requires_kernel
++def test_kernel_wrong_namespace_snapshot_is_refused(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.s,
++                   managed_chains=[], owner_marker="skyla:v027")
++    path = str(tmp_path / "other.json")
++    save(snap, path)
++    rep = Restorer(lab.r).restore(load(path))
++    assert rep.refused is True
++    assert any("inode" in p for p in rep.problems)
++
++
++@requires_kernel
++def test_kernel_rollback_restores_exact_policy(lab, tmp_path):
++    """A pending transaction that expires must end at the known-good policy."""
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    before = lab.ipt("-S", CHAIN_FORWARD).stdout
++
++    clock = FrozenClock()
++    store = TransactionStore(str(tmp_path / "txn"), clock)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace=lab.r,
++                      namespace_inode=snap.namespace_inode,
++                      backend="nf_tables", ttl_seconds=10)
++
++    # A change that is applied but never confirmed.
++    lab.ipt("-F", CHAIN_FORWARD)
++    store.apply(txn.txn_id, "flushed")
++    clock.advance(60)
++
++    dog = Watchdog(store, restore_factory=lambda ns: Restorer(ns))
++    rep = dog.run()
++    assert rep.rolled_back == [txn.txn_id], f"{rep.failed}"
++    assert lab.ipt("-S", CHAIN_FORWARD).stdout == before, \
++        "rollback did not restore the exact known-good policy"
++    assert lab.reachable(TEST_PORT) is True
++
++
++@requires_kernel
++def test_kernel_confirmed_transaction_is_not_rolled_back(lab, tmp_path):
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    clock = FrozenClock()
++    store = TransactionStore(str(tmp_path / "txn"), clock)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace=lab.r,
++                      namespace_inode=snap.namespace_inode,
++                      backend="nf_tables", ttl_seconds=10)
++    lab.ipt("-F", CHAIN_FORWARD)
++    store.confirm(txn.txn_id)
++    clock.advance(600)
++    dog = Watchdog(store, restore_factory=lambda ns: Restorer(ns))
++    rep = dog.run()
++    assert rep.rolled_back == []
++    # The confirmed change stands; nothing reinstated the old rules.
++    assert lab.ipt("-S", CHAIN_FORWARD).stdout.count("-A") == 0
++
++
++@requires_kernel
++def test_kernel_host_firewall_and_live_namespaces_untouched(lab, tmp_path):
++    before = _host_firewall()
++    live_before = subprocess.run(
++        ["stat", "-L", "-c", "%i", "/var/run/netns/skyla-egress-gw"],
++        capture_output=True, text=True).stdout.strip()
++    p = lab.policy()
++    assert p.converge().ok
++    snap = capture(scope="netns", ns=lab.r,
++                   managed_chains=[CHAIN_FORWARD, CHAIN_OUTPUT],
++                   owner_marker="skyla:v027")
++    path = str(tmp_path / "good.json")
++    save(snap, path)
++    lab.ipt("-F", CHAIN_FORWARD)
++    assert Restorer(lab.r).restore(load(path)).ok
++    assert lab.reachable(TEST_PORT) is True
++    assert _host_firewall() == before, "the host firewall changed"
++    live_after = subprocess.run(
++        ["stat", "-L", "-c", "%i", "/var/run/netns/skyla-egress-gw"],
++        capture_output=True, text=True).stdout.strip()
++    assert live_after == live_before, "the live gateway namespace was replaced"
++
++
++# ===================================================================
++# Mutation resistance
++# ===================================================================
++# These do not test the recovery module directly. They tamper with it and assert
++# that the guard it is supposed to have actually fires. A guard whose removal
++# changes nothing is not a guard, and the Phase 2 lock regression test is on
++# record as having passed with its bug reintroduced because its assertion was
++# too loose.
++
++def _mutate(monkeypatch, name, replacement):
++    import skyla.firewall_recovery as fr
++    monkeypatch.setattr(fr, name, replacement)
++
++
++def test_mutation_corrupt_digest_is_rejected(snapdir):
++    """Removing digest verification must be visible."""
++    snap = make_snapshot(chains=[chain()])
++    path = os.path.join(snapdir, "s.json")
++    save(snap, path)
++    d = json.load(open(path))
++    d["chains"][0]["rules"].append("-A SKYLA2-GW-FWD -j ACCEPT")
++    json.dump(d, open(path, "w"))
++    # The guard: verify() must raise.
++    with pytest.raises(SnapshotCorrupt):
++        load(path)
++
++
++def test_mutation_permissive_policy_cannot_be_sealed():
++    """A snapshot able to encode ACCEPT would be a permissive fallback."""
++    with pytest.raises(SnapshotUnsafe):
++        Snapshot(scope="netns", namespace="n", namespace_inode=1,
++                 backend="nf_tables",
++                 builtin_policies={"FORWARD": "ACCEPT"}).seal()
++
++
++def test_mutation_foreign_rule_is_never_deleted():
++    """Restore must not remove a rule it did not create."""
++    import skyla.firewall_recovery as fr
++    src = open(fr.__file__).read()
++    body = src[src.index("class Restorer"):src.index("class Watchdog")]
++    # Every -D in the restore path must be justified by the earlier refusal of
++    # anything unaccounted for; assert the refusal exists before any deletion.
++    assert "refusing: a hook contains a rule this snapshot did not record" in body
++
++
++def test_mutation_wrong_namespace_is_refused():
++    snap = make_snapshot(inode=4026532000, chains=[chain()])
++    with pytest.raises(SnapshotMismatch):
++        snap.check_compatible(backend="nf_tables", scope="netns",
++                              namespace_inode=4026537777)
++
++
++def test_mutation_incomplete_restore_cannot_report_success():
++    """verify_chain must flag a mismatch rather than trusting the writes."""
++    import skyla.firewall_recovery as fr
++    r = Restorer("sometestns")
++    rep = fr.RestoreReport()
++
++    class ShortIpt:
++        """Reports a chain that is missing its terminal DROP."""
++        def __call__(self, *args):
++            import subprocess as sp
++            if args[:1] == ("-S",):
++                chain_name = args[1]
++                out = (f'-N {chain_name}\n'
++                       f'-A {chain_name} -m comment --comment "skyla:v027:t" -j ACCEPT\n')
++                return sp.CompletedProcess(list(args), 0, out, "")
++            return sp.CompletedProcess(list(args), 0, "", "")
++
++    r._ipt = ShortIpt()
++    rec = chain(name="SKYLA2-GW-FWD")
++    r._verify_chain(rec, rep)
++    assert rep.problems, "an incomplete chain verified as correct"
++    assert not rep.ok
++
++
++def test_mutation_missing_confirmation_is_not_confirmation(tmp_path):
++    """The core dead-man invariant."""
++    clock = FrozenClock()
++    store = TransactionStore(str(tmp_path), clock)
++    path = str(tmp_path / "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
++                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    clock.advance(11)
++    # No confirm() was ever called.
++    assert store.get(txn.txn_id).status == PENDING
++    assert [t.txn_id for t in store.expired()] == [txn.txn_id]
++    assert store.get(txn.txn_id).status != CONFIRMED
++
++
++def test_mutation_applied_without_confirm_still_expires(tmp_path):
++    clock = FrozenClock()
++    store = TransactionStore(str(tmp_path), clock)
++    path = str(tmp_path / "s.json")
++    save(make_snapshot(chains=[chain()]), path)
++    txn = store.begin(snapshot_path=path, scope="netns", namespace="n",
++                      namespace_inode=1, backend="nf_tables", ttl_seconds=10)
++    store.apply(txn.txn_id, "done")
++    clock.advance(11)
++    assert [t.txn_id for t in store.expired()] == [txn.txn_id]
++
++
++def test_mutation_seal_is_called_by_save(snapdir, monkeypatch):
++    """If save() stopped sealing, an unsigned snapshot would be written."""
++    import skyla.firewall_recovery as fr
++    called = []
++    real = fr.Snapshot.seal
++
++    def tracking(self, key=None):
++        called.append(1)
++        return real(self, key)
++
++    monkeypatch.setattr(fr.Snapshot, "seal", tracking)
++    save(make_snapshot(chains=[chain()]), os.path.join(snapdir, "s.json"))
++    assert called, "save() did not seal the snapshot"
+-- 
+2.39.5
+

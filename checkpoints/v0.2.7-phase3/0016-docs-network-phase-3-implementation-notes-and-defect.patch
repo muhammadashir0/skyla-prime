@@ -1,0 +1,101 @@
+From 74485ec39f18294953f3fb8decf1a0e23161ee6f Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 08:22:45 +0000
+Subject: [PATCH 16/16] docs(network): phase 3 implementation notes and defect
+ record
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ V027_PHASE3_RECOVERY_ARCHITECTURE.md | 79 ++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+
+diff --git a/V027_PHASE3_RECOVERY_ARCHITECTURE.md b/V027_PHASE3_RECOVERY_ARCHITECTURE.md
+index 8de4cac..5fae55f 100644
+--- a/V027_PHASE3_RECOVERY_ARCHITECTURE.md
++++ b/V027_PHASE3_RECOVERY_ARCHITECTURE.md
+@@ -243,3 +243,82 @@ protection it does not have.
+ * No counters in snapshots; no whole-table restores.
+ 
+ Production remains **NO-GO**.
++
++---
++
++# Implementation notes (added with 046dd7d)
++
++## Snapshot schema as built
++
++`format_version`, `policy_version`, `scope`, `namespace`, `namespace_inode`,
++`backend`, `iptables_version`, `kernel_release`, `captured_at`, `chains[]`,
++`builtin_policies{}`, `integrity`, `digest`, `mac`.
++
++Each chain carries `name`, `table`, `classification`, ordered `rules`, and
++`hooks[]` (`parent` + the exact jump rule). Classification is decided once at
++capture and recorded; restore never re-infers it.
++
++`seal()` validates before computing a digest. Sealing is what makes a snapshot
++look authoritative, so an object that recorded a permissive built-in policy must
++never acquire a valid digest — including in memory.
++
++## Restore as built
++
++Order of operations, each re-reading the kernel rather than trusting the previous
++command:
++
++1. Verify digest/HMAC, then scope + inode + backend.
++2. **Scan every hook for unaccounted rules that permit traffic.** An `ACCEPT` or
++   `REJECT` in the parent chain is evaluated before the owned chain, so restoring
++   underneath it yields a firewall that verifies clean and enforces nothing.
++   Refuse.
++3. **Scan for references to our chains the snapshot did not record.** Refuse.
++4. Only then converge: restrict the baseline, rebuild owned chain content, then
++   converge each hook to exactly the recorded jump.
++
++Steps 2 and 3 refuse all-or-nothing before any mutation, so a refusal leaves the
++firewall exactly as it was.
++
++## Transaction lifecycle
++
++`pending → confirmed`, with `failed` / `rolled-back` / `expired` terminal.
++`apply()` records that a change was made and leaves the transaction **pending** —
++applied is not deployed. `confirm()` is refused after the deadline; accepting a
++late confirmation would defeat the deadline's entire purpose.
++
++## Dead-man
++
++`Watchdog.run()` finds expired pending transactions and restores their snapshot.
++It is honest about its limits, in the code and in `status()`:
++
++* It only runs when something runs it. Without a supervisor, a reboot or a kill
++  means **rollback is not guaranteed**, and `status()` returns
++  `rollback_guaranteed: False` with that reason rather than implying protection.
++* A missing snapshot is reported as a failure needing manual intervention, never
++  as "nothing to do".
++* Duplicate runs do not double-roll-back (state transition is the gate), which is
++  tested.
++
++## Defects found during implementation
++
++| # | Defect | Found by |
++|---|---|---|
++| 1 | Rules re-added from a snapshot embedded literal `"` into comments, so every restored rule differed from its source while a listing looked correct | kernel test |
++| 2 | A hook `ACCEPT` before the owned chain was invisible to restore, which reported success with the bypass in place | kernel test |
++| 3 | Hook convergence broke out after inserting a jump instead of re-checking, leaving duplicates | kernel test |
++| 4 | `_locked()` built the lock path before validating the transaction id, so a traversal id reached the filesystem | unit test |
++| 5 | `seal()` computed a digest without validating | unit test |
++| 6 | `save()` chmod'd any directory it was given; one snapshot to `/tmp` made `/tmp` 0700 root-only and broke every unprivileged process, including the suite | host breakage |
++
++Defect 6 is the most instructive: a security-hardening step ("restrict the
++snapshot directory") applied to a directory that was not ours, and the damage
++appeared as an unrelated permissions failure elsewhere. The module now only
++tightens directories it created.
++
++## Not verified
++
++* Reboot survival, watchdog supervision, timer persistence — **Phase 4**.
++* Restore against the live host or live gateway — **out of scope by design**;
++  `Restorer` refuses a live `skyla-egress*` namespace.
++* Snapshot substitution by an actor who already has root — **not mitigated**,
++  and the design says so instead of implying the HMAC covers it.
+-- 
+2.39.5
+

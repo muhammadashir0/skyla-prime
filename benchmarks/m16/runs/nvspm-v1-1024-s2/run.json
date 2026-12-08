@@ -1,0 +1,210 @@
+{
+ "run_id": "nvspm-v1-1024-s2",
+ "tokenizer": "nvspm-v1-1024",
+ "seed": 2,
+ "tokenizer_fingerprint": "2299972b8664c8cd03ff902866be56a87d2129451deb50dc4076656032c80b7c",
+ "vocab_size": 1024,
+ "parameters": {
+  "vocab_size": 1024,
+  "total": 290368,
+  "embedding": 66560,
+  "non_embedding": 223808
+ },
+ "architecture": {
+  "d": 64,
+  "L": 3,
+  "T": 128
+ },
+ "data": {
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+  "exposure_bytes": 3000000,
+  "train_text_sha256": "366af1fc328e1f7e2068e88340b8d66d6cb2de6f443578698bacf728409220f5",
+  "regime": "A: equal original-text exposure"
+ },
+ "training": {
+  "tokens_in_stream": 1427750,
+  "tokens_consumed": 1427456,
+  "steps": 1394,
+  "batch_size": 8,
+  "ctx": 128,
+  "optimizer_updates": 1394,
+  "epochs": 1.0,
+  "lr": 0.05,
+  "schedule": "cosine"
+ },
+ "compute": {
+  "wall_clock_s": 403.3,
+  "tokens_per_s": 3539.4,
+  "token_positions_processed": 1427456
+ },
+ "eval": {
+  "val_loss": 6.186068981692258
+ },
+ "final_weights_sha256": "bfd806f90223195405b67b846d91cf12619ce6c452fc0340e991469db7368035",
+ "history": {
+  "spec": {
+   "model_id": "nvspm-v1-1024-s2",
+   "seed": 2,
+   "steps": 1394,
+   "batch_size": 8,
+   "ctx": 128,
+   "lr": 0.05,
+   "warmup": 27,
+   "schedule": "cosine",
+   "min_lr_ratio": 0.1,
+   "momentum": 0.9,
+   "nesterov": false,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "eval_every": 174,
+   "eval_batches": 10,
+   "dataset": "m14-split-v1 train, truncated to exposure bytes",
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "tokenizer_fingerprint": "2299972b8664c8cd03ff902866be56a87d2129451deb50dc4076656032c80b7c",
+   "notes": "M16 regime A: equal original-text exposure"
+  },
+  "params": 290368,
+  "history": [
+   {
+    "step": 1,
+    "tokens": 1024,
+    "epochs": 0.0007172123971283488,
+    "train_loss": 6.937525228558795,
+    "val_loss": 6.939291175416338,
+    "grad_norm": 0.9367670316850282,
+    "update_to_weight": 0.0001490127870117116,
+    "lr": 0.003703703703703704,
+    "elapsed_s": 0.4293000239995308,
+    "tok_per_s": 2385.2782267748466,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 174,
+    "tokens": 178176,
+    "epochs": 0.12479495710033268,
+    "train_loss": 6.15311348531791,
+    "val_loss": 6.58702585700283,
+    "grad_norm": 0.21460924453328806,
+    "update_to_weight": 0.0012795126988901309,
+    "lr": 0.048728209743721496,
+    "elapsed_s": 50.30384278600104,
+    "tok_per_s": 3541.9958025470023,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 348,
+    "tokens": 356352,
+    "epochs": 0.24958991420066537,
+    "train_loss": 5.910846639085432,
+    "val_loss": 6.5851822575930425,
+    "grad_norm": 0.8564191855946514,
+    "update_to_weight": 0.0027357816361604534,
+    "lr": 0.044150223151213704,
+    "elapsed_s": 100.37840693298494,
+    "tok_per_s": 3550.086227587864,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 522,
+    "tokens": 534528,
+    "epochs": 0.37438487130099807,
+    "train_loss": 5.499615868272386,
+    "val_loss": 6.429457285411289,
+    "grad_norm": 0.9694820310268147,
+    "update_to_weight": 0.002853612337683249,
+    "lr": 0.036945077326664376,
+    "elapsed_s": 150.02353658797801,
+    "tok_per_s": 3562.9609337101433,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 696,
+    "tokens": 712704,
+    "epochs": 0.49917982840133074,
+    "train_loss": 5.292867164629371,
+    "val_loss": 6.383874611066994,
+    "grad_norm": 1.163379015438941,
+    "update_to_weight": 0.0017807970834379373,
+    "lr": 0.02824963783633413,
+    "elapsed_s": 201.2228608269943,
+    "tok_per_s": 3541.863966504098,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 870,
+    "tokens": 890880,
+    "epochs": 0.6239747855016634,
+    "train_loss": 5.159388764983427,
+    "val_loss": 6.280010155479734,
+    "grad_norm": 1.6763820715223252,
+    "update_to_weight": 0.001224964404713299,
+    "lr": 0.019435916570166592,
+    "elapsed_s": 250.9172924789891,
+    "tok_per_s": 3550.4926392213442,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1044,
+    "tokens": 1069056,
+    "epochs": 0.7487697426019961,
+    "train_loss": 4.89350936033232,
+    "val_loss": 6.204104127980008,
+    "grad_norm": 1.3440366670334942,
+    "update_to_weight": 0.0008217565698636025,
+    "lr": 0.011894588534902734,
+    "elapsed_s": 301.1081514520047,
+    "tok_per_s": 3550.405377087252,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1218,
+    "tokens": 1247232,
+    "epochs": 0.8735646997023289,
+    "train_loss": 5.109391760006065,
+    "val_loss": 6.118492948175036,
+    "grad_norm": 1.4290352720576087,
+    "update_to_weight": 0.00043047530473373053,
+    "lr": 0.006815563883083227,
+    "elapsed_s": 351.833987171005,
+    "tok_per_s": 3544.9446201278924,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1392,
+    "tokens": 1425408,
+    "epochs": 0.9983596568026615,
+    "train_loss": 4.837757017128768,
+    "val_loss": 6.105456841611284,
+    "grad_norm": 1.09906966280946,
+    "update_to_weight": 0.0003766499239934603,
+    "lr": 0.005000237670054326,
+    "elapsed_s": 402.48988359898794,
+    "tok_per_s": 3541.475346546037,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1394,
+    "tokens": 1427456,
+    "epochs": 0.9997940815969182,
+    "train_loss": 4.918900409415152,
+    "val_loss": 6.0744896600232625,
+    "grad_norm": 1.091957964864032,
+    "update_to_weight": 0.0003498623589774027,
+    "lr": 0.005000000000000001,
+    "elapsed_s": 403.3053296019789,
+    "tok_per_s": 3539.3928500988395,
+    "peak_rss_mb": 617.2890625
+   }
+  ],
+  "tokens_processed": 1427456,
+  "epochs": 0.9997940815969182,
+  "duration_s": 403.3053590740019,
+  "tok_per_s": 3539.3925914534607,
+  "peak_rss_mb": 617.2890625,
+  "stopped_early": false,
+  "final_train_loss": 4.918900409415152,
+  "final_val_loss": 6.0744896600232625,
+  "weights_sha256": "bfd806f90223195405b67b846d91cf12619ce6c452fc0340e991469db7368035"
+ }
+}

@@ -1,0 +1,573 @@
+{
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "m10_reference": {
+  "negatives_refused": "12/13",
+  "positives_admitted": "10/28"
+ },
+ "n_chunks": 10336,
+ "n_documents": 451,
+ "n_negatives": 13,
+ "n_positives": 28,
+ "probes": {
+  "baseline_m10_gate": {
+   "admitted_qids": [
+    "v2-m02",
+    "v2-m07",
+    "v2-x01",
+    "v2-x03",
+    "v2-x04",
+    "v2-p01",
+    "v2-p02",
+    "v2-p03",
+    "v2-c01",
+    "v2-c02"
+   ],
+   "leaked_qids": [
+    "v2-n12"
+   ],
+   "negatives_leaked": "1/13",
+   "positives_admitted": "10/28",
+   "verdict": "BASELINE: the shipped gate. It is the only probe here that keeps the refusal rate; every candidate signal below buys positives by leaking refusals."
+  },
+  "corpus_ceiling": {
+   "missing_term_classes": {
+    "absent_from_corpus": 2,
+    "present_but_not_co_located": 41,
+    "rare_or_morphological": 6
+   },
+   "missing_term_share": {
+    "absent_from_corpus": 0.041,
+    "present_but_not_co_located": 0.837,
+    "rare_or_morphological": 0.122
+   },
+   "rows": [
+    {
+     "ceiling": 0.571,
+     "df": {
+      "always": 33,
+      "come": 40,
+      "half": 53
+     },
+     "missing": [
+      "half",
+      "always",
+      "come"
+     ],
+     "n_terms": 7,
+     "qid": "v2-m01"
+    },
+    {
+     "ceiling": 0.571,
+     "df": {
+      "longest": 6,
+      "prove": 41,
+      "two": 754
+     },
+     "missing": [
+      "prove",
+      "longest",
+      "two"
+     ],
+     "n_terms": 7,
+     "qid": "v2-m03"
+    },
+    {
+     "ceiling": 0.5,
+     "df": {
+      "divided": 18,
+      "number": 256,
+      "remainder": 17
+     },
+     "missing": [
+      "remainder",
+      "number",
+      "divided"
+     ],
+     "n_terms": 6,
+     "qid": "v2-m04"
+    },
+    {
+     "ceiling": 0.667,
+     "df": {
+      "totient": 2
+     },
+     "missing": [
+      "totient"
+     ],
+     "n_terms": 3,
+     "qid": "v2-m05"
+    },
+    {
+     "ceiling": 0.636,
+     "df": {
+      "formed": 31,
+      "inside": 84,
+      "rectangles": 1,
+      "true": 82
+     },
+     "missing": [
+      "inside",
+      "true",
+      "rectangles",
+      "formed"
+     ],
+     "n_terms": 11,
+     "qid": "v2-m06"
+    },
+    {
+     "ceiling": 0.714,
+     "df": {
+      "releases": 40,
+      "speed": 46
+     },
+     "missing": [
+      "speed",
+      "releases"
+     ],
+     "n_terms": 7,
+     "qid": "v2-s01"
+    },
+    {
+     "ceiling": 0.571,
+     "df": {
+      "happens": 25,
+      "reaches": 30,
+      "second": 128
+     },
+     "missing": [
+      "happens",
+      "reaches",
+      "second"
+     ],
+     "n_terms": 7,
+     "qid": "v2-s02"
+    },
+    {
+     "ceiling": 0.429,
+     "df": {
+      "entering": 11,
+      "neuron": 39,
+      "sodium": 20,
+      "voltage": 45
+     },
+     "missing": [
+      "sodium",
+      "entering",
+      "neuron",
+      "voltage"
+     ],
+     "n_terms": 7,
+     "qid": "v2-s03"
+    },
+    {
+     "ceiling": 0.6,
+     "df": {
+      "inherited": 40,
+      "sex": 49
+     },
+     "missing": [
+      "sex",
+      "inherited"
+     ],
+     "n_terms": 5,
+     "qid": "v2-s04"
+    },
+    {
+     "ceiling": 0.571,
+     "df": {
+      "acting": 24,
+      "even": 136,
+      "lose": 14
+     },
+     "missing": [
+      "lose",
+      "even",
+      "acting"
+     ],
+     "n_terms": 7,
+     "qid": "v2-s05"
+    },
+    {
+     "ceiling": 0.6,
+     "df": {
+      "get": 34,
+      "let": 309
+     },
+     "missing": [
+      "get",
+      "let"
+     ],
+     "n_terms": 5,
+     "qid": "v2-s06"
+    },
+    {
+     "ceiling": 0.5,
+     "df": {
+      "keeps": 17,
+      "needs": 36,
+      "shape": 62
+     },
+     "missing": [
+      "keeps",
+      "shape",
+      "needs"
+     ],
+     "n_terms": 6,
+     "qid": "v2-s07"
+    },
+    {
+     "ceiling": 0.6,
+     "df": {
+      "matter": 113,
+      "need": 84
+     },
+     "missing": [
+      "need",
+      "matter"
+     ],
+     "n_terms": 5,
+     "qid": "v2-s08"
+    },
+    {
+     "ceiling": 0.333,
+     "df": {
+      "attacking": 1,
+      "body's": 10,
+      "stops": 10,
+      "tissues": 90
+     },
+     "missing": [
+      "stops",
+      "attacking",
+      "body's",
+      "tissues"
+     ],
+     "n_terms": 6,
+     "qid": "v2-s09"
+    },
+    {
+     "ceiling": 0.286,
+     "df": {
+      "carbon": 178,
+      "dioxide": 4,
+      "drying": 6,
+      "plant": 252,
+      "taking": 2
+     },
+     "missing": [
+      "plant",
+      "drying",
+      "taking",
+      "carbon",
+      "dioxide"
+     ],
+     "n_terms": 7,
+     "qid": "v2-s10"
+    },
+    {
+     "ceiling": 0.333,
+     "df": {
+      "greet": 0,
+      "politely": 1
+     },
+     "missing": [
+      "greet",
+      "politely"
+     ],
+     "n_terms": 3,
+     "qid": "v2-l01"
+    },
+    {
+     "ceiling": 0.5,
+     "df": {
+      "someone": 4,
+      "tells": 3
+     },
+     "missing": [
+      "someone",
+      "tells"
+     ],
+     "n_terms": 4,
+     "qid": "v2-l02"
+    },
+    {
+     "ceiling": 0.667,
+     "df": {
+      "hei\u00dfen": 0
+     },
+     "missing": [
+      "hei\u00dfen"
+     ],
+     "n_terms": 3,
+     "qid": "v2-x02"
+    }
+   ],
+   "unreachable_positives": 18,
+   "verdict": "DECISIVE: 18/28 positives cannot be covered even by the best passage in the entire corpus. The gap is 1-4 terms per question, and 84% of those terms are ordinary frame words ('prove', 'two', 'always', 'comes') that the question uses but the textbook does not need. This is a VOCABULARY mismatch, not a threshold."
+  },
+  "coverage_relaxation": {
+   "document_level": {
+    "admitted_qids": [
+     "v2-m02",
+     "v2-m07",
+     "v2-s01",
+     "v2-s02",
+     "v2-s03",
+     "v2-s04",
+     "v2-s05",
+     "v2-s06",
+     "v2-s07",
+     "v2-s08",
+     "v2-x01",
+     "v2-x03",
+     "v2-x04",
+     "v2-p01",
+     "v2-p02",
+     "v2-p03",
+     "v2-c01",
+     "v2-c02"
+    ],
+    "leaked_qids": [
+     "v2-n03",
+     "v2-n07",
+     "v2-n09",
+     "v2-n12"
+    ],
+    "negatives_leaked": "4/13",
+    "positives_admitted": "18/28"
+   },
+   "verdict": "REFUTED: document-level coverage admits 18/28 positives but leaks 4 negatives (v2-n03, v2-n07, v2-n09, v2-n12), because single documents span whole subjects. Windowed coverage at K=2,3,4 admits 10/28 at every width -- identical to the shipped gate, recovering zero questions -- and still leaks v2-n12, so it adds cost and no gain.",
+   "window_k2": {
+    "admitted_qids": [
+     "v2-m02",
+     "v2-m07",
+     "v2-x01",
+     "v2-x03",
+     "v2-x04",
+     "v2-p01",
+     "v2-p02",
+     "v2-p03",
+     "v2-c01",
+     "v2-c02"
+    ],
+    "leaked_qids": [
+     "v2-n12"
+    ],
+    "negatives_leaked": "1/13",
+    "positives_admitted": "10/28"
+   },
+   "window_k3": {
+    "admitted_qids": [
+     "v2-m02",
+     "v2-m07",
+     "v2-x01",
+     "v2-x03",
+     "v2-x04",
+     "v2-p01",
+     "v2-p02",
+     "v2-p03",
+     "v2-c01",
+     "v2-c02"
+    ],
+    "leaked_qids": [
+     "v2-n12"
+    ],
+    "negatives_leaked": "1/13",
+    "positives_admitted": "10/28"
+   },
+   "window_k4": {
+    "admitted_qids": [
+     "v2-m02",
+     "v2-m07",
+     "v2-x01",
+     "v2-x03",
+     "v2-x04",
+     "v2-p01",
+     "v2-p02",
+     "v2-p03",
+     "v2-c01",
+     "v2-c02"
+    ],
+    "leaked_qids": [
+     "v2-n12"
+    ],
+    "negatives_leaked": "1/13",
+    "positives_admitted": "10/28"
+   }
+  },
+  "document_spread": {
+   "frame_max": 0.133,
+   "frame_spread": {
+    "always": 0.051,
+    "change": 0.133,
+    "come": 0.0621,
+    "even": 0.1264,
+    "get": 0.0399,
+    "happens": 0.0443,
+    "longest": 0.0089,
+    "needs": 0.0532,
+    "prove": 0.0754,
+    "rather": 0.1175,
+    "taking": 0.0022,
+    "tells": 0.0067
+   },
+   "separates": false,
+   "topic_min": 0.0022,
+   "topic_spread": {
+    "angle": 0.1973,
+    "derivative": 0.0111,
+    "enzyme": 0.0843,
+    "membrane": 0.0754,
+    "photosystem": 0.0133,
+    "protein": 0.0953,
+    "right": 0.2106,
+    "sodium": 0.0244,
+    "totient": 0.0022,
+    "triangle": 0.1086,
+    "voltage": 0.0177
+   },
+   "verdict": "REFUTED: generic and topic terms overlap; generic 'taking' and 'tells' sit BELOW topic 'totient'."
+  },
+  "domain_entropy": {
+   "frame_entropy": {
+    "always": 0.788,
+    "change": 0.034,
+    "come": 0.686,
+    "even": 0.412,
+    "get": 0.936,
+    "inside": 0.204,
+    "let": 0.222,
+    "needs": 0.31,
+    "prove": 0.635,
+    "rather": 0.032,
+    "second": 0.258,
+    "true": 0.754
+   },
+   "frame_values": [
+    0.032,
+    0.034,
+    0.204,
+    0.222,
+    0.258,
+    0.31,
+    0.412,
+    0.635,
+    0.686,
+    0.754,
+    0.788,
+    0.936
+   ],
+   "separates": false,
+   "topic_entropy": {
+    "derivative": -0.0,
+    "enzyme": -0.0,
+    "membrane": -0.0,
+    "mitochondria": -0.0,
+    "photosystem": -0.0,
+    "protein": -0.0,
+    "sodium": -0.0,
+    "triangle": 0.381,
+    "voltage": -0.0
+   },
+   "topic_values": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    0.381
+   ],
+   "verdict": "REFUTED: entropy is high for 'always'/'get'/'prove' but 'rather' 0.03, 'change' 0.03 and 'needs' 0.31 are frame words with LOW entropy. No threshold separates."
+  },
+  "idf_discriminator": {
+   "frame_idf": {
+    "always": 5.73,
+    "come": 5.54,
+    "divided": 6.33,
+    "even": 4.33,
+    "formed": 5.79,
+    "get": 5.7,
+    "happens": 6.0,
+    "inside": 4.81,
+    "let": 3.51,
+    "needs": 5.65,
+    "prove": 5.52,
+    "rather": 3.51,
+    "releases": 5.54,
+    "second": 4.39,
+    "tells": 7.99,
+    "true": 4.83
+   },
+   "frame_median": 5.54,
+   "frame_range": [
+    3.51,
+    7.99
+   ],
+   "frame_terms_below_topic_median": "6/16",
+   "separates": false,
+   "topic_idf": {
+    "enzyme": 3.77,
+    "immune": 4.02,
+    "membrane": 3.19,
+    "mitochondria": 5.08,
+    "photosystem": 6.5,
+    "protein": 3.25,
+    "sodium": 6.22,
+    "totient": 8.33,
+    "voltage": 5.43,
+    "water": 3.11
+   },
+   "topic_median": 5.08,
+   "topic_range": [
+    3.11,
+    8.33
+   ],
+   "verdict": "REFUTED: the two IDF ranges overlap almost completely -- frame words span 3.5-8.0, topic words 3.1-8.3, medians 5.5 vs 5.1 -- so no threshold on IDF can select content words. The M10 choice of DISTINCTIVE_IDF=2.0 was never a content/scaffolding rule; it only discards the most frequent words."
+  },
+  "leave_one_out_influence": {
+   "samples": {
+    "v2-m01": {
+     "always": 0.0,
+     "angle": 0.6,
+     "circle": 0.4,
+     "come": 0.0,
+     "drawn": 0.4,
+     "half": 0.4,
+     "right": 0.4
+    },
+    "v2-m02": {
+     "angles": 0.3,
+     "equal": 0.2,
+     "follows": 0.0,
+     "opposite": 0.2,
+     "sides": 0.6,
+     "triangle": 0.7,
+     "two": 0.3
+    },
+    "v2-m03": {
+     "equals": 0.1,
+     "longest": 0.0,
+     "prove": 0.0,
+     "side": 0.2,
+     "square": 0.6,
+     "squares": 0.6,
+     "two": 0.1
+    },
+    "v2-m04": {
+     "divided": 0.5,
+     "number": 0.7,
+     "one": 0.6,
+     "others": 0.6,
+     "remainder": 0.8,
+     "several": 0.7
+    }
+   },
+   "verdict": "REFUTED: 'come' and 'always' score 0.000 but so do the topic terms 'prove'/'longest' on v2-m03. Influence does not discriminate frame from content."
+  }
+ },
+ "query_set": "benchmarks/v2/queries.json",
+ "schema": "skyla-m11-refutation-ledger/1"
+}

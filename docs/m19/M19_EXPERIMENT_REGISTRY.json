@@ -1,0 +1,1568 @@
+{
+  "schema": "m19-experiment-registry-v1",
+  "states_used": [
+    "EVALUATED",
+    "REJECTED",
+    "INCOMPLETE",
+    "APPROVED"
+  ],
+  "approval_rule": "APPROVED requires a completed human review AND a held-out victory across paired seeds AND verified checkpoint restore. Loss alone can never produce APPROVED, and no entry here is APPROVED because no human review was performed.",
+  "research_vs_production": {
+    "research_approved": [
+      "M17-L4-EN",
+      "M19-lr0.01-h2148",
+      "M19-lr0.02-h2148",
+      "M19-lr0.04-h2148",
+      "M19-lr0.08-h2148",
+      "M19-lr0.16-h2148",
+      "M19-pilot",
+      "M19-seed1-h8593-lr0.02",
+      "M19-seed1-h8593-lr0.16",
+      "M19-seed2-h8593-lr0.02",
+      "M19-seed2-h8593-lr0.16",
+      "M19-seed3-h8593-lr0.02",
+      "M19-seed3-h8593-lr0.16"
+    ],
+    "production_approved": [],
+    "note": "research approval means 'this result is usable as evidence'. It is not production approval, and none of these models is production-approved."
+  },
+  "n_experiments": 19,
+  "n_approved": 0,
+  "experiments": [
+    {
+      "id": "M17-L4-EN",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "inherited champion checkpoint, the object M19 tries to beat",
+      "architecture": "d64 L3 heads4 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": null,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, no weight decay, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon = 11718 (its own run)",
+      "tokens": 11999232,
+      "updates": null,
+      "weights_sha256": "72e101fd48be16bf4a765d557792e83d4c0fdd410c6706cf06c205bf26ffad6b",
+      "validation": {
+        "in_distribution_bits": 5.6683,
+        "bigram_bits": 5.8051,
+        "delta": 0.1368,
+        "ci95": [
+          0.0992,
+          0.2267
+        ],
+        "verdict": "MODEL_WINS"
+      },
+      "held_out_test": {
+        "delta": 0.0565,
+        "ci95": [
+          -0.0464,
+          0.0984
+        ],
+        "verdict": "INDISTINGUISHABLE"
+      },
+      "generation_audit": "docs/m19/M19_GENERATION_AUDIT.json (included as a checkpoint)",
+      "human_eval_status": "NOT_PERFORMED",
+      "known_limitations": [
+        "loses to the bigram on dialogue in every population (val -0.3052, test -0.7572, OOD -3.1156)",
+        "greedy decoding degenerates into 'coure the coure'",
+        "no CJK coverage"
+      ],
+      "approval_evidence": []
+    },
+    {
+      "id": "M19-lr0.01-h2148",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "LR screening point",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.01,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+      "updates": 2148,
+      "tokens": 2144351,
+      "config_sha256": "34290b0275cf504f79617943c59b689d1736edb28f1a252567c08dc127cd9125",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1085440,
+          "in_distribution_bits": 7.5802,
+          "delta_vs_bigram": -1.775,
+          "ci95": [
+            -1.8412,
+            -1.6028
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "007deda957452712",
+          "by_source_delta": {
+            "src7-algorithms-python": -1.5994,
+            "src7-biology-textbook": -1.8444,
+            "src7-dialogue-corpus": -0.5802,
+            "src7-euclid-heath": -2.1855
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2199552,
+          "in_distribution_bits": 7.2581,
+          "delta_vs_bigram": -1.453,
+          "ci95": [
+            -1.5149,
+            -1.2971
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "4689503132be281e",
+          "by_source_delta": {
+            "src7-algorithms-python": -1.2993,
+            "src7-biology-textbook": -1.5145,
+            "src7-dialogue-corpus": -0.4009,
+            "src7-euclid-heath": -1.8071
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 2148,
+        "in_distribution_bits": 7.2581,
+        "delta_vs_bigram": -1.453,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-lr0.02-h2148",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "LR screening point",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+      "updates": 2148,
+      "tokens": 2144351,
+      "config_sha256": "ca8077cf547aef6e478c53ca863078e4bedc8fe98ee32d6484217ef6eab7f95e",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1085440,
+          "in_distribution_bits": 6.992,
+          "delta_vs_bigram": -1.1869,
+          "ci95": [
+            -1.24,
+            -1.0578
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "4595cafef74f72da",
+          "by_source_delta": {
+            "src7-algorithms-python": -1.0808,
+            "src7-biology-textbook": -1.2366,
+            "src7-dialogue-corpus": -0.3024,
+            "src7-euclid-heath": -1.4653
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2199552,
+          "in_distribution_bits": 6.6654,
+          "delta_vs_bigram": -0.8603,
+          "ci95": [
+            -0.9076,
+            -0.7507
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "dfb4f7e0d6c24ea0",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.7333,
+            "src7-biology-textbook": -0.9023,
+            "src7-dialogue-corpus": -0.1413,
+            "src7-euclid-heath": -1.1456
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 2148,
+        "in_distribution_bits": 6.6654,
+        "delta_vs_bigram": -0.8603,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-lr0.04-h2148",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "LR screening point",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.04,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+      "updates": 2148,
+      "tokens": 2144351,
+      "config_sha256": "807a180bb76e9a8d007cc0dd0e0333e7751c90cc47720c17190674807268fe2a",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1085440,
+          "in_distribution_bits": 6.4854,
+          "delta_vs_bigram": -0.6803,
+          "ci95": [
+            -0.7184,
+            -0.5952
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "ebd0017e4ed359d7",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.563,
+            "src7-biology-textbook": -0.7135,
+            "src7-dialogue-corpus": -0.1201,
+            "src7-euclid-heath": -0.9323
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2199552,
+          "in_distribution_bits": 6.1779,
+          "delta_vs_bigram": -0.3728,
+          "ci95": [
+            -0.4073,
+            -0.3048
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "850af1d6867f2c5f",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.2899,
+            "src7-biology-textbook": -0.3972,
+            "src7-dialogue-corpus": 0.1289,
+            "src7-euclid-heath": -0.6208
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 2148,
+        "in_distribution_bits": 6.1779,
+        "delta_vs_bigram": -0.3728,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-lr0.08-h2148",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "LR screening point",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.08,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+      "updates": 2148,
+      "tokens": 2144351,
+      "config_sha256": "ddd1e0a252a9482551af2203f18a806717f6f584499d5d204ead0df8427261d5",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1085440,
+          "in_distribution_bits": 6.2479,
+          "delta_vs_bigram": -0.4428,
+          "ci95": [
+            -0.4682,
+            -0.382
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "fef7df2d28f703e4",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.3185,
+            "src7-biology-textbook": -0.4637,
+            "src7-dialogue-corpus": -0.0724,
+            "src7-euclid-heath": -0.7123
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2199552,
+          "in_distribution_bits": 5.9541,
+          "delta_vs_bigram": -0.1489,
+          "ci95": [
+            -0.1769,
+            -0.0949
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "df3f949693213dae",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.0837,
+            "src7-biology-textbook": -0.1669,
+            "src7-dialogue-corpus": 0.223,
+            "src7-euclid-heath": -0.3418
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 2148,
+        "in_distribution_bits": 5.9541,
+        "delta_vs_bigram": -0.1489,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-lr0.16-h2148",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "LR screening point",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.16,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 2148",
+      "updates": 2148,
+      "tokens": 2144351,
+      "config_sha256": "7e487b4800888f4292eed6368fe1d7d01dc995c84beaaa2751ddc28fca5fdc22",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1085440,
+          "in_distribution_bits": 6.2881,
+          "delta_vs_bigram": -0.4829,
+          "ci95": [
+            -0.5093,
+            -0.436
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "46293f0db8a48645",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.4137,
+            "src7-biology-textbook": -0.4983,
+            "src7-dialogue-corpus": -0.1362,
+            "src7-euclid-heath": -0.6953
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2199552,
+          "in_distribution_bits": 5.927,
+          "delta_vs_bigram": -0.1218,
+          "ci95": [
+            -0.1464,
+            -0.0727
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "80ae41d3bf14b0ec",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.1044,
+            "src7-biology-textbook": -0.1385,
+            "src7-dialogue-corpus": 0.2429,
+            "src7-euclid-heath": -0.2329
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 2148,
+        "in_distribution_bits": 5.927,
+        "delta_vs_bigram": -0.1218,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-pilot",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "07468b1cd1c50531d306a121b1a6bc5980cd6e84d8bffc90c4e7a6b6ce35a463",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 200,
+          "tokens": 204800,
+          "in_distribution_bits": 8.2442,
+          "delta_vs_bigram": -2.4391,
+          "ci95": [
+            -2.5144,
+            -2.225
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "6e827553609e4cfc",
+          "by_source_delta": {
+            "src7-algorithms-python": -2.2082,
+            "src7-biology-textbook": -2.5264,
+            "src7-dialogue-corpus": -1.0446,
+            "src7-euclid-heath": -2.8907
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 200,
+        "in_distribution_bits": 8.2442,
+        "delta_vs_bigram": -2.4391,
+        "verdict": "BASELINE_WINS"
+      },
+      "known_limitations": [
+        "does not beat the token bigram on held-out in-distribution text",
+        "loses to the bigram on: src7-algorithms-python, src7-biology-textbook, src7-dialogue-corpus, src7-euclid-heath",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed1-h8593-lr0.02",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "a288d8f9fe739fa52fb07a2f22463bec030254e100e8f718ada2338407588d90",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.8615,
+          "delta_vs_bigram": -1.0563,
+          "ci95": [
+            -1.1068,
+            -0.9383
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "f013fa2db2808b11",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.9415,
+            "src7-biology-textbook": -1.1011,
+            "src7-dialogue-corpus": -0.2572,
+            "src7-euclid-heath": -1.3464
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.3257,
+          "delta_vs_bigram": -0.5205,
+          "ci95": [
+            -0.5563,
+            -0.4488
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "15f94bd84db3a7dc",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.4558,
+            "src7-biology-textbook": -0.5464,
+            "src7-dialogue-corpus": 0.0465,
+            "src7-euclid-heath": -0.7657
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 5.9984,
+          "delta_vs_bigram": -0.1932,
+          "ci95": [
+            -0.2212,
+            -0.1197
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "8d17029b56bcef2d",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.1634,
+            "src7-biology-textbook": -0.2221,
+            "src7-dialogue-corpus": 0.2869,
+            "src7-euclid-heath": -0.2678
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.8251,
+          "delta_vs_bigram": -0.0199,
+          "ci95": [
+            -0.0522,
+            0.0865
+          ],
+          "verdict": "INDISTINGUISHABLE",
+          "weights_sha256_prefix": "d51ceae4778e6eb3",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.0175,
+            "src7-biology-textbook": -0.0639,
+            "src7-dialogue-corpus": 0.3744,
+            "src7-euclid-heath": 0.1444
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.8251,
+        "delta_vs_bigram": -0.0199,
+        "verdict": "INDISTINGUISHABLE"
+      },
+      "known_limitations": [
+        "loses to the bigram on: src7-biology-textbook",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed1-h8593-lr0.16",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.16,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "8b419d45ea635b9404a579305e9eac27a167125e2bc5734f1b6720ae77c9de8a",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.3176,
+          "delta_vs_bigram": -0.5125,
+          "ci95": [
+            -0.5363,
+            -0.4766
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "a6a9d1f8e299b867",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.4747,
+            "src7-biology-textbook": -0.5216,
+            "src7-dialogue-corpus": -0.1628,
+            "src7-euclid-heath": -0.7439
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.0461,
+          "delta_vs_bigram": -0.241,
+          "ci95": [
+            -0.27,
+            -0.2027
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "9c8d68d24abf8916",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.3549,
+            "src7-biology-textbook": -0.2506,
+            "src7-dialogue-corpus": 0.1215,
+            "src7-euclid-heath": -0.1825
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 5.7185,
+          "delta_vs_bigram": 0.0867,
+          "ci95": [
+            0.0544,
+            0.1915
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "74a39f4a93d66106",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.0414,
+            "src7-biology-textbook": 0.0468,
+            "src7-dialogue-corpus": 0.3194,
+            "src7-euclid-heath": 0.4848
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.4863,
+          "delta_vs_bigram": 0.3188,
+          "ci95": [
+            0.2777,
+            0.4622
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "500c7feaf73f898b",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.2609,
+            "src7-biology-textbook": 0.2646,
+            "src7-dialogue-corpus": 0.4511,
+            "src7-euclid-heath": 0.9958
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.4863,
+        "delta_vs_bigram": 0.3188,
+        "verdict": "MODEL_WINS"
+      },
+      "known_limitations": [
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed2-h8593-lr0.02",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 2,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "ea657028dca9ff52413134fb88b4caa722dc2237364cb573f132eb12e1e53521",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.8394,
+          "delta_vs_bigram": -1.0342,
+          "ci95": [
+            -1.0827,
+            -0.9169
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "4c65232f443c111b",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.9086,
+            "src7-biology-textbook": -1.0807,
+            "src7-dialogue-corpus": -0.2305,
+            "src7-euclid-heath": -1.328
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.3381,
+          "delta_vs_bigram": -0.533,
+          "ci95": [
+            -0.5778,
+            -0.4326
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "f47ae7027e5dfab0",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.3889,
+            "src7-biology-textbook": -0.5716,
+            "src7-dialogue-corpus": 0.089,
+            "src7-euclid-heath": -0.8179
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 6.0029,
+          "delta_vs_bigram": -0.1977,
+          "ci95": [
+            -0.2267,
+            -0.1353
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "99e5ea9a66e07c56",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.1958,
+            "src7-biology-textbook": -0.2217,
+            "src7-dialogue-corpus": 0.272,
+            "src7-euclid-heath": -0.2705
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.8179,
+          "delta_vs_bigram": -0.0127,
+          "ci95": [
+            -0.0448,
+            0.079
+          ],
+          "verdict": "INDISTINGUISHABLE",
+          "weights_sha256_prefix": "663ef5c2bebb891c",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.023,
+            "src7-biology-textbook": -0.0515,
+            "src7-dialogue-corpus": 0.3593,
+            "src7-euclid-heath": 0.1075
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.8179,
+        "delta_vs_bigram": -0.0127,
+        "verdict": "INDISTINGUISHABLE"
+      },
+      "known_limitations": [
+        "loses to the bigram on: src7-biology-textbook",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed2-h8593-lr0.16",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 2,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.16,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "cbbf23f9849fb5874e86806ee03f65086088078568a90be804b25ad00b782a23",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.3095,
+          "delta_vs_bigram": -0.5044,
+          "ci95": [
+            -0.5441,
+            -0.4653
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "08cd591a6fdd2595",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.5326,
+            "src7-biology-textbook": -0.5141,
+            "src7-dialogue-corpus": -0.1298,
+            "src7-euclid-heath": -0.6198
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.0056,
+          "delta_vs_bigram": -0.2004,
+          "ci95": [
+            -0.2237,
+            -0.1171
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "e8196af8862605a3",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.1407,
+            "src7-biology-textbook": -0.2367,
+            "src7-dialogue-corpus": 0.1678,
+            "src7-euclid-heath": -0.1547
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 5.73,
+          "delta_vs_bigram": 0.0752,
+          "ci95": [
+            0.04,
+            0.2211
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "62cb9c4c52725934",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.1017,
+            "src7-biology-textbook": 0.0184,
+            "src7-dialogue-corpus": 0.3556,
+            "src7-euclid-heath": 0.5054
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.5057,
+          "delta_vs_bigram": 0.2995,
+          "ci95": [
+            0.2526,
+            0.4721
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "9a710a76160fd47c",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.3246,
+            "src7-biology-textbook": 0.2344,
+            "src7-dialogue-corpus": 0.4474,
+            "src7-euclid-heath": 0.9374
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.5057,
+        "delta_vs_bigram": 0.2995,
+        "verdict": "MODEL_WINS"
+      },
+      "known_limitations": [
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed3-h8593-lr0.02",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 3,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.02,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "a5cf8b3568f7828d52921cadd0516ef6bdfd01289775f0d5b088961ae6032568",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.8755,
+          "delta_vs_bigram": -1.0703,
+          "ci95": [
+            -1.1215,
+            -0.9398
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "89db3a5dbe3f0eba",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.9242,
+            "src7-biology-textbook": -1.1225,
+            "src7-dialogue-corpus": -0.1721,
+            "src7-euclid-heath": -1.4069
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.3118,
+          "delta_vs_bigram": -0.5066,
+          "ci95": [
+            -0.5406,
+            -0.4199
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "a03d4bd9567b3bd5",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.4372,
+            "src7-biology-textbook": -0.5428,
+            "src7-dialogue-corpus": 0.0286,
+            "src7-euclid-heath": -0.6101
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 5.9942,
+          "delta_vs_bigram": -0.189,
+          "ci95": [
+            -0.2162,
+            -0.123
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "1a05724448ac8e05",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.1723,
+            "src7-biology-textbook": -0.2129,
+            "src7-dialogue-corpus": 0.3146,
+            "src7-euclid-heath": -0.3177
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.8142,
+          "delta_vs_bigram": -0.0091,
+          "ci95": [
+            -0.0375,
+            0.0785
+          ],
+          "verdict": "INDISTINGUISHABLE",
+          "weights_sha256_prefix": "808ee4fbc27a010b",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.0021,
+            "src7-biology-textbook": -0.0457,
+            "src7-dialogue-corpus": 0.3722,
+            "src7-euclid-heath": 0.1247
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.8142,
+        "delta_vs_bigram": -0.0091,
+        "verdict": "INDISTINGUISHABLE"
+      },
+      "known_limitations": [
+        "loses to the bigram on: src7-biology-textbook",
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M19-seed3-h8593-lr0.16",
+      "parent": null,
+      "state": "EVALUATED",
+      "role": "full-horizon trajectory",
+      "architecture": "d64 L3 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 3,
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.16,
+      "schedule": "cosine, warmup 100, min_lr_ratio 0.05, horizon 8593",
+      "updates": 8593,
+      "tokens": 2144351,
+      "config_sha256": "4dc3bfc044464590fad4c2a98afadc2134214ec2612341e093df7b2e4fb31a06",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 1074,
+          "tokens": 1095680,
+          "in_distribution_bits": 6.5433,
+          "delta_vs_bigram": -0.7382,
+          "ci95": [
+            -0.7825,
+            -0.6488
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "2599ac3880306c5d",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.6368,
+            "src7-biology-textbook": -0.7714,
+            "src7-dialogue-corpus": -0.1614,
+            "src7-euclid-heath": -0.9712
+          }
+        },
+        {
+          "step": 2148,
+          "tokens": 2191360,
+          "in_distribution_bits": 6.088,
+          "delta_vs_bigram": -0.2829,
+          "ci95": [
+            -0.302,
+            -0.2221
+          ],
+          "verdict": "BASELINE_WINS",
+          "weights_sha256_prefix": "6e2f2c4f30f04da2",
+          "by_source_delta": {
+            "src7-algorithms-python": -0.3214,
+            "src7-biology-textbook": -0.3071,
+            "src7-dialogue-corpus": 0.0386,
+            "src7-euclid-heath": -0.1586
+          }
+        },
+        {
+          "step": 4296,
+          "tokens": 4382720,
+          "in_distribution_bits": 5.7528,
+          "delta_vs_bigram": 0.0523,
+          "ci95": [
+            0.0159,
+            0.1772
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "9d4fadc08d12657f",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.0347,
+            "src7-biology-textbook": 0.0007,
+            "src7-dialogue-corpus": 0.4292,
+            "src7-euclid-heath": 0.4291
+          }
+        },
+        {
+          "step": 8593,
+          "tokens": 8799232,
+          "in_distribution_bits": 5.5151,
+          "delta_vs_bigram": 0.29,
+          "ci95": [
+            0.2499,
+            0.4384
+          ],
+          "verdict": "MODEL_WINS",
+          "weights_sha256_prefix": "609e4f83b6af7193",
+          "by_source_delta": {
+            "src7-algorithms-python": 0.2646,
+            "src7-biology-textbook": 0.2349,
+            "src7-dialogue-corpus": 0.4499,
+            "src7-euclid-heath": 0.8937
+          }
+        }
+      ],
+      "best_checkpoint": {
+        "step": 8593,
+        "in_distribution_bits": 5.5151,
+        "delta_vs_bigram": 0.29,
+        "verdict": "MODEL_WINS"
+      },
+      "known_limitations": [
+        "generation is measured pseudo-English at every sampling configuration (M19 G6 FAIL), not merely unverified",
+        "human review not performed"
+      ]
+    },
+    {
+      "id": "M22-ctx128-s1",
+      "parent": "ckpt-8593",
+      "state": "REJECTED",
+      "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+      "architecture": "d64 L3 heads4 ctx128 vocab512",
+      "parameters": 224320,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "seed2_result": {
+        "heldout_id_bits": 5.6126,
+        "heldout_ood_bits": 10.9128
+      },
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.05,
+      "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+      "sequence_construction": "BOS/EOS, no padding",
+      "updates": 8000,
+      "tokens": 8192000,
+      "held_out": {
+        "in_distribution_bits": 5.5875,
+        "out_of_distribution_bits": 11.3712
+      },
+      "vs_champion_id_bits": 0.1157,
+      "paired_seed_spread_bits": 0.0251,
+      "generation_eval": {
+        "prompt_set": "m22-prompts-v1",
+        "eos_terminations": "0/12",
+        "coherent_outputs": 0,
+        "verdict": "NO_IMPROVEMENT"
+      },
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 8000,
+          "in_distribution_bits": 5.5875,
+          "weights_sha256_prefix": "7bf157b0ef108661"
+        }
+      ],
+      "known_limitations": [
+        "total tokens held equal, so optimizer updates differ across contexts",
+        "fresh initialisation; not a continuation of the champion",
+        "78% of training tokens come from one biology textbook",
+        "rejected: held-out loss worse than champion and generation unchanged"
+      ]
+    },
+    {
+      "id": "M22-ctx256-s1",
+      "parent": "ckpt-8593",
+      "state": "REJECTED",
+      "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+      "architecture": "d64 L3 heads4 ctx256 vocab512",
+      "parameters": 232512,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "seed2_result": {
+        "heldout_id_bits": 5.7882,
+        "heldout_ood_bits": 9.0762
+      },
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.05,
+      "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+      "sequence_construction": "BOS/EOS, no padding",
+      "updates": 4000,
+      "tokens": 8192000,
+      "held_out": {
+        "in_distribution_bits": 5.7662,
+        "out_of_distribution_bits": 10.4799
+      },
+      "vs_champion_id_bits": 0.2929,
+      "paired_seed_spread_bits": 0.022,
+      "generation_eval": {
+        "prompt_set": "m22-prompts-v1",
+        "eos_terminations": "0/12",
+        "coherent_outputs": 0,
+        "verdict": "NO_IMPROVEMENT"
+      },
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 4000,
+          "in_distribution_bits": 5.7662,
+          "weights_sha256_prefix": "b5617e8bbebb8859"
+        }
+      ],
+      "known_limitations": [
+        "total tokens held equal, so optimizer updates differ across contexts",
+        "fresh initialisation; not a continuation of the champion",
+        "78% of training tokens come from one biology textbook",
+        "rejected: held-out loss worse than champion and generation unchanged"
+      ]
+    },
+    {
+      "id": "M22-ctx512-s1",
+      "parent": "ckpt-8593",
+      "state": "REJECTED",
+      "role": "context-scaling challenger; evidence AGAINST the context hypothesis",
+      "architecture": "d64 L3 heads4 ctx512 vocab512",
+      "parameters": 248896,
+      "tokenizer": "nvtok-v1",
+      "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+      "seed": 1,
+      "seed2_result": {
+        "heldout_id_bits": 6.0339,
+        "heldout_ood_bits": 10.033
+      },
+      "optimizer": "SGD + momentum 0.9, clip 1.0, weight decay 0.0, float64",
+      "lr": 0.05,
+      "schedule": "cosine, warmup min(200, steps//8), min_lr_ratio 0.05",
+      "sequence_construction": "BOS/EOS, no padding",
+      "updates": 2000,
+      "tokens": 8192000,
+      "held_out": {
+        "in_distribution_bits": 6.0511,
+        "out_of_distribution_bits": 8.9905
+      },
+      "vs_champion_id_bits": 0.5582,
+      "paired_seed_spread_bits": 0.0172,
+      "generation_eval": {
+        "prompt_set": "m22-prompts-v1",
+        "eos_terminations": "0/12",
+        "coherent_outputs": 0,
+        "verdict": "NO_IMPROVEMENT"
+      },
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": [],
+      "checkpoints": [
+        {
+          "step": 2000,
+          "in_distribution_bits": 6.0511,
+          "weights_sha256_prefix": "70fefca5cd8db077"
+        }
+      ],
+      "known_limitations": [
+        "total tokens held equal, so optimizer updates differ across contexts",
+        "fresh initialisation; not a continuation of the champion",
+        "78% of training tokens come from one biology textbook",
+        "rejected: held-out loss worse than champion and generation unchanged"
+      ]
+    },
+    {
+      "id": "M23-audit-implementation",
+      "parent": "ckpt-8593",
+      "state": "REJECTED",
+      "role": "code audit: is M22's failure an implementation defect?",
+      "architecture": "d64 L3 ctx128 vocab512 (audited as-is)",
+      "parameters": 224320,
+      "findings": [
+        "C kernel == Python reference to 1e-16 on attention-dependent sequences",
+        "analytic gradients == central differences to 5.6e-7",
+        "attention entropy in layers 1-2 == uniform bound (5.24 vs 5.25)",
+        "layers 1-2 numerically indistinguishable from untrained initialisation",
+        "replacing attention with uniform averaging IMPROVES held-out by 0.0293 bits",
+        "model has ONE attention head, not four as all prior reports state"
+      ],
+      "verdict": "IMPLEMENTATION_CORRECT",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": []
+    },
+    {
+      "id": "M23-synthetic-contextual",
+      "parent": "M23-audit-implementation",
+      "state": "REJECTED",
+      "role": "can the architecture learn any contextual task a local n-gram cannot?",
+      "architecture": "d64 L2 ctx6-18 vocab512",
+      "parameters": 166528,
+      "tasks": [
+        "associative retrieval (2/4/8 keys)",
+        "copy/induction",
+        "controls: constant-after-SEP, fixed bigram"
+      ],
+      "results": {
+        "controls_acc": 1.0,
+        "retrieval_acc_best_over_all_configs": 0.383,
+        "retrieval_acc_typical": 0.26,
+        "chance": [
+          0.5,
+          0.25,
+          0.125
+        ],
+        "query_switch_KL_bits": 0.00729,
+        "predictions_changed_by_query_switch": "0/40",
+        "one_line_rule_acc": 1.0
+      },
+      "ruled_out": [
+        "head count (multi-head 0.36/0.30)",
+        "init scale 8x (0.383)",
+        "learning rate 0.02-0.2",
+        "depth 1-3",
+        "value-path gradient dominance (damping to 0 changed nothing)"
+      ],
+      "verdict": "NO_CONTEXTUAL_CAPABILITY",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": []
+    },
+    {
+      "id": "M23-context-distance",
+      "parent": "M23-synthetic-contextual",
+      "state": "REJECTED",
+      "role": "does accuracy depend on the DISTANCE of the relevant information?",
+      "architecture": "d64 L2 ctx4-66 vocab512",
+      "parameters": 166528,
+      "distances_tested": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "native_acc_by_distance": [
+        0.113,
+        0.14,
+        0.153,
+        0.107,
+        0.113,
+        0.123
+      ],
+      "interpretation": "flat at chance from 2 to 64 positions: the model never reads the distant information, rather than forgetting it",
+      "verdict": "DISTANCE_IRRELEVANT_BECAUSE_INFORMATION_NEVER_USED",
+      "human_eval_status": "NOT_PERFORMED",
+      "approval_evidence": []
+    }
+  ],
+  "milestones": {
+    "M22": {
+      "question": "does a longer context window improve native language generation?",
+      "answer": "NO - monotone worse in-distribution, generation unchanged at all contexts",
+      "deciding_evidence": [
+        "model saturates after ~16 tokens of context (gain k=16->128 is 0.002-0.037 bits)",
+        "order-5 n-gram at 5.102 bits beats every neural model incl. 1.34M-param M21 shapes",
+        "EOS 0/12 is structurally guaranteed: <eos> is never a target under plain encoding"
+      ],
+      "n_approved_after": 0
+    },
+    "M23": {
+      "question": "can the native transformer learn contextual patterns beyond local n-grams?",
+      "answer": "NO - and the implementation is not at fault; the architecture does not attend",
+      "deciding_evidence": [
+        "replacing attention with uniform averaging improves held-out by 0.0293 bits",
+        "switching only the query key changes 0 of 40 predictions (0.007 bits KL)",
+        "layers 1-2 attention entropy 5.24 vs uniform 5.25, identical to untrained init",
+        "controls at 1.000 prove the harness works; retrieval never exceeds 0.383 (chance 0.50)",
+        "distance from 2 to 64 positions is flat at chance"
+      ],
+      "documented_corrections": [
+        "model has one attention head, not four",
+        "context beyond ~16 tokens is unusable because attention contributes nothing"
+      ],
+      "n_approved_after": 0,
+      "publication": "NOT PUBLISHED - github.com:443 unreachable; API shows remote at M21 tip"
+    },
+    "M24": {
+      "title": "Attention learning, positional encoding and query-conditioned retrieval",
+      "gate": "NOT PASSED",
+      "publication": "NOT PUBLISHED",
+      "headline": {
+        "answer_only_mask_vs_all_position_loss": {
+          "chance": 0.5,
+          "all": [
+            0.225,
+            0.26,
+            0.225
+          ],
+          "answer": [
+            0.495,
+            0.385,
+            0.55
+          ],
+          "ngram_order5": 0.695,
+          "note": "mask helps, but result is below the 0.500 floor"
+        },
+        "positional_schemes": {
+          "absolute": 0.5,
+          "none": 0.445,
+          "relative": 0.468,
+          "rope": 0.478,
+          "query_kl_bits": {
+            "absolute": 0.004,
+            "none": 0.016,
+            "relative": 0.005,
+            "rope": 0.023
+          },
+          "note": "no scheme produces query conditioning; position is not the lever"
+        },
+        "generalisation": {
+          "seen": 0.633,
+          "heldout_keys": 0.66,
+          "heldout_values": 0.0,
+          "both": 0.0,
+          "note": "model learns copy-the-first-value, which is query-free and key-independent"
+        }
+      },
+      "defect_found": "kernel had no loss mask; only informative position was 1/6 of the loss at ctx 6, 1/66 at ctx 64",
+      "measurement_error_corrected": "retrieval generator sampled values with replacement, inflating a query-agnostic model to 0.625; all 'above chance' claims were compared to the wrong floor",
+      "adopted": [
+        "loss mask (bit-identical when unused; FD-verified)"
+      ],
+      "rejected": [
+        "relative position bias",
+        "RoPE",
+        "no position"
+      ],
+      "n_approved": 0,
+      "tests": "tests/m24/ (27 passing, 58 s)",
+      "bundle": "docs/m24/"
+    },
+    "M25": {
+      "title": "Query-conditioned learning: benchmark validation, learning signals, generalization",
+      "gate": {
+        "gate0_benchmark_validity": "PASSED after repair",
+        "gate1_basic_learning": "PASSED",
+        "gate2_query_conditioned_relational": "FAILED",
+        "gate3_language": "OUT OF SCOPE"
+      },
+      "final_status": "BASIC LEARNING ONLY",
+      "publication": "NOT ATTEMPTED (excluded from this milestone by instruction)",
+      "headline": {
+        "basic_learning": {
+          "constant": 1.0,
+          "read_slot0": 1.0,
+          "copy_last": 1.0,
+          "single_pair": 1.0
+        },
+        "heldout_bindings_A_novel": {
+          "mean": 0.047,
+          "seeds": [
+            0.053,
+            0.065,
+            0.022
+          ],
+          "floor": 0.52
+        },
+        "memorized_map": {
+          "mean": 1.0,
+          "train_loss": 0.0,
+          "new_bindings": 0.115
+        },
+        "permutation": {
+          "D_permutation": 1.0,
+          "note": "order-invariant where the table applies"
+        },
+        "unseen_values": 0.0,
+        "unseen_keys": 0.482,
+        "query_mechanism": {
+          "acc_correct_query": 0.012,
+          "acc_corrupted_query": 0.463,
+          "sensitivity_bits": 6.43,
+          "directed": 0.809,
+          "tracking": 0.0,
+          "note": "answers from a memorised table, not from the context"
+        }
+      },
+      "defects_fixed": [
+        "n-gram stored order-1 and looked up order (M24, mislabelled every reported order)",
+        "loss mask was never used in train_kernel.train() (production pathway gap)",
+        "M25's own first 'unseen bindings' split had 47% binding overlap with training"
+      ],
+      "new_finding": "layer-1 Q/K receive ~1/80th of the layer-0 gradient",
+      "tests": "tests/m25 (32) + tests/m24 (27) = 59 passing",
+      "n_approved": 0,
+      "reconciliation": {
+        "date": "M25 final reconciliation pass",
+        "refs_verified": {
+          "local_head": "b592863",
+          "local_tree": "883dc41",
+          "remote_head": "b592863",
+          "remote_tree": "883dc41",
+          "identical": true
+        },
+        "discrepancy_resolved": "68960c3/77c50e5 is the direct parent of b592863; it was the tip at PR creation and b592863 adds only tools/m25_api_publish.py",
+        "corrections": [
+          "query sensitivity is 2.4-17.2 bits across split/seed, not a single 6.43; the stable finding is the directed-vs-tracking decomposition",
+          "the table-fallback mechanism belongs to the fixed-map model (0.012 correct vs 0.463 corrupted); the random-map model that produced 0.047 shows only 0.128 vs 0.110 and does not fall back on a table",
+          "every headline result now carries split/config/seed/checkpoint/evaluator in docs/m25/RESULTS_LEDGER.md"
+        ],
+        "independent_reproduction": {
+          "config": "d32 L1 ctx6 6000 steps",
+          "seed": 7,
+          "A_novel": 0.012,
+          "memorized": 1.0,
+          "floor": 0.513,
+          "note": "different architecture and seed; corroborates rather than replicates"
+        },
+        "tests": {
+          "new": "tests/m25/test_production_path.py (8)",
+          "total": "67 passing",
+          "note": "episode_train previously had no pytest coverage"
+        },
+        "decision": "BASIC LEARNING ONLY \u2014 QUERY-CONDITIONED GENERALIZATION NOT DEMONSTRATED",
+        "n_approved": 0
+      }
+    }
+  },
+  "M26": {
+    "milestone": "M26",
+    "status": "PREVIOUS-TOKEN SELECTION DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL"
+    },
+    "report": "docs/m26/M26_RESEARCH_REPORT.md",
+    "spec": "docs/m26/BENCHMARK_SPEC.md",
+    "data": [
+      "docs/m26/data/phaseC_direct.json",
+      "docs/m26/data/phaseC_curriculum2.json",
+      "docs/m26/data/phaseD_mechanism.json",
+      "docs/m26/data/phaseE_gradients.json"
+    ],
+    "n_approved": 0
+  },
+  "M27": {
+    "milestone": "M27",
+    "status": "CONTINUATION RETRIEVAL DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "FAIL",
+      "G3": "PASS",
+      "G4": "FAIL",
+      "G5": "FAIL"
+    },
+    "report": "docs/m27/M27_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m27/data/phaseA_audit.json",
+      "docs/m27/data/phaseB_memorize.json",
+      "docs/m27/data/phaseC_ladder.json",
+      "docs/m27/data/phaseD_3seed.json",
+      "docs/m27/data/phaseE_circuit.json"
+    ],
+    "n_approved": 0
+  },
+  "M28": {
+    "milestone": "M28",
+    "status": "CONTINUATION RETRIEVAL DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "FAIL",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m28/M28_RESEARCH_REPORT.md",
+    "checkpoint": "docs/m28/data/task3_seed1_ckpt.json",
+    "data": [
+      "docs/m28/data/m28_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M29": {
+    "milestone": "M29",
+    "status": "MULTI-ASSOCIATION MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "FAIL",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m29/M29_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m29/data/m29_pilots.json"
+    ],
+    "n_approved": 0
+  }
+}

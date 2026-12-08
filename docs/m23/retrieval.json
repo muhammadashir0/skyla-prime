@@ -1,0 +1,131 @@
+[
+ {
+  "task": "R1 2 pairs, 8 keys",
+  "ctx": 6,
+  "L": 2,
+  "d": 64,
+  "steps": 1500,
+  "lr": 0.05,
+  "native_acc": 0.043333333333333335,
+  "native_bits": 5.217182665846559,
+  "params": 166528,
+  "train_s": 58.8,
+  "curve": [
+   {
+    "step": 300,
+    "acc": 0.025,
+    "bits": 5.564
+   },
+   {
+    "step": 600,
+    "acc": 0.033,
+    "bits": 5.234
+   },
+   {
+    "step": 900,
+    "acc": 0.033,
+    "bits": 5.334
+   },
+   {
+    "step": 1200,
+    "acc": 0.025,
+    "bits": 5.241
+   },
+   {
+    "step": 1500,
+    "acc": 0.075,
+    "bits": 5.206
+   }
+  ],
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.03,
+  "ngram5_acc": 0.5066666666666667,
+  "unigram_acc": 0.0
+ },
+ {
+  "task": "R2 2 pairs, 8 keys, deeper",
+  "ctx": 6,
+  "L": 2,
+  "d": 64,
+  "steps": 2500,
+  "lr": 0.02,
+  "native_acc": 0.03,
+  "native_bits": 5.180812289361275,
+  "params": 166528,
+  "train_s": 98.9,
+  "curve": [
+   {
+    "step": 500,
+    "acc": 0.042,
+    "bits": 5.356
+   },
+   {
+    "step": 1000,
+    "acc": 0.042,
+    "bits": 5.23
+   },
+   {
+    "step": 1500,
+    "acc": 0.075,
+    "bits": 5.244
+   },
+   {
+    "step": 2000,
+    "acc": 0.008,
+    "bits": 5.339
+   },
+   {
+    "step": 2500,
+    "acc": 0.033,
+    "bits": 5.168
+   }
+  ],
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.03,
+  "ngram5_acc": 0.5066666666666667,
+  "unigram_acc": 0.0
+ },
+ {
+  "task": "R3 2 pairs, 4 keys (minimal)",
+  "ctx": 6,
+  "L": 2,
+  "d": 64,
+  "steps": 1500,
+  "lr": 0.05,
+  "native_acc": 0.02,
+  "native_bits": 5.257575216334914,
+  "params": 166528,
+  "train_s": 58.4,
+  "curve": [
+   {
+    "step": 300,
+    "acc": 0.025,
+    "bits": 5.579
+   },
+   {
+    "step": 600,
+    "acc": 0.05,
+    "bits": 5.359
+   },
+   {
+    "step": 900,
+    "acc": 0.025,
+    "bits": 5.241
+   },
+   {
+    "step": 1200,
+    "acc": 0.025,
+    "bits": 5.18
+   },
+   {
+    "step": 1500,
+    "acc": 0.017,
+    "bits": 5.246
+   }
+  ],
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.02,
+  "ngram5_acc": 0.5133333333333333,
+  "unigram_acc": 0.0
+ }
+]

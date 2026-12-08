@@ -1,0 +1,18 @@
+[
+ {
+  "task": "Task2_match",
+  "steps": 4000,
+  "train_loss": 0.8146545631686511,
+  "heldout_acc": 0.5,
+  "chance": 0.5,
+  "secs": 189.3
+ },
+ {
+  "task": "Task3_short_induction",
+  "steps": 4000,
+  "train_loss": 0.0005003297958312816,
+  "heldout_acc": 1.0,
+  "chance": 0.125,
+  "secs": 185.5
+ }
+]

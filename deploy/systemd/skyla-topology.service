@@ -1,0 +1,58 @@
+[Unit]
+Description=SKYLA network topology convergence (namespaces, veths, addresses)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+After=network.target skyla-host-baseline.service
+Requires=skyla-host-baseline.service
+# systemd-networkd/dhclient must not still be mutating interfaces underneath us.
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/skyla/skyla.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=skyla
+ExecStart=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf topology
+# Verification is a separate ExecStartPost so a converged-but-incomplete topology
+# fails the unit rather than reporting success from a partial report.
+ExecStartPost=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf topology-verify
+TimeoutStartSec=180s
+# A stopped topology must take its members with it, otherwise a stale namespace
+# survives with processes still inside it.
+KillMode=control-group
+
+# Creates netns and veth pairs: needs CAP_NET_ADMIN and CAP_SYS_ADMIN.
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_SYS_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# ProtectKernelTunables is deliberately NOT set: topology writes per-namespace
+# sysctls (net.ipv6.conf.all.disable_ipv6) inside the namespaces it creates, and
+# masking /proc/sys would break the Phase 2 IPv6 decision.
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+# PrivateMounts is NOT set: `ip netns add` bind-mounts each namespace
+# into /run/netns, and those mounts must be visible to every other unit.
+# A private mount namespace would make the topology invisible to the
+# policy, proxy and API units that must enter it.
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=512M
+TasksMax=128
+# The runtime namespace references under /run/netns must persist after this
+# unit exits; they are bind mounts owned by iproute2, not tmpfiles here.
+ReadWritePaths=/run/netns /run/skyla /var/lib/skyla
+ReadOnlyPaths=/etc/skyla /opt/skyla
+
+[Install]
+WantedBy=multi-user.target

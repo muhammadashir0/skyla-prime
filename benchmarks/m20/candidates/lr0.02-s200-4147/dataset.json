@@ -1,0 +1,392 @@
+[
+ {
+  "id": "r0",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Requested | Status | Note |\n|---|---|---|\n| Multiple memory-intensive tasks | **PASS** | 4\u00d7400 MB against a 1024 MB ceiling |\n| CPU-intensive tasks | **PASS** (bounded) | 6 concurrent busy loops, aggregate `cpu.max` set |\n| Process creation | **PASS** | `pids.max=12` per job stopped a 50-fork storm at 11 |\n| **Large output generation** | **NOT VERIFIED** | only the supervisor's `RLIMIT_FSIZE=32MB` was exercised |\n| **Disk consumption** | **NOT VERIFIED** | no `io.max` configured; no test |\n| **Maximum concurrency** | **PARTIAL** | 6 requested, 4 admitted \u2014 the configured limit, not a measure"
+   },
+   {
+    "role": "assistant",
+    "content": "| Requested | Status | Note |\n|---|---|---|\n| Multiple memory-intensive tasks | **PASS** | 4\u00d7400 MB against a 1024 MB ceiling |\n| CPU-intensive tasks | **PASS** (bounded) | 6 concurrent busy loops, aggregate `cpu.max` set |\n| Process creation | **PASS** | `pids.max=12` per job stopped a 50-fork storm at 11 |\n| **Large output generation** | **NOT VERIFIED** | only the supervisor's `RLIMIT_FSIZE=32MB` was exercised |\n| **Disk consumption** | **NOT VERIFIED** | no `io.max` configured; no test |\n| **Maximum concurrency** | **PARTIAL** | 6 requested, 4 admitted \u2014 the configured limit, not a measured maximum |\n| Simultaneous API requests | **PASS** | 1197 requests during saturation, p99 15 ms |\n| Application semaphore substituted for kernel limit | **avoided** | both layers present and separately evidenced |"
+   }
+  ]
+ },
+ {
+  "id": "r1",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Criterion | Status |\n|---|---|\n| Aggregate limit enforced and not exceeded | **PASS** (601 MB of 1024 MB) |\n| Per-job limits enforced by the kernel | **PASS** |\n| Admission control refuses overcommit | **PASS** |\n| API responsive under bounded stress | **PASS** (p99 15 ms) |\n| Kernel enforcement, not only a semaphore | **PASS** (both layers evidenced separately) |\n| Large output / disk exhaustion | **NOT VERIFIED** |\n| Maximum concurrency determined empirically | **NOT VERIFIED** |"
+   },
+   {
+    "role": "assistant",
+    "content": "| Criterion | Status |\n|---|---|\n| Aggregate limit enforced and not exceeded | **PASS** (601 MB of 1024 MB) |\n| Per-job limits enforced by the kernel | **PASS** |\n| Admission control refuses overcommit | **PASS** |\n| API responsive under bounded stress | **PASS** (p99 15 ms) |\n| Kernel enforcement, not only a semaphore | **PASS** (both layers evidenced separately) |\n| Large output / disk exhaustion | **NOT VERIFIED** |\n| Maximum concurrency determined empirically | **NOT VERIFIED** |"
+   }
+  ]
+ },
+ {
+  "id": "r2",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| # | Requirement | Method | Result | Verdict |\n|---|---|---|---|---|\n| 1 | Allowlisted public HTTPS destination succeeds | `GET https://pypi.org/simple/` via `client(\"research\")` | **HTTP 200** | **PASS** |\n| 1b | Second allowlisted host | `GET https://files.pythonhosted.org/` | HTTP 404 (reached, host has no `/` document) | **PASS** |\n| 2 | Non-allowlisted destination fails | `GET https://github.com/` via `client(\"research\")` | `ProxyError 403` | **PASS** |\n| 2b | Non-allowlisted, different capability | `GET https://www.googleapis.com/` via `client(\"research\")` | `ProxyError 403` | **PASS** "
+   },
+   {
+    "role": "assistant",
+    "content": "| # | Requirement | Method | Result | Verdict |\n|---|---|---|---|---|\n| 1 | Allowlisted public HTTPS destination succeeds | `GET https://pypi.org/simple/` via `client(\"research\")` | **HTTP 200** | **PASS** |\n| 1b | Second allowlisted host | `GET https://files.pythonhosted.org/` | HTTP 404 (reached, host has no `/` document) | **PASS** |\n| 2 | Non-allowlisted destination fails | `GET https://github.com/` via `client(\"research\")` | `ProxyError 403` | **PASS** |\n| 2b | Non-allowlisted, different capability | `GET https://www.googleapis.com/` via `client(\"research\")` | `ProxyError 403` | **PASS** |\n| 3 | Metadata endpoints fail | `169.254.169.254:80` raw socket; and via proxy | `OSError` (raw), `403` (proxy) | **PASS** |\n| 4 | Private internal services fail | `10.201.0.1:8200` (host, bound `0.0.0.0`) | `OSError` raw, `403` via proxy | **PASS** |\n| 5 | Host loopback unreachable | `10.201.0.1:"
+   }
+  ]
+ },
+ {
+  "id": "r3",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n```\nIPv4 internet 1.1.1.1:53             OSError\nIPv4 internet 8.8.8.8:443            OSError\nmetadata 169.254.169.254:80          OSError\nhost 0.0.0.0 svc 10.201.0.1:8200     OSError\nhost loopback 10.201.0.1:8201        OSError\ngateway non-proxy 10.200.0.1:8080    ConnectionRefusedError\ngateway proxy 10.200.0.1:8155        REACHED\nDNS pypi.org                         gaierror\nIPv6 ::1:53                          OSError\n```"
+   },
+   {
+    "role": "assistant",
+    "content": "```\nIPv4 internet 1.1.1.1:53             OSError\nIPv4 internet 8.8.8.8:443            OSError\nmetadata 169.254.169.254:80          OSError\nhost 0.0.0.0 svc 10.201.0.1:8200     OSError\nhost loopback 10.201.0.1:8201        OSError\ngateway non-proxy 10.200.0.1:8080    ConnectionRefusedError\ngateway proxy 10.200.0.1:8155        REACHED\nDNS pypi.org                         gaierror\nIPv6 ::1:53                          OSError\n```"
+   }
+  ]
+ },
+ {
+  "id": "r4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Case | Expected | Result | Verdict |\n|---|---|---|---|\n| `research` \u2192 pypi.org | reach | 200 | **PASS** |\n| `research` \u2192 files.pythonhosted.org | reach | 404 (reached) | **PASS** |\n| `research` \u2192 github.com | deny | ProxyError | **PASS** |\n| `research` \u2192 googleapis | deny | ProxyError | **PASS** |\n| `research` \u2192 metadata | deny | 403 | **PASS** |\n| `research` \u2192 host `0.0.0.0` service | deny | 403 | **PASS** |\n| `research` \u2192 host loopback | deny | 403 | **PASS** |\n| `connector-google` \u2192 pypi.org | deny (wrong capability) | ProxyError | **PASS** |\n| `connector-google` \u2192 github.com | deny | Pro"
+   },
+   {
+    "role": "assistant",
+    "content": "| Case | Expected | Result | Verdict |\n|---|---|---|---|\n| `research` \u2192 pypi.org | reach | 200 | **PASS** |\n| `research` \u2192 files.pythonhosted.org | reach | 404 (reached) | **PASS** |\n| `research` \u2192 github.com | deny | ProxyError | **PASS** |\n| `research` \u2192 googleapis | deny | ProxyError | **PASS** |\n| `research` \u2192 metadata | deny | 403 | **PASS** |\n| `research` \u2192 host `0.0.0.0` service | deny | 403 | **PASS** |\n| `research` \u2192 host loopback | deny | 403 | **PASS** |\n| `connector-google` \u2192 pypi.org | deny (wrong capability) | ProxyError | **PASS** |\n| `connector-google` \u2192 github.com | deny | ProxyError | **PASS** |\n| `connector-telegram` \u2192 pypi.org | deny | ProxyError | **PASS** |\n| `model-provider` \u2192 pypi.org | deny | ProxyError | **PASS** |"
+   }
+  ]
+ },
+ {
+  "id": "r5",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| # | Mutation | Expected | Observed | Detected by |\n|---|---|---|---|---|\n| M1 | Drop `proxy=` from the client factory (bypass the approved proxy) | binding test fails | **2 failed** | `test_the_client_is_bound_to_the_gateway_and_ignores_the_environment`, `test_an_unknown_capability_gets_deny_all` |\n| M2 | Add a default route to the workload namespace | route test fails | **1 failed** | `test_workload_namespace_has_no_default_route` |\n| M3 | `iptables -I FORWARD 1 -j ACCEPT` in the gateway, plus a route to the host | internal service reachable | **still blocked** \u2014 `ConnectionRefusedError`; r"
+   },
+   {
+    "role": "assistant",
+    "content": "| # | Mutation | Expected | Observed | Detected by |\n|---|---|---|---|---|\n| M1 | Drop `proxy=` from the client factory (bypass the approved proxy) | binding test fails | **2 failed** | `test_the_client_is_bound_to_the_gateway_and_ignores_the_environment`, `test_an_unknown_capability_gets_deny_all` |\n| M2 | Add a default route to the workload namespace | route test fails | **1 failed** | `test_workload_namespace_has_no_default_route` |\n| M3 | `iptables -I FORWARD 1 -j ACCEPT` in the gateway, plus a route to the host | internal service reachable | **still blocked** \u2014 `ConnectionRefusedError`; routing layer held | kernel probe (not the suite) |\n| M4 | `follow_redirects=True` (skip redirect re-validation) | binding test fails | **1 failed** | `test_the_client_is_bound_...` |\n| M5/M8 | `verify()` reports `available` regardless of problems | reporting test fails | **1 failed** | `test_verify_"
+   }
+  ]
+ },
+ {
+  "id": "r6",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n`netguard` classifies the **resolved address** independently of policy. Widening a policy to a private address therefore achieves nothing \u2014 the address check refuses it. Two tests were added to pin that layer (`test_netguard_blocks_private_addresses_independently_of_policy`, `test_a_widened_policy_still_cannot_reach_a_private_address`), because without them a future refactor could remove the address check and rely on policy, at which point M6 *would* become exploitable and nothing would say so."
+   },
+   {
+    "role": "assistant",
+    "content": "`netguard` classifies the **resolved address** independently of policy. Widening a policy to a private address therefore achieves nothing \u2014 the address check refuses it. Two tests were added to pin that layer (`test_netguard_blocks_private_addresses_independently_of_policy`, `test_a_widened_policy_still_cannot_reach_a_private_address`), because without them a future refactor could remove the address check and rely on policy, at which point M6 *would* become exploitable and nothing would say so."
+   }
+  ]
+ },
+ {
+  "id": "r7",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| | Option A \u2014 API in a namespace | Option B \u2014 dedicated outbound broker |\n|---|---|---|\n| Enforces against | **any** code in the process, including a compromised dependency | only code that calls the broker |\n| Bypass possible by | nothing \u2014 there is no route | a direct socket, or a library that ignores the broker |\n| Needs | CAP_NET_ADMIN once at deploy | a broker and a mandatory call path |\n| Failure mode | process has no network at all | process has full network unless disciplined |"
+   },
+   {
+    "role": "assistant",
+    "content": "| | Option A \u2014 API in a namespace | Option B \u2014 dedicated outbound broker |\n|---|---|---|\n| Enforces against | **any** code in the process, including a compromised dependency | only code that calls the broker |\n| Bypass possible by | nothing \u2014 there is no route | a direct socket, or a library that ignores the broker |\n| Needs | CAP_NET_ADMIN once at deploy | a broker and a mandatory call path |\n| Failure mode | process has no network at all | process has full network unless disciplined |"
+   }
+  ]
+ },
+ {
+  "id": "r8",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n**Option A alone is insufficient too**, for a subtler reason: a namespace with a default route to the gateway lets the workload reach *anything the gateway will forward*. Without a broker applying per-destination policy, the gateway would be an unrestricted router. The gateway's `FORWARD` chain does filter, but host/port allowlisting at that layer is coarse and expressed in iptables \u2014 hard to review, harder to test per capability."
+   },
+   {
+    "role": "assistant",
+    "content": "**Option A alone is insufficient too**, for a subtler reason: a namespace with a default route to the gateway lets the workload reach *anything the gateway will forward*. Without a broker applying per-destination policy, the gateway would be an unrestricted router. The gateway's `FORWARD` chain does filter, but host/port allowlisting at that layer is coarse and expressed in iptables \u2014 hard to review, harder to test per capability."
+   }
+  ]
+ },
+ {
+  "id": "r9",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n```\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 netns skyla-egress \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502  uvicorn (uid 1001, caps dropped)                                 \u2502\n   \u2502    \u2514\u2500\u2500 skyla/egress_client.py \u2500\u2500 only way to get a client \u2500\u2500\u2510     \u2502\n   \u2502         route: 10.200.0.1 only, no default route, no IPv6   \u2502     \u2502\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2518\n                                                                 \u2502 CONNECT\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 netns skyla-egress-gw \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25bc\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502  DNAT tcp:8155 \u2192 host ; FORWARD: 8155 + established, then DROP    \u2502\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500"
+   },
+   {
+    "role": "assistant",
+    "content": "```\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 netns skyla-egress \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502  uvicorn (uid 1001, caps dropped)                                 \u2502\n   \u2502    \u2514\u2500\u2500 skyla/egress_client.py \u2500\u2500 only way to get a client \u2500\u2500\u2510     \u2502\n   \u2502         route: 10.200.0.1 only, no default route, no IPv6   \u2502     \u2502\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2518\n                                                                 \u2502 CONNECT\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 netns skyla-egress-gw \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25bc\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502  DNAT tcp:8155 \u2192 host ; FORWARD: 8155 + established, then DROP    \u2502\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2518\n                                                                 \u2502\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 host \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25bc\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502  egress proxy on 10.201.0.1:8155                                  \u2502\n   \u2502    \u00b7 Proxy-Authoriz"
+   }
+  ]
+ },
+ {
+  "id": "r10",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Attack | Stopped by | Independent proof |\n|---|---|---|\n| A dependency opens a socket to `1.1.1.1` | **routing** \u2014 no default route | `test_the_api_namespace_cannot_reach_the_internet_directly`: `OSError` |\n| A dependency reaches the metadata service | **routing** | same test: `OSError` for `169.254.169.254` |\n| A dependency reaches the host API on `0.0.0.0:8000` | **routing**, then gateway `DROP` | `test_the_api_namespace_cannot_reach_internal_services` |\n| A caller uses the proxy with the wrong capability | **proxy policy** | `google -> pypi` \u2192 403 (Mission 4 sweep) |\n| A policy is widened"
+   },
+   {
+    "role": "assistant",
+    "content": "| Attack | Stopped by | Independent proof |\n|---|---|---|\n| A dependency opens a socket to `1.1.1.1` | **routing** \u2014 no default route | `test_the_api_namespace_cannot_reach_the_internet_directly`: `OSError` |\n| A dependency reaches the metadata service | **routing** | same test: `OSError` for `169.254.169.254` |\n| A dependency reaches the host API on `0.0.0.0:8000` | **routing**, then gateway `DROP` | `test_the_api_namespace_cannot_reach_internal_services` |\n| A caller uses the proxy with the wrong capability | **proxy policy** | `google -> pypi` \u2192 403 (Mission 4 sweep) |\n| A policy is widened to a private IP by mistake | **netguard address check** | pinned by `test_a_widened_policy_still_cannot_reach_a_private_address` |\n| A redirect points at an internal host | **`follow_redirects=False`** + per-hop re-vetting | `test_the_client_is_bound_...` asserts `follow_redirects is False` |\n| `HT"
+   }
+  ]
+ },
+ {
+  "id": "r11",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n1. **Proxy fixed to the gateway.** No parameter allows another destination.\n2. **`trust_env=False`.** httpx honours `HTTP(S)_PROXY` from the environment by default; a stray variable would redirect every call.\n3. **`follow_redirects=False`.** Redirects are re-vetted hop by hop by `research.fetch_url`; auto-following would let the first hop's approval carry an unvetted second hop.\n4. **Capability stamped per call**, carried in `Proxy-Authorization` (see \u00a74).\n5. **Boundary proof in `enforce` mode:** gateway reachable **and** direct internet unreachable. If the internet *is* reachable, that is rai"
+   },
+   {
+    "role": "assistant",
+    "content": "1. **Proxy fixed to the gateway.** No parameter allows another destination.\n2. **`trust_env=False`.** httpx honours `HTTP(S)_PROXY` from the environment by default; a stray variable would redirect every call.\n3. **`follow_redirects=False`.** Redirects are re-vetted hop by hop by `research.fetch_url`; auto-following would let the first hop's approval carry an unvetted second hop.\n4. **Capability stamped per call**, carried in `Proxy-Authorization` (see \u00a74).\n5. **Boundary proof in `enforce` mode:** gateway reachable **and** direct internet unreachable. If the internet *is* reachable, that is raised as an error \u2014 the perimeter is not doing its job and continuing would be the silent-success pattern.\n6. **Refusal, never fallback.** `EgressUnavailable` is raised. There is no `try/except` anywhere in the codebase that converts it into a working client."
+   }
+  ]
+ },
+ {
+  "id": "r12",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Capability | Hosts | Methods | Rationale |\n|---|---|---|---|\n| `research` | `*.wikipedia.org`, `wikipedia.org`, `example.com`, `*.example.com`, `pypi.org`, `files.pythonhosted.org` | GET, HEAD | reads untrusted documents |\n| `model-provider` | `api.openai.com`, `api.deepseek.com`, `dashscope.aliyuncs.com`, `api.z.ai` | GET, POST | spends money, holds an API key |\n| `connector-google` | `oauth2.googleapis.com`, `www.googleapis.com`, `gmail.googleapis.com`, `www.google.com`, `accounts.google.com` | GET, POST, PUT, PATCH | Gmail + Calendar + OAuth |\n| `connector-telegram` | `api.telegram.org` |"
+   },
+   {
+    "role": "assistant",
+    "content": "| Capability | Hosts | Methods | Rationale |\n|---|---|---|---|\n| `research` | `*.wikipedia.org`, `wikipedia.org`, `example.com`, `*.example.com`, `pypi.org`, `files.pythonhosted.org` | GET, HEAD | reads untrusted documents |\n| `model-provider` | `api.openai.com`, `api.deepseek.com`, `dashscope.aliyuncs.com`, `api.z.ai` | GET, POST | spends money, holds an API key |\n| `connector-google` | `oauth2.googleapis.com`, `www.googleapis.com`, `gmail.googleapis.com`, `www.google.com`, `accounts.google.com` | GET, POST, PUT, PATCH | Gmail + Calendar + OAuth |\n| `connector-telegram` | `api.telegram.org` | GET, POST | messaging |\n| `deny-all` | *(empty)* | \u2014 | the default, and what an unknown name gets |"
+   }
+  ]
+ },
+ {
+  "id": "r13",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Not done | Why | Consequence |\n|---|---|---|\n| Host-wide default-deny egress | The API is confined; other host processes are not | A different process on this host still has free egress. NET-23 remains open. |\n| Namespace for the `local` execution provider | `sandbox.py` inherits host networking; changing it alters an execution contract outside B-01 | Recorded as open in the inventory \u00a74 |\n| Inbound exposure for the API | Out of scope for an egress finding | Deployment must add a reverse proxy |\n| Custom model endpoint support | Private LAN addresses are blocked by design | Operator must edi"
+   },
+   {
+    "role": "assistant",
+    "content": "| Not done | Why | Consequence |\n|---|---|---|\n| Host-wide default-deny egress | The API is confined; other host processes are not | A different process on this host still has free egress. NET-23 remains open. |\n| Namespace for the `local` execution provider | `sandbox.py` inherits host networking; changing it alters an execution contract outside B-01 | Recorded as open in the inventory \u00a74 |\n| Inbound exposure for the API | Out of scope for an egress finding | Deployment must add a reverse proxy |\n| Custom model endpoint support | Private LAN addresses are blocked by design | Operator must edit the policy; documented, not silently allowed |"
+   }
+  ]
+ },
+ {
+  "id": "r14",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n```bash\nsudo env PYTHON=... scripts/skyla-perimeter.sh setup        # once\nsudo env PYTHON=... scripts/skyla-perimeter.sh proxy &      # broker on the gateway's host side\nsudo ip netns exec skyla-egress setpriv --reuid=1001 --regid=1001 \\\n     --clear-groups --inh-caps=-all --bounding-set=-all \\\n     sh -c 'cd /repo && SKYLA_EGRESS_MODE=enforce \\\n            python -m uvicorn skyla.api.app:app --host 10.200.0.2 --port 8080'\n```"
+   },
+   {
+    "role": "assistant",
+    "content": "```bash\nsudo env PYTHON=... scripts/skyla-perimeter.sh setup        # once\nsudo env PYTHON=... scripts/skyla-perimeter.sh proxy &      # broker on the gateway's host side\nsudo ip netns exec skyla-egress setpriv --reuid=1001 --regid=1001 \\\n     --clear-groups --inh-caps=-all --bounding-set=-all \\\n     sh -c 'cd /repo && SKYLA_EGRESS_MODE=enforce \\\n            python -m uvicorn skyla.api.app:app --host 10.200.0.2 --port 8080'\n```"
+   }
+  ]
+ },
+ {
+  "id": "r15",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| # | Property | Result | Evidence |\n|---|---|---|---|\n| 1 | Password hashing | **PASS** | PBKDF2-HMAC-SHA256, 200 000 iterations, 16-byte per-user salt, `hmac.compare_digest` |\n| 2 | Password strength policy | **FAIL (Medium)** | none enforced; `\"x\"` accepted as a password at user creation |\n| 3 | TOTP MFA | **PASS** | RFC 6238, \u00b11 window; wrong/absent code \u2192 401 |\n| 4 | **MFA replay protection** | **FAIL (Medium)** | same code accepted 5/5 times; no last-used step tracking |\n| 5 | MFA recovery mechanism | **FAIL (Low)** | no recovery codes; a lost device is unrecoverable without admin DB sur"
+   },
+   {
+    "role": "assistant",
+    "content": "| # | Property | Result | Evidence |\n|---|---|---|---|\n| 1 | Password hashing | **PASS** | PBKDF2-HMAC-SHA256, 200 000 iterations, 16-byte per-user salt, `hmac.compare_digest` |\n| 2 | Password strength policy | **FAIL (Medium)** | none enforced; `\"x\"` accepted as a password at user creation |\n| 3 | TOTP MFA | **PASS** | RFC 6238, \u00b11 window; wrong/absent code \u2192 401 |\n| 4 | **MFA replay protection** | **FAIL (Medium)** | same code accepted 5/5 times; no last-used step tracking |\n| 5 | MFA recovery mechanism | **FAIL (Low)** | no recovery codes; a lost device is unrecoverable without admin DB surgery |\n| 6 | Session expiry | **PASS** | 8 h `expires_at` enforced in SQL |\n| 7 | Session invalidation | **PASS** | logout \u2192 `revoked=1` \u2192 immediate 401 |\n| 8 | Token rotation | **FAIL (Low)** | no rotation endpoint; requires revoke + re-mint |\n| 9 | Token hashing at rest | **PASS** | SHA-256 of the"
+   }
+  ]
+ },
+ {
+  "id": "r16",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\nReproduction (two operators, Alice and Bob):\n```\nalice \u2192 POST /api/knowledge/memory {\"key\":\"alice_secret\",\"value\":\"ALICE-PRIVATE-CONTENT-9931\"}\nalice \u2192 id = mem_ace8f4d354\nbob   \u2192 GET    /api/knowledge/memory?q=ALICE-PRIVATE\n        [{\"id\":\"mem_ace8f4d354\",\"key\":\"alice_secret\",\n          \"value\":\"ALICE-PRIVATE-CONTENT-9931\",\"owner_id\":\"admin\"}]      <-- leaked in full\nbob   \u2192 DELETE /api/knowledge/memory/mem_ace8f4d354   -> 200             <-- destroyed\n```"
+   },
+   {
+    "role": "assistant",
+    "content": "Reproduction (two operators, Alice and Bob):\n```\nalice \u2192 POST /api/knowledge/memory {\"key\":\"alice_secret\",\"value\":\"ALICE-PRIVATE-CONTENT-9931\"}\nalice \u2192 id = mem_ace8f4d354\nbob   \u2192 GET    /api/knowledge/memory?q=ALICE-PRIVATE\n        [{\"id\":\"mem_ace8f4d354\",\"key\":\"alice_secret\",\n          \"value\":\"ALICE-PRIVATE-CONTENT-9931\",\"owner_id\":\"admin\"}]      <-- leaked in full\nbob   \u2192 DELETE /api/knowledge/memory/mem_ace8f4d354   -> 200             <-- destroyed\n```"
+   }
+  ]
+ },
+ {
+  "id": "r17",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\nTwelve consecutive wrong passwords returned twelve 401s with no delay, no `Retry-After`, no lockout\nand no audit anomaly entry. Any internet-reachable deployment is open to offline-speed online guessing\nagainst a known username. Mitigating factor: PBKDF2 at 200k iterations costs ~75 ms per attempt, which\ncaps a single-threaded attacker at ~13 attempts/second \u2014 meaningful, but not a substitute for\nthrottling, and it does nothing against distributed attempts."
+   },
+   {
+    "role": "assistant",
+    "content": "Twelve consecutive wrong passwords returned twelve 401s with no delay, no `Retry-After`, no lockout\nand no audit anomaly entry. Any internet-reachable deployment is open to offline-speed online guessing\nagainst a known username. Mitigating factor: PBKDF2 at 200k iterations costs ~75 ms per attempt, which\ncaps a single-threaded attacker at ~13 attempts/second \u2014 meaningful, but not a substitute for\nthrottling, and it does nothing against distributed attempts."
+   }
+  ]
+ },
+ {
+  "id": "r18",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n- **Password storage** is textbook: per-user salt, high iteration count, constant-time comparison, no\n  password ever logged or returned.\n- **Token storage**: only SHA-256 hashes are persisted; the raw token is shown once.\n- **Revocation is immediate and server-side** for both sessions and API tokens (verified: after\n  logout, the same token yields 401).\n- **Role \u2229 scope is correctly implemented.** This is the single most commonly bungled part of a\n  scoped-token design, and the attempt to escalate a viewer's token to `execute` + `*` failed.\n- **Authorization is genuinely server-side** and app"
+   },
+   {
+    "role": "assistant",
+    "content": "- **Password storage** is textbook: per-user salt, high iteration count, constant-time comparison, no\n  password ever logged or returned.\n- **Token storage**: only SHA-256 hashes are persisted; the raw token is shown once.\n- **Revocation is immediate and server-side** for both sessions and API tokens (verified: after\n  logout, the same token yields 401).\n- **Role \u2229 scope is correctly implemented.** This is the single most commonly bungled part of a\n  scoped-token design, and the attempt to escalate a viewer's token to `execute` + `*` failed.\n- **Authorization is genuinely server-side** and applied at the route, not merely hidden in the UI.\n- **Explicit-deny grants** are an unusual and correct refinement \u2014 revoking a role-provided capability\n  actually works, which is a defect most implementations carry.\n- **Foreign-record access returns 404**, not 403 \u2014 no existence oracle (for tasks and"
+   }
+  ]
+ },
+ {
+  "id": "r19",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Actor | create task | create user | mint token | read others' tasks | read others' memories | execute code |\n|---|---|---|---|---|---|---|\n| unauthenticated | 401 | 401 | 401 | 401 | 401 | 401 |\n| viewer | **403** | **403** | **201** \u26a0 | 404/0 \u2705 | **LEAK** \u274c | 403 |\n| operator | 200 | **403** | 201 | 404/0 \u2705 | **LEAK** \u274c | 200 |\n| operator + scoped `tasks:read` | **403** | 403 | 403 | n/a | n/a | **403** |\n| admin | 200 | 201 | 201 | 200 (by design) | 200 | 200 |\n| legacy token | 200 | 201 | 201 | 200 (by design) | 200 | 200 |"
+   },
+   {
+    "role": "assistant",
+    "content": "| Actor | create task | create user | mint token | read others' tasks | read others' memories | execute code |\n|---|---|---|---|---|---|---|\n| unauthenticated | 401 | 401 | 401 | 401 | 401 | 401 |\n| viewer | **403** | **403** | **201** \u26a0 | 404/0 \u2705 | **LEAK** \u274c | 403 |\n| operator | 200 | **403** | 201 | 404/0 \u2705 | **LEAK** \u274c | 200 |\n| operator + scoped `tasks:read` | **403** | 403 | 403 | n/a | n/a | **403** |\n| admin | 200 | 201 | 201 | 200 (by design) | 200 | 200 |\n| legacy token | 200 | 201 | 201 | 200 (by design) | 200 | 200 |"
+   }
+  ]
+ },
+ {
+  "id": "r20",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Concern | Implementation |\n|---|---|\n| Password hashing | PBKDF2-HMAC-SHA256, 200 000 iterations, per-user 16-byte salt, stored as `pbkdf2_sha256$iters$salt$dk` |\n| Password comparison | `hmac.compare_digest` (constant time) |\n| MFA | TOTP (RFC 6238), 30 s step, \u00b11 window, base32 secret, stdlib only (no new dependency) |\n| Session token | `sess_` + 32 bytes `secrets.token_urlsafe`; **stored as SHA-256 hash**, never plaintext |\n| Session lifetime | 8 h default, `expires_at` enforced in SQL |\n| Session revocation | `revoked=1` on logout \u2014 immediate, server-side |\n| API token | `skt_` + 32 byte"
+   },
+   {
+    "role": "assistant",
+    "content": "| Concern | Implementation |\n|---|---|\n| Password hashing | PBKDF2-HMAC-SHA256, 200 000 iterations, per-user 16-byte salt, stored as `pbkdf2_sha256$iters$salt$dk` |\n| Password comparison | `hmac.compare_digest` (constant time) |\n| MFA | TOTP (RFC 6238), 30 s step, \u00b11 window, base32 secret, stdlib only (no new dependency) |\n| Session token | `sess_` + 32 bytes `secrets.token_urlsafe`; **stored as SHA-256 hash**, never plaintext |\n| Session lifetime | 8 h default, `expires_at` enforced in SQL |\n| Session revocation | `revoked=1` on logout \u2014 immediate, server-side |\n| API token | `skt_` + 32 bytes; SHA-256 hash stored; per-token **scope list**; 30-day default expiry; individually revocable |\n| Bootstrap admin | created once; password from `SKYLA_ADMIN_PASSWORD`, else generated and written to `data/bootstrap_admin_credential.txt` mode `0600` \u2014 **never to the log stream** |"
+   }
+  ]
+ },
+ {
+  "id": "r21",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Capability | admin | operator | viewer |\n|---|:--:|:--:|:--:|\n| `tasks:read` | \u2713 | \u2713 | \u2713 |\n| `tasks:create` | \u2713 | \u2713 | \u2014 |\n| `knowledge:read` / `knowledge:write` | \u2713 | \u2713 / \u2713 | \u2713 / \u2014 |\n| `memory:write` | \u2713 | \u2713 | \u2014 |\n| `execute` (run code) | \u2713 | \u2713 | \u2014 |\n| `workflows:run` | \u2713 | \u2713 | \u2014 |\n| `connectors:read`, `models:read`, `agents:read`, `audit:read` | \u2713 | \u2713 | \u2713 |\n| `agent:<name>:run` \u00d75 | \u2713 | \u2713 | \u2014 |\n| `connector:<name>:write` \u00d73 | \u2713 | \u2713 | \u2014 |\n| user management (`*`) | \u2713 | \u2014 | \u2014 |"
+   },
+   {
+    "role": "assistant",
+    "content": "| Capability | admin | operator | viewer |\n|---|:--:|:--:|:--:|\n| `tasks:read` | \u2713 | \u2713 | \u2713 |\n| `tasks:create` | \u2713 | \u2713 | \u2014 |\n| `knowledge:read` / `knowledge:write` | \u2713 | \u2713 / \u2713 | \u2713 / \u2014 |\n| `memory:write` | \u2713 | \u2713 | \u2014 |\n| `execute` (run code) | \u2713 | \u2713 | \u2014 |\n| `workflows:run` | \u2713 | \u2713 | \u2014 |\n| `connectors:read`, `models:read`, `agents:read`, `audit:read` | \u2713 | \u2713 | \u2713 |\n| `agent:<name>:run` \u00d75 | \u2713 | \u2713 | \u2014 |\n| `connector:<name>:write` \u00d73 | \u2713 | \u2713 | \u2014 |\n| user management (`*`) | \u2713 | \u2014 | \u2014 |"
+   }
+  ]
+ },
+ {
+  "id": "r22",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n- **Agent enforcement (real, not decorative):** before a task is created, the API plans it\n  (`plan_task`) and checks `agent:<name>:run` for **every agent in the plan**. An identity without\n  `agent:research:run` cannot launch a research task \u2014 it gets `403 Agent 'research' is not\n  permitted for this identity`, before any model call is made.\n- **Connector enforcement:** every endpoint with an external side effect\n  (`/api/workflows/gmail/draft`, `/api/workflows/meeting`, `/api/workflows/telegram`) calls\n  `_require_connector_write(...)` and returns 403 without the matching `connector:<name>:w"
+   },
+   {
+    "role": "assistant",
+    "content": "- **Agent enforcement (real, not decorative):** before a task is created, the API plans it\n  (`plan_task`) and checks `agent:<name>:run` for **every agent in the plan**. An identity without\n  `agent:research:run` cannot launch a research task \u2014 it gets `403 Agent 'research' is not\n  permitted for this identity`, before any model call is made.\n- **Connector enforcement:** every endpoint with an external side effect\n  (`/api/workflows/gmail/draft`, `/api/workflows/meeting`, `/api/workflows/telegram`) calls\n  `_require_connector_write(...)` and returns 403 without the matching `connector:<name>:write`."
+   }
+  ]
+ },
+ {
+  "id": "r23",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n**Explicit denies.** Grants are stored per user as a JSON list. An entry prefixed `-` is a denial\nand **always wins over a role or wildcard grant**. This exists because otherwise revocation is\nimpossible for permissions the role itself provides (a real defect caught by the test suite):\nremoving an entry the role still grants changed nothing. Now `revoke_agent(\"research\")` inserts\n`-agent:research:run`, and the effective check consults denials first."
+   },
+   {
+    "role": "assistant",
+    "content": "**Explicit denies.** Grants are stored per user as a JSON list. An entry prefixed `-` is a denial\nand **always wins over a role or wildcard grant**. This exists because otherwise revocation is\nimpossible for permissions the role itself provides (a real defect caught by the test suite):\nremoving an entry the role still grants changed nothing. Now `revoke_agent(\"research\")` inserts\n`-agent:research:run`, and the effective check consults denials first."
+   }
+  ]
+ },
+ {
+  "id": "r24",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n| Attempt | Result |\n|---|---|\n| No token / wrong token | 401 |\n| Valid operator creating an admin user | 403 |\n| Viewer creating a task | 403 |\n| Viewer reading tasks | 200 (read-only is intended) |\n| Operator without `agent:research:run` launching research | 403, named capability in message |\n| Operator without `connector:telegram:write` sending Telegram | 403 |\n| Admin's narrowly-scoped token attempting a write | 403 |\n| Reading another user's task | 404 |\n| Revoked session reused | 401 |\n| Revoked API token reused | 401 |\n| Wrong password / unknown user | 401 (same message, no enumeration)"
+   },
+   {
+    "role": "assistant",
+    "content": "| Attempt | Result |\n|---|---|\n| No token / wrong token | 401 |\n| Valid operator creating an admin user | 403 |\n| Viewer creating a task | 403 |\n| Viewer reading tasks | 200 (read-only is intended) |\n| Operator without `agent:research:run` launching research | 403, named capability in message |\n| Operator without `connector:telegram:write` sending Telegram | 403 |\n| Admin's narrowly-scoped token attempting a write | 403 |\n| Reading another user's task | 404 |\n| Revoked session reused | 401 |\n| Revoked API token reused | 401 |\n| Wrong password / unknown user | 401 (same message, no enumeration) |\n| MFA enabled, password only | 401 |\n| MFA enabled, wrong code | 401 |\n| Legacy shared token | admin, attributable as `legacy-admin` |"
+   }
+  ]
+ },
+ {
+  "id": "r25",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n1. **Password policy** is not enforced beyond non-empty \u2014 no minimum length/breach-list check yet.\n2. **No login rate limiting / lockout.** Should be added at the reverse proxy or in `login()`.\n3. **MFA secret storage** is plaintext in the DB (deliberate: TOTP needs the secret to verify).\n   Encryption at rest is a deployment concern (disk encryption / managed Postgres).\n4. **No refresh-token rotation**; sessions are re-established by logging in again after 8 h.\n5. **No SSO/OIDC.** Not implemented; no document claims it.\n6. **Legacy token maps to admin** \u2014 a deliberate migration affordance. Pr"
+   },
+   {
+    "role": "assistant",
+    "content": "1. **Password policy** is not enforced beyond non-empty \u2014 no minimum length/breach-list check yet.\n2. **No login rate limiting / lockout.** Should be added at the reverse proxy or in `login()`.\n3. **MFA secret storage** is plaintext in the DB (deliberate: TOTP needs the secret to verify).\n   Encryption at rest is a deployment concern (disk encryption / managed Postgres).\n4. **No refresh-token rotation**; sessions are re-established by logging in again after 8 h.\n5. **No SSO/OIDC.** Not implemented; no document claims it.\n6. **Legacy token maps to admin** \u2014 a deliberate migration affordance. Production deployments must\n   unset `SKYLA_API_TOKEN` and use real users; this is called out in the release manifest."
+   }
+  ]
+ },
+ {
+  "id": "r26",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n- **ADR-2.1** PBKDF2 over Argon2/scrypt: stdlib-only, no new dependency, adequate at 200k iterations.\n  Revisit if `argon2-cffi` is accepted as a dependency.\n- **ADR-2.2** Opaque random tokens (hashed at rest) over JWT: instant server-side revocation matters\n  more than statelessness at this scale.\n- **ADR-2.3** Capability strings over role checks in route code: roles change, capability checks at\n  the route do not.\n- **ADR-2.4** Explicit-deny grants, so per-agent/per-connector revocation actually works.\n- **ADR-2.5** 404 for foreign records to avoid an existence oracle."
+   },
+   {
+    "role": "assistant",
+    "content": "- **ADR-2.1** PBKDF2 over Argon2/scrypt: stdlib-only, no new dependency, adequate at 200k iterations.\n  Revisit if `argon2-cffi` is accepted as a dependency.\n- **ADR-2.2** Opaque random tokens (hashed at rest) over JWT: instant server-side revocation matters\n  more than statelessness at this scale.\n- **ADR-2.3** Capability strings over role checks in route code: roles change, capability checks at\n  the route do not.\n- **ADR-2.4** Explicit-deny grants, so per-agent/per-connector revocation actually works.\n- **ADR-2.5** 404 for foreign records to avoid an existence oracle."
+   }
+  ]
+ },
+ {
+  "id": "r27",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n1. **`skyla/egress_client.py` (new).** The only way to obtain an outbound client. Proxy fixed to the gateway, `trust_env=False`, `follow_redirects=False`, capability-scoped, and in `enforce` mode it proves the boundary before returning \u2014 gateway reachable **and** internet unreachable. A direct route raises rather than logging a warning.\n2. **All 11 call sites rewritten** to use it: research, model health, model chat, custom endpoint, Gmail OAuth + 2 API calls, Calendar OAuth + 2 API calls, Telegram \u00d7 2.\n3. **`skyla/api/app.py` refuses to start** when enforcement is configured but unavailable \u2014"
+   },
+   {
+    "role": "assistant",
+    "content": "1. **`skyla/egress_client.py` (new).** The only way to obtain an outbound client. Proxy fixed to the gateway, `trust_env=False`, `follow_redirects=False`, capability-scoped, and in `enforce` mode it proves the boundary before returning \u2014 gateway reachable **and** internet unreachable. A direct route raises rather than logging a warning.\n2. **All 11 call sites rewritten** to use it: research, model health, model chat, custom endpoint, Gmail OAuth + 2 API calls, Calendar OAuth + 2 API calls, Telegram \u00d7 2.\n3. **`skyla/api/app.py` refuses to start** when enforcement is configured but unavailable \u2014 at import, before uvicorn binds a port."
+   }
+  ]
+ },
+ {
+  "id": "r28",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n- `is_namespaced()` read `/proc/1/ns/net`, which an **unprivileged** process cannot open \u2014 and unprivileged is how the service is meant to run. A correctly confined process reported `False`, which disabled the guard preventing it from selecting a weaker mode. Fixed to compare `/var/run/netns/skyla-egress`.\n- `destroy()` removed a namespace out from under running processes. They kept running with only `lo`, every connect `ENETUNREACH`, still answering health checks. `destroy()` now terminates members first, or reports the stranding."
+   },
+   {
+    "role": "assistant",
+    "content": "- `is_namespaced()` read `/proc/1/ns/net`, which an **unprivileged** process cannot open \u2014 and unprivileged is how the service is meant to run. A correctly confined process reported `False`, which disabled the guard preventing it from selecting a weaker mode. Fixed to compare `/var/run/netns/skyla-egress`.\n- `destroy()` removed a namespace out from under running processes. They kept running with only `lo`, every connect `ENETUNREACH`, still answering health checks. `destroy()` now terminates members first, or reports the stranding."
+   }
+  ]
+ },
+ {
+  "id": "r29",
+  "turns": [
+   {
+    "role": "user",
+    "content": "Explain the following passage:\n```\nIPv4 internet 1.1.1.1:53             OSError\nIPv4 internet 8.8.8.8:443            OSError\nmetadata 169.254.169.254:80          OSError\nhost 0.0.0.0 svc 10.201.0.1:8200     OSError\nhost loopback 10.201.0.1:8201        OSError\ngateway non-proxy 10.200.0.1:8080    ConnectionRefusedError\ngateway proxy 10.200.0.1:8155        REACHED\nDNS pypi.org                         gaierror\nIPv6 ::1:53                          OSError\n```"
+   },
+   {
+    "role": "assistant",
+    "content": "```\nIPv4 internet 1.1.1.1:53             OSError\nIPv4 internet 8.8.8.8:443            OSError\nmetadata 169.254.169.254:80          OSError\nhost 0.0.0.0 svc 10.201.0.1:8200     OSError\nhost loopback 10.201.0.1:8201        OSError\ngateway non-proxy 10.200.0.1:8080    ConnectionRefusedError\ngateway proxy 10.200.0.1:8155        REACHED\nDNS pypi.org                         gaierror\nIPv6 ::1:53                          OSError\n```"
+   }
+  ]
+ }
+]

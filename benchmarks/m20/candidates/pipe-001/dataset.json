@@ -1,0 +1,887 @@
+[
+ {
+  "conversation_id": "conv0",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Absolute Value.\"\"\"\n\n\ndef abs_val(num: float) -> float:\n    \"\"\"\n    Find the absolute value of a number.\n\n    >>> abs_val(-[redacted-phone]\n    >>> abs_val(-5) == abs_val(5)\n    True\n    >>> abs_val(0)\n    0\n    \"\"\"\n    return -num if num < 0 else num\n\n\ndef abs_min(x: list[int]) -> int:\n    \"\"\"\n    >>> abs_min([0,5,1,11])\n    0\n    >>> abs_min([3,-10"
+   },
+   {
+    "role": "assistant",
+    "content": ",-2])\n    -2\n    >>> abs_min([])\n    Traceback (most recent call last):\n        ...\n    ValueError: abs_min() arg is an empty sequence\n    \"\"\"\n    if len(x) == 0:\n        raise ValueError(\"abs_min() arg is an empty sequence\")\n    j = x[0]\n    for i in x:\n        if abs_val(i) < abs_val(j):\n            j = i\n    return j\n\n\ndef abs_max(x: list[int]) "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv1",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nIn a multi-threaded download, this algorithm could be used to provide\neach worker thread with a block of non-overlapping bytes to download.\nFor example:\n    for i in allocation_list:\n        httpx2.get(url, headers={\"Range\": f\"bytes={i}\"})\n\"\"\"\n\nfrom __future__ import annotations\n\n\ndef allocation_num(number_of_bytes: int, partitions: int) -> lis"
+   },
+   {
+    "role": "assistant",
+    "content": "t[str]:\n    \"\"\"\n    Divide a number of bytes into x partitions.\n    :param number_of_bytes: the total of bytes.\n    :param partitions: the number of partition need to be allocated.\n    :return: list of bytes to be assigned to each worker thread\n\n    >>> allocation_num(16647, 4)\n    ['1-4161', '[redacted-phone]', '[redacted-phone]', '[redacted-phone]']\n    >>> alloca"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv3",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nApproximates the area under the curve using the trapezoidal rule\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Callable\n\n\ndef trapezoidal_area(\n    fnc: Callable[[float], float],\n    x_start: float,\n    x_end: float,\n    steps: int = 100,\n) -> float:\n    \"\"\"\n    Treats curve as a collection of linear lines and sums the ar"
+   },
+   {
+    "role": "assistant",
+    "content": "ea of the\n    trapezium shape they form\n    :param fnc: a function which defines a curve\n    :param x_start: left end point to indicate the start of line segment\n    :param x_end: right end point to indicate end of line segment\n    :param steps: an accuracy gauge; more steps increases the accuracy\n    :return: a float representing the length of the"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv4",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from typing import Any\n\n\ndef mode(input_list: list) -> list[Any]:\n    \"\"\"This function returns the mode(Mode as in the measures of\n    central tendency) of the input data.\n\n    The input list may contain any Datastructure or any Datatype.\n\n    >>> mode([2, 3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 2, 2, 2])\n    [2]\n    >>> mode([3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 4"
+   },
+   {
+    "role": "assistant",
+    "content": ", 2, 2, 2])\n    [2]\n    >>> mode([3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 4, 4, 2, 2, 4, 2])\n    [2, 4]\n    >>> mode([\"x\", \"y\", \"y\", \"z\"])\n    ['y']\n    >>> mode([\"x\", \"x\" , \"y\", \"y\", \"z\"])\n    ['x', 'y']\n    \"\"\"\n    if not input_list:\n        return []\n    result = [input_list.count(value) for value in input_list]\n    y = max(result)  # Gets the maximum cou"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv5",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def decimal_to_negative_base_2(num: int) -> int:\n    \"\"\"\n    This function returns the number negative base 2\n        of the decimal number of the input data.\n\n    Args:\n        int: The decimal number to convert.\n\n    Returns:\n        int: The negative base 2 number.\n\n    Examples:\n        >>> decimal_to_negative_base_[redacted-phone]\n        >>> de"
+   },
+   {
+    "role": "assistant",
+    "content": "cimal_to_negative_base_[redacted-phone]\n        >>> decimal_to_negative_base_[redacted-phone]\n        >>> decimal_to_negative_base_[redacted-phone]\n    \"\"\"\n    if num == 0:\n        return 0\n    ans = \"\"\n    while num != 0:\n        num, rem = divmod(num, -2)\n        if rem < 0:\n            rem += 2\n            num += 1\n        ans = str(rem) "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv6",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Implementation of Basic Math in Python.\"\"\"\n\nimport math\n\n\ndef prime_factors(n: int) -> list:\n    \"\"\"Find Prime Factors.\n    >>> prime_factors(100)\n    [2, 2, 5, 5]\n    >>> prime_factors(0)\n    Traceback (most recent call last):\n        ...\n    ValueError: Only positive integers have prime factors\n    >>> prime_factors(-10)\n    Traceback (most re"
+   },
+   {
+    "role": "assistant",
+    "content": "cent call last):\n        ...\n    ValueError: Only positive integers have prime factors\n    \"\"\"\n    if n <= 0:\n        raise ValueError(\"Only positive integers have prime factors\")\n    pf = []\n    while n % 2 == 0:\n        pf.append(2)\n        n = int(n / 2)\n    for i in range(3, int(math.sqrt(n)) + 1, 2):\n        while n % i == 0:\n            pf.ap"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv7",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nBinary Exponentiation\n\nThis is a method to find a^b in O(log b) time complexity and is one of the most commonly\nused methods of exponentiation. The method is also useful for modular exponentiation,\nwhen the solution to (a^b) % c is required.\n\nTo calculate a^b:\n- If b is even, then a^b = (a * a)^(b / 2)\n- If b is odd, then a^b = a * a^(b - 1)\nRe"
+   },
+   {
+    "role": "assistant",
+    "content": "peat until b = 1 or b = 0\n\nFor modular exponentiation, we use the fact that (a * b) % c = ((a % c) * (b % c)) % c\n\"\"\"\n\n\ndef binary_exp_recursive(base: float, exponent: int) -> float:\n    \"\"\"\n    Computes a^b recursively, where a is the base and b is the exponent\n\n    >>> binary_exp_recursive(3, [redacted-phone]\n    >>> binary_exp_recursive(11, [redacted-phone]"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv8",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nBinary Multiplication\nThis is a method to find a*b in a time complexity of O(log b)\nThis is one of the most commonly used methods of finding result of multiplication.\nAlso useful in cases where solution to (a*b)%c is required,\nwhere a,b,c can be numbers over the computers calculation limits.\nDone using iteration, can also be done using recursio"
+   },
+   {
+    "role": "assistant",
+    "content": "n\n\nLet's say you need to calculate a * b\nRULE 1 : a * b = (a+a) * (b/2) ---- example : 4 * 4 = (4+4) * (4/2) = 8 * 2\nRULE 2 : IF b is odd, then ---- a * b = a + (a * (b - 1)), where (b - 1) is even.\nOnce b is even, repeat the process to get a * b\nRepeat the process until b = 1 or b = 0, because a*1 = a and a*0 = 0\n\nAs far as the modulo is concerned"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv9",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def binomial_coefficient(n: int, r: int) -> int:\n    \"\"\"\n    Find binomial coefficient using Pascal's triangle.\n\n    Calculate C(n, r) using Pascal's triangle.\n\n    :param n: The total number of items.\n    :param r: The number of items to choose.\n    :return: The binomial coefficient C(n, r).\n\n    >>> binomial_coefficient(10, [redacted-phone]\n    >>> bin"
+   },
+   {
+    "role": "assistant",
+    "content": "omial_coefficient(10, 0)\n    1\n    >>> binomial_coefficient(0, [redacted-phone]\n    >>> binomial_coefficient(10, [redacted-phone]\n    >>> binomial_coefficient(5, [redacted-phone]\n    >>> binomial_coefficient(5, 6)\n    0\n    >>> binomial_coefficient(3, 5)\n    0\n    >>> binomial_coefficient(-2, 3)\n    Traceback (most recent call last):\n        ...\n    ValueError: n and r"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv10",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nChinese Remainder Theorem:\nGCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor )\n\nIf GCD(a,b) = 1, then for any remainder ra modulo a and any remainder rb modulo b\nthere exists integer n, such that n = ra (mod a) and n = ra(mod b).  If n1 and n2 are\ntwo such integers, then n1=n2(mod ab)\n\nAlgorithm :\n\n1. Use extended euclid algorithm "
+   },
+   {
+    "role": "assistant",
+    "content": "to find x,y such that a*x + b*y = 1\n2. Take n = ra*by + rb*ax\n\"\"\"\n\nfrom __future__ import annotations\n\n\n# Extended Euclid\ndef extended_euclid(a: int, b: int) -> tuple[int, int]:\n    \"\"\"\n    >>> extended_euclid(10, [redacted-phone], 2)\n\n    >>> extended_euclid(7, [redacted-phone], 3)\n\n    \"\"\"\n    if b == 0:\n        return (1, 0)\n    (x, y) = extended_euclid(b, "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv11",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nIsolate the Decimal part of a Number\nhttps://stackoverflow.com/questions/3886402/how-to-get-numbers-after-decimal-point\n\"\"\"\n\n\ndef decimal_isolate(number: float, digit_amount: int) -> float:\n    \"\"\"\n    Isolates the decimal part of a number.\n    If digitAmount > 0 round to that decimal place, else print the entire decimal.\n    >>> decimal_isolat"
+   },
+   {
+    "role": "assistant",
+    "content": "e(1.53, [redacted-phone]\n    >>> decimal_isolate(35.345, [redacted-phone]\n    >>> decimal_isolate(35.345, [redacted-phone]\n    >>> decimal_isolate(35.345, [redacted-phone]\n    >>> decimal_isolate(-14.789, [redacted-phone]\n    >>> decimal_isolate(0, 2)\n    0\n    >>> decimal_isolate(-14.123, [redacted-phone]\n    >>> decimal_isolate(-14.123, [redacted-phone]\n    >>> decimal_isolate("
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv12",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:\n    \"\"\"\n    Return a decimal number in its simplest fraction form\n    >>> decimal_to_fraction([redacted-phone], 1)\n    >>> decimal_to_fraction([redacted-phone], 1)\n    >>> decimal_to_fraction(\"67\")\n    (67, 1)\n    >>> decimal_to_fraction(\"45.0\")\n    (45, 1)\n    >>> decimal_to_fraction(1.5)\n    "
+   },
+   {
+    "role": "assistant",
+    "content": "(3, 2)\n    >>> decimal_to_fraction(\"6.25\")\n    (25, 4)\n    >>> decimal_to_fraction(\"78td\")\n    Traceback (most recent call last):\n    ValueError: Please enter a valid number\n    >>> decimal_to_fraction([redacted-phone], 1)\n    >>> decimal_to_fraction(-[redacted-phone], 2)\n    >>> decimal_to_fraction([redacted-phone], 8)\n    >>> decimal_to_fraction([redacted-phone])\n  "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv13",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def is_disarium(num: int) -> bool:\n    \"\"\"\n    Check if a number is Disarium.\n\n    https://rosettacode.org/wiki/Disarium_numbers\n\n    >>> is_disarium(89)\n    True\n    >>> is_disarium(75)\n    False\n    >>> is_disarium(135)\n    True\n    \"\"\"\n    digits = list(str(num))\n    total = 0\n    for i in range(len(digits)):\n        total += int(digits[i]) ** ("
+   },
+   {
+    "role": "assistant",
+    "content": "i + 1)\n    return total == num\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod(verbose=True)\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv14",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# dodecahedron.py\n\n\"\"\"\nA regular dodecahedron is a three-dimensional figure made up of\n12 pentagon faces having the same equal size.\n\"\"\"\n\n\ndef dodecahedron_surface_area(edge: float) -> float:\n    \"\"\"\n    Calculates the surface area of a regular dodecahedron\n    a = 3 * ((25 + 10 * (5** (1 / 2))) ** (1 / 2 )) * (e**2)\n    where:\n    a --> is the are"
+   },
+   {
+    "role": "assistant",
+    "content": "a of the dodecahedron\n    e --> is the length of the edge\n    reference-->\"Dodecahedron\" Study.com\n    <https://study.com/academy/lesson/dodecahedron-volume-surface-area-formulas.html>\n\n    :param edge: length of the edge of the dodecahedron\n    :type edge: float\n    :return: the surface area of the dodecahedron as a float\n\n\n    Tests:\n    >>> dode"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv15",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Eulers Totient function finds the number of relative primes of a number n from 1 to n\ndef totient(n: int) -> list:\n    \"\"\"\n    >>> n = 10\n    >>> totient_calculation = totient(n)\n    >>> for i in range(1, n):\n    ...     print(f\"{i} has {totient_calculation[i]} relative primes.\")\n    1 has 0 relative primes.\n    2 has 1 relative primes.\n    3 has"
+   },
+   {
+    "role": "assistant",
+    "content": " 2 relative primes.\n    4 has 2 relative primes.\n    5 has 4 relative primes.\n    6 has 2 relative primes.\n    7 has 6 relative primes.\n    8 has 4 relative primes.\n    9 has 6 relative primes.\n    \"\"\"\n    is_prime = [True for i in range(n + 1)]\n    totients = [i - 1 for i in range(n + 1)]\n    primes = []\n    for i in range(2, n + 1):\n        if is"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv16",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from doctest import testmod\nfrom math import sqrt\n\n\ndef factors_of_a_number(num: int) -> list:\n    \"\"\"\n    >>> factors_of_a_number(1)\n    [1]\n    >>> factors_of_a_number(5)\n    [1, 5]\n    >>> factors_of_a_number(24)\n    [1, 2, 3, 4, 6, 8, 12, 24]\n    >>> factors_of_a_number(-24)\n    []\n    \"\"\"\n    facs: list[int] = []\n    if num < 1:\n        return"
+   },
+   {
+    "role": "assistant",
+    "content": " facs\n    facs.append(1)\n    if num == 1:\n        return facs\n    facs.append(num)\n    for i in range(2, int(sqrt(num)) + 1):\n        if num % i == 0:  # If i is a factor of num\n            facs.append(i)\n            d = num // i  # num//i is the other factor of num\n            if d != i:  # If d and i are distinct\n                facs.append(d)  #"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv17",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\n\ndef find_max_iterative(nums: list[int | float]) -> int | float:\n    \"\"\"\n    >>> for nums in ([3, 2, 1], [-3, -2, -1], [3, -3, 0], [3.0, 3.1, 2.9]):\n    ...     find_max_iterative(nums) == max(nums)\n    True\n    True\n    True\n    True\n    >>> find_max_iterative([2, 4, 9, 7, 19, 94, 5])\n    94\n    >>> find_max_ite"
+   },
+   {
+    "role": "assistant",
+    "content": "rative([])\n    Traceback (most recent call last):\n        ...\n    ValueError: find_max_iterative() arg is an empty sequence\n    \"\"\"\n    if len(nums) == 0:\n        raise ValueError(\"find_max_iterative() arg is an empty sequence\")\n    max_num = nums[0]\n    for x in nums:\n        if x > max_num:  # noqa: PLR1730\n            max_num = x\n    return max_"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv18",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\n\ndef find_min_iterative(nums: list[int | float]) -> int | float:\n    \"\"\"\n    Find Minimum Number in a List\n    :param nums: contains elements\n    :return: min number in list\n\n    >>> for nums in ([3, 2, 1], [-3, -2, -1], [3, -3, 0], [3.0, 3.1, 2.9]):\n    ...     find_min_iterative(nums) == min(nums)\n    True\n    "
+   },
+   {
+    "role": "assistant",
+    "content": "True\n    True\n    True\n    >>> find_min_iterative([0, 1, 2, 3, 4, 5, -3, 24, -56])\n    -56\n    >>> find_min_iterative([])\n    Traceback (most recent call last):\n        ...\n    ValueError: find_min_iterative() arg is an empty sequence\n    \"\"\"\n    if len(nums) == 0:\n        raise ValueError(\"find_min_iterative() arg is an empty sequence\")\n    min_nu"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv19",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# This theorem states that the number of prime factors of n\n# will be approximately log(log(n)) for most natural numbers n\n\nimport math\n\n\ndef exact_prime_factor_count(n: int) -> int:\n    \"\"\"\n    >>> exact_prime_factor_count([redacted-phone]\n    \"\"\"\n    count = 0\n    if n % 2 == 0:\n        count += 1\n        while n % 2 == 0:\n            n = int(n / "
+   },
+   {
+    "role": "assistant",
+    "content": "2)\n    # the n input value must be odd so that\n    # we can skip one element (ie i += 2)\n\n    i = 3\n\n    while i <= int(math.sqrt(n)):\n        if n % i == 0:\n            count += 1\n            while n % i == 0:\n                n = int(n / i)\n        i = i + 2\n\n    # this condition checks the prime\n    # number n is greater than 2\n\n    if n > 2:\n   "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv20",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Multiply two numbers using Karatsuba algorithm\"\"\"\n\n\ndef karatsuba(a: int, b: int) -> int:\n    \"\"\"\n    >>> karatsuba(15463, 23489) == 15463 * 23489\n    True\n    >>> karatsuba(3, 9) == 3 * 9\n    True\n    \"\"\"\n    if len(str(a)) == 1 or len(str(b)) == 1:\n        return a * b\n\n    m1 = max(len(str(a)), len(str(b)))\n    m2 = m1 // 2\n\n    a1, a2 = divm"
+   },
+   {
+    "role": "assistant",
+    "content": "od(a, 10**m2)\n    b1, b2 = divmod(b, 10**m2)\n\n    x = karatsuba(a2, b2)\n    y = karatsuba((a1 + a2), (b1 + b2))\n    z = karatsuba(a1, b1)\n\n    return (z * 10 ** (2 * m2)) + ((y - z - x) * 10 ** (m2)) + (x)\n\n\ndef main() -> None:\n    print(karatsuba(15463, 23489))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv21",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def kth_permutation(k, n):\n    \"\"\"\n    Finds k'th lexicographic permutation (in increasing order) of\n    0,1,2,...n-1 in O(n^2) time.\n\n    Examples:\n    First permutation is always 0,1,2,...n\n    >>> kth_permutation(0,5)\n    [0, 1, 2, 3, 4]\n\n    The order of permutation of 0,1,2,3 is [0,1,2,3], [0,1,3,2], [0,2,1,3],\n    [0,2,3,1], [0,3,1,2], [0,3,2"
+   },
+   {
+    "role": "assistant",
+    "content": ",1], [1,0,2,3], [1,0,3,2], [1,2,0,3],\n    [1,2,3,0], [1,3,0,2]\n    >>> kth_permutation(10,4)\n    [1, 3, 0, 2]\n    \"\"\"\n    # Factorails from 1! to (n-1)!\n    factorials = [1]\n    for i in range(2, n):\n        factorials.append(factorials[-1] * i)\n    assert 0 <= k < factorials[-1] * n, \"k out of bounds\"\n\n    permutation = []\n    elements = list(rang"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv22",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Author: Abhijeeth S\n\nimport math\n\n\ndef res(x, y):\n    \"\"\"\n    Reduces large number to a more manageable number\n    >>> res(5, 7)\n    4.[redacted-number]\n    >>> res(0, 5)\n    0\n    >>> res(3, 0)\n    1\n    >>> res(-1, 5)\n    Traceback (most recent call last):\n    ...\n    ValueError: expected a positive input\n    \"\"\"\n    if 0 not in (x, y):\n        #"
+   },
+   {
+    "role": "assistant",
+    "content": " We use the relation x^y = y*log10(x), where 10 is the base.\n        return y * math.log10(x)\n    elif x == 0:  # 0 raised to any number is 0\n        return 0\n    elif y == 0:\n        return 1  # any number raised to 0 is 1\n    raise AssertionError(\"This should never happen\")\n\n\nif __name__ == \"__main__\":  # Main function\n    # Read two numbers from"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv23",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\nimport math\nfrom collections.abc import Callable\n\n\ndef line_length(\n    fnc: Callable[[float], float],\n    x_start: float,\n    x_end: float,\n    steps: int = 100,\n) -> float:\n    \"\"\"\n    Approximates the arc length of a line segment by treating the curve as a\n    sequence of linear lines and summing their lengths"
+   },
+   {
+    "role": "assistant",
+    "content": "\n    :param fnc: a function which defines a curve\n    :param x_start: left end point to indicate the start of line segment\n    :param x_end: right end point to indicate end of line segment\n    :param steps: an accuracy gauge; more steps increases accuracy\n    :return: a float representing the length of the curve\n\n    >>> def f(x):\n    ...    return"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv24",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nMatrix Exponentiation is a technique to solve linear recurrences in logarithmic time.\nYou read more about it here:\nhttps://zobayer.blogspot.com/2010/11/matrix-exponentiation.html\nhttps://www.hackerearth.com/practice/notes/matrix-exponentiation-1/\n\"\"\"\n\nfrom __future__ import annotations\n\nimport timeit\n\n\nclass Matrix:\n    def __init__(self, arg: "
+   },
+   {
+    "role": "assistant",
+    "content": "list[list] | int) -> None:\n        if isinstance(arg, list):  # Initializes a matrix identical to the one provided.\n            self.t = arg\n            self.n = len(arg)\n        else:  # Initializes a square matrix of the given size and set values to zero.\n            self.n = arg\n            self.t = [[0 for _ in range(self.n)] for _ in range(sel"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv25",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nGiven an array of integer elements and an integer 'k', we are required to find the\nmaximum sum of 'k' consecutive elements in the array.\n\nInstead of using a nested for loop, in a Brute force approach we will use a technique\ncalled 'Window sliding technique' where the nested loops can be converted to a single\nloop to reduce time complexity.\n\"\"\"\n"
+   },
+   {
+    "role": "assistant",
+    "content": "\nfrom __future__ import annotations\n\n\ndef max_sum_in_array(array: list[int], k: int) -> int:\n    \"\"\"\n    Returns the maximum sum of k consecutive elements\n    >>> arr = [1, 4, 2, 10, 2, 3, 1, 0, 20]\n    >>> k = 4\n    >>> max_sum_in_array(arr, k)\n    24\n    >>> k = 10\n    >>> max_sum_in_array(arr,k)\n    Traceback (most recent call last):\n        ..."
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv26",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\n\ndef modular_division(a: int, b: int, n: int) -> int:\n    \"\"\"\n    Modular Division :\n    An efficient algorithm for dividing b by a modulo n.\n\n    GCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor )\n\n    Given three integers a, b, and n, such that gcd(a,n)=1 and n>1, the algorithm should\n    return a"
+   },
+   {
+    "role": "assistant",
+    "content": "n integer x such that 0\u2264x\u2264n-1, and  b/a=x(modn) (that is, b=ax(modn)).\n\n    Theorem:\n    a has a multiplicative inverse modulo n iff gcd(a,n) = 1\n\n\n    This find x = b*a^(-1) mod n\n    Uses ExtendedEuclid to find the inverse of a\n\n    >>> modular_division(4,8,5)\n    2\n\n    >>> modular_division(3,8,5)\n    1\n\n    >>> modular_division(4, 11, 5)\n    4\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv27",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\n@author: MatteoRaso\n\"\"\"\n\nfrom collections.abc import Callable\nfrom math import pi, sqrt\nfrom random import uniform\nfrom statistics import mean\n\n\ndef pi_estimator(iterations: int) -> None:\n    \"\"\"\n    An implementation of the Monte Carlo method used to find pi.\n    1. Draw a 2x2 square centred at (0,[redacted-phone]. Inscribe a circle within the square"
+   },
+   {
+    "role": "assistant",
+    "content": ".\n    3. For each iteration, place a dot anywhere in the square.\n       a. Record the number of dots within the circle.\n    4. After all the dots are placed, divide the dots in the circle by the total.\n    5. Multiply this value by 4 to get your estimate of pi.\n    6. Print the estimated and numpy value of pi\n    \"\"\"\n\n    # A local function to see "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv28",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\nimport random\n\n\nclass Dice:\n    NUM_SIDES = 6\n\n    def __init__(self) -> None:\n        \"\"\"Initialize a six sided dice\"\"\"\n        self.sides = list(range(1, Dice.NUM_SIDES + 1))\n\n    def roll(self):\n        return random.choice(self.sides)\n\n\ndef throw_dice(num_throws: int, num_dice: int = 2) -> list[float]:\n    \"\""
+   },
+   {
+    "role": "assistant",
+    "content": "\"\n    Return probability list of all possible sums when throwing dice.\n\n    >>> random.seed(0)\n    >>> throw_dice(10, 1)\n    [10.0, 0.0, 30.0, 50.0, 10.0, 0.0]\n    >>> throw_dice(100, 1)\n    [19.0, 17.0, 17.0, 11.0, 23.0, 13.0]\n    >>> throw_dice(1000, 1)\n    [18.8, 15.5, 16.3, 17.6, 14.2, 17.6]\n    >>> throw_dice(10000, 1)\n    [16.35, 16.89, 16.93"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv29",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "import math\nfrom timeit import timeit\n\n\ndef num_digits(n: int) -> int:\n    \"\"\"\n    Find the number of digits in a number.\n\n    >>> num_digits([redacted-phone]\n    >>> num_digits([redacted-phone]\n    >>> num_digits(0)\n    1\n    >>> num_digits(-1)\n    1\n    >>> num_digits(-[redacted-phone]\n    >>> num_digits('123')  # Raises a TypeError for non-integer input\n    "
+   },
+   {
+    "role": "assistant",
+    "content": "Traceback (most recent call last):\n        ...\n    TypeError: Input must be an integer\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n\n    digits = 0\n    n = abs(n)\n    while True:\n        n = n // 10\n        digits += 1\n        if n == 0:\n            break\n    return digits\n\n\ndef num_digits_fast(n: int) "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv30",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def perfect_cube(n: int) -> bool:\n    \"\"\"\n    Check if a number is a perfect cube or not.\n\n    >>> perfect_cube(27)\n    True\n    >>> perfect_cube(4)\n    False\n    \"\"\"\n    val = n ** (1 / 3)\n    return (val * val * val) == n\n\n\ndef perfect_cube_binary_search(n: int) -> bool:\n    \"\"\"\n    Check if a number is a perfect cube or not using binary search.\n"
+   },
+   {
+    "role": "assistant",
+    "content": "    Time complexity : O(Log(n))\n    Space complexity: O(1)\n\n    >>> perfect_cube_binary_search(27)\n    True\n    >>> perfect_cube_binary_search(64)\n    True\n    >>> perfect_cube_binary_search(4)\n    False\n    >>> perfect_cube_binary_search(\"a\")\n    Traceback (most recent call last):\n        ...\n    TypeError: perfect_cube_binary_search() only accept"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv31",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "import math\n\n\ndef perfect_square(num: int) -> bool:\n    \"\"\"\n    Check if a number is perfect square number or not\n    :param num: the number to be checked\n    :return: True if number is square number, otherwise False\n\n    >>> perfect_square(9)\n    True\n    >>> perfect_square(16)\n    True\n    >>> perfect_square(1)\n    True\n    >>> perfect_square(0)\n"
+   },
+   {
+    "role": "assistant",
+    "content": "    True\n    >>> perfect_square(10)\n    False\n    \"\"\"\n    return math.sqrt(num) * math.sqrt(num) == num\n\n\ndef perfect_square_binary_search(n: int) -> bool:\n    \"\"\"\n    Check if a number is perfect square using binary search.\n    Time complexity : O(Log(n))\n    Space complexity: O(1)\n\n    >>> perfect_square_binary_search(9)\n    True\n    >>> perfect_"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv32",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\n== Raise base to the power of exponent using recursion ==\n    Input -->\n        Enter the base: 3\n        Enter the exponent: 4\n    Output  -->\n        3 to the power of 4 is 81\n    Input -->\n        Enter the base: 2\n        Enter the exponent: 0\n    Output -->\n        2 to the power of 0 is 1\n\"\"\"\n\n\ndef power(base: int, exponent: int) -> float"
+   },
+   {
+    "role": "assistant",
+    "content": ":\n    \"\"\"\n    Calculate the power of a base raised to an exponent.\n\n    >>> power(3, [redacted-phone]\n    >>> power(2, 0)\n    1\n    >>> all(power(base, exponent) == pow(base, exponent)\n    ...     for base in range(-10, 10) for exponent in range(10))\n    True\n    >>> power('a', 1)\n    'a'\n    >>> power('a', 2)\n    Traceback (most recent call last):\n      "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv33",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Prime Check.\"\"\"\n\nimport math\nimport unittest\n\nimport pytest\n\n\ndef is_prime(number: int) -> bool:\n    \"\"\"Checks to see if a number is a prime in O(sqrt(n)).\n\n    A number is prime if it has exactly two factors: 1 and itself.\n\n    >>> is_prime(0)\n    False\n    >>> is_prime(1)\n    False\n    >>> is_prime(2)\n    True\n    >>> is_prime(3)\n    True\n    "
+   },
+   {
+    "role": "assistant",
+    "content": ">>> is_prime(27)\n    False\n    >>> is_prime(87)\n    False\n    >>> is_prime(563)\n    True\n    >>> is_prime(2999)\n    True\n    >>> is_prime(67483)\n    False\n    >>> is_prime(16.1)\n    Traceback (most recent call last):\n        ...\n    ValueError: is_prime() only accepts positive integers\n    >>> is_prime(-4)\n    Traceback (most recent call last):\n   "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv34",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\npython/black : True\n\"\"\"\n\nfrom __future__ import annotations\n\n\ndef prime_factors(n: int) -> list[int]:\n    \"\"\"\n    Returns prime factors of n as a list.\n\n    >>> prime_factors(0)\n    []\n    >>> prime_factors(100)\n    [2, 2, 5, 5]\n    >>> prime_factors(2560)\n    [2, 2, 2, 2, 2, 2, 2, 2, 2, 5]\n    >>> prime_factors(10**-2)\n    []\n    >>> prime_fac"
+   },
+   {
+    "role": "assistant",
+    "content": "tors(0.02)\n    []\n    >>> x = prime_factors(10**241) # doctest: +NORMALIZE_WHITESPACE\n    >>> x == [2]*241 + [5]*241\n    True\n    >>> prime_factors(10**-354)\n    []\n    >>> prime_factors('hello')\n    Traceback (most recent call last):\n        ...\n    TypeError: '<=' not supported between instances of 'int' and 'str'\n    >>> prime_factors([1,2,'hell"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv35",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "import math\nfrom collections.abc import Generator\n\n\ndef slow_primes(max_n: int) -> Generator[int]:\n    \"\"\"\n    Return a list of all primes numbers up to max.\n    >>> list(slow_primes(0))\n    []\n    >>> list(slow_primes(-1))\n    []\n    >>> list(slow_primes(-10))\n    []\n    >>> list(slow_primes(25))\n    [2, 3, 5, 7, 11, 13, 17, 19, 23]\n    >>> list(s"
+   },
+   {
+    "role": "assistant",
+    "content": "low_primes(11))\n    [2, 3, 5, 7, 11]\n    >>> list(slow_primes(33))\n    [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]\n    >>> list(slow_primes(1000))[-1]\n    997\n    \"\"\"\n    numbers: Generator = (i for i in range(1, (max_n + 1)))\n    for i in (n for n in numbers if n > 1):\n        for j in range(2, i):\n            if (i % j) == 0:\n                break\n "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv36",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nCreated on Thu Oct  5 16:44:23 2017\n\n@author: Christian Bender\n\nThis Python library contains some useful functions to deal with\nprime numbers and whole numbers.\n\nOverview:\n\nis_prime(number)\nsieve_er(N)\nget_prime_numbers(N)\nprime_factorization(number)\ngreatest_prime_factor(number)\nsmallest_prime_factor(number)\nget_prime(n)\nget_primes_between(pNu"
+   },
+   {
+    "role": "assistant",
+    "content": "mber1, pNumber2)\n\n----\n\nis_even(number)\nis_odd(number)\nkg_v(number1, number2)  // least common multiple\nget_divisors(number)    // all divisors of 'number' inclusive 1, number\nis_perfect_number(number)\n\nNEW-FUNCTIONS\n\nsimplify_fraction(numerator, denominator)\nfactorial (n) // n!\nfib (n) // calculate the n-th fibonacci term.\n\n-----\n\ngoldbach(number)"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv37",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def multiplication_table(number: int, number_of_terms: int) -> str:\n    \"\"\"\n    Prints the multiplication table of a given number till the given number of terms\n\n    >>> print(multiplication_table(3, [redacted-phone] * 1 = 3\n    3 * 2 = 6\n    3 * 3 = 9\n    3 * 4 = 12\n    3 * 5 = 15\n\n    >>> print(multiplication_table(-4, [redacted-phone] * 1 = -4\n    -4 * 2 = -"
+   },
+   {
+    "role": "assistant",
+    "content": "8\n    -4 * 3 = -[redacted-phone] * 4 = -[redacted-phone] * 5 = -[redacted-phone] * 6 = -24\n    \"\"\"\n    return \"\\n\".join(\n        f\"{number} * {i} = {number * i}\" for i in range(1, number_of_terms + 1)\n    )\n\n\nif __name__ == \"__main__\":\n    print(multiplication_table(number=5, number_of_terms=10))\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv38",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Uses Pythagoras theorem to calculate the distance between two points in space.\"\"\"\n\nimport math\n\n\nclass Point:\n    def __init__(self, x, y, z) -> None:\n        self.x = x\n        self.y = y\n        self.z = z\n\n    def __repr__(self) -> str:\n        return f\"Point({self.x}, {self.y}, {self.z})\"\n\n\ndef distance(a: Point, b: Point) -> float:\n    \"\"\"\n"
+   },
+   {
+    "role": "assistant",
+    "content": "    >>> point1 = Point(2, -1, 7)\n    >>> point2 = Point(1, -3, 5)\n    >>> print(f\"Distance from {point1} to {point2} is {distance(point1, point2)}\")\n    Distance from Point(2, -1, 7) to Point(1, -3, 5) is 3.0\n    \"\"\"\n    return math.sqrt(abs((b.x - a.x) ** 2 + (b.y - a.y) ** 2 + (b.z - a.z) ** 2))\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv39",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from __future__ import annotations\n\nfrom cmath import sqrt\n\n\ndef quadratic_roots(a: int, b: int, c: int) -> tuple[complex, complex]:\n    \"\"\"\n    Given the numerical coefficients a, b and c,\n    calculates the roots for any quadratic equation of the form ax^2 + bx + c\n\n    >>> quadratic_roots(a=1, b=3, c=-[redacted-phone], -4.0)\n    >>> quadratic_roots(5"
+   },
+   {
+    "role": "assistant",
+    "content": ", 6, [redacted-phone], -1.0)\n    >>> quadratic_roots(1, -6, [redacted-phone]+4j), (3-4j))\n    \"\"\"\n\n    if a == 0:\n        raise ValueError(\"Coefficient 'a' must not be zero.\")\n    delta = b * b - 4 * a * c\n\n    root_1 = (-b + sqrt(delta)) / (2 * a)\n    root_2 = (-b - sqrt(delta)) / (2 * a)\n\n    return (\n        root_1.real if not root_1.imag else root_1,\n  "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv40",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nThe super digit problem is defined as follows:\nGiven an integer n represented as a string and an integer k,\nthe goal is to find the super digit of the number formed by concatenating\nthe integer n k times.\n\nThe super digit of a number is defined recursively:\n- If the number has only one digit, that digit is the super digit.\n- Otherwise, the supe"
+   },
+   {
+    "role": "assistant",
+    "content": "r digit is the super digit of the sum of its digits.\n\nFor example, for n = \"9875\" and k = 4, the concatenated number is:\nsuper_digit([redacted-number]), which can be reduced by summing its digits.\n\"\"\"\n\n\ndef super_digit(n_str: str, repetitions: int) -> int:\n    \"\"\"\n    Computes the super digit of a number formed by concatenating\n    n_str repeated ti"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv41",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def remove_digit(num: int) -> int:\n    \"\"\"\n\n    returns the biggest possible result\n    that can be achieved by removing\n    one digit from the given number\n\n    >>> remove_digit([redacted-phone]\n    >>> remove_digit([redacted-phone]\n    >>> remove_digit(-[redacted-phone]\n    >>> remove_digit([redacted-phone]\n    >>> remove_digit(\"2222222\")\n    Traceback (most"
+   },
+   {
+    "role": "assistant",
+    "content": " recent call last):\n    TypeError: only integers accepted as input\n    >>> remove_digit(\"string input\")\n    Traceback (most recent call last):\n    TypeError: only integers accepted as input\n    \"\"\"\n\n    if not isinstance(num, int):\n        raise TypeError(\"only integers accepted as input\")\n    num_str = str(abs(num))\n    num_transpositions = [list("
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv42",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def reverse_factorial_recursive(value: int, current_divisor: int = 1) -> int:\n    \"\"\"\n    Return x such that x! == value, otherwise return -1.\n\n    The function divides `value` by 1, 2, 3, ... recursively. If the repeated\n    division reduces `value` exactly to 1, the factorial root x is\n    (current_divisor - 1). If the division ever has a remaind"
+   },
+   {
+    "role": "assistant",
+    "content": "er, no integer x\n    exists and the function returns -1.\n\n    Parameters\n    ----------\n    value: The positive integer to test (candidate factorial value).\n    current_divisor: The current divisor used while reducing `value` (default is 1).\n\n    Returns\n    -------\n    The factorial root (x) if x! == value, otherwise -1.\n\n    Examples\n    --------"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv43",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"Segmented Sieve.\"\"\"\n\nimport math\n\n\ndef sieve(n: int) -> list[int]:\n    \"\"\"\n    Segmented Sieve.\n\n    Examples:\n    >>> sieve(8)\n    [2, 3, 5, 7]\n\n    >>> sieve(27)\n    [2, 3, 5, 7, 11, 13, 17, 19, 23]\n\n    >>> sieve(0)\n    Traceback (most recent call last):\n        ...\n    ValueError: Number 0 must instead be a positive integer\n\n    >>> sieve(-1"
+   },
+   {
+    "role": "assistant",
+    "content": ")\n    Traceback (most recent call last):\n        ...\n    ValueError: Number -1 must instead be a positive integer\n\n    >>> sieve(22.2)\n    Traceback (most recent call last):\n        ...\n    ValueError: Number 22.2 must instead be a positive integer\n    \"\"\"\n\n    if n <= 0 or isinstance(n, float):\n        msg = f\"Number {n} must instead be a positive"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv44",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nCalculate sin function.\n\nIt's not a perfect function so I am rounding the result to 10 decimal places by default.\n\nFormula: sin(x) = x - x^3/3! + x^5/5! - x^7/7! + ...\nWhere: x = angle in randians.\n\nSource:\n    https://www.homeschoolmath.net/teaching/sine_calculator.php\n\n\"\"\"\n\nfrom math import factorial, radians\n\n\ndef sin(\n    angle_in_degrees: "
+   },
+   {
+    "role": "assistant",
+    "content": "float, accuracy: int = 18, rounded_values_count: int = 10\n) -> float:\n    \"\"\"\n    Implement sin function.\n\n    >>> sin([redacted-phone]\n    >>> sin([redacted-phone]\n    >>> sin([redacted-phone]\n    >>> sin([redacted-phone]\n    >>> sin([redacted-phone].[redacted-number]\n    >>> sin([redacted-phone].[redacted-number]\n    >>> sin([redacted-phone].[redacted-number]\n    >>> sin([redacted-phone]"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv45",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from collections import Counter\n\n\ndef sock_merchant(colors: list[int]) -> int:\n    \"\"\"\n    >>> sock_merchant([10, 20, 20, 10, 10, 30, 50, 10, 20])\n    3\n    >>> sock_merchant([1, 1, 3, 3])\n    2\n    \"\"\"\n    return sum(socks_by_color // 2 for socks_by_color in Counter(colors).values())\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.tes"
+   },
+   {
+    "role": "assistant",
+    "content": "tmod()\n\n    colors = [int(x) for x in input(\"Enter socks by color :\").rstrip().split()]\n    print(f\"sock_merchant({colors}) = {sock_merchant(colors)}\")\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv46",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "from collections.abc import Sequence\n\n\ndef assign_ranks(data: Sequence[float]) -> list[float]:\n    \"\"\"\n    Assigns ranks to elements in the array.\n\n    :param data: List of floats.\n    :return: List of floats representing the ranks.\n\n    Example:\n    >>> assign_ranks([3.2, 1.5, 4.0, 2.7, 5.1])\n    [3.0, 1.0, 4.0, 2.0, 5.0]\n\n    >>> assign_ranks([10"
+   },
+   {
+    "role": "assistant",
+    "content": ".5, 8.1, 12.4, 9.3, 11.0])\n    [3.0, 1.0, 5.0, 2.0, 4.0]\n\n    >>> assign_ranks([1, 1, 1, 1])\n    [2.5, 2.5, 2.5, 2.5]\n    \"\"\"\n    n = len(data)\n    ranked_data = sorted((value, index) for index, value in enumerate(data))\n    ranks = [0.0] * n\n\n    i = 0\n    while i < n:\n        j = i\n        while j < n - 1 and ranked_data[j + 1][0] == ranked_data["
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv47",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Reeka\ndef sum_of_ap_series(a: int, d: int, n: int) -> int:\n    \"\"\"\n    Calculates the sum of the first 'n' terms of an arithmetic progression (AP)\n    series with the first term 'a' and common difference 'd'.\n\n    Parameters:\n    a (int): The first term of the AP.\n    d (int): The common difference between terms.\n    n (int): The number of terms "
+   },
+   {
+    "role": "assistant",
+    "content": "to sum.\n\n    Returns:\n    int: The sum of the first 'n' terms of the AP.\n\n    Examples:\n    >>> sum_of_ap_series(1, 1, 5)  # Sum of first 5 natural numbers\n    15\n    >>> sum_of_ap_series(2, 3, 4)  # Sum of 2, 5, 8, [redacted-phone]\n    >>> sum_of_ap_series(5, 0, 3)  # Sum of 5, 5, 5\n    15\n    >>> sum_of_ap_series(1, 2, 1)  # Single term AP series\n    1\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv48",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def sum_of_digits(n: int) -> int:\n    \"\"\"\n    Find the sum of digits of a number.\n    >>> sum_of_digits([redacted-phone]\n    >>> sum_of_digits([redacted-phone]\n    >>> sum_of_digits(-[redacted-phone]\n    >>> sum_of_digits(0)\n    0\n    \"\"\"\n    n = abs(n)\n    res = 0\n    while n > 0:\n        res += n % 10\n        n //= 10\n    return res\n\n\ndef sum_of_digits_recursio"
+   },
+   {
+    "role": "assistant",
+    "content": "n(n: int) -> int:\n    \"\"\"\n    Find the sum of digits of a number using recursion\n    >>> sum_of_digits_recursion([redacted-phone]\n    >>> sum_of_digits_recursion([redacted-phone]\n    >>> sum_of_digits_recursion(-[redacted-phone]\n    >>> sum_of_digits_recursion(0)\n    0\n    \"\"\"\n    n = abs(n)\n    return n if n < 10 else n % 10 + sum_of_digits_recursion(n // 10)\n\n\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv49",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "def sum_of_geometric_progression(\n    first_term: int, common_ratio: int, num_of_terms: int\n) -> float:\n    \"\"\" \"\n    Return the sum of n terms in a geometric progression.\n    >>> sum_of_geometric_progression(1, 2, [redacted-phone]\n    >>> sum_of_geometric_progression(1, 10, [redacted-phone]\n    >>> sum_of_geometric_progression(0, 2, [redacted-phone]\n    >>"
+   },
+   {
+    "role": "assistant",
+    "content": "> sum_of_geometric_progression(1, 0, [redacted-phone]\n    >>> sum_of_geometric_progression(1, 2, [redacted-phone]\n    >>> sum_of_geometric_progression(-1, 2, [redacted-phone]\n    >>> sum_of_geometric_progression(1, -2, [redacted-phone]\n    >>> sum_of_geometric_progression(1, 2, -[redacted-phone].[redacted-number]\n    \"\"\"\n    if common_ratio == 1:\n        # Formula for sum i"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv50",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nNumerical integration or quadrature for a smooth function f with known values at x_i\n\"\"\"\n\n\ndef trapezoidal_rule(boundary, steps):\n    \"\"\"\n    Implements the extended trapezoidal rule for numerical integration.\n    The function f(x) is provided below.\n\n    :param boundary: List containing the lower and upper bounds of integration [a, b]\n    :par"
+   },
+   {
+    "role": "assistant",
+    "content": "am steps: The number of steps (intervals) used in the approximation\n    :return: The numerical approximation of the integral\n\n    >>> abs(trapezoidal_rule([0, 1], [redacted-phone]) < 0.01\n    True\n    >>> abs(trapezoidal_rule([0, 1], [redacted-phone]) < 0.01\n    True\n    >>> abs(trapezoidal_rule([0, 2], [redacted-phone]) < 0.01\n    True\n    >>> abs(trape"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv51",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nGiven an array of integers and another integer target,\nwe are required to find a triplet from the array such that it's sum is equal to\nthe target.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom itertools import permutations\nfrom random import randint\nfrom timeit import repeat\n\n\ndef make_dataset() -> tuple[list[int], int]:\n    arr = [randint(-100"
+   },
+   {
+    "role": "assistant",
+    "content": "0, 1000) for i in range(10)]\n    r = randint(-5000, 5000)\n    return (arr, r)\n\n\ndataset = make_dataset()\n\n\ndef triplet_sum1(arr: list[int], target: int) -> tuple[int, ...]:\n    \"\"\"\n    Returns a triplet in the array with sum equal to target,\n    else (0, 0, 0).\n    >>> triplet_sum1([13, 29, 7, 23, 5], [redacted-phone], 7, 23)\n    >>> triplet_sum1([37, 9,"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv52",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nGiven a sorted array of integers, return indices of the two numbers such\nthat they add up to a specific target using the two pointers technique.\n\nYou may assume that each input would have exactly one solution, and you\nmay not use the same element twice.\n\nThis is an alternative solution of the two-sum problem, which uses a\nmap to solve the probl"
+   },
+   {
+    "role": "assistant",
+    "content": "em. Hence can not solve the issue if there is a\nconstraint not use the same index twice. [1]\n\nExample:\nGiven nums = [2, 7, 11, 15], target = 9,\n\nBecause nums[0] + nums[1] = 2 + 7 = 9,\nreturn [0, 1].\n\n[1]: https://github.com/TheAlgorithms/Python/blob/master/other/two_sum.py\n\"\"\"\n\nfrom __future__ import annotations\n\n\ndef two_pointer(nums: list[int], t"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv53",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "\"\"\"\nGiven an array of integers, return indices of the two numbers such that they add up to\na specific target.\n\nYou may assume that each input would have exactly one solution, and you may not use the\nsame element twice.\n\nExample:\nGiven nums = [2, 7, 11, 15], target = 9,\n\nBecause nums[0] + nums[1] = 2 + 7 = 9,\nreturn [0, 1].\n\"\"\"\n\nfrom __future__ impo"
+   },
+   {
+    "role": "assistant",
+    "content": "rt annotations\n\n\ndef two_sum(nums: list[int], target: int) -> list[int]:\n    \"\"\"\n    >>> two_sum([2, 7, 11, 15], 9)\n    [0, 1]\n    >>> two_sum([15, 2, 11, 7], 13)\n    [1, 2]\n    >>> two_sum([2, 7, 11, 15], 17)\n    [0, 3]\n    >>> two_sum([7, 15, 11, 2], 18)\n    [0, 2]\n    >>> two_sum([2, 7, 11, 15], 26)\n    [2, 3]\n    >>> two_sum([2, 7, 11, 15], 8)\n"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv54",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "import argparse\nfrom datetime import date\n\n\ndef zeller(date_input: str) -> str:\n    \"\"\"\n    | Zellers Congruence Algorithm\n    | Find the day of the week for nearly any Gregorian or Julian calendar date\n\n    >>> zeller('[redacted-phone]')\n    'Your date [redacted-phone], is a Sunday!'\n\n    Validate out of range month:\n\n    >>> zeller('[redacted-phone]')\n    Tracebac"
+   },
+   {
+    "role": "assistant",
+    "content": "k (most recent call last):\n        ...\n    ValueError: Month must be between 1 - 12\n    >>> zeller('.[redacted-phone]')\n    Traceback (most recent call last):\n        ...\n    ValueError: invalid literal for int() with base 10: '.2'\n\n    Validate out of range date:\n\n    >>> zeller('[redacted-phone]')\n    Traceback (most recent call last):\n        ...\n    ValueEr"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv55",
+  "owner_hash": "9dc02223da426384",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Atoms, Molecules, and Chemical Bonds\n\n\\label{sec:unit_I_atoms_molecules}\n\n\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.9\\textwidth]{../figures/electronegativity_bond_energy.png}\n\\caption{Quantitative chemistry behind biological molecules. The top panel shows Pauling electronegativities for the atoms most common in living matter (H, C,"
+   },
+   {
+    "role": "assistant",
+    "content": " N, O, P, S, plus Na, K, Cl, Ca). The bottom panel shows representative bond dissociation energies on a log scale, color-coded by covalent versus noncovalent class. The order-of-magnitude separation explains why covalent backbones persist while noncovalent interactions can rearrange under physiological conditions.}\n\\label{fig:unit_I_electronegativi"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv56",
+  "owner_hash": "bb82030dbc2bcaba",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Enzymes and the Kinetics of Catalysis\n\n\\label{sec:unit_I_enzymes_and_kinetics}\n\n\n<!-- chapter-metadata-badge -->\n> Level 3/3 \u00b7 60 min read \u00b7 75 min lecture \u00b7 Prerequisites: \\cref{sec:unit_I_macromolecules}\n\n## Learning Objectives\n\n1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without changing the [**thermodynamics**](#gl:therm"
+   },
+   {
+    "role": "assistant",
+    "content": "odynamics) of a reaction.\n2. Derive and interpret the Michaelis-Menten equation (\\cref{eq:unit_I_enzymes_and_kinetics_item_7}) and its kinetic parameters using the steady-state assumption.\n3. Explain competitive, uncompetitive, mixed, and irreversible inhibition with mathematical descriptions and clinical examples.\n4. Describe [**allosteric**](#gl:"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv57",
+  "owner_hash": "6ca202c88e549dff",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Biological Macromolecules\n\n\\label{sec:unit_I_macromolecules}\n\n\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=0.95\\textwidth]{../figures/polymer_hierarchy.png}\n\\caption{Four comparison rows relate biological building blocks, molecules or assemblies, and functions; the columns are not one universal synthesis pathway. Proteins, nucleic acids"
+   },
+   {
+    "role": "assistant",
+    "content": ", and polysaccharides include covalent polymers. The lipid row uses a glycerophospholipid example with glycerol and fatty-acid components, a nonpolymer lipid molecule, and membrane self-assembly; not every lipid contains glycerol.}\n\\label{fig:unit_I_polymer_hierarchy}\n\\end{figure}\n\n<!-- alt: Wrapped four-column comparison table with rows for protei"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv58",
+  "owner_hash": "011e39efe22590f4",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Unit I \u2014 Chemistry of Life: Introduction {#sec:unit_I_unit_intro .unnumbered}\n\n\n## Why This Unit Matters {.unnumbered}\n\nEvery organism on Earth \u2014 a bacterium dividing in a hydrothermal vent, a redwood drawing water through\n100 meters of trunk, a neuron firing in your brain right now \u2014 is made of the same ~25 elements obeying\nthe same quantum-mech"
+   },
+   {
+    "role": "assistant",
+    "content": "anical rules identified over the last two centuries. Chemistry is not merely a\nprerequisite for biology; it provides a molecular account of biological mechanisms. Bonding,\nelectrostatics, solvent interactions, and thermodynamics together help explain protein folding and DNA\nstructure. Buffers help constrain pH changes during metabolism.\n\nThis unit "
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ },
+ {
+  "conversation_id": "conv59",
+  "owner_hash": "e9c981a479986215",
+  "turns": [
+   {
+    "role": "user",
+    "content": "# Water \u2014 The Molecule of Life\n\n\\label{sec:unit_I_water_and_life}\n\n\n<!-- chapter-metadata-badge -->\n> Level 1/3 \u00b7 40 min read \u00b7 50 min lecture \u00b7 Prerequisites: \\cref{sec:unit_I_atoms_molecules}\n\n## Learning Objectives\n\n1. Explain how water's polarity generates its unusual physical properties.\n2. Describe hydrophilic and hydrophobic interactions and"
+   },
+   {
+    "role": "assistant",
+    "content": " their importance in cell architecture.\n3. Quantify osmotic pressure using the van 't Hoff equation and derive it from first principles.\n4. Apply Fick's First Law to describe diffusion across membranes with multiple biological applications.\n5. Relate water's properties to [**homeostasis**](#gl:homeostasis) and adaptation in living organisms.\n6. Des"
+   }
+  ],
+  "dataset_snapshot": "m20-snap-1"
+ }
+]

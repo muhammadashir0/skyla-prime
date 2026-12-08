@@ -1,0 +1,264 @@
+{
+ "schema": "skyla-m14_1-diagnosis-v1",
+ "purpose": "Supporting measurements for M14.1. Read-only with respect to M14: the M14 test split result and the 18 samples are not recomputed or altered.",
+ "method_notes": [
+  "Every number here uses validation or training data, or a fixed fingerprinted probe, except where explicitly marked as reporting the ORIGINAL M14 test result for context.",
+  "An earlier attempt in this milestone measured per-source difficulty from a prefix of each source; that sampled only the first file alphabetically and gave implausible absolute values. It was discarded and replaced by evenly-spaced windows. The discarded numbers are not used anywhere."
+ ],
+ "validation_vs_test": {
+  "composition_by_document": {
+   "test": {
+    "src7-biology-textbook": 10,
+    "src7-dialogue-corpus": 43,
+    "src7-algorithms-python": 0,
+    "src7-euclid-heath": 0,
+    "total": 53
+   },
+   "note": "M14 described test as 'effectively a biology-textbook split'. True by characters (87.9%), false by documents (10 of 53)."
+  },
+  "dialogue_language_disjointness": {
+   "train": [
+    "english",
+    "persian",
+    "italian",
+    "ukrainian",
+    "spanish",
+    "dutch",
+    "korean",
+    "indonesian",
+    "bengali",
+    "swedish",
+    "marathi",
+    "hebrew",
+    "hinglish",
+    "thai"
+   ],
+   "val": [
+    "japanese",
+    "chinese",
+    "german",
+    "french",
+    "tamil",
+    "urdu",
+    "telugu"
+   ],
+   "test": [
+    "portuguese",
+    "traditionalchinese",
+    "turkish",
+    "russian",
+    "oriya",
+    "hindi",
+    "yoruba"
+   ],
+   "note": "The three sets are pairwise disjoint. No dialogue language appears in more than one split."
+  },
+  "bytes_per_token_by_source_and_split": {
+   "algorithms": {
+    "train": 1.7326,
+    "val": 1.7371,
+    "test": null
+   },
+   "biology": {
+    "train": 1.7873,
+    "val": 1.7848,
+    "test": 1.8215
+   },
+   "dialogue": {
+    "train": 1.6295,
+    "val": 1.1316,
+    "test": 1.3277
+   },
+   "euclid": {
+    "train": 1.9411,
+    "val": 1.9471,
+    "test": null
+   }
+  }
+ },
+ "stratified_validation_probe": {
+  "fingerprint": "b44e00808d48dcf5e2f393469cbaf702d08b1d5611164e9008d2f9a2c240d8b1",
+  "path": "benchmarks/m14_1/stratified_val_probe.json",
+  "per_source": {
+   "src7-algorithms-python": {
+    "windows": 40,
+    "tokens": 5120,
+    "bytes": 8818,
+    "bytes_per_token": 1.722265625,
+    "model_bits_per_token": 6.504987550800924,
+    "bigram_bits_per_token": 6.102350103820965,
+    "model_bits_per_byte": 3.776994359276563,
+    "bigram_bits_per_byte": 3.5432107656569904,
+    "uniform_bits_per_byte": 5.22567475618054,
+    "delta_pct_vs_bigram": -6.598071892464007
+   },
+   "src7-biology-textbook": {
+    "windows": 40,
+    "tokens": 5120,
+    "bytes": 9125,
+    "bytes_per_token": 1.7822265625,
+    "model_bits_per_token": 6.193939080771107,
+    "bigram_bits_per_token": 5.5917311678766835,
+    "model_bits_per_byte": 3.4753937636765007,
+    "bigram_bits_per_byte": 3.137497378578479,
+    "uniform_bits_per_byte": 5.04986301369863,
+    "delta_pct_vs_bigram": -10.769614897690031
+   },
+   "src7-dialogue-corpus": {
+    "windows": 40,
+    "tokens": 5120,
+    "bytes": 5904,
+    "bytes_per_token": 1.153125,
+    "model_bits_per_token": 9.241653955212978,
+    "bigram_bits_per_token": 11.235782456530828,
+    "model_bits_per_byte": 8.01444245438524,
+    "bigram_bits_per_byte": 9.743767983983375,
+    "uniform_bits_per_byte": 7.8048780487804885,
+    "delta_pct_vs_bigram": 17.74801629555186
+   },
+   "src7-euclid-heath": {
+    "windows": 40,
+    "tokens": 5120,
+    "bytes": 10018,
+    "bytes_per_token": 1.956640625,
+    "model_bits_per_token": 6.124252646895214,
+    "bigram_bits_per_token": 5.2568564154772455,
+    "model_bits_per_byte": 3.129983385117139,
+    "bigram_bits_per_byte": 2.686674470677131,
+    "uniform_bits_per_byte": 4.599720503094431,
+    "delta_pct_vs_bigram": -16.500283874297555
+   }
+  },
+  "aggregate": {
+   "bytes": 33865,
+   "model_bits_per_byte": 4.243081238932312,
+   "bigram_bits_per_byte": 4.261509143238545
+  }
+ },
+ "per_source_test_and_val": [
+  {
+   "split": "test",
+   "source": "src7-biology-textbook",
+   "bytes": 496210,
+   "bytes_per_token": 1.8215022502184144,
+   "model_bpt": 4.277298277644413,
+   "bigram_bpt": 3.784526223954119,
+   "model_bpb": 3.387773478084126,
+   "bigram_bpb": 2.9974803570833632,
+   "delta_pct": -13.020706543696248,
+   "windows": 60,
+   "tokens": 7680
+  },
+  {
+   "split": "test",
+   "source": "src7-dialogue-corpus",
+   "bytes": 98650,
+   "bytes_per_token": 1.3277433074469374,
+   "model_bpt": 5.554863797224958,
+   "bigram_bpt": 6.425806359296709,
+   "model_bpb": 6.035785989748142,
+   "bigram_bpb": 6.982131949959475,
+   "delta_pct": 13.553825206881493,
+   "windows": 60,
+   "tokens": 7680
+  },
+  {
+   "split": "val",
+   "source": "src7-algorithms-python",
+   "bytes": 44525,
+   "bytes_per_token": 1.73708645443196,
+   "model_bpt": 4.506692514360581,
+   "bigram_bpt": 4.220569720987692,
+   "model_bpb": 3.7429242077680898,
+   "bigram_bpb": 3.505291858479321,
+   "delta_pct": -6.779245748508352,
+   "windows": 60,
+   "tokens": 7680
+  },
+  {
+   "split": "val",
+   "source": "src7-biology-textbook",
+   "bytes": 290763,
+   "bytes_per_token": 1.7847966067361933,
+   "model_bpt": 4.291097996632887,
+   "bigram_bpt": 3.841716833762752,
+   "model_bpb": 3.4686001622513576,
+   "bigram_bpb": 3.105354304042772,
+   "delta_pct": -11.697404632240701,
+   "windows": 60,
+   "tokens": 7680
+  },
+  {
+   "split": "val",
+   "source": "src7-dialogue-corpus",
+   "bytes": 141019,
+   "bytes_per_token": 1.13161928147845,
+   "model_bpt": 6.426517231496719,
+   "bigram_bpt": 7.841101482326148,
+   "model_bpb": 8.193130580061037,
+   "bigram_bpb": 9.996576064769412,
+   "delta_pct": 18.040631842578538,
+   "windows": 60,
+   "tokens": 7680
+  },
+  {
+   "split": "val",
+   "source": "src7-euclid-heath",
+   "bytes": 25816,
+   "bytes_per_token": 1.947054830681047,
+   "model_bpt": 4.244950835934576,
+   "bigram_bpt": 3.6476048204989544,
+   "model_bpb": 3.1453503123371935,
+   "bigram_bpb": 2.702739184707925,
+   "delta_pct": -16.376390668162095,
+   "windows": 60,
+   "tokens": 7680
+  }
+ ],
+ "sampling_variance": {
+  "method": "10 disjoint 50-window subsets per split, model forward only",
+  "val": {
+   "windows": 2550,
+   "loss_mean": 5.1246344234972865,
+   "loss_sd": 0.11077385533994256,
+   "min": 4.969231708273391,
+   "max": 5.337750058198248
+  },
+  "test": {
+   "windows": 2708,
+   "loss_mean": 4.541441978499097,
+   "loss_sd": 0.055166968620779404,
+   "min": 4.470112230178498,
+   "max": 4.621914794141411
+  }
+ },
+ "decoding_experiment": {
+  "prompt": "The cell membrane is composed of",
+  "decoders": {
+   "greedy": {
+    "text": "l resure cl bocl bocl bococl bepts and cocl bocl bocl bocl bococl bocl be-cycl bocl bocl be-cycl ",
+    "distinct_ratio": 0.17777777777777778,
+    "longest_repeat": 12,
+    "tokens": 90
+   },
+   "greedy + no-repeat-4gram": {
+    "text": "l resure cluptave bocotex bepibut bers and hake-cycomples of the clesodothat the sss reghi ments the blyp and ctions cresis; respons), coly, ",
+    "distinct_ratio": 0.4888888888888889,
+    "longest_repeat": 0,
+    "tokens": 90
+   },
+   "temp 0.5 + top-k 40": {
+    "text": "ivizy-(efiffical matantition, torgantim_{estrates sture of the cl = 21.5 \\xture of the modotetes and mine therbach Sts hid in 14 and compan tum Ex bo",
+    "distinct_ratio": 0.6555555555555556,
+    "longest_repeat": 4,
+    "tokens": 90
+   }
+  }
+ },
+ "original_m14_test_result_for_context": {
+  "model_test_bpb": 3.839934295493898,
+  "token_bigram_test_bpb": 3.71467,
+  "byte_bigram_test_bpb": 4.472731,
+  "note": "Unchanged from M14. Reported once. Not re-optimised against."
+ }
+}

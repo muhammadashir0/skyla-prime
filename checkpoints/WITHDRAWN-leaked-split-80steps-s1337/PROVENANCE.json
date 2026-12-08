@@ -1,0 +1,23 @@
+{
+  "checkpoint": "v0.2-sanitized",
+  "purpose": "clean replacement for the contaminated v0.1 checkpoint",
+  "corpus_version": "v2-65079d9e8791",
+  "corpus_text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+  "corpus_documents": 132,
+  "known_secret_scan_hits": 0,
+  "sanitization_verified": true,
+  "steps": 80,
+  "seed": 1337,
+  "optimizer_updates": 80,
+  "schedule": "linear warmup then cosine decay, denominator steps+1-warmup",
+  "fingerprint": "1c04efb00f7cb47d8ef06ecac194f3d06e7cbe11fa71740c1687a1a0d519145d",
+  "params_sha256": "e005803d24bbfdc94b2c12a63075c81a5ec5b448412142a692f0cd8f206925c1",
+  "elapsed_s": 337.4,
+  "not_a_performance_claim": "Trained at 0.12 epochs. Expected held-out performance is indistinguishable from v0.1. Do not cite this as an improvement.",
+  "val_bits_per_token": 7.832445074942066,
+  "val_bits_per_token_note": "train.py names this field val_bpb but evaluates to bits per token. It is NOT comparable to the canonical bits/byte figure and must not be quoted as if it were.",
+  "val_loss_nats_per_token": 5.429037220586722,
+  "WITHDRAWN": true,
+  "withdrawn_because": "Trained with a 92/8 split instead of canonical's 90/95/100, so it saw the first 2% of canonical's val region and all of canonical's test region during training. Its scores are leaked. Kept as a record of the error.",
+  "do_not_quote": true
+}

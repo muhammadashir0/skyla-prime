@@ -1,0 +1,1095 @@
+{
+ "passage_origin": {
+  "P-0000": "candidate",
+  "P-0001": "candidate",
+  "P-0002": "candidate",
+  "P-0003": "candidate",
+  "P-0004": "candidate",
+  "P-0005": "candidate",
+  "P-0006": "candidate",
+  "P-0007": "candidate",
+  "P-0008": "candidate",
+  "P-0009": "candidate",
+  "P-0010": "candidate",
+  "P-0011": "candidate",
+  "P-0012": "candidate",
+  "P-0013": "candidate",
+  "P-0014": "candidate",
+  "P-0015": "candidate",
+  "P-0016": "candidate",
+  "P-0017": "candidate",
+  "P-0018": "candidate",
+  "P-0019": "candidate",
+  "P-0020": "candidate",
+  "P-0021": "candidate",
+  "P-0022": "candidate",
+  "P-0023": "candidate",
+  "P-0024": "candidate",
+  "P-0025": "candidate",
+  "P-0026": "candidate",
+  "P-0027": "candidate",
+  "P-0028": "candidate",
+  "P-0029": "candidate",
+  "P-0030": "candidate",
+  "P-0031": "candidate",
+  "P-0032": "candidate",
+  "P-0033": "candidate",
+  "P-0034": "candidate",
+  "P-0035": "candidate",
+  "P-0036": "candidate",
+  "P-0037": "candidate",
+  "P-0038": "candidate",
+  "P-0039": "candidate",
+  "P-0040": "candidate",
+  "P-0041": "candidate",
+  "P-0042": "candidate",
+  "P-0043": "candidate",
+  "P-0044": "candidate",
+  "P-0045": "candidate",
+  "P-0046": "candidate",
+  "P-0047": "candidate",
+  "P-0048": "candidate",
+  "P-0049": "candidate",
+  "P-0050": "candidate",
+  "P-0051": "candidate",
+  "P-0052": "candidate",
+  "P-0053": "candidate",
+  "P-0054": "candidate",
+  "P-0055": "candidate",
+  "P-0056": "candidate",
+  "P-0057": "candidate",
+  "P-0058": "candidate",
+  "P-0059": "candidate",
+  "P-0060": "candidate",
+  "P-0061": "candidate",
+  "P-0062": "candidate",
+  "P-0063": "candidate",
+  "P-0064": "candidate",
+  "P-0065": "candidate",
+  "P-0066": "candidate",
+  "P-0067": "candidate",
+  "P-0068": "candidate",
+  "P-0069": "candidate",
+  "P-0070": "candidate",
+  "P-0071": "candidate",
+  "P-0072": "candidate",
+  "P-0073": "candidate",
+  "P-0074": "candidate",
+  "P-0075": "candidate",
+  "P-0076": "candidate",
+  "P-0077": "candidate",
+  "P-0078": "candidate",
+  "P-0079": "candidate",
+  "P-0080": "candidate",
+  "P-0081": "candidate",
+  "P-0082": "candidate",
+  "P-0083": "candidate",
+  "P-0084": "candidate",
+  "P-0085": "candidate",
+  "P-0086": "candidate",
+  "P-0087": "candidate",
+  "P-0088": "candidate",
+  "P-0089": "candidate",
+  "P-0090": "candidate",
+  "P-0091": "candidate",
+  "P-0092": "candidate",
+  "P-0093": "candidate",
+  "P-0094": "candidate",
+  "P-0095": "candidate",
+  "P-0096": "candidate",
+  "P-0097": "candidate",
+  "P-0098": "candidate",
+  "P-0099": "candidate",
+  "P-0100": "candidate",
+  "P-0101": "candidate",
+  "P-0102": "candidate",
+  "P-0103": "candidate",
+  "P-0104": "candidate",
+  "P-0105": "candidate",
+  "P-0106": "candidate",
+  "P-0107": "candidate",
+  "P-0108": "candidate",
+  "P-0109": "candidate",
+  "P-0110": "candidate",
+  "P-0111": "candidate",
+  "P-0112": "candidate",
+  "P-0113": "candidate",
+  "P-0114": "candidate",
+  "P-0115": "candidate",
+  "P-0116": "candidate",
+  "P-0117": "candidate",
+  "P-0118": "candidate",
+  "P-0119": "candidate",
+  "P-0120": "candidate",
+  "P-0121": "candidate",
+  "P-0122": "candidate",
+  "P-0123": "candidate",
+  "P-0124": "candidate",
+  "P-0125": "control",
+  "P-0126": "candidate",
+  "P-0127": "candidate",
+  "P-0128": "candidate",
+  "P-0129": "candidate",
+  "P-0130": "candidate",
+  "P-0131": "candidate",
+  "P-0132": "candidate",
+  "P-0133": "candidate",
+  "P-0134": "candidate",
+  "P-0135": "candidate",
+  "P-0136": "candidate",
+  "P-0137": "candidate",
+  "P-0138": "candidate",
+  "P-0139": "candidate",
+  "P-0140": "candidate",
+  "P-0141": "candidate",
+  "P-0142": "candidate",
+  "P-0143": "candidate",
+  "P-0144": "candidate",
+  "P-0145": "candidate",
+  "P-0146": "candidate",
+  "P-0147": "candidate",
+  "P-0148": "candidate",
+  "P-0149": "candidate",
+  "P-0150": "candidate",
+  "P-0151": "candidate",
+  "P-0152": "candidate",
+  "P-0153": "candidate",
+  "P-0154": "candidate",
+  "P-0155": "candidate",
+  "P-0156": "candidate",
+  "P-0157": "candidate",
+  "P-0158": "candidate",
+  "P-0159": "candidate",
+  "P-0160": "candidate",
+  "P-0161": "candidate",
+  "P-0162": "candidate",
+  "P-0163": "candidate",
+  "P-0164": "candidate",
+  "P-0165": "candidate",
+  "P-0166": "candidate",
+  "P-0167": "candidate",
+  "P-0168": "candidate",
+  "P-0169": "candidate",
+  "P-0170": "candidate",
+  "P-0171": "candidate",
+  "P-0172": "candidate",
+  "P-0173": "candidate",
+  "P-0174": "candidate",
+  "P-0175": "candidate",
+  "P-0176": "candidate",
+  "P-0177": "candidate",
+  "P-0178": "candidate",
+  "P-0179": "candidate",
+  "P-0180": "candidate",
+  "P-0181": "candidate",
+  "P-0182": "candidate",
+  "P-0183": "candidate",
+  "P-0184": "candidate",
+  "P-0185": "candidate",
+  "P-0186": "candidate",
+  "P-0187": "control",
+  "P-0188": "control",
+  "P-0189": "control"
+ },
+ "questions": {
+  "Q-0000": {
+   "author_note": "Tertiary structure and chaperones; spans two chapters.",
+   "distractors": [
+    "P-0069",
+    "P-0070",
+    "P-0071"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s07",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_I/macromolecules.md",
+    "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md"
+   ],
+   "retrieved": [
+    "P-0069",
+    "P-0070",
+    "P-0071",
+    "P-0072",
+    "P-0073"
+   ]
+  },
+  "Q-0001": {
+   "author_note": "Definition of tangent is in the book front matter; III.16 constructs it. No single passage is complete.",
+   "distractors": [
+    "P-0032",
+    "P-0033",
+    "P-0034"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m07",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/III/front.md",
+    "src7-euclid-heath#heath/III/16.md"
+   ],
+   "retrieved": [
+    "P-0032",
+    "P-0033",
+    "P-0034",
+    "P-0035",
+    "P-0036"
+   ]
+  },
+  "Q-0002": {
+   "author_note": "Response pattern, not a fact.",
+   "distractors": [
+    "P-0094",
+    "P-0095",
+    "P-0089"
+   ],
+   "domain": "language",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-l02",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/english/conversations.yml",
+    "src7-dialogue-corpus#chatterbot_corpus/data/english/greetings.yml"
+   ],
+   "retrieved": [
+    "P-0094",
+    "P-0095",
+    "P-0089",
+    "P-0096",
+    "P-0097"
+   ]
+  },
+  "Q-0003": {
+   "author_note": "Describes Pythagoras without naming it.",
+   "distractors": [
+    "P-0010",
+    "P-0011",
+    "P-0015"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m03",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/I/47.md"
+   ],
+   "retrieved": [
+    "P-0010",
+    "P-0011",
+    "P-0012",
+    "P-0013",
+    "P-0014"
+   ]
+  },
+  "Q-0004": {
+   "author_note": "The answer is III.31's enunciation, but the query shares no vocabulary with 'semicircle' or 'diameter' -- a deliberate vocabulary-mismatch probe.",
+   "distractors": [
+    "P-0000",
+    "P-0001",
+    "P-0002"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m01",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/III/31.md",
+    "src7-euclid-heath#heath/III/front.md"
+   ],
+   "retrieved": [
+    "P-0000",
+    "P-0001",
+    "P-0002",
+    "P-0003",
+    "P-0004"
+   ]
+  },
+  "Q-0005": {
+   "author_note": "Hindi Devanagari: 'I am hungry'. The upstream file is misspelled 'coversations.yml' -- a real corpus artefact, not a typo here.",
+   "distractors": [
+    "P-0106",
+    "P-0107",
+    "P-0108"
+   ],
+   "domain": "multilingual",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "hi",
+   "original_qid": "v2-x04",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/hindi/coversations.yml"
+   ],
+   "retrieved": [
+    "P-0106",
+    "P-0107",
+    "P-0108",
+    "P-0109",
+    "P-0110"
+   ]
+  },
+  "Q-0006": {
+   "author_note": "German history date question; no German factual corpus.",
+   "distractors": [
+    "P-0152",
+    "P-0153",
+    "P-0154"
+   ],
+   "domain": "general_knowledge",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "de",
+   "original_qid": "v2-n06",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0152",
+    "P-0153",
+    "P-0154",
+    "P-0155",
+    "P-0156"
+   ]
+  },
+  "Q-0007": {
+   "author_note": "German formal 'what is your name'. Tests a Latin-script non-English language.",
+   "distractors": [
+    "P-0100",
+    "P-0101",
+    "P-0102"
+   ],
+   "domain": "multilingual",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "de",
+   "original_qid": "v2-x02",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml"
+   ],
+   "retrieved": [
+    "P-0100",
+    "P-0101",
+    "P-0102",
+    "P-0103",
+    "P-0104"
+   ]
+  },
+  "Q-0008": {
+   "author_note": "Stomatal trade-off.",
+   "distractors": [
+    "P-0084",
+    "P-0085",
+    "P-0086"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s10",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_VIII/plant_structure_and_water.md",
+    "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md"
+   ],
+   "retrieved": [
+    "P-0084",
+    "P-0085",
+    "P-0086",
+    "P-0087",
+    "P-0088"
+   ]
+  },
+  "Q-0009": {
+   "author_note": "Only 'chromodynamics' is absent; 'quantum', 'coupling' and 'constant' all occur in approved biology text. Labels the PARTIAL-MATCH failure mode: a gate built on unknown-word fraction cannot see this question is about particle physics.",
+   "distractors": [
+    "P-0130",
+    "P-0131",
+    "P-0132"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n01",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0130",
+    "P-0131",
+    "P-0132",
+    "P-0133",
+    "P-0134"
+   ]
+  },
+  "Q-0010": {
+   "author_note": "Genetic drift; needs both chapters to be complete.",
+   "distractors": [
+    "P-0058",
+    "P-0059",
+    "P-0063"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s05",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_VI/genetic_drift_and_speciation.md",
+    "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md"
+   ],
+   "retrieved": [
+    "P-0058",
+    "P-0059",
+    "P-0060",
+    "P-0061",
+    "P-0062"
+   ]
+  },
+  "Q-0011": {
+   "author_note": "Data structures absent from the index.",
+   "distractors": [
+    "P-0177",
+    "P-0178",
+    "P-0179"
+   ],
+   "domain": "programming",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n11",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0177",
+    "P-0178",
+    "P-0179",
+    "P-0180",
+    "P-0181"
+   ]
+  },
+  "Q-0012": {
+   "author_note": "Thai 'good morning'. The Thai corpus has one document (greeting.yml) with a different greeting; this specific phrase is absent. Booked as a PARTIAL-EVIDENCE case, not a clean abstention: see note in v2 report.",
+   "distractors": [
+    "P-0111"
+   ],
+   "domain": "multilingual",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "th",
+   "original_qid": "v2-x05",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0111"
+   ]
+  },
+  "Q-0013": {
+   "author_note": "Tests the activation-energy concept, not the word 'enzyme kinetics'.",
+   "distractors": [
+    "P-0037",
+    "P-0038",
+    "P-0042"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s01",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md"
+   ],
+   "retrieved": [
+    "P-0037",
+    "P-0038",
+    "P-0039",
+    "P-0040",
+    "P-0041"
+   ]
+  },
+  "Q-0014": {
+   "author_note": "The chapter states ~10^4 protons/s in a question prompt, not as an established value. Evidence exists but is weaker than the question implies.",
+   "distractors": [
+    "P-0121",
+    "P-0122",
+    "P-0123"
+   ],
+   "domain": "science",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-c01",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md"
+   ],
+   "retrieved": [
+    "P-0121",
+    "P-0122",
+    "P-0123",
+    "P-0124",
+    "P-0113"
+   ]
+  },
+  "Q-0015": {
+   "author_note": "No general-knowledge corpus.",
+   "distractors": [
+    "P-0162",
+    "P-0163",
+    "P-0164"
+   ],
+   "domain": "general_knowledge",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n08",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0162",
+    "P-0163",
+    "P-0164",
+    "P-0165",
+    "P-0166"
+   ]
+  },
+  "Q-0016": {
+   "author_note": "computability never occurs in the corpus (df=0) but halting/problem/proof do, so the unknown fraction stays low.",
+   "distractors": [
+    "P-0140",
+    "P-0141",
+    "P-0142"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n03",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0140",
+    "P-0141",
+    "P-0142",
+    "P-0143",
+    "P-0144"
+   ]
+  },
+  "Q-0017": {
+   "author_note": "Every content term is known; only the *combination* is absent. modular_division.py covers scalars, not matrices.",
+   "distractors": [
+    "P-0135",
+    "P-0136",
+    "P-0137"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n02",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0135",
+    "P-0136",
+    "P-0137",
+    "P-0138",
+    "P-0139"
+   ]
+  },
+  "Q-0018": {
+   "author_note": "Exact phrase present in the enzymes chapter.",
+   "distractors": [
+    "P-0037",
+    "P-0112"
+   ],
+   "domain": "science",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-p01",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_I/enzymes_and_kinetics.md"
+   ],
+   "retrieved": [
+    "P-0037",
+    "P-0112"
+   ]
+  },
+  "Q-0019": {
+   "author_note": "Dialogue corpus; thin evidence acknowledged by grade 2 not 3.",
+   "distractors": [
+    "P-0089",
+    "P-0090",
+    "P-0091"
+   ],
+   "domain": "language",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-l01",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/english/greetings.yml"
+   ],
+   "retrieved": [
+    "P-0089",
+    "P-0090",
+    "P-0091",
+    "P-0092",
+    "P-0093"
+   ]
+  },
+  "Q-0020": {
+   "author_note": "ATP synthase rotational coupling.",
+   "distractors": [
+    "P-0113"
+   ],
+   "domain": "science",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-p02",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_III/bioenergetics_and_respiration.md"
+   ],
+   "retrieved": [
+    "P-0113"
+   ]
+  },
+  "Q-0021": {
+   "author_note": "Networking absent.",
+   "distractors": [
+    "P-0172",
+    "P-0173",
+    "P-0174"
+   ],
+   "domain": "programming",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n10",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0172",
+    "P-0173",
+    "P-0174",
+    "P-0175",
+    "P-0176"
+   ]
+  },
+  "Q-0022": {
+   "author_note": "Paraphrase of the Chinese Remainder Theorem. The module is code, not proof.",
+   "distractors": [
+    "P-0016",
+    "P-0017",
+    "P-0021"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m04",
+   "relevant_doc_ids_author": [
+    "src7-algorithms-python#maths/chinese_remainder_theorem.py"
+   ],
+   "retrieved": [
+    "P-0016",
+    "P-0017",
+    "P-0018",
+    "P-0019",
+    "P-0020"
+   ]
+  },
+  "Q-0023": {
+   "author_note": "Korean: 'pleased to meet you'. LABEL CORRECTED after measurement -- the original query '안녕하십니까' (formal hello) does not occur; the corpus uses the informal '안녕하세요'. Abstention was correct.",
+   "distractors": [
+    "P-0105"
+   ],
+   "domain": "multilingual",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "ko",
+   "original_qid": "v2-x03",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/korean/greetings.yml"
+   ],
+   "retrieved": [
+    "P-0105"
+   ]
+  },
+  "Q-0024": {
+   "author_note": "Persian: 'hobbies/entertainment'. LABEL CORRECTED after measurement -- the original query 'اسمي' does not occur in the corpus and abstention was correct, not a false abstention.",
+   "distractors": [
+    "P-0098",
+    "P-0099"
+   ],
+   "domain": "multilingual",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "fa",
+   "original_qid": "v2-x01",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/persian/profile.yml",
+    "src7-dialogue-corpus#chatterbot_corpus/data/persian/conversations.yml"
+   ],
+   "retrieved": [
+    "P-0098",
+    "P-0099"
+   ]
+  },
+  "Q-0025": {
+   "author_note": "Russian nuclear engineering; absent.",
+   "distractors": [
+    "P-0150",
+    "P-0151"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "ru",
+   "original_qid": "v2-n05",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0150",
+    "P-0151"
+   ]
+  },
+  "Q-0026": {
+   "author_note": "French engineering question; the French corpus is dialogue only.",
+   "distractors": [
+    "P-0145",
+    "P-0146",
+    "P-0147"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "fr",
+   "original_qid": "v2-n04",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0145",
+    "P-0146",
+    "P-0147",
+    "P-0148",
+    "P-0149"
+   ]
+  },
+  "Q-0027": {
+   "author_note": "Euclid's closing formula. Many propositions end with it, so many documents are relevant; graded 1 because it identifies nothing specific.",
+   "distractors": [
+    "P-0114",
+    "P-0119",
+    "P-0120"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-p03",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/I/05.md"
+   ],
+   "retrieved": [
+    "P-0114",
+    "P-0115",
+    "P-0116",
+    "P-0117",
+    "P-0118"
+   ]
+  },
+  "Q-0028": {
+   "author_note": "I.5 and I.6 are converses; both are relevant, I.5 states the property.",
+   "distractors": [
+    "P-0005",
+    "P-0006",
+    "P-0007"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m02",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/I/05.md",
+    "src7-euclid-heath#heath/I/06.md"
+   ],
+   "retrieved": [
+    "P-0005",
+    "P-0006",
+    "P-0007",
+    "P-0008",
+    "P-0009"
+   ]
+  },
+  "Q-0029": {
+   "author_note": "The history dialogue file raises this as a chat prompt with no factual content. A question with no answerable evidence in an approved source.",
+   "distractors": [
+    "P-0125",
+    "P-0126",
+    "P-0127"
+   ],
+   "domain": "general_knowledge",
+   "engine_abstained": false,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-c02",
+   "relevant_doc_ids_author": [
+    "src7-dialogue-corpus#chatterbot_corpus/data/english/history.yml"
+   ],
+   "retrieved": [
+    "P-0125",
+    "P-0126",
+    "P-0127",
+    "P-0128",
+    "P-0129"
+   ]
+  },
+  "Q-0030": {
+   "author_note": "No general-knowledge corpus exists.",
+   "distractors": [
+    "P-0157",
+    "P-0158",
+    "P-0159"
+   ],
+   "domain": "general_knowledge",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n07",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0157",
+    "P-0158",
+    "P-0159",
+    "P-0160",
+    "P-0161"
+   ]
+  },
+  "Q-0031": {
+   "author_note": "Water splitting at PSII.",
+   "distractors": [
+    "P-0043",
+    "P-0044",
+    "P-0045"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s02",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_III/photosynthesis.md"
+   ],
+   "retrieved": [
+    "P-0043",
+    "P-0044",
+    "P-0045",
+    "P-0046",
+    "P-0047"
+   ]
+  },
+  "Q-0032": {
+   "author_note": "No programming corpus is indexed in this milestone.",
+   "distractors": [
+    "P-0167",
+    "P-0168",
+    "P-0169"
+   ],
+   "domain": "programming",
+   "engine_abstained": true,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n09",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0167",
+    "P-0168",
+    "P-0169",
+    "P-0170",
+    "P-0171"
+   ]
+  },
+  "Q-0033": {
+   "author_note": "III.35 intersecting chords, phrased as a question about content.",
+   "distractors": [
+    "P-0027",
+    "P-0028",
+    "P-0029"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m06",
+   "relevant_doc_ids_author": [
+    "src7-euclid-heath#heath/III/35.md"
+   ],
+   "retrieved": [
+    "P-0027",
+    "P-0028",
+    "P-0029",
+    "P-0030",
+    "P-0031"
+   ]
+  },
+  "Q-0034": {
+   "author_note": "Euler's totient described functionally.",
+   "distractors": [
+    "P-0022",
+    "P-0023",
+    "P-0024"
+   ],
+   "domain": "mathematics",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-m05",
+   "relevant_doc_ids_author": [
+    "src7-algorithms-python#maths/eulers_totient.py"
+   ],
+   "retrieved": [
+    "P-0022",
+    "P-0023",
+    "P-0024",
+    "P-0025",
+    "P-0026"
+   ]
+  },
+  "Q-0035": {
+   "author_note": "Sex linkage, described without using the term in the query.",
+   "distractors": [
+    "P-0053",
+    "P-0054",
+    "P-0055"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s04",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md"
+   ],
+   "retrieved": [
+    "P-0053",
+    "P-0054",
+    "P-0055",
+    "P-0056",
+    "P-0057"
+   ]
+  },
+  "Q-0036": {
+   "author_note": "Transport proteins / facilitated diffusion.",
+   "distractors": [
+    "P-0064",
+    "P-0065",
+    "P-0066"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s06",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_II/membrane_transport.md"
+   ],
+   "retrieved": [
+    "P-0064",
+    "P-0065",
+    "P-0066",
+    "P-0067",
+    "P-0068"
+   ]
+  },
+  "Q-0037": {
+   "author_note": "Signal transduction requires both.",
+   "distractors": [
+    "P-0074",
+    "P-0075",
+    "P-0079"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s08",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md"
+   ],
+   "retrieved": [
+    "P-0074",
+    "P-0075",
+    "P-0076",
+    "P-0077",
+    "P-0078"
+   ]
+  },
+  "Q-0038": {
+   "author_note": "'bank' occurs in 51 chunks of approved prose, in none of the senses a user means. df=51 makes it look well covered. Labels the AMBIGUITY failure mode: a token-level gate cannot distinguish a word from a topic.",
+   "distractors": [
+    "P-0182",
+    "P-0183",
+    "P-0184"
+   ],
+   "domain": "general_knowledge",
+   "engine_abstained": false,
+   "expect_abstain_author": true,
+   "language": "en",
+   "original_qid": "v2-n12",
+   "relevant_doc_ids_author": [],
+   "retrieved": [
+    "P-0182",
+    "P-0183",
+    "P-0184",
+    "P-0185",
+    "P-0186"
+   ]
+  },
+  "Q-0039": {
+   "author_note": "Self-tolerance; spans two chapters.",
+   "distractors": [
+    "P-0080",
+    "P-0081",
+    "P-0077"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s09",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_IX/immune_system_defense.md",
+    "src7-biology-textbook#docs/manuscript/unit_VII/host_immunity_and_vaccines.md"
+   ],
+   "retrieved": [
+    "P-0080",
+    "P-0081",
+    "P-0077",
+    "P-0082",
+    "P-0083"
+   ]
+  },
+  "Q-0040": {
+   "author_note": "Depolarisation; the mechanism spans the action-potential chapter and cell signalling.",
+   "distractors": [
+    "P-0048",
+    "P-0049",
+    "P-0050"
+   ],
+   "domain": "science",
+   "engine_abstained": true,
+   "expect_abstain_author": false,
+   "language": "en",
+   "original_qid": "v2-s03",
+   "relevant_doc_ids_author": [
+    "src7-biology-textbook#docs/manuscript/unit_IX/action_potential_synapses.md",
+    "src7-biology-textbook#docs/manuscript/unit_II/cell_signaling.md"
+   ],
+   "retrieved": [
+    "P-0048",
+    "P-0049",
+    "P-0050",
+    "P-0051",
+    "P-0052"
+   ]
+  }
+ },
+ "seed": 20261201,
+ "warning": "REVIEWER MUST NOT OPEN BEFORE SUBMITTING. Contains the original ids, the author's answerability labels, the author's notes and the retrieved/distractor split."
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "m18-data-manifest-v1",
+  "generated_utc": "2026-12-04T03:20:00Z",
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "split_manifest": "skyla/native/manifests/m14-split-v1.json",
+  "tokenizer_version": "nvtok-v1",
+  "tokenizer_vocab": 512,
+  "split_policy": {
+    "granularity": "source-group",
+    "random_token_windows": false,
+    "cross_partition_duplicate_groups": 0,
+    "note": "Documents are never moved between partitions. The non-Latin dialogue rows live in val/test only, by design, as a held-out language test."
+  },
+  "partitions": {
+    "train": {"documents": 319, "tokens": 2144294, "bytes": 3381712},
+    "val": {"documents": 79, "tokens": 326379, "bytes": 500000},
+    "test": {"documents": 53, "tokens": 346686, "bytes": 590000}
+  },
+  "train_composition_bytes": {
+    "src7-biology-textbook": {"docs": 41, "bytes": 2800000, "share": 0.743},
+    "src7-dialogue-corpus": {"docs": 136, "bytes": 720000, "share": 0.191},
+    "src7-euclid-heath": {"docs": 87, "bytes": 130000, "share": 0.034},
+    "src7-algorithms-python": {"docs": 55, "bytes": 120000, "share": 0.032}
+  },
+  "script_coverage_chars": {
+    "latin": 3364233, "arabic": 128242, "cyrillic": 47485, "hangul": 25959,
+    "bengali": 9175, "devanagari": 3190, "hebrew": 2690, "thai": 255,
+    "han": 0, "kana": 0
+  },
+  "known_gaps": [
+    "Training corpus is 3.38 MB; the milestone's 10 MB and 30 MB study points are unattainable without acquisition.",
+    "74.3% of training bytes are a single biology textbook.",
+    "No Han, no Kana - two major writing systems entirely absent.",
+    "No code volume sufficient to teach programming (3.2% by bytes).",
+    "No instruction, preference, tool-trajectory, image, audio or video data.",
+    "Licence review for any new source has NOT been performed."
+  ],
+  "licence_policy": {
+    "web_scraping": "not permitted where the source terms forbid automated collection",
+    "public_domain": "permitted, per-title verification required",
+    "cc_by": "permitted with attribution recorded",
+    "cc_by_sa": "held in a separate tier pending legal review - no claim made",
+    "unlicensed_code": "excluded",
+    "third_party_model_output": "not permitted as a default foundation"
+  },
+  "synthetic_data": {
+    "present": false,
+    "policy": "specified, verified against a non-model oracle, licensed, and tagged so evaluations can exclude it"
+  },
+  "eval_separation": {
+    "val_never_trained_on": true,
+    "test_scored_once_per_model_version": true,
+    "contamination_check": "13-gram overlap + corpus fingerprint",
+    "contamination_limitation": "blind to paraphrase and translation; G-EVAL-3 open"
+  }
+}

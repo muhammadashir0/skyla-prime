@@ -1,0 +1,92 @@
+{
+ "schema": "skyla-m16-recovery-manifest-v1",
+ "artifacts": {
+  "skyla/native/manifests/nvtok-v1.json": {
+   "sha256": "34f712287552ef85539ec8b839b6eab7325af7de31e832aafb02d34d0d6a5252",
+   "bytes": 3558
+  },
+  "skyla/native/manifests/nvspm-v1-1024.json": {
+   "sha256": "5f091d1e54d955666406b28987e76ecce550bcda6210bf06136c7bc309a5ac94",
+   "bytes": 10635
+  },
+  "skyla/native/manifests/nvspm-v1-1536.json": {
+   "sha256": "3f1b086aec0c66bed6bbcf66867481b72b5e8ace3567edf2437518507bdf4d98",
+   "bytes": 17728
+  },
+  "skyla/native/manifests/nvspm-q50-1024.json": {
+   "sha256": "651085f06fabc3241430067f96dd797e956f1f7fcb8cfd0e3c5e8b96213319d4",
+   "bytes": 10487
+  },
+  "skyla/native/manifests/nvspm-v1-training.json": {
+   "sha256": "5d2d91eb3086ae4a0480875976f674a289ec6f696d298cf08f68dd213b76df07",
+   "bytes": 1270
+  },
+  "skyla/native/kernels/skyla_native.c": {
+   "sha256": "996c78095d6a33bf01022f3fd77211af98484e78eb594abf5b5c6e87bcc9bdf9",
+   "bytes": 24253
+  },
+  "skyla/native/spm_bpe.py": {
+   "sha256": "26182cab06553786e2f9c65563afff697548212a656beed6f1b25bd943201c47",
+   "bytes": 14333
+  },
+  "skyla/native/token_analysis.py": {
+   "sha256": "819affb7d3778c767e6f8c51d64efbadb191e7d9fc8afb68472baabb7f5d366d",
+   "bytes": 3607
+  },
+  "skyla/native/report_check.py": {
+   "sha256": "156659cfd472f8bb518f0caf8b333b5c2572ef43253c9821279ebec74c9b479e",
+   "bytes": 7568
+  },
+  "benchmarks/m16/runs/nvspm-q50-1024-s1/final.f64": {
+   "sha256": "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-q50-1024-s2/final.f64": {
+   "sha256": "96047261834c8dda038cf13a455daddd53bf8c3fb71cccea5e91dcc95018bc5f",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-q50-1024-s3/final.f64": {
+   "sha256": "6d6dc2d3087387f6fa6eb8cf9db027288a98423afb69107599dd7664c3e5c868",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-v1-1024-s1/final.f64": {
+   "sha256": "b47dd1c6847ccbf5a2a2b9c9fb40f5e49d25468a214e8b3da4932bb3f44384b0",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-v1-1024-s2/final.f64": {
+   "sha256": "bfd806f90223195405b67b846d91cf12619ce6c452fc0340e991469db7368035",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-v1-1024-s3/final.f64": {
+   "sha256": "cbb30e85ebd2c32bb571cb6cc27f3c08aa052735dd5f533a9bf58b6e99c940a8",
+   "bytes": 2322944
+  },
+  "benchmarks/m16/runs/nvspm-v1-1536-s1/final.f64": {
+   "sha256": "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57",
+   "bytes": 2851328
+  },
+  "benchmarks/m16/runs/nvspm-v1-1536-s2/final.f64": {
+   "sha256": "4e36d1c197b02e7ffbcf131ce706571d994f63506962ff59b98d95b42949cbd9",
+   "bytes": 2851328
+  },
+  "benchmarks/m16/runs/nvspm-v1-1536-s3/final.f64": {
+   "sha256": "ed8f095b52b53181c26fb7eaf3405ca21eccf933c268c3d3c6b690c9d58c93bf",
+   "bytes": 2851328
+  },
+  "benchmarks/m16/runs/nvtok-v1-s1/final.f64": {
+   "sha256": "0ff7061c645bf1fdd1442d6555faf80dca5c9a6486747271ac3d51db3cdbd982",
+   "bytes": 1794560
+  },
+  "benchmarks/m16/runs/nvtok-v1-s2/final.f64": {
+   "sha256": "ec891cce57ad29b4c3bc9abebcf3c112611a1e117e8c30809ecf20508f1b4ed2",
+   "bytes": 1794560
+  },
+  "benchmarks/m16/runs/nvtok-v1-s3/final.f64": {
+   "sha256": "c80c99ca76738f65a3638889224b8b07020e5123b62e0fcbe629427606e46dbe",
+   "bytes": 1794560
+  }
+ },
+ "note": "weights and tokenizer files are required to reproduce M16",
+ "total_weights_bytes": 27875328,
+ "weights_gitignored": true
+}

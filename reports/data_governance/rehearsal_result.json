@@ -1,0 +1,65 @@
+{
+  "admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "licence",
+        "detail": "all 132 documents under an eligible licence (lic-7bc2c7f46e6d)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-b67f04816489: test=21, train=99, val=12",
+        "passed": true
+      },
+      {
+        "check": "not_a_training_set",
+        "detail": "distinct from every supplied training dataset",
+        "passed": true
+      },
+      {
+        "check": "source_disjoint",
+        "detail": "2 evaluation source group(s), none shared with training",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-corpus",
+    "fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+    "purpose": "evaluation",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-corpus-dfa32f8b7cb6"
+  },
+  "caveats": [
+    "Rehearsal-scale run: one layer, 16 embedding dims, 40 steps, byte-level tokenizer. The loss is a check that the data path works, not a model quality claim."
+  ],
+  "commit": "22813a6d3ef9e85cc4faccd756f3da172637c699",
+  "commit_dirty": true,
+  "created_at": "2026-11-30T02:34:36Z",
+  "dataset_fingerprint": "dfa32f8b7cb661a0625532ca8d5a6dc6a4180083a5d86f88fbaa81a1716ced12",
+  "dataset_version": "skyla-corpus-dfa32f8b7cb6",
+  "disjoint_from_training": true,
+  "eval_config": {
+    "batch_size": 4,
+    "block_size": 32,
+    "windows": 64
+  },
+  "fingerprint": "19d8b2204575223c07a69735ff3dc3f0c84f02ebb854ba84342ca00d3f814611",
+  "metric": "val_bpb",
+  "missing_fields": [],
+  "model_fingerprint": "3cd2b33c01a9581d6d3d91c07f6b9916778033775b85f3a9f468509755441a24",
+  "n_documents": 21,
+  "n_tokens": 47418,
+  "result_id": "eval-19d8b2204575",
+  "schema": "skyla-eval-result/1",
+  "scoring_fingerprint": "nats-per-byte/v1",
+  "source_group_manifest_sha256": "9f959e28fc18741acaa9c59709f6106267e6a17698d41ddab7f83f6872a2d4e2",
+  "split_id": "split-b67f04816489",
+  "status": "certified",
+  "tokenizer_fingerprint": "byte-level/v1",
+  "value": 5.948532673164389
+}

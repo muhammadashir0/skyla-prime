@@ -1,0 +1,62 @@
+{
+ "schema": "m20-candidate-v1",
+ "tag": "api-004",
+ "parent": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+ "parent_weights_sha256": "500c7feaf73f898b15ae426916833d12f76d9bfe22903294b493e4518762c31a",
+ "candidate_weights_sha256": "127acb070a65a0ab271f77096aa1e9c61011638516b7cfe8e029cb87ea842561",
+ "steps": 20,
+ "lr": 0.05,
+ "seed": 1,
+ "batch_size": 8,
+ "ctx": 128,
+ "schedule": "cosine over these steps only (not the champion's full schedule)",
+ "prepare": {
+  "n_records": 26,
+  "n_train": 23,
+  "n_holdout": 3,
+  "train_chars": 63998,
+  "holdout_chars": 8346,
+  "train_fp": "202a9992826e40ff3d99c742adb1a852ab7a0cfe7a654fdd7911ff786fa24ad5",
+  "holdout_fp": "34e2e84a7c77e9d2abae451a5c961963c52110e33e246ddde29fda332b85be11"
+ },
+ "holdout": {
+  "parent_bits": 5.089,
+  "candidate_bits": 2.4869,
+  "tokens": 4105,
+  "improvement_bits": 2.6021
+ },
+ "elapsed_s": 5.0,
+ "train_record": {
+  "spec": {
+   "model_id": "m20-api-004",
+   "seed": 1,
+   "steps": 20,
+   "batch_size": 8,
+   "ctx": 128,
+   "lr": 0.05,
+   "warmup": 5,
+   "schedule": "cosine",
+   "min_lr_ratio": 0.1,
+   "momentum": 0.9,
+   "nesterov": false,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "eval_every": 50,
+   "eval_batches": 10,
+   "dataset": "/home/user/skyla-prime/benchmarks/m20/candidates/api-004/dataset.json",
+   "split_fingerprint": "202a9992826e40ff3d99c742adb1a852ab7a0cfe7a654fdd7911ff786fa24ad5",
+   "tokenizer_fingerprint": "nvtok-v1",
+   "notes": "M20 challenger: continued from champion on consented text"
+  },
+  "params": 224320,
+  "tokens_processed": 20480,
+  "epochs": 0.6506337961050926,
+  "duration_s": 4.976893400977133,
+  "tok_per_s": 4115.016808674078,
+  "peak_rss_mb": 84.796875,
+  "stopped_early": false,
+  "final_train_loss": 1.7073327013415556,
+  "final_val_loss": 1.7303236653285659,
+  "weights_sha256": "127acb070a65a0ab271f77096aa1e9c61011638516b7cfe8e029cb87ea842561"
+ }
+}

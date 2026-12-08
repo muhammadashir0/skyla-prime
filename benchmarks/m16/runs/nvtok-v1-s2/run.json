@@ -1,0 +1,210 @@
+{
+ "run_id": "nvtok-v1-s2",
+ "tokenizer": "nvtok-v1",
+ "seed": 2,
+ "tokenizer_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+ "vocab_size": 512,
+ "parameters": {
+  "vocab_size": 512,
+  "total": 224320,
+  "embedding": 33280,
+  "non_embedding": 191040
+ },
+ "architecture": {
+  "d": 64,
+  "L": 3,
+  "T": 128
+ },
+ "data": {
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+  "exposure_bytes": 3000000,
+  "train_text_sha256": "366af1fc328e1f7e2068e88340b8d66d6cb2de6f443578698bacf728409220f5",
+  "regime": "A: equal original-text exposure"
+ },
+ "training": {
+  "tokens_in_stream": 1684669,
+  "tokens_consumed": 1684480,
+  "steps": 1645,
+  "batch_size": 8,
+  "ctx": 128,
+  "optimizer_updates": 1645,
+  "epochs": 1.0,
+  "lr": 0.05,
+  "schedule": "cosine"
+ },
+ "compute": {
+  "wall_clock_s": 420.7,
+  "tokens_per_s": 4004.0,
+  "token_positions_processed": 1684480
+ },
+ "eval": {
+  "val_loss": 5.731751966284003
+ },
+ "final_weights_sha256": "ec891cce57ad29b4c3bc9abebcf3c112611a1e117e8c30809ecf20508f1b4ed2",
+ "history": {
+  "spec": {
+   "model_id": "nvtok-v1-s2",
+   "seed": 2,
+   "steps": 1645,
+   "batch_size": 8,
+   "ctx": 128,
+   "lr": 0.05,
+   "warmup": 32,
+   "schedule": "cosine",
+   "min_lr_ratio": 0.1,
+   "momentum": 0.9,
+   "nesterov": false,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "eval_every": 205,
+   "eval_batches": 10,
+   "dataset": "m14-split-v1 train, truncated to exposure bytes",
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "tokenizer_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+   "notes": "M16 regime A: equal original-text exposure"
+  },
+  "params": 224320,
+  "history": [
+   {
+    "step": 1,
+    "tokens": 1024,
+    "epochs": 0.0006078345360423917,
+    "train_loss": 6.258075264423045,
+    "val_loss": 6.263585577010287,
+    "grad_norm": 0.9737036249666482,
+    "update_to_weight": 0.00013397350066699624,
+    "lr": 0.003125,
+    "elapsed_s": 0.4663868520001415,
+    "tok_per_s": 2195.6022036394997,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 205,
+    "tokens": 209920,
+    "epochs": 0.1246060798886903,
+    "train_loss": 5.472543556465196,
+    "val_loss": 6.43568248882526,
+    "grad_norm": 0.18253342349933185,
+    "update_to_weight": 0.0011146952719000975,
+    "lr": 0.0487347890612095,
+    "elapsed_s": 53.14628057999653,
+    "tok_per_s": 3949.8530792578317,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 410,
+    "tokens": 419840,
+    "epochs": 0.2492121597773806,
+    "train_loss": 5.086516429768914,
+    "val_loss": 6.200488898028722,
+    "grad_norm": 1.399202633074493,
+    "update_to_weight": 0.002480481991544518,
+    "lr": 0.04417277975654463,
+    "elapsed_s": 104.94287707901094,
+    "tok_per_s": 4000.652656815428,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 615,
+    "tokens": 629760,
+    "epochs": 0.3738182396660709,
+    "train_loss": 4.769601428580868,
+    "val_loss": 6.039521977625112,
+    "grad_norm": 1.8768248798650515,
+    "update_to_weight": 0.002591829364592957,
+    "lr": 0.036987944249452724,
+    "elapsed_s": 156.94204219800304,
+    "tok_per_s": 4012.691508152257,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 820,
+    "tokens": 839680,
+    "epochs": 0.4984243195547612,
+    "train_loss": 4.50063300960034,
+    "val_loss": 6.1716296411436256,
+    "grad_norm": 1.0254376726963819,
+    "update_to_weight": 0.001927973589319112,
+    "lr": 0.02831054246679042,
+    "elapsed_s": 208.65178719098913,
+    "tok_per_s": 4024.3125223336815,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 1025,
+    "tokens": 1049600,
+    "epochs": 0.6230303994434515,
+    "train_loss": 4.456137784196206,
+    "val_loss": 6.2153833861771,
+    "grad_norm": 1.3342743606172327,
+    "update_to_weight": 0.0011426053838691599,
+    "lr": 0.01950563273097812,
+    "elapsed_s": 261.28545312199276,
+    "tok_per_s": 4017.062517100588,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 1230,
+    "tokens": 1259520,
+    "epochs": 0.7476364793321418,
+    "train_loss": 4.370872906142862,
+    "val_loss": 6.144666362752375,
+    "grad_norm": 1.3494364175479843,
+    "update_to_weight": 0.0007394176107421426,
+    "lr": 0.011958331879298352,
+    "elapsed_s": 314.01363326999126,
+    "tok_per_s": 4011.036039690211,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 1435,
+    "tokens": 1469440,
+    "epochs": 0.8722425592208322,
+    "train_loss": 4.236577526976387,
+    "val_loss": 5.940900900351549,
+    "grad_norm": 1.1659455371109622,
+    "update_to_weight": 0.0005616303883931583,
+    "lr": 0.006855919940662619,
+    "elapsed_s": 365.9906149820017,
+    "tok_per_s": 4014.966340249633,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 1640,
+    "tokens": 1679360,
+    "epochs": 0.9968486391095224,
+    "train_loss": 4.2297536717400455,
+    "val_loss": 6.018482325269264,
+    "grad_norm": 1.2415939005950167,
+    "update_to_weight": 0.00037710863749845764,
+    "lr": 0.005001066891142385,
+    "elapsed_s": 419.2416823710082,
+    "tok_per_s": 4005.7085700601906,
+    "peak_rss_mb": 616.11328125
+   },
+   {
+    "step": 1645,
+    "tokens": 1684480,
+    "epochs": 0.9998878117897344,
+    "train_loss": 4.191512602119543,
+    "val_loss": 6.101128952455149,
+    "grad_norm": 1.0923624609562115,
+    "update_to_weight": 0.00035075790717007614,
+    "lr": 0.005000000000000001,
+    "elapsed_s": 420.68775822099997,
+    "tok_per_s": 4004.109858397857,
+    "peak_rss_mb": 616.11328125
+   }
+  ],
+  "tokens_processed": 1684480,
+  "epochs": 0.9998878117897344,
+  "duration_s": 420.6877932329953,
+  "tok_per_s": 4004.1095251533984,
+  "peak_rss_mb": 616.11328125,
+  "stopped_early": false,
+  "final_train_loss": 4.191512602119543,
+  "final_val_loss": 6.101128952455149,
+  "weights_sha256": "ec891cce57ad29b4c3bc9abebcf3c112611a1e117e8c30809ecf20508f1b4ed2"
+ }
+}

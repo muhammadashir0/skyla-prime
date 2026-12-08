@@ -1,0 +1,18 @@
+{
+  "artifact": "params.json",
+  "status": "CONTAMINATED_TRAINING_SOURCE",
+  "severity": "medium",
+  "what": "This checkpoint was trained on corpus v0.1, which contained one instance of a staging admin credential value at 29.83% through the training text. The value is not reproduced in this file or in this notice.",
+  "model_evidence": "Parameter-level probe on this checkpoint: the credential's first token has probability 0.01442 against a uniform 0.00195 (7.38x), rank 12 of 512. Greedy and sampled generation from the surrounding prefix did not reproduce the string. The signal is real but weak.",
+  "sha256_of_params": "1ab02ffbf1b1dbfb7c2dce111f71a634673018f1db595648c40f06ee07907577",
+  "fingerprint": "14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5",
+  "preserved_because": "The canonical v0.1 evaluation (3.8242 bits/byte) is pinned to this exact file hash. Replacing the file to add a marker would invalidate every recorded result.",
+  "therefore": "The bytes are frozen and this sidecar carries the warning. Any new checkpoint must be trained on the sanitized corpus, not on v0.1's.",
+  "rotation_status": "NOT ROTATED - requires the owning administrator",
+  "do_not": [
+    "distribute these weights",
+    "train further on the v0.1 corpus",
+    "treat this checkpoint as publishable"
+  ],
+  "see": "CREDENTIAL_INVESTIGATION.md sections 7-9"
+}
