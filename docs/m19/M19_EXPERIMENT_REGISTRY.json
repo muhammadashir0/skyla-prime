@@ -1726,5 +1726,24 @@
       "docs/m38/data/m38_results.json"
     ],
     "n_approved": 0
+  },
+  "M39": {
+    "milestone": "M39",
+    "status": "TRANSIENT POINTER COLLAPSE CHARACTERIZED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m39/M39_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m39/data/m39_results.json"
+    ],
+    "n_approved": 0
   }
 }
