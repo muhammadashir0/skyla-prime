@@ -1672,5 +1672,23 @@
       "docs/m35/data/m35_results.json"
     ],
     "n_approved": 0
+  },
+  "M36": {
+    "milestone": "M36",
+    "status": "AUTONOMOUS POINTER-THEN-VALUE RETRIEVAL REPRODUCED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "FAIL",
+      "G2": "FAIL",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m36/M36_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m36/data/m36_3seed.json"
+    ],
+    "n_approved": 0
   }
 }
