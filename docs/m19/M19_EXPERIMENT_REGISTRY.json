@@ -1638,5 +1638,39 @@
       "docs/m33/data/m33_results.json"
     ],
     "n_approved": 0
+  },
+  "M34": {
+    "milestone": "M34",
+    "status": "POINTER-CONDITIONED VALUE ROUTING DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "INCOMPLETE",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m34/M34_RESEARCH_REPORT.md",
+    "n_approved": 0
+  },
+  "M35": {
+    "milestone": "M35",
+    "status": "AUTONOMOUS POINTER-THEN-VALUE RETRIEVAL DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS_1SEED"
+    },
+    "report": "docs/m35/M35_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m35/data/m35_results.json"
+    ],
+    "n_approved": 0
   }
 }
