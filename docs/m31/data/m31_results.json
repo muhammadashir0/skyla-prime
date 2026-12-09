@@ -1,0 +1,34 @@
+{
+ "baselines": {
+  "n_train": 3000,
+  "n_test": 400,
+  "overlap": 0,
+  "global_map_baseline": 0.0575,
+  "best_fixed_slot": {
+   "slot": 3,
+   "acc": 0.27
+  },
+  "copy_first": 0.0,
+  "copy_last": 0.0,
+  "mode": 0.0775,
+  "ngram5": 0.1325,
+  "uniform_2_cand": 0.5,
+  "uniform_16_val": 0.0625
+ },
+ "train_loss": 2.455326096304688,
+ "secs": 245.2,
+ "train_eval": {
+  "n": 400,
+  "mode1_acc": 0.4475,
+  "mode2_cand_acc": 0.51,
+  "mode1_both_correct_switch": 0.0325,
+  "mode2_both_correct_switch": 0.06
+ },
+ "test_eval": {
+  "n": 400,
+  "mode1_acc": 0.4225,
+  "mode2_cand_acc": 0.49,
+  "mode1_both_correct_switch": 0.0225,
+  "mode2_both_correct_switch": 0.035
+ }
+}

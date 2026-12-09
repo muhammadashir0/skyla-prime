@@ -1564,5 +1564,42 @@
       "docs/m29/data/m29_pilots.json"
     ],
     "n_approved": 0
+  },
+  "M30": {
+    "milestone": "M30",
+    "status": "FIXED-ASSOCIATION MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS_FIXED",
+      "G3": "PASS_FIXED",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m30/M30_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m30/data/m30_diagnostics.json"
+    ],
+    "n_approved": 0
+  },
+  "M31": {
+    "milestone": "M31",
+    "status": "FIXED-MAP MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m31/M31_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m31/data/m31_results.json"
+    ],
+    "n_approved": 0
   }
 }

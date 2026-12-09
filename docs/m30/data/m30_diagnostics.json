@@ -1,0 +1,28 @@
+{
+ "mode_audit_m29_pilot2": {
+  "n": 400,
+  "mode1_unrestricted_acc": 0.2675,
+  "mode1_noncandidate_rate": 0.2325,
+  "mode2_candidate_acc": 0.35,
+  "mode2_query_switch_both": 0.0175,
+  "avg_p_correct": 0.20475409627965596,
+  "avg_p_wrong_cand": 0.384579673010898,
+  "train_loss": 2.0070861970348006
+ },
+ "exp1_one_assoc": {
+  "n_assoc": 1,
+  "train_loss": 0.00046359930169787906,
+  "heldout_acc": 1.0,
+  "chance_1_of_16": 0.0625
+ },
+ "exp2_two_fixed_assoc": {
+  "n": 400,
+  "mode1_unrestricted_acc": 1.0,
+  "mode1_noncandidate_rate": 0.0,
+  "mode2_candidate_acc": 1.0,
+  "mode2_query_switch_both": 1.0,
+  "avg_p_correct": 0.9999883424840619,
+  "avg_p_wrong_cand": 6.009243394054306e-06,
+  "train_loss": 1.1749664729125304e-05
+ }
+}
