@@ -1690,5 +1690,23 @@
       "docs/m36/data/m36_3seed.json"
     ],
     "n_approved": 0
+  },
+  "M37": {
+    "milestone": "M37",
+    "status": "POINTER LEARNING NOT STABLE",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m37/M37_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m37/data/m37_results.json"
+    ],
+    "n_approved": 0
   }
 }
