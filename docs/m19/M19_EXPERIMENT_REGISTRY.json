@@ -1745,5 +1745,23 @@
       "docs/m39/data/m39_results.json"
     ],
     "n_approved": 0
+  },
+  "M40": {
+    "milestone": "M40",
+    "status": "TRANSIENT COLLAPSE REPRODUCED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PARTIAL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m40/M40_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m40/data/m40_results.json"
+    ],
+    "n_approved": 0
   }
 }
