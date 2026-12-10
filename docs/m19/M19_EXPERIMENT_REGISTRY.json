@@ -1763,5 +1763,23 @@
       "docs/m40/data/m40_results.json"
     ],
     "n_approved": 0
+  },
+  "M41": {
+    "milestone": "M41",
+    "status": "POINTER REPRESENTATION NOT SEPARABLE",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m41/M41_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m41/data/m41_results.json"
+    ],
+    "n_approved": 0
   }
 }
