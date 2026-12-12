@@ -1781,5 +1781,15 @@
       "docs/m41/data/m41_results.json"
     ],
     "n_approved": 0
+  },
+  "m42": {
+    "status": "HIDDEN REPRESENTATIONS NOT SEPARABLE",
+    "n_approved": 0,
+    "trapped_seed3_probe_auroc": 0.4562,
+    "trapped_seed3_probe_bal_acc": 0.5,
+    "recovered_seed1_probe_auroc": 0.9288,
+    "recovered_seed1_probe_bal_acc": 0.8207,
+    "report": "docs/m42/M42_RESEARCH_REPORT.md",
+    "data": "docs/m42/data/m42_results.json"
   }
 }
