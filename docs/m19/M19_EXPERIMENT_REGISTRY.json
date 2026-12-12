@@ -1791,5 +1791,14 @@
     "recovered_seed1_probe_bal_acc": 0.8207,
     "report": "docs/m42/M42_RESEARCH_REPORT.md",
     "data": "docs/m42/data/m42_results.json"
+  },
+  "m43": {
+    "status": "HIDDEN REPRESENTATIONS NOT LINEARLY SEPARABLE",
+    "n_approved": 0,
+    "trapped_seed3_probe_auroc": 0.4502,
+    "trapped_seed3_probe_inv_auroc": 0.5498,
+    "recovered_seed1_probe_auroc": 0.9288,
+    "report": "docs/m43/M43_RESEARCH_REPORT.md",
+    "data": "docs/m43/data/m43_results.json"
   }
 }
