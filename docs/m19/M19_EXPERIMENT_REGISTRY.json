@@ -1800,5 +1800,13 @@
     "recovered_seed1_probe_auroc": 0.9288,
     "report": "docs/m43/M43_RESEARCH_REPORT.md",
     "data": "docs/m43/data/m43_results.json"
+  },
+  "m44": {
+    "status": "NO MATCHING INFORMATION DETECTED",
+    "n_approved": 0,
+    "trapped_seed3_final_ptr_auroc": 0.4502,
+    "recovered_seed1_final_ptr_auroc": 0.9288,
+    "report": "docs/m44/M44_RESEARCH_REPORT.md",
+    "data": "docs/m44/data/m44_results.json"
   }
 }
