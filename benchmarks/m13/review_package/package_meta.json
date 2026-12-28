@@ -1,0 +1,71 @@
+{
+ "schema": "skyla-m13-review-package/1",
+ "derived_from": "benchmarks/m12/review_package",
+ "m12_queries_digest": "6bf70dee047318711aad1eda600d5da4dfe4e157e75f7bbd93fd97dc86276bf3",
+ "seed": 20261215,
+ "core_qids": [
+  "Q-0004",
+  "Q-0007",
+  "Q-0012",
+  "Q-0014",
+  "Q-0018",
+  "Q-0019",
+  "Q-0024",
+  "Q-0027",
+  "Q-0029",
+  "Q-0032",
+  "Q-0033",
+  "Q-0035",
+  "Q-0036",
+  "Q-0037",
+  "Q-0038"
+ ],
+ "extended_qids": [
+  "Q-0000",
+  "Q-0001",
+  "Q-0002",
+  "Q-0003",
+  "Q-0005",
+  "Q-0006",
+  "Q-0008",
+  "Q-0009",
+  "Q-0010",
+  "Q-0011",
+  "Q-0013",
+  "Q-0015",
+  "Q-0016",
+  "Q-0017",
+  "Q-0020",
+  "Q-0021",
+  "Q-0022",
+  "Q-0023",
+  "Q-0025",
+  "Q-0026",
+  "Q-0028",
+  "Q-0030",
+  "Q-0031",
+  "Q-0034",
+  "Q-0039",
+  "Q-0040"
+ ],
+ "core_size": 15,
+ "total": 41,
+ "core_category_coverage": {
+  "incorrect_benchmark_label": 2,
+  "chunking_failure": 1,
+  "missing_corpus_knowledge": 2,
+  "vocabulary_mismatch": 4,
+  "insufficient_evaluation_data": 3,
+  "no_failure": 3
+ },
+ "disclosure": "Questions and passages are unchanged from M12; only the presentation and the core/extended split are new. The split was chosen using M12 failure categories, which are author-derived. Reviewers are told the core set covers the range of question types and are NOT told which questions the system fails.",
+ "reviewer_visible_files": [
+  "core_review.html",
+  "full_review.html",
+  "core_review.txt"
+ ],
+ "withheld_files": [
+  "key.json (M12)",
+  "*.labels.json (M13)"
+ ]
+}

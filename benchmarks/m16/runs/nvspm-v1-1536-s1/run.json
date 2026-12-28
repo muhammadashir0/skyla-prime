@@ -1,0 +1,210 @@
+{
+ "run_id": "nvspm-v1-1536-s1",
+ "tokenizer": "nvspm-v1-1536",
+ "seed": 1,
+ "tokenizer_fingerprint": "3b908991efb1240f5331590a1156c29d5cf3f2f1029a8232c73c11da223808a5",
+ "vocab_size": 1536,
+ "parameters": {
+  "vocab_size": 1536,
+  "total": 356416,
+  "embedding": 99840,
+  "non_embedding": 256576
+ },
+ "architecture": {
+  "d": 64,
+  "L": 3,
+  "T": 128
+ },
+ "data": {
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+  "exposure_bytes": 3000000,
+  "train_text_sha256": "366af1fc328e1f7e2068e88340b8d66d6cb2de6f443578698bacf728409220f5",
+  "regime": "A: equal original-text exposure"
+ },
+ "training": {
+  "tokens_in_stream": 1294053,
+  "tokens_consumed": 1293312,
+  "steps": 1263,
+  "batch_size": 8,
+  "ctx": 128,
+  "optimizer_updates": 1263,
+  "epochs": 1.0,
+  "lr": 0.05,
+  "schedule": "cosine"
+ },
+ "compute": {
+  "wall_clock_s": 436.1,
+  "tokens_per_s": 2965.9,
+  "token_positions_processed": 1293312
+ },
+ "eval": {
+  "val_loss": 6.502383960696614
+ },
+ "final_weights_sha256": "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57",
+ "history": {
+  "spec": {
+   "model_id": "nvspm-v1-1536-s1",
+   "seed": 1,
+   "steps": 1263,
+   "batch_size": 8,
+   "ctx": 128,
+   "lr": 0.05,
+   "warmup": 25,
+   "schedule": "cosine",
+   "min_lr_ratio": 0.1,
+   "momentum": 0.9,
+   "nesterov": false,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "eval_every": 157,
+   "eval_batches": 10,
+   "dataset": "m14-split-v1 train, truncated to exposure bytes",
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "tokenizer_fingerprint": "3b908991efb1240f5331590a1156c29d5cf3f2f1029a8232c73c11da223808a5",
+   "notes": "M16 regime A: equal original-text exposure"
+  },
+  "params": 356416,
+  "history": [
+   {
+    "step": 1,
+    "tokens": 1024,
+    "epochs": 0.0007913122569168341,
+    "train_loss": 7.357468306760002,
+    "val_loss": 7.368893574214889,
+    "grad_norm": 0.9552130576700025,
+    "update_to_weight": 0.00016022184832198113,
+    "lr": 0.004,
+    "elapsed_s": 0.4962820289947558,
+    "tok_per_s": 2063.3428981383095,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 157,
+    "tokens": 160768,
+    "epochs": 0.12423602433594297,
+    "train_loss": 6.361206147484988,
+    "val_loss": 7.238991069199943,
+    "grad_norm": 0.24600124127736475,
+    "update_to_weight": 0.0011871917562385204,
+    "lr": 0.04874946958811809,
+    "elapsed_s": 56.782235921011306,
+    "tok_per_s": 2831.308020762714,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 314,
+    "tokens": 321536,
+    "epochs": 0.24847204867188594,
+    "train_loss": 6.076228510756301,
+    "val_loss": 7.325092007857785,
+    "grad_norm": 0.28012678609090075,
+    "update_to_weight": 0.0014916835114023859,
+    "lr": 0.04421566358764066,
+    "elapsed_s": 111.05106764199445,
+    "tok_per_s": 2895.388642606888,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 471,
+    "tokens": 482304,
+    "epochs": 0.3727080730078289,
+    "train_loss": 5.848734284704168,
+    "val_loss": 7.325240510001959,
+    "grad_norm": 1.2745418413986946,
+    "update_to_weight": 0.002463144020047575,
+    "lr": 0.037063498830929374,
+    "elapsed_s": 165.60480463999556,
+    "tok_per_s": 2912.379269722696,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 628,
+    "tokens": 643072,
+    "epochs": 0.4969440973437719,
+    "train_loss": 5.8504536648451095,
+    "val_loss": 6.982920686966494,
+    "grad_norm": 0.9530578202761905,
+    "update_to_weight": 0.002050040436393513,
+    "lr": 0.028413297769951298,
+    "elapsed_s": 219.11100262298714,
+    "tok_per_s": 2934.9142320639207,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 785,
+    "tokens": 803840,
+    "epochs": 0.6211801216797148,
+    "train_loss": 5.6528181316201325,
+    "val_loss": 6.887633751432988,
+    "grad_norm": 1.522383106808422,
+    "update_to_weight": 0.001246159716965999,
+    "lr": 0.019620036805879162,
+    "elapsed_s": 273.5013759599824,
+    "tok_per_s": 2939.071136949653,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 942,
+    "tokens": 964608,
+    "epochs": 0.7454161460156578,
+    "train_loss": 5.483151721739612,
+    "val_loss": 6.854812011992456,
+    "grad_norm": 1.508118853580114,
+    "update_to_weight": 0.0008941529514591403,
+    "lr": 0.012061101390412955,
+    "elapsed_s": 327.15106276000733,
+    "tok_per_s": 2948.5094496166153,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1099,
+    "tokens": 1125376,
+    "epochs": 0.8696521703516007,
+    "train_loss": 5.436129775488213,
+    "val_loss": 6.895469300771308,
+    "grad_norm": 1.3712887806676934,
+    "update_to_weight": 0.00046195102862987565,
+    "lr": 0.0069205309503527134,
+    "elapsed_s": 380.6496189160098,
+    "tok_per_s": 2956.4616489168584,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1256,
+    "tokens": 1286144,
+    "epochs": 0.9938881946875437,
+    "train_loss": 5.379933521903174,
+    "val_loss": 6.77899404917966,
+    "grad_norm": 1.2850130093228835,
+    "update_to_weight": 0.0003446104171956481,
+    "lr": 0.0050035497325970546,
+    "elapsed_s": 433.5633625279879,
+    "tok_per_s": 2966.4499151885216,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1263,
+    "tokens": 1293312,
+    "epochs": 0.9994273804859616,
+    "train_loss": 5.396302200360046,
+    "val_loss": 6.863763584659546,
+    "grad_norm": 1.4622888189730012,
+    "update_to_weight": 0.0003657050828667055,
+    "lr": 0.005000000000000001,
+    "elapsed_s": 436.05557465698803,
+    "tok_per_s": 2965.9338744089005,
+    "peak_rss_mb": 617.2890625
+   }
+  ],
+  "tokens_processed": 1293312,
+  "epochs": 0.9994273804859616,
+  "duration_s": 436.05562816999736,
+  "tok_per_s": 2965.933510427709,
+  "peak_rss_mb": 617.2890625,
+  "stopped_early": false,
+  "final_train_loss": 5.396302200360046,
+  "final_val_loss": 6.863763584659546,
+  "weights_sha256": "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57"
+ }
+}

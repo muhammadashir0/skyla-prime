@@ -1,0 +1,47 @@
+[
+ {
+  "n_pairs": 2,
+  "ctx": 6,
+  "d": 64,
+  "L": 2,
+  "steps": 1200,
+  "params": 166528,
+  "native_acc": 0.035,
+  "native_bits": 5.684640898435821,
+  "chance": 0.5,
+  "train_s": 49.980597874033265,
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.03,
+  "ngram5_acc": 0.95
+ },
+ {
+  "n_pairs": 4,
+  "ctx": 10,
+  "d": 64,
+  "L": 2,
+  "steps": 1200,
+  "params": 166784,
+  "native_acc": 0.03,
+  "native_bits": 5.571243720510392,
+  "chance": 0.25,
+  "train_s": 53.45026313501876,
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.04,
+  "ngram5_acc": 1.0
+ },
+ {
+  "n_pairs": 8,
+  "ctx": 18,
+  "d": 64,
+  "L": 2,
+  "steps": 1200,
+  "params": 167296,
+  "native_acc": 0.02,
+  "native_bits": 5.202528002006313,
+  "chance": 0.125,
+  "train_s": 62.0206410009996,
+  "ngram1_acc": 0.0,
+  "ngram2_acc": 0.025,
+  "ngram5_acc": 1.0
+ }
+]

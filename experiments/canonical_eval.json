@@ -1,0 +1,113 @@
+{
+  "corpus": {
+    "fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+    "n_docs": 132,
+    "n_tokens": 609102,
+    "text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+    "version": "v2-65079d9e8791"
+  },
+  "headline": {
+    "bits_per_byte": 3.8242446449133527,
+    "cross_entropy": 5.281074686229846,
+    "n_scored_bytes": 121350,
+    "n_scored_tokens": 60910,
+    "region": "val_tail_10pct"
+  },
+  "regions": {
+    "test_tail_5pct": {
+      "bits_per_byte": 3.871637411165736,
+      "bits_per_token": 7.661278232930654,
+      "block_size": 64,
+      "checkpoint_file_sha256": "1ab02ffbf1b1dbfb7c2dce111f71a634673018f1db595648c40f06ee07907577",
+      "checkpoint_fingerprint": "14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5",
+      "checkpoint_steps": 500,
+      "corpus_fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+      "corpus_text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+      "corpus_version": "v2-65079d9e8791",
+      "cross_entropy": 5.310393406641162,
+      "eval_params": {
+        "max_windows": null
+      },
+      "formula": "bits_per_byte = total_nll_nats / (n_scored_bytes * ln 2), where total_nll_nats is the sum over scored positions of -ln p(target|prefix), and n_scored_bytes is the number of UTF-8 bytes in exactly those target positions. Each position is scored once. Overlapping windows are refused.",
+      "identity_sha256": "801f8736311a390389e4c124b8a422e14bd9b7c938a014d319910dc3af75b413",
+      "model_config": {
+        "block_size": 64,
+        "dropout": 0.0,
+        "n_embd": 48,
+        "n_head": 4,
+        "n_layer": 3,
+        "vocab_size": 512
+      },
+      "n_docs": 132,
+      "n_params": 112560,
+      "n_scored_bytes": 60265,
+      "n_scored_tokens": 30455,
+      "n_test_tokens": 30456,
+      "n_train_tokens": 548191,
+      "n_val_tokens": 30455,
+      "perplexity": 202.42984997263926,
+      "region_end_token": 609102,
+      "region_name": "test_tail_5pct",
+      "region_start_token": 578646,
+      "schema": "skyla-canonical-eval/1",
+      "scoring_commit": "b0eb563ffbdd24c250093ef5686640171999da29",
+      "scoring_module_sha256": "18a24bf91fbf9df7c0cf68862c626b187e01177c58887a653712390844ec0c10",
+      "seed": 1337,
+      "source_bytes": 60268,
+      "split_test_sha256": "fca71802a3670cf2e4073dc16e2cbd720598c207f2a1dc4029bd79d5cb04bb1b",
+      "split_train_sha256": "3f4ee64d9c53fb8d8e008592416a71ccbe0f50e37bef7d0abc02838793ef4d5a",
+      "split_val_sha256": "ef94a81912d153da1d616f4f61e63824c17de702c06d149ec57c2b3260fd1ee1",
+      "tokenizer_sha256": "11f8126bee130ec620a4df22934deab1af7e1faa300caaea1244e2f2860dab91",
+      "total_nll_nats": 161728.0311992566,
+      "vocab_size": 256
+    },
+    "val_tail_10pct": {
+      "bits_per_byte": 3.8242446449133527,
+      "bits_per_token": 7.618980260388038,
+      "block_size": 64,
+      "checkpoint_file_sha256": "1ab02ffbf1b1dbfb7c2dce111f71a634673018f1db595648c40f06ee07907577",
+      "checkpoint_fingerprint": "14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5",
+      "checkpoint_steps": 500,
+      "corpus_fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+      "corpus_text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+      "corpus_version": "v2-65079d9e8791",
+      "cross_entropy": 5.281074686229846,
+      "eval_params": {
+        "max_windows": null
+      },
+      "formula": "bits_per_byte = total_nll_nats / (n_scored_bytes * ln 2), where total_nll_nats is the sum over scored positions of -ln p(target|prefix), and n_scored_bytes is the number of UTF-8 bytes in exactly those target positions. Each position is scored once. Overlapping windows are refused.",
+      "identity_sha256": "c17d2eec8d675d0468aad70f092fe0864509876f9fb4628574c465a5f675383a",
+      "model_config": {
+        "block_size": 64,
+        "dropout": 0.0,
+        "n_embd": 48,
+        "n_head": 4,
+        "n_layer": 3,
+        "vocab_size": 512
+      },
+      "n_docs": 132,
+      "n_params": 112560,
+      "n_scored_bytes": 121350,
+      "n_scored_tokens": 60910,
+      "n_test_tokens": 30456,
+      "n_train_tokens": 548191,
+      "n_val_tokens": 30455,
+      "perplexity": 196.58102479217118,
+      "region_end_token": 609102,
+      "region_name": "val_tail_10pct",
+      "region_start_token": 548191,
+      "schema": "skyla-canonical-eval/1",
+      "scoring_commit": "b0eb563ffbdd24c250093ef5686640171999da29",
+      "scoring_module_sha256": "18a24bf91fbf9df7c0cf68862c626b187e01177c58887a653712390844ec0c10",
+      "seed": 1337,
+      "source_bytes": 121351,
+      "split_test_sha256": "fca71802a3670cf2e4073dc16e2cbd720598c207f2a1dc4029bd79d5cb04bb1b",
+      "split_train_sha256": "3f4ee64d9c53fb8d8e008592416a71ccbe0f50e37bef7d0abc02838793ef4d5a",
+      "split_val_sha256": "ef94a81912d153da1d616f4f61e63824c17de702c06d149ec57c2b3260fd1ee1",
+      "tokenizer_sha256": "11f8126bee130ec620a4df22934deab1af7e1faa300caaea1244e2f2860dab91",
+      "total_nll_nats": 321670.2591382599,
+      "vocab_size": 256
+    }
+  },
+  "schema": "skyla-canonical-eval-run/1"
+}

@@ -1,0 +1,21 @@
+{
+  "checkpoint": "v0.2-sanitized-500steps-s1337",
+  "purpose": "clean replacement for the contaminated v0.1 checkpoint",
+  "corpus_version": "v2-65079d9e8791",
+  "corpus_text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31",
+  "corpus_documents": 132,
+  "known_secret_scan_hits": 0,
+  "sanitization_verified": true,
+  "steps": 500,
+  "seed": 1337,
+  "optimizer_updates": 500,
+  "schedule": "linear warmup then cosine decay, denominator steps+1-warmup",
+  "split": "train [0, 90%) / val [90%, 95%) / test [95%, 100%) \u2014 identical to experiments/canonical_eval.py",
+  "trained_on_canonical_val_or_test": false,
+  "fingerprint": "eef73dd9b48fe5847dadc887d98723d868bdb6f98deea9b13d7b72ec05fb9fd6",
+  "params_sha256": "008ef4cb3ce13612178ba16d7295887bf25e1cea24343e6f28d840e629b7674d",
+  "elapsed_s": 1573.8,
+  "val_bits_per_token": 7.39215424387819,
+  "val_loss_nats_per_token": 5.1238508724084015,
+  "not_a_performance_claim": "Trained at 0.12 epochs. Expected held-out performance is indistinguishable from v0.1. Do not cite this as an improvement."
+}

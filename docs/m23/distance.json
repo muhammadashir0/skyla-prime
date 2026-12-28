@@ -1,0 +1,62 @@
+[
+ {
+  "gap": 0,
+  "distance": 2,
+  "ctx": 4,
+  "native_acc": 0.11333333333333333,
+  "shuffled_native_acc": 0.13,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 166400
+ },
+ {
+  "gap": 1,
+  "distance": 4,
+  "ctx": 6,
+  "native_acc": 0.14,
+  "shuffled_native_acc": 0.03333333333333333,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 166528
+ },
+ {
+  "gap": 3,
+  "distance": 8,
+  "ctx": 10,
+  "native_acc": 0.15333333333333332,
+  "shuffled_native_acc": 0.02666666666666667,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 166784
+ },
+ {
+  "gap": 7,
+  "distance": 16,
+  "ctx": 18,
+  "native_acc": 0.10666666666666667,
+  "shuffled_native_acc": 0.03,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 167296
+ },
+ {
+  "gap": 15,
+  "distance": 32,
+  "ctx": 34,
+  "native_acc": 0.11333333333333333,
+  "shuffled_native_acc": 0.03333333333333333,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 168320
+ },
+ {
+  "gap": 31,
+  "distance": 64,
+  "ctx": 66,
+  "native_acc": 0.12333333333333334,
+  "shuffled_native_acc": 0.016666666666666666,
+  "rule_acc": 1.0,
+  "shuffled_rule_acc": 1.0,
+  "params": 170368
+ }
+]

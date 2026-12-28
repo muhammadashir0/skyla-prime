@@ -1,0 +1,32 @@
+{
+ "artifacts": {
+  "benchmarks/m13/failure_analysis.json": "0369ab426ce2b252f5705bf8407bdacea8b1d75ce295b8de5f2fb2e60c4e8424",
+  "benchmarks/m13/independent_review_status.json": "0aa01d7223c1d3dd89173b1b95cb5cfbdf77c5b1637478efc139bad89915965d",
+  "benchmarks/m13/review_package/core_review.html": "7d67e3aedd98925fab37106c09d64a78f00d2148b3056e068ab7d9abbbdcbb54",
+  "benchmarks/m13/review_package/core_review.txt": "fb45ba987c02e30bc7304b39f6770b8680ca69bd5e4b54b9bbe7bc8600e29fb3",
+  "benchmarks/m13/review_package/full_review.html": "85734bccb63dffb82349405667b58d43b445cab2a787598fa50903e9e41d6761",
+  "benchmarks/m13/review_package/package_meta.json": "0d58998a1f5c4c095ff754fc30e47e8e2e608ccb09158d9242bfab1e155a40c4",
+  "benchmarks/m13/reviewer_responses/README.md": "de9ab1164a8f10d25836d9358f375d9e969e35c0fe16d3ccb43dbb2e2dc82271",
+  "benchmarks/m13/support_audit.json": "bb35268e4e2d6cafb7f349843ceee2c8f224997133c93632ec17e12431c6853c"
+ },
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "corpus_modified": false,
+ "derived_from": "benchmarks/m12/review_package (unchanged)",
+ "determinism": "review package byte-identical across rebuilds (fixed seed 20261215)",
+ "engine_modified": false,
+ "git_head": "584379141d195cb12b4ccd021f534b6d1f0ae6e6",
+ "not_regenerable": [
+  "benchmarks/m13/independent_review_status.json (hand-written record)",
+  "benchmarks/m13/comparison.json (requires reviewer responses; absent)"
+ ],
+ "regeneration_order": [
+  "python tools/m13_review_package.py --out benchmarks/m13/review_package",
+  "python tools/m13_support_audit.py --out benchmarks/m13",
+  "python tools/m13_failure_analysis.py --out benchmarks/m13"
+ ],
+ "schema": "skyla-m13-reproducibility/1",
+ "seeds": {
+  "review_package": 20261215
+ },
+ "thresholds_changed": false
+}

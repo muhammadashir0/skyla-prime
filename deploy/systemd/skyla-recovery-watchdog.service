@@ -1,0 +1,47 @@
+[Unit]
+Description=SKYLA periodic firewall recovery watchdog (dead-man sweep)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+After=skyla-recovery.service
+Requires=skyla-recovery.service
+ConditionPathExists=/etc/skyla/secrets/snapshot.key
+
+[Service]
+Type=oneshot
+User=root
+Group=skyla
+ExecStart=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf watchdog
+# A sweep that hangs is killed and recorded as a failure. It must never be left
+# running while the next timer tick starts a second sweep over the same state;
+# the transaction lock is the second line of defence, this is the first.
+TimeoutStartSec=120s
+KillMode=control-group
+# Retried by the timer on the next tick rather than by systemd here: a tight
+# restart loop on a broken firewall is worse than waiting one interval.
+Restart=no
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=512M
+TasksMax=64
+ReadOnlyPaths=/etc/skyla
+ReadWritePaths=/run/skyla /var/lib/skyla

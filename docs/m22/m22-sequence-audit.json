@@ -1,0 +1,46 @@
+{
+ "plain_concat": {
+  "tokens": 2144294,
+  "special_tokens_present": 0,
+  "windows": 16752,
+  "windows_sampled": 4000,
+  "cross_document_windows": 66,
+  "cross_document_fraction": 0.0165,
+  "single_document_windows": 3934
+ },
+ "bos_eos": {
+  "tokens": 2144932,
+  "special_tokens_present": 638,
+  "windows": 16757,
+  "windows_sampled": 4000,
+  "cross_document_windows": 66,
+  "cross_document_fraction": 0.0165,
+  "single_document_windows": 3934
+ },
+ "truncation": {
+  "docs": 319,
+  "docs_over_one_window": 319,
+  "longest_doc_tokens": 73112,
+  "note": "concatenation means nothing is truncated, but a window can only ever see 128 tokens of even a 73k-token document"
+ },
+ "code_functions": {
+  "n": 111,
+  "median_tokens": 479,
+  "max_tokens": 2447,
+  "fraction_fitting_128": 0.054,
+  "fraction_fitting_512": 0.55
+ },
+ "alignment": {
+  "shifted_correctly": false,
+  "target_equals_input_positions": 0,
+  "first_pair": [
+   118,
+   108
+  ]
+ },
+ "efficiency": {
+  "stream_tokens": 2144294,
+  "tokens_dropped_by_window_remainder": 38,
+  "drop_fraction": 1.8e-05
+ }
+}

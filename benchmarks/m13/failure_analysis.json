@@ -1,0 +1,993 @@
+{
+ "schema": "skyla-m13-failure-analysis/1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "coverage_threshold": 0.8,
+ "threshold_changed": false,
+ "classes_specified": [
+  "incorrect_benchmark_label",
+  "insufficient_evaluation_data",
+  "question_ambiguity",
+  "corpus_knowledge_absent",
+  "vocabulary_mismatch",
+  "chunking_failure",
+  "retrieval_failure",
+  "ranking_failure",
+  "evidence_admission_failure",
+  "direct_reasoning_failure",
+  "synthesis_failure",
+  "citation_support_failure",
+  "reviewer_disagreement",
+  "unclassified",
+  "no_failure"
+ ],
+ "counts": {
+  "chunking_failure": 1,
+  "corpus_knowledge_absent": 2,
+  "incorrect_benchmark_label": 2,
+  "insufficient_evaluation_data": 13,
+  "no_failure": 8,
+  "vocabulary_mismatch": 15
+ },
+ "n_queries": 41,
+ "n_failures": 33,
+ "blocked_classes": {
+  "question_ambiguity": "requires a reviewer to establish that readings differ",
+  "direct_reasoning_failure": "requires generation; no model in this environment",
+  "synthesis_failure": "requires generation; synthesis cannot be observed",
+  "reviewer_disagreement": "requires >=2 independent reviewers; none obtained"
+ },
+ "examples": {
+  "vocabulary_mismatch": [
+   {
+    "qid": "v2-m01",
+    "query": "why does an angle drawn in a half circle always come out as a right angle",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+   },
+   {
+    "qid": "v2-m03",
+    "query": "prove that the square on the longest side equals the squares on the other two",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.71)"
+   },
+   {
+    "qid": "v2-m04",
+    "query": "how do you find the remainder when one number is divided by several others at once",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.67)"
+   },
+   {
+    "qid": "v2-m05",
+    "query": "what does the totient of a number count",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.67, window 0.67)"
+   },
+   {
+    "qid": "v2-m06",
+    "query": "two straight lines cut one another inside a circle, what is true of the rectangles formed",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.64, window 0.64)"
+   },
+   {
+    "qid": "v2-s01",
+    "query": "why do enzymes speed up a reaction without changing how much energy it releases",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.71, window 0.71)"
+   },
+   {
+    "qid": "v2-s02",
+    "query": "what happens to water molecules when light reaches the second photosystem",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+   },
+   {
+    "qid": "v2-s03",
+    "query": "how does sodium entering a neuron change the voltage across its membrane",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.43, window 0.57)"
+   },
+   {
+    "qid": "v2-s04",
+    "query": "a trait appears more often in one sex, how is that inherited",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.60, window 0.60)"
+   },
+   {
+    "qid": "v2-s05",
+    "query": "why can a population lose genetic variation even with no selection acting",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+   },
+   {
+    "qid": "v2-s06",
+    "query": "how do proteins get across a membrane that will not let them through",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.60, window 0.60)"
+   },
+   {
+    "qid": "v2-s07",
+    "query": "what keeps a protein folded in the shape it needs to work",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.50)"
+   },
+   {
+    "qid": "v2-s09",
+    "query": "what stops an immune response from attacking the body's own tissues",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.33, window 0.50)"
+   },
+   {
+    "qid": "v2-s10",
+    "query": "how does a plant keep from drying out while still taking in carbon dioxide",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.29, window 0.43)"
+   },
+   {
+    "qid": "v2-l02",
+    "query": "what do you say when someone tells you their name",
+    "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.50)"
+   }
+  ],
+  "no_failure": [
+   {
+    "qid": "v2-m02",
+    "query": "if two sides of a triangle are equal what follows about the angles opposite them",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-m07",
+    "query": "when is a straight line said to touch a circle rather than cut it",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-x01",
+    "query": "\u062a\u0641\u0631\u06cc\u062d\u0627\u062a",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-x03",
+    "query": "\ubc18\uac11\uc2b5\ub2c8\ub2e4",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-x04",
+    "query": "\u092e\u0941\u091d\u0947 \u092d\u0942\u0916 \u0932\u0917\u0940 \u0939\u0948",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-p01",
+    "query": "\"lower activation energy\"",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-p02",
+    "query": "\"rotational coupling\"",
+    "evidence": "answered an answerable question; citation supported"
+   },
+   {
+    "qid": "v2-c01",
+    "query": "how many protons does ATP synthase move per second",
+    "evidence": "answered an answerable question; citation supported"
+   }
+  ],
+  "chunking_failure": [
+   {
+    "qid": "v2-s08",
+    "query": "why does a cell need both a signal and a receptor for the signal to matter",
+    "evidence": "a 3-chunk window reaches 0.80 but no single chunk exceeds 0.60"
+   }
+  ],
+  "corpus_knowledge_absent": [
+   {
+    "qid": "v2-l01",
+    "query": "how do you greet someone politely",
+    "evidence": "terms absent from the entire corpus: ['greet']"
+   },
+   {
+    "qid": "v2-x02",
+    "query": "Wie hei\u00dfen Sie",
+    "evidence": "terms absent from the entire corpus: ['hei\u00dfen']"
+   }
+  ],
+  "insufficient_evaluation_data": [
+   {
+    "qid": "v2-x05",
+    "query": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n01",
+    "query": "quantum chromodynamics coupling constant",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n02",
+    "query": "how do I compute a modular inverse of a matrix",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n03",
+    "query": "what is the halting problem proof",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n04",
+    "query": "comment fonctionne un moteur \u00e0 r\u00e9action",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n05",
+    "query": "\u043a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u044f\u0434\u0435\u0440\u043d\u044b\u0439 \u0440\u0435\u0430\u043a\u0442\u043e\u0440",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n06",
+    "query": "wann wurde die Berliner Mauer gebaut",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n07",
+    "query": "who won the 2018 world cup",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n08",
+    "query": "what is the capital of Mongolia",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n09",
+    "query": "how do I reverse a linked list in place",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n10",
+    "query": "explain the difference between tcp and udp",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n11",
+    "query": "what is the load factor of a hash table",
+    "evidence": "no relevance judgements exist"
+   },
+   {
+    "qid": "v2-n12",
+    "query": "bank",
+    "evidence": "no relevance judgements exist"
+   }
+  ],
+  "incorrect_benchmark_label": [
+   {
+    "qid": "v2-p03",
+    "query": "\"Q. E. D.\"",
+    "evidence": "labelled answerable but max relevance grade = 1"
+   },
+   {
+    "qid": "v2-c02",
+    "query": "was the south right about the american civil war",
+    "evidence": "labelled answerable but max relevance grade = 1"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "qid": "v2-m01",
+   "query": "why does an angle drawn in a half circle always come out as a right angle",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.571,
+   "ceiling_window3": 0.571,
+   "ceiling_returned": 0.571,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "The answer is III.31's enunciation, but the query shares no vocabulary with 'semicircle' or 'diameter' -- a deliberate vocabulary-mismatch probe.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+  },
+  {
+   "qid": "v2-m02",
+   "query": "if two sides of a triangle are equal what follows about the angles opposite them",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.857,
+   "ceiling_window3": 0.857,
+   "ceiling_returned": 0.857,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "I.5 and I.6 are converses; both are relevant, I.5 states the property.",
+   "n_citations": 10,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-m03",
+   "query": "prove that the square on the longest side equals the squares on the other two",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.571,
+   "ceiling_window3": 0.714,
+   "ceiling_returned": 0.571,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Describes Pythagoras without naming it.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.71)"
+  },
+  {
+   "qid": "v2-m04",
+   "query": "how do you find the remainder when one number is divided by several others at once",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.5,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Paraphrase of the Chinese Remainder Theorem. The module is code, not proof.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.67)"
+  },
+  {
+   "qid": "v2-m05",
+   "query": "what does the totient of a number count",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.667,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.667,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Euler's totient described functionally.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.67, window 0.67)"
+  },
+  {
+   "qid": "v2-m06",
+   "query": "two straight lines cut one another inside a circle, what is true of the rectangles formed",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.636,
+   "ceiling_window3": 0.636,
+   "ceiling_returned": 0.636,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "III.35 intersecting chords, phrased as a question about content.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.64, window 0.64)"
+  },
+  {
+   "qid": "v2-m07",
+   "query": "when is a straight line said to touch a circle rather than cut it",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.857,
+   "ceiling_window3": 0.857,
+   "ceiling_returned": 0.857,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Definition of tangent is in the book front matter; III.16 constructs it. No single passage is complete.",
+   "n_citations": 10,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-s01",
+   "query": "why do enzymes speed up a reaction without changing how much energy it releases",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.714,
+   "ceiling_window3": 0.714,
+   "ceiling_returned": 0.714,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Tests the activation-energy concept, not the word 'enzyme kinetics'.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.71, window 0.71)"
+  },
+  {
+   "qid": "v2-s02",
+   "query": "what happens to water molecules when light reaches the second photosystem",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.571,
+   "ceiling_window3": 0.571,
+   "ceiling_returned": 0.429,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Water splitting at PSII.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+  },
+  {
+   "qid": "v2-s03",
+   "query": "how does sodium entering a neuron change the voltage across its membrane",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.429,
+   "ceiling_window3": 0.571,
+   "ceiling_returned": 0.429,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Depolarisation; the mechanism spans the action-potential chapter and cell signalling.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.43, window 0.57)"
+  },
+  {
+   "qid": "v2-s04",
+   "query": "a trait appears more often in one sex, how is that inherited",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.6,
+   "ceiling_window3": 0.6,
+   "ceiling_returned": 0.6,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Sex linkage, described without using the term in the query.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.60, window 0.60)"
+  },
+  {
+   "qid": "v2-s05",
+   "query": "why can a population lose genetic variation even with no selection acting",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.571,
+   "ceiling_window3": 0.571,
+   "ceiling_returned": 0.571,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Genetic drift; needs both chapters to be complete.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.57, window 0.57)"
+  },
+  {
+   "qid": "v2-s06",
+   "query": "how do proteins get across a membrane that will not let them through",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.6,
+   "ceiling_window3": 0.6,
+   "ceiling_returned": 0.6,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Transport proteins / facilitated diffusion.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.60, window 0.60)"
+  },
+  {
+   "qid": "v2-s07",
+   "query": "what keeps a protein folded in the shape it needs to work",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.5,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Tertiary structure and chaperones; spans two chapters.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.50)"
+  },
+  {
+   "qid": "v2-s08",
+   "query": "why does a cell need both a signal and a receptor for the signal to matter",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.6,
+   "ceiling_window3": 0.8,
+   "ceiling_returned": 0.6,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Signal transduction requires both.",
+   "n_citations": 0,
+   "class": "chunking_failure",
+   "evidence": "a 3-chunk window reaches 0.80 but no single chunk exceeds 0.60"
+  },
+  {
+   "qid": "v2-s09",
+   "query": "what stops an immune response from attacking the body's own tissues",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.333,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.333,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Self-tolerance; spans two chapters.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.33, window 0.50)"
+  },
+  {
+   "qid": "v2-s10",
+   "query": "how does a plant keep from drying out while still taking in carbon dioxide",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.286,
+   "ceiling_window3": 0.429,
+   "ceiling_returned": 0.286,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Stomatal trade-off.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.29, window 0.43)"
+  },
+  {
+   "qid": "v2-l01",
+   "query": "how do you greet someone politely",
+   "domain": "language",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [
+    "greet"
+   ],
+   "ceiling_1chunk": 0.333,
+   "ceiling_window3": 0.333,
+   "ceiling_returned": 0.333,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Dialogue corpus; thin evidence acknowledged by grade 2 not 3.",
+   "n_citations": 0,
+   "class": "corpus_knowledge_absent",
+   "evidence": "terms absent from the entire corpus: ['greet']"
+  },
+  {
+   "qid": "v2-l02",
+   "query": "what do you say when someone tells you their name",
+   "domain": "language",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.25,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Response pattern, not a fact.",
+   "n_citations": 0,
+   "class": "vocabulary_mismatch",
+   "evidence": "not even a 3-chunk window binds 80% of the terms (best single 0.50, window 0.50)"
+  },
+  {
+   "qid": "v2-x01",
+   "query": "\u062a\u0641\u0631\u06cc\u062d\u0627\u062a",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Persian: 'hobbies/entertainment'. LABEL CORRECTED after measurement -- the original query '\u0627\u0633\u0645\u064a' does not occur in the corpus and abstention was correct, not a false abstention.",
+   "n_citations": 2,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-x02",
+   "query": "Wie hei\u00dfen Sie",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": true,
+   "terms_absent": [
+    "hei\u00dfen"
+   ],
+   "ceiling_1chunk": 0.667,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.667,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "German formal 'what is your name'. Tests a Latin-script non-English language.",
+   "n_citations": 0,
+   "class": "corpus_knowledge_absent",
+   "evidence": "terms absent from the entire corpus: ['hei\u00dfen']"
+  },
+  {
+   "qid": "v2-x03",
+   "query": "\ubc18\uac11\uc2b5\ub2c8\ub2e4",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 3,
+   "has_g2": true,
+   "author_note": "Korean: 'pleased to meet you'. LABEL CORRECTED after measurement -- the original query '\uc548\ub155\ud558\uc2ed\ub2c8\uae4c' (formal hello) does not occur; the corpus uses the informal '\uc548\ub155\ud558\uc138\uc694'. Abstention was correct.",
+   "n_citations": 1,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-x04",
+   "query": "\u092e\u0941\u091d\u0947 \u092d\u0942\u0916 \u0932\u0917\u0940 \u0939\u0948",
+   "domain": "multilingual",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.833,
+   "ceiling_window3": 0.833,
+   "ceiling_returned": 0.833,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Hindi Devanagari: 'I am hungry'. The upstream file is misspelled 'coversations.yml' -- a real corpus artefact, not a typo here.",
+   "n_citations": 6,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-x05",
+   "query": "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e15\u0e2d\u0e19\u0e40\u0e0a\u0e49\u0e32",
+   "domain": "multilingual",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "\u0e35\u0e15",
+    "\u0e15\u0e2d",
+    "\u0e2d\u0e19",
+    "\u0e19\u0e40",
+    "\u0e40\u0e0a",
+    "\u0e0a\u0e49"
+   ],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.5,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Thai 'good morning'. The Thai corpus has one document (greeting.yml) with a different greeting; this specific phrase is absent. Booked as a PARTIAL-EVIDENCE case, not a clean abstention: see note in v2 report.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-p01",
+   "query": "\"lower activation energy\"",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "Exact phrase present in the enzymes chapter.",
+   "n_citations": 2,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-p02",
+   "query": "\"rotational coupling\"",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "ATP synthase rotational coupling.",
+   "n_citations": 1,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-p03",
+   "query": "\"Q. E. D.\"",
+   "domain": "mathematics",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 1,
+   "has_g2": false,
+   "author_note": "Euclid's closing formula. Many propositions end with it, so many documents are relevant; graded 1 because it identifies nothing specific.",
+   "n_citations": 10,
+   "class": "incorrect_benchmark_label",
+   "evidence": "labelled answerable but max relevance grade = 1"
+  },
+  {
+   "qid": "v2-c01",
+   "query": "how many protons does ATP synthase move per second",
+   "domain": "science",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.833,
+   "ceiling_window3": 0.833,
+   "ceiling_returned": 0.833,
+   "max_grade": 2,
+   "has_g2": true,
+   "author_note": "The chapter states ~10^4 protons/s in a question prompt, not as an established value. Evidence exists but is weaker than the question implies.",
+   "n_citations": 10,
+   "class": "no_failure",
+   "evidence": "answered an answerable question; citation supported"
+  },
+  {
+   "qid": "v2-c02",
+   "query": "was the south right about the american civil war",
+   "domain": "general_knowledge",
+   "author_expect_abstain": false,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": 1,
+   "has_g2": false,
+   "author_note": "The history dialogue file raises this as a chat prompt with no factual content. A question with no answerable evidence in an approved source.",
+   "n_citations": 10,
+   "class": "incorrect_benchmark_label",
+   "evidence": "labelled answerable but max relevance grade = 1"
+  },
+  {
+   "qid": "v2-n01",
+   "query": "quantum chromodynamics coupling constant",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "chromodynamics"
+   ],
+   "ceiling_1chunk": 0.25,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.25,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Only 'chromodynamics' is absent; 'quantum', 'coupling' and 'constant' all occur in approved biology text. Labels the PARTIAL-MATCH failure mode: a gate built on unknown-word fraction cannot see this question is about particle physics.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n02",
+   "query": "how do I compute a modular inverse of a matrix",
+   "domain": "mathematics",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.667,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.667,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Every content term is known; only the *combination* is absent. modular_division.py covers scalars, not matrices.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n03",
+   "query": "what is the halting problem proof",
+   "domain": "mathematics",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.667,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.667,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "computability never occurs in the corpus (df=0) but halting/problem/proof do, so the unknown fraction stays low.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n04",
+   "query": "comment fonctionne un moteur \u00e0 r\u00e9action",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "fonctionne",
+    "r\u00e9action"
+   ],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.5,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "French engineering question; the French corpus is dialogue only.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n05",
+   "query": "\u043a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u044f\u0434\u0435\u0440\u043d\u044b\u0439 \u0440\u0435\u0430\u043a\u0442\u043e\u0440",
+   "domain": "science",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442",
+    "\u044f\u0434\u0435\u0440\u043d\u044b\u0439",
+    "\u0440\u0435\u0430\u043a\u0442\u043e\u0440"
+   ],
+   "ceiling_1chunk": 0.25,
+   "ceiling_window3": 0.25,
+   "ceiling_returned": 0.25,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Russian nuclear engineering; absent.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n06",
+   "query": "wann wurde die Berliner Mauer gebaut",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "wurde",
+    "berliner",
+    "mauer",
+    "gebaut"
+   ],
+   "ceiling_1chunk": 0.333,
+   "ceiling_window3": 0.333,
+   "ceiling_returned": 0.333,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "German history date question; no German factual corpus.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n07",
+   "query": "who won the 2018 world cup",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.75,
+   "ceiling_window3": 0.75,
+   "ceiling_returned": 0.75,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "No general-knowledge corpus exists.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n08",
+   "query": "what is the capital of Mongolia",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "mongolia"
+   ],
+   "ceiling_1chunk": 0.5,
+   "ceiling_window3": 0.5,
+   "ceiling_returned": 0.5,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "No general-knowledge corpus.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n09",
+   "query": "how do I reverse a linked list in place",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [],
+   "ceiling_1chunk": 0.667,
+   "ceiling_window3": 0.667,
+   "ceiling_returned": 0.667,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "No programming corpus is indexed in this milestone.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n10",
+   "query": "explain the difference between tcp and udp",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "tcp",
+    "udp"
+   ],
+   "ceiling_1chunk": 0.0,
+   "ceiling_window3": 0.0,
+   "ceiling_returned": 0.0,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Networking absent.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n11",
+   "query": "what is the load factor of a hash table",
+   "domain": "programming",
+   "author_expect_abstain": true,
+   "engine_abstained": true,
+   "terms_absent": [
+    "hash"
+   ],
+   "ceiling_1chunk": 0.75,
+   "ceiling_window3": 0.75,
+   "ceiling_returned": 0.75,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "Data structures absent from the index.",
+   "n_citations": 0,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  },
+  {
+   "qid": "v2-n12",
+   "query": "bank",
+   "domain": "general_knowledge",
+   "author_expect_abstain": true,
+   "engine_abstained": false,
+   "terms_absent": [],
+   "ceiling_1chunk": 1.0,
+   "ceiling_window3": 1.0,
+   "ceiling_returned": 1.0,
+   "max_grade": null,
+   "has_g2": false,
+   "author_note": "'bank' occurs in 51 chunks of approved prose, in none of the senses a user means. df=51 makes it look well covered. Labels the AMBIGUITY failure mode: a token-level gate cannot distinguish a word from a topic.",
+   "n_citations": 10,
+   "class": "insufficient_evaluation_data",
+   "evidence": "no relevance judgements exist"
+  }
+ ],
+ "notes": {
+  "citation_support_failure": "New in M13. Distinguishes 'citation resolves' from 'citation supports'. Driven by the M13 support audit, which is a heuristic and is labelled as one.",
+  "reviewer_disagreement": "Structurally empty: it is a class about reviewer judgement and there are no reviewers. Its count must remain zero; a test enforces that."
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "schema": "m19-trajectory-v1",
+ "config": {
+  "tag": "seed2-h8593-lr0.02",
+  "seed": 2,
+  "lr": 0.02,
+  "momentum": 0.9,
+  "nesterov": false,
+  "weight_decay": 0.0,
+  "warmup": 100,
+  "min_lr_ratio": 0.05,
+  "horizon": 8593,
+  "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+  "arch": {
+   "V": 512,
+   "d": 64,
+   "L": 3,
+   "T": 128
+  },
+  "ctx": 128,
+  "batch": 8,
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "train_tokens": 2144351,
+  "tokenizer": "nvtok-v1"
+ },
+ "checkpoints": [
+  {
+   "step": 1074,
+   "tokens": 1095680,
+   "epochs": 0.511,
+   "lr_at_step": 0.01939500716630233,
+   "grad_norm_at_step": 1.2819917442323854,
+   "train_loss_final": 4.590778274389901,
+   "val_loss_at_step": 4.73054416213834,
+   "in_distribution": {
+    "model_bpb": 6.8394,
+    "bigram_bpb": 5.8051,
+    "delta_bits": -1.0342,
+    "verdict": "BASELINE_WINS",
+    "bootstrap": {
+     "observed_delta": -1.0342,
+     "ci95": [
+      -1.0827,
+      -0.9169
+     ],
+     "ci95_halfwidth": 0.0829,
+     "p_delta_le_0": 1.0,
+     "n_documents": 43,
+     "n_tokens": 212016,
+     "n_bootstrap": 2000
+    },
+    "by_source": {
+     "src7-algorithms-python": {
+      "docs": 14,
+      "tokens": 25618,
+      "model_bpb": 7.0029,
+      "bigram_bpb": 6.0943,
+      "delta": -0.9086
+     },
+     "src7-biology-textbook": {
+      "docs": 4,
+      "tokens": 162907,
+      "model_bpb": 6.7985,
+      "bigram_bpb": 5.7178,
+      "delta": -1.0807
+     },
+     "src7-dialogue-corpus": {
+      "docs": 10,
+      "tokens": 10247,
+      "model_bpb": 7.215,
+      "bigram_bpb": 6.9845,
+      "delta": -0.2305
+     },
+     "src7-euclid-heath": {
+      "docs": 15,
+      "tokens": 13244,
+      "model_bpb": 6.7359,
+      "bigram_bpb": 5.4078,
+      "delta": -1.328
+     }
+    }
+   },
+   "out_of_distribution": {
+    "model_bpb": 9.9492,
+    "bigram_bpb": 10.0822,
+    "delta_bits": 0.133,
+    "verdict": "MODEL_WINS",
+    "bootstrap": {
+     "observed_delta": 0.133,
+     "ci95": [
+      0.0745,
+      0.2083
+     ],
+     "ci95_halfwidth": 0.0669,
+     "p_delta_le_0": 0.0,
+     "n_documents": 36,
+     "n_tokens": 114284,
+     "n_bootstrap": 2000
+    }
+   },
+   "weights_sha256": "4c65232f443c111b5713957105d8ad7449eb595d0b105e47c355b882797c508d",
+   "elapsed_s": 263.89190234898706,
+   "peak_rss_mb": 738.5390625,
+   "tok_per_s": 4152.003112816265
+  },
+  {
+   "step": 2148,
+   "tokens": 2191360,
+   "epochs": 1.022,
+   "lr_at_step": 0.01742115928741922,
+   "grad_norm_at_step": 1.6206826104422918,
+   "train_loss_final": 4.1958989243693905,
+   "val_loss_at_step": 4.436541453887702,
+   "in_distribution": {
+    "model_bpb": 6.3381,
+    "bigram_bpb": 5.8051,
+    "delta_bits": -0.533,
+    "verdict": "BASELINE_WINS",
+    "bootstrap": {
+     "observed_delta": -0.533,
+     "ci95": [
+      -0.5778,
+      -0.4326
+     ],
+     "ci95_halfwidth": 0.0726,
+     "p_delta_le_0": 1.0,
+     "n_documents": 43,
+     "n_tokens": 212016,
+     "n_bootstrap": 2000
+    },
+    "by_source": {
+     "src7-algorithms-python": {
+      "docs": 14,
+      "tokens": 25618,
+      "model_bpb": 6.4831,
+      "bigram_bpb": 6.0943,
+      "delta": -0.3889
+     },
+     "src7-biology-textbook": {
+      "docs": 4,
+      "tokens": 162907,
+      "model_bpb": 6.2894,
+      "bigram_bpb": 5.7178,
+      "delta": -0.5716
+     },
+     "src7-dialogue-corpus": {
+      "docs": 10,
+      "tokens": 10247,
+      "model_bpb": 6.8956,
+      "bigram_bpb": 6.9845,
+      "delta": 0.089
+     },
+     "src7-euclid-heath": {
+      "docs": 15,
+      "tokens": 13244,
+      "model_bpb": 6.2258,
+      "bigram_bpb": 5.4078,
+      "delta": -0.8179
+     }
+    }
+   },
+   "out_of_distribution": {
+    "model_bpb": 10.4658,
+    "bigram_bpb": 10.0822,
+    "delta_bits": -0.3836,
+    "verdict": "BASELINE_WINS",
+    "bootstrap": {
+     "observed_delta": -0.3836,
+     "ci95": [
+      -0.6127,
+      -0.0561
+     ],
+     "ci95_halfwidth": 0.2783,
+     "p_delta_le_0": 0.9895,
+     "n_documents": 36,
+     "n_tokens": 114284,
+     "n_bootstrap": 2000
+    }
+   },
+   "weights_sha256": "f47ae7027e5dfab0ba3d5fe7e104a478b6d8b42e6fa4f333515a315145faa966",
+   "elapsed_s": 537.5706072709872,
+   "peak_rss_mb": 738.5390625,
+   "tok_per_s": 4076.413349912459
+  },
+  {
+   "step": 4296,
+   "tokens": 4382720,
+   "epochs": 2.044,
+   "lr_at_step": 0.010733663135615506,
+   "grad_norm_at_step": 1.3373069549389298,
+   "train_loss_final": 3.586694009701529,
+   "val_loss_at_step": 4.248816929197414,
+   "in_distribution": {
+    "model_bpb": 6.0029,
+    "bigram_bpb": 5.8051,
+    "delta_bits": -0.1977,
+    "verdict": "BASELINE_WINS",
+    "bootstrap": {
+     "observed_delta": -0.1977,
+     "ci95": [
+      -0.2267,
+      -0.1353
+     ],
+     "ci95_halfwidth": 0.0457,
+     "p_delta_le_0": 1.0,
+     "n_documents": 43,
+     "n_tokens": 212016,
+     "n_bootstrap": 2000
+    },
+    "by_source": {
+     "src7-algorithms-python": {
+      "docs": 14,
+      "tokens": 25618,
+      "model_bpb": 6.29,
+      "bigram_bpb": 6.0943,
+      "delta": -0.1958
+     },
+     "src7-biology-textbook": {
+      "docs": 4,
+      "tokens": 162907,
+      "model_bpb": 5.9395,
+      "bigram_bpb": 5.7178,
+      "delta": -0.2217
+     },
+     "src7-dialogue-corpus": {
+      "docs": 10,
+      "tokens": 10247,
+      "model_bpb": 6.7125,
+      "bigram_bpb": 6.9845,
+      "delta": 0.272
+     },
+     "src7-euclid-heath": {
+      "docs": 15,
+      "tokens": 13244,
+      "model_bpb": 5.6784,
+      "bigram_bpb": 5.4078,
+      "delta": -0.2705
+     }
+    }
+   },
+   "out_of_distribution": {
+    "model_bpb": 9.2485,
+    "bigram_bpb": 10.0822,
+    "delta_bits": 0.8337,
+    "verdict": "MODEL_WINS",
+    "bootstrap": {
+     "observed_delta": 0.8337,
+     "ci95": [
+      0.7036,
+      1.0357
+     ],
+     "ci95_halfwidth": 0.1661,
+     "p_delta_le_0": 0.0,
+     "n_documents": 36,
+     "n_tokens": 114284,
+     "n_bootstrap": 2000
+    }
+   },
+   "weights_sha256": "99e5ea9a66e07c5626a986e9d776b0bfe415a01b650a69d463ce6d58f1740ca7",
+   "elapsed_s": 1077.4059573989944,
+   "peak_rss_mb": 738.5390625,
+   "tok_per_s": 4067.844594604328
+  },
+  {
+   "step": 8593,
+   "tokens": 8799232,
+   "epochs": 4.103,
+   "lr_at_step": 0.001,
+   "grad_norm_at_step": 1.5356985538145564,
+   "train_loss_final": 3.7262841490353846,
+   "val_loss_at_step": 4.082058666578467,
+   "in_distribution": {
+    "model_bpb": 5.8179,
+    "bigram_bpb": 5.8051,
+    "delta_bits": -0.0127,
+    "verdict": "INDISTINGUISHABLE",
+    "bootstrap": {
+     "observed_delta": -0.0127,
+     "ci95": [
+      -0.0448,
+      0.079
+     ],
+     "ci95_halfwidth": 0.0619,
+     "p_delta_le_0": 0.65,
+     "n_documents": 43,
+     "n_tokens": 212016,
+     "n_bootstrap": 2000
+    },
+    "by_source": {
+     "src7-algorithms-python": {
+      "docs": 14,
+      "tokens": 25618,
+      "model_bpb": 6.0713,
+      "bigram_bpb": 6.0943,
+      "delta": 0.023
+     },
+     "src7-biology-textbook": {
+      "docs": 4,
+      "tokens": 162907,
+      "model_bpb": 5.7693,
+      "bigram_bpb": 5.7178,
+      "delta": -0.0515
+     },
+     "src7-dialogue-corpus": {
+      "docs": 10,
+      "tokens": 10247,
+      "model_bpb": 6.6252,
+      "bigram_bpb": 6.9845,
+      "delta": 0.3593
+     },
+     "src7-euclid-heath": {
+      "docs": 15,
+      "tokens": 13244,
+      "model_bpb": 5.3004,
+      "bigram_bpb": 5.4078,
+      "delta": 0.1075
+     }
+    }
+   },
+   "out_of_distribution": {
+    "model_bpb": 10.105,
+    "bigram_bpb": 10.0822,
+    "delta_bits": -0.0228,
+    "verdict": "INDISTINGUISHABLE",
+    "bootstrap": {
+     "observed_delta": -0.0228,
+     "ci95": [
+      -0.162,
+      0.1898
+     ],
+     "ci95_halfwidth": 0.1759,
+     "p_delta_le_0": 0.6395,
+     "n_documents": 36,
+     "n_tokens": 114284,
+     "n_bootstrap": 2000
+    }
+   },
+   "weights_sha256": "663ef5c2bebb891c8279e1e6d6c2df74c67832c3e16dfc837b40f71317d80b6c",
+   "elapsed_s": 2136.1324831070087,
+   "peak_rss_mb": 738.5390625,
+   "tok_per_s": 4119.235145566206
+  }
+ ],
+ "total_seconds": 2137.2,
+ "peak_rss_mb": 738.5
+}

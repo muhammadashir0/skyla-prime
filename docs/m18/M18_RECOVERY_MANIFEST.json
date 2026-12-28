@@ -1,0 +1,147 @@
+{
+ "schema": "m18-recovery-manifest-v1",
+ "milestone": "M18",
+ "generated_utc": "2026-12-04T14:15:00Z",
+ "purpose": "Everything needed to reconstruct M18's claims from a fresh clone.",
+ "principle": "A claim that cannot be reconstructed from files in the repository is not a result, it is an assertion.",
+ "base": {
+  "milestone": "M17",
+  "commit": "6bbe9fcea260c0ac6675aa83f0aca4031b195f66",
+  "parent": "38e64a0",
+  "previous_bundles": {
+   "/home/user/v170-m17-preserved": {
+    "files": 4,
+    "checksums_verified": true,
+    "size_mb": 104
+   },
+   "/home/user/v150-m16-preserved": {
+    "files": 4,
+    "checksums_verified": true
+   },
+   "/home/user/v140-m14-preserved": {
+    "present": true
+   },
+   "/home/user/v140-m14_1-corrected": {
+    "checksums_verified": true
+   }
+  },
+  "note": "The m17/m16 recovery bundles live OUTSIDE the repository and outside the workspace snapshot. They are not a substitute for anything that must survive in git."
+ },
+ "source_changes": [
+  {
+   "path": "skyla/m17/learning_verify.py",
+   "change": "level4() rewritten: in-distribution and out-of-distribution scored separately with one sampling procedure on both sides; OOD reported but not gated",
+   "why": "the M17 gap was computed from two different populations (G-EVAL-4)",
+   "backward_compatible": true,
+   "other_gates_touched": false
+  },
+  {
+   "path": "tools/m18_volume_study.py",
+   "change": "new: data-volume instrument, regimes A/B, renormalised bigram",
+   "why": "M18 4.1"
+  },
+  {
+   "path": "tools/m18_report_tables.py",
+   "change": "new: generates report tables from result files",
+   "why": "tables must not drift from results"
+  },
+  {
+   "path": "skyla/m18/verify.py",
+   "change": "new: checkpoint round-trip, result consistency, honesty assertions",
+   "why": "make claims checkable"
+  },
+  {
+   "path": ".gitignore",
+   "change": "comment added explaining why M18 .f64 payloads are committed",
+   "why": "deviation from m15-m17 convention, deliberate"
+  }
+ ],
+ "checkpoints": {
+  "location": "benchmarks/m18/volume/<run>/",
+  "runs": 12,
+  "kept": "every run, including the ones that lost to the baseline",
+  "deleted": "none",
+  "payload_committed": true,
+  "payload_rationale": "save_weights writes weights to final.f64 and only a header to final.json; ignoring the .f64 would leave headers reporting hashes for absent weights",
+  "integrity": "load_weights refuses a checkpoint whose recomputed hash does not match the header; verified by flipping one bit and observing the refusal"
+ },
+ "results": {
+  "volume_study": "benchmarks/m18/volume/results.json",
+  "per_run_curves": "benchmarks/m18/volume/<run>/curve.jsonl",
+  "generated_tables": "docs/m18/M18_TABLES.md",
+  "generated_summary": "docs/m18/M18_RESULTS.json",
+  "l4_rescore": "docs/m18/l4_m18.json",
+  "experiment_c": "complete: 4 runs, results in benchmarks/m18/volume/results.json"
+ },
+ "manifests": {
+  "baseline": "docs/m18/M18_BASELINE_MANIFEST.json",
+  "data": "docs/m18/M18_DATA_MANIFEST.json",
+  "experiments": "docs/m18/M18_EXPERIMENT_MANIFEST.json"
+ },
+ "verify": {
+  "command": "/tmp/env4/bin/python -m skyla.m18.verify",
+  "scope": "checkpoints + results + baseline + honesty assertions",
+  "last_result": "158/158 checks passed",
+  "negative_control": "a single flipped bit in a .f64 payload is detected (load_weights raises 'weight hash mismatch after load')"
+ },
+ "tests": {
+  "m18": "tests/m18/test_volume_study.py (25 tests, no skips)",
+  "rule": "tests needing essential data FAIL when it is missing rather than skipping",
+  "full_suite_at_close": "2082 baseline + 21 new"
+ },
+ "not_preserved_and_why": {
+  "exposure_sweep_script": "RESOLVED before publication: the driver now lives at tools/m18_exposure_sweep.py. It was originally written to /tmp, which the recovery manifest flagged as a real gap; the gap was closed rather than documented and left.",
+  "fetched_web_pages": "prices and paper claims are recorded in the documents with URL and date; the pages themselves were not stored"
+ },
+ "remaining_risks": [
+  "The repository is shallow (1 graft); bundles must not assume full ancestry.",
+  "Every M18 effect is single-seed. Paired-seed replication is required before any promotion.",
+  "The m17/m16/m14 recovery bundles are outside git and are not covered by any committed checksum.",
+  "Experiments C is still running at the time this manifest was written; its results must be appended and M18_TABLES.md regenerated before the milestone closes.",
+  "Every M18 effect is single-seed; the 0.104-bit margin of C-8800k over the token bigram is within plausible seed variance.",
+  "The exposure sweep's cosine schedule decays over each run's own length, so Experiment C measures 'a longer run', not exposure in isolation. A fixed-step-count control would separate them.",
+  "Experiment C took 3.4 h instead of the estimated 1.5 h because the full suite was running concurrently on the same 2 vCPU. Throughput figures in M18_RESOURCE_REPORT are from uncontended runs."
+ ],
+ "experiment_c_note": "C-1100k exactly reproduces B-3.38MB (7.278 bits, 1074 updates), which is the determinism check that makes the other three points credible.",
+ "bundle": {
+  "location": "/home/user/v180-m18-preserved/",
+  "files": {
+   "m18.bundle": {
+    "bytes": 19124267,
+    "sha256": "6fbece320d6e2f744d3e03a1b4fc505cd47611ffef45ca08cc8f4d123dca1c9e",
+    "range": "6bbe9fce..fc29156"
+   },
+   "docs-m18.tar.gz": {
+    "bytes": 108100,
+    "sha256": "aeb26efdf1c1e96aae0bd9df4bae55f2985ef41a6570d14bb1dd7ec0ba1bdb3a"
+   },
+   "tests-m18.tar.gz": {
+    "bytes": 23398,
+    "sha256": "60aff45c2bb9d7aa13859925bb3460085738b3a0e046596edd6d97b408be1823"
+   },
+   "weights-m18.tar.gz": {
+    "bytes": 20647903,
+    "sha256": "83059d6d1c52ee1dd70e723b20bbbf98ae510a5e20f4a5d28ab09c6137384017"
+   }
+  },
+  "checksums_file": "SHA256SUMS.txt (4 entries, does not list itself)",
+  "verified": "sha256sum -c -> 4/4 OK",
+  "note": "The bundle is a shallow range (6bbe9fce..HEAD) because the repository itself is shallow. Restoring it requires the M17 bundle for the base."
+ },
+ "publication": {
+  "branch": "arena/2a497c0e-skyla-prime",
+  "head": "fc2915632e212b8be192461bf3eb630d5eabc423",
+  "chain": [
+   "6bbe9fce",
+   "0a03797",
+   "fc29156"
+  ],
+  "fast_forward_only": true,
+  "force_push": false,
+  "history_rewritten": false,
+  "remote_sha_verified": "fc2915632e212b8be192461bf3eb630d5eabc423",
+  "tree_verified": "88b7b0d9c0ad2f63b91d399edebbd4b4b4909cb0 (remote == local)",
+  "method": "git-data API; git push failed with 'Failed to connect to github.com port 443'",
+  "guard": "published tree asserted equal to local tree before the ref moved; diff asserted non-empty"
+ }
+}

@@ -1,0 +1,673 @@
+{
+  "corpus_fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+  "corpus_version": "v2-65079d9e8791",
+  "included": [
+    {
+      "path": "README.md",
+      "sha256": "90ace6e4413baf60f7c2571975dd0ebb5c94eab1565ddb245b9d496bc7930082",
+      "source": "docs_root"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "3403d138f67b678463d0e9875d18af9cadbdf4c1293d8d23bc385a34b7982bcc",
+      "source": "docs_root"
+    },
+    {
+      "path": "deploy/hostfw/_check_writers.py",
+      "sha256": "76d776157449f21609166f18e8fb09c50a783e3498678423045514edfe07e166",
+      "source": "scripts"
+    },
+    {
+      "path": "deploy/hostfw/apply.py",
+      "sha256": "f5fa7ae709f6249fb250150fe7403758a747ef63f2522dcd048603b9d6d0dd67",
+      "source": "scripts"
+    },
+    {
+      "path": "deploy/hostfw/gen_rules.py",
+      "sha256": "0fbbc5574e9f01c7c79697d54d7d9acb214a9202b10ac17671481441a89b0a93",
+      "source": "scripts"
+    },
+    {
+      "path": "deploy/install.py",
+      "sha256": "4f78de085e1834e49549eb42b75b96e5841aac174e75bcd4825b31996942a49c",
+      "source": "scripts"
+    },
+    {
+      "path": "deploy/record-host-chains.py",
+      "sha256": "08a0400b267de168cd57967aa554dd957db88a697327f5939279f3643f05cdd2",
+      "source": "scripts"
+    },
+    {
+      "path": "docs/API_REFERENCE.md",
+      "sha256": "b16e9301a98d64962de1898e1bcee947df854cd935e64e1324ee9073f772bb61",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/AUDIT_REPORT_v0.1.0.md",
+      "sha256": "2869de5eca5924626b7708aedd8f7f0407bc99eaa53e35f31f60154937523162",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/AUTONOMOUS_AGENT_SPECIFICATION.md",
+      "sha256": "5d82af3934ce4819e0324a6a1a4edfdb582c8fc59f1d05266aa93f000eae62c8",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/BENCHMARK_STRATEGY.md",
+      "sha256": "15401a07fbba5708eb444b53fdbedeff326f01e5aa5201fddf4e6a77a571a4c6",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/CONNECTOR_SPECIFICATION.md",
+      "sha256": "ba11cc17cae2755deb4188690ff671bbc297eb8db80e3453764131742473e7ea",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/COST_AND_RESOURCE_PLAN.md",
+      "sha256": "61487d750900043a5f2a04aeae78dcfca5380647a883915e547a5e6a7b2f8a9c",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/DATASET_CARDS.md",
+      "sha256": "8c1594128cf860d22fc74aaa6ed57227fa83b5161cf412b5abc30d9f554bd9d6",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/DATA_GOVERNANCE.md",
+      "sha256": "e7d9fc9c1bcefa932ac0f28bf32d94a4515996317a2c514b709f1d85aa370748",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/DEPLOYMENT_GUIDE.md",
+      "sha256": "2625a0cc41faae54e362c2b8d8f370f7a12a8b3385456ea17359eeb6f73a4a6e",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/DISASTER_RECOVERY.md",
+      "sha256": "dc342a13ccb9515adb1280d89d0b431554d481d8752c3d000432ca141ae1487e",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/GPU_INFRASTRUCTURE_PLAN.md",
+      "sha256": "f1080fb81ebb96aea0a6cae472906a9ac5554a409f635e47fd840eee0ead20b8",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_ROADMAP.md",
+      "sha256": "db64fc6f33651072178dce7e52434c149d329aaaefdaa8c4eb33732feb8d0101",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/MASTER_ARCHITECTURE.md",
+      "sha256": "dae725a4a37b991f71740e445f2e95b211aeec3b6319acd064d00577e8aee646",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/MEMORY_ARCHITECTURE.md",
+      "sha256": "2c78e71f0b6f9a4b6da3e94792a5ffd508215b35b7a5fc7eab6c94ad3468d0a0",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/MODEL_CARDS.md",
+      "sha256": "77f7cf76b6fb5a159c3871e9eecbf7c317b303f3f635e72c72419376ed64e691",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/MODEL_RESEARCH_REGISTER.md",
+      "sha256": "3b6be05c43cbeb715120fd5000e5dbb6beeb34dc69656572cf271836f4a0e509",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/RELEASE_NOTES.md",
+      "sha256": "2fac2a675968aceb6854d6d81bb3f7f9f4c0197b65bae77c6782034c9ad1f8bc",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/SECURITY_ARCHITECTURE.md",
+      "sha256": "a5f58f404363a379d1b845137fb76614b583448bd58e7dc1c033d576fd03bf45",
+      "source": "docs_root"
+    },
+    {
+      "path": "docs/TECHNICAL_SPECIFICATION.md",
+      "sha256": "049c86e35d2ba62d646158bff462188d1c148542dac8505c837176cb842dafb3",
+      "source": "docs_root"
+    },
+    {
+      "path": "scripts/cgroup_bootstrap.sh",
+      "sha256": "b3acf2c36c86e6e979fcc05cfcedab6de21e28593f29d490c5129b9e7c98e70b",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/run.sh",
+      "sha256": "e80abec22735efd6391eb584777b1b247f40055984457e984bde4e069a392ec0",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/skyla-host-firewall.sh",
+      "sha256": "e9e8caccd1aa3d92c2a7c555192527492967bcff68be42e4c88f2ebc0c852408",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/skyla-host-qualify.sh",
+      "sha256": "80ca81ba10e19ef517215d4f9c129c190407abde1cfdfea3681f258826ca76c1",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/skyla-perimeter.sh",
+      "sha256": "bb144fd53454224dbb5307ec2ca7f0f2f08511e18dce4eb6838c02da53ebd0f2",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/skyla-run.sh",
+      "sha256": "1fe690796f71394b550c627ba7059d5f5cf53ad24d15956ddbf61c394602cbd2",
+      "source": "scripts"
+    },
+    {
+      "path": "scripts/test.sh",
+      "sha256": "765e2ab9d4805e6729fd4ecbdcc70b007e92ae62f3e03b6c0043484b6f13e323",
+      "source": "scripts"
+    },
+    {
+      "path": "skyla/agents/base.py",
+      "sha256": "3ed2ed3539aa743667ba742ba6c104cd4b9146c776c05313b6f9f9d5bda606fe",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/agents/registry.py",
+      "sha256": "820a00b2697b26fc949adad31e7470885fa8bc4203a024bfb813e4b6a45b8748",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/api/app.py",
+      "sha256": "5b6eba99c1e0675e127f35bf5c6ab9e26b6f600e98debf0aec53b1b9e11dba86",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/auth.py",
+      "sha256": "d80affa6eeee4920ec9088597d9acc3b13644bb4852b1c15c4ab35a35b3fe042",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/backup.py",
+      "sha256": "860fdf1e554cca6e26f544e1eafcb423e44de32c9495f730103b649f1c7097b7",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/config.py",
+      "sha256": "80e49495006e1d93e99087d04b83a5fec5de167f4da6bc333158d0cced791554",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/config_deploy.py",
+      "sha256": "30bbb0bfbbbdd6cd0d447e31943aab83aef0beabe31506d923c3b0b9ad19aa7f",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/core/context.py",
+      "sha256": "cf5e43572fc51e1df50340021adfe754f6dcc813a68769880e3a4fbefe513c13",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/core/orchestrator.py",
+      "sha256": "2fb6d93d7f4fe7689ba39d9bb0f96155d09091d163f65d3d10a50777012450c2",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/core/planner.py",
+      "sha256": "50a2e7f0b4c5673fcfe6787507a709787fb182e4e06c8f05820175667d244132",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/db.py",
+      "sha256": "41cc2ae1e02ed6cf929065721b34792d5344cd37a27c898e186d5afaa6045a44",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/dbguard.py",
+      "sha256": "5b060596f76a23f65ecc4f563ecd26cbbd0b8e212a74d9c4b279fddeccd5d5ec",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/deploy/__init__.py",
+      "sha256": "3d050b064ee55c8c826824e043f63b5cfe9426ef8da96c4535cf8bf223cccd5a",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/deploy/conflicts.py",
+      "sha256": "652b0385160ca6e9a960d2fb661400b49aa8845df61a2e33ec222be6e59c98fa",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/deploy/hostchains.py",
+      "sha256": "21e407b6beabe008d1451e29684508effd54b667c4dc2beac6496cb554e144d7",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/deploy_cli.py",
+      "sha256": "d4ca28fdbab04f64227d0d97f64c0342e7e425e35c33d957b53f54d818d36b70",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/egress.py",
+      "sha256": "8c829e0498e3baa7940d8a5ed3820299291de646d6b25b82c7eecf4e0ccf405c",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/egress_client.py",
+      "sha256": "75ad298e391a93dc1cbd7663a031944580c070481dcb474aec76a7b3524d5128",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/egress_gateway.py",
+      "sha256": "2d501b8cea2af367007b8a8acbcb67214602f25a6d00100b8888b092bda9b286",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/execution/cgroups.py",
+      "sha256": "c8326fc0fe92683a241615cc81f68a38434cf76f9b0e2cc2a7c3d2be681518db",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/execution/providers.py",
+      "sha256": "4fbcdc26175f86caa85639fb63d68e98b1e3002ed9f1829374910e773605a7a1",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/execution/sandbox.py",
+      "sha256": "c1c2d3f38395782a294f4c7db6a8d09e7532db0e673752eb09c797ea5fd91596",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/execution/service.py",
+      "sha256": "8213bf547e44a66a68dc68768c989a632921479b74baf4de8714f381f24d14ce",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/execution/workload.py",
+      "sha256": "efd799702636794f0a626e846b672079a7e280b1fbddcde8988111c0e239ad7e",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/firewall_policy.py",
+      "sha256": "23853b0263446f944983fb2348fa466ffa70ebdeb9a7f479d60aa0172996933a",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/firewall_recovery.py",
+      "sha256": "ec106c36057d2538e80dff4fe76c18e441a2669f8d54251284b5f8ac2eddf41e",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/integrations/calendar.py",
+      "sha256": "5634110f46f7330616d7e608dc61f9a1df36be11cfccd5e218fb431fc5831cec",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/integrations/gmail.py",
+      "sha256": "d81ebfec9f976aaa8b4fd173811fd0b95b48d4c54169a509229737b9cf2ea828",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/integrations/registry.py",
+      "sha256": "192660ce8835ebc7e29d2a675c69ed2698eb15e34fad09f31508f2c90d48f607",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/integrations/telegram.py",
+      "sha256": "505b3c61d97e261487f28122e5a3803c861e4deed475257bd82db738ccbe1307",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/knowledge/research.py",
+      "sha256": "351a45f6b8e5023fc9ccd10ad0274d5be8d0a3a570a6026c6c07a0250fa8bb66",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/knowledge/store.py",
+      "sha256": "daaea348432e2d853167d89ce42c025fd304e20849e48d81383a8190b413d5eb",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/models/base.py",
+      "sha256": "14e2b57d686844ca68c6c7d2a37394d904336225cc4642d08d5776b65ef687d1",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/models/http_provider.py",
+      "sha256": "a912e36d91b4ad72e0d030b5f628ceba026827573685db938e9ebb2c30c996f9",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/models/mock.py",
+      "sha256": "831109edf471c59bcdd5945a0e276aa4f58b9ac8ca92690520c09895dd87f51c",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/models/registry.py",
+      "sha256": "c9b87365563360a11749fded6136cbfe1623bcf467b3912dbe325f7ff4eede25",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/models/router.py",
+      "sha256": "5f43a09d16bb478aeb00304883cc5b42fc3d0f83e70b40114601f63940dd0845",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/netguard.py",
+      "sha256": "44be433e13f1d6d675483df961f6f0c2e8b007425ff642dcc064100ff722bb44",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/observability.py",
+      "sha256": "7e2a3653d2a75b0c914706246c06f10c20eb975a4c05d90ef71bb133701427b4",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/perimeter.py",
+      "sha256": "6a8d3e286189ce435f56832e10576b2e70f4fef6e4ebb1e04c57fa9080939721",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/cli.py",
+      "sha256": "2f0df2c77c9477c89e2a44d84b9ced491811e095b05ff2f2744ee09faf870488",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/corpus.py",
+      "sha256": "482a0651f53dd0f140a22bee05aefaa4809e0a443162c070e3eb3e3b464c1e32",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/corpus_policy.py",
+      "sha256": "ee3c6e76aeb47fa8c88230ba5054c25dd174430e3f43a4ad274f0a06f805cf5a",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/diagnostics.py",
+      "sha256": "cabb4ae6ac0738dc93cd2a7d8a04e90dbf84c98685fe2b71782dbd85d94ee70f",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/experiments.py",
+      "sha256": "3009d6a0d20619d7d565d573166de8a14ef50549547494a4e2ae4dfbaae40ec3",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/feasibility.py",
+      "sha256": "3a1b356c84b75e38ac96072a683bc26b35c125d217a6cbb0548b9382f2c23a65",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/model.py",
+      "sha256": "863d0ddfe1d052120945d199d28d634ed0ef7bd999d60eb9045b230144926a6a",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/tokenizer.py",
+      "sha256": "45d2c1a9633af38c4f57d1f648e0fa87c9bee6ba1f50e2f44b0082c23ebc57da",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/trace_training.py",
+      "sha256": "56e6ef9c06d8179c3ebb68875989efbb002339d4f29ded2020793c2989fcf787",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/train.py",
+      "sha256": "14f0c8b7bd4ad01c451b21568e921945fc57fb99bba9a46e1cad513b8afec7b0",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/prime/v02.py",
+      "sha256": "c8b03f27f6ae1866d925ab1789973936be4b163a61027acbbd900daa47b4db6b",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/security.py",
+      "sha256": "100dbdbda8e64c713d2ba805c7e3192e4e11a072bb72cf895296427c96d961cb",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/throttle.py",
+      "sha256": "3ea6de566a0dafdfa3700e872624a6e823aee5173b8ff9463fa80e8f305ec8c3",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/topology.py",
+      "sha256": "ea1b04d3b557f0bce73fb48265d4aee90e384ea262f72e8d993d101304e3add3",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/trust.py",
+      "sha256": "3908e4fa93212c62a4881a38bd60fc539acddc918546cc90a466075c0fd64496",
+      "source": "source_code"
+    },
+    {
+      "path": "skyla/workflows/operations.py",
+      "sha256": "28faca77ce0ec1f24f459ef4ce4c49c2cbaa345e82602a1c913e0fc2a46f4842",
+      "source": "source_code"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "ab2b48adb087404cc6a853f397a1c5e910d2c664dc9b5c8a830d8fbcef4c3215",
+      "source": "tests"
+    },
+    {
+      "path": "tests/deploy/test_deploy_static.py",
+      "sha256": "351ee70a5caafcd5f4fb74d7a2b4dffa80c2ce508d97e462a3aa3ebe413cbebc",
+      "source": "tests"
+    },
+    {
+      "path": "tests/deploy/test_firewall_writer_conflicts.py",
+      "sha256": "09d004cc0373484602c9b136b1078b219725404c5c91abab7cf00b4f670de020",
+      "source": "tests"
+    },
+    {
+      "path": "tests/deploy/test_hostfw_remediation.py",
+      "sha256": "21e129216dc548218feeb8247f3670c1b74a9fd24ad240f08077b8497e194707",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_diagnostics.py",
+      "sha256": "e815982dc371aa1f81a47039d4957d2b263f3950e257906b1a469688938de64d",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_experiments.py",
+      "sha256": "405166e4b96ab77ce85ed304a25e212e092c3c92995de1ddc5e6cefbfbdf1f71",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_feasibility.py",
+      "sha256": "95616ffeafccde2caa153d1e4e1661fdb70e4180a83aa8c86606ba2e6ed51ea5",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_model.py",
+      "sha256": "dc44c015eb5107d773f980d6289cc4b79a061695c8b8d87744ee2af3bc5459db",
+      "source": "tests"
+    },
+    {
+      "path": "tests/prime/test_train.py",
+      "sha256": "d497da8056df7888053ab90b78be671a58d4c023e247819bfd47516d74bfada1",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_api_egress.py",
+      "sha256": "11b3dc2414471303cfbd2a630307ae7dda0e7fc59a46e21c8faf72b931398214",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_backup.py",
+      "sha256": "e9d84e8acaa3ef06d790e71611e52247635a31082e5ae2fc5cb457bc398211af",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_cgroup_failclosed.py",
+      "sha256": "f2898622fd1732a5c274d4f3530c21a629b18cfc7f5913a60fa19250a8cbda90",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_cgroups.py",
+      "sha256": "774cbc1c8145cae8eacfd0fe2055dc86ca48d4b8a3ae9053747c7db830d34e75",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_connector_reliability.py",
+      "sha256": "5e606a8329030593e196489ea07bf77ea4cb9c35bbd6edb52463ae9aa5a249ea",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_db_integrity.py",
+      "sha256": "0bb7d1e0a38d094b1d79816600f5e7e2bfaabc31e1f7a5d8d44a90c4e6413010",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_egress.py",
+      "sha256": "499ab0739c9d841b185f815b3fe0ced22c7723acd211e8995992d04b75a891c1",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_execution_mutation_v025.py",
+      "sha256": "3b3a213a8cb7ca023b0f4d9e4122d4b235756f17cc4b39df2cb25da702475c80",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_firewall_policy.py",
+      "sha256": "bdc41a18024bce00b1568313bceb032bac846399df1c1631ae635f441c2234b3",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_firewall_recovery.py",
+      "sha256": "7b885588f9d05111f76e62bf9d379c9c3d9ee43ef3dec2ef183902309f5de123",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_host_containment.py",
+      "sha256": "fa3d7b07ab0543f14f594b42b924187ed296d76f03ec389cfebcc723977bf7e5",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_local_execution_isolation.py",
+      "sha256": "13550876a4814778020a2b6a4ac99cb83ec954c3d7b5430cc43f15957a40f6a5",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_memory_tenant.py",
+      "sha256": "ee864eef89a7fa5cf6f3af80492acfdf7d9248c165ac058c43d654b69604fd27",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_multiworker.py",
+      "sha256": "b7d5aaa899fa3f070f6f90b185e7f001ea6db44939c7dec3952b41832a0297fd",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_mutation_harness.py",
+      "sha256": "808414ac9dc314ce190c0b75acfe4a4316114d16eec16929adb70e79873fc3d2",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_network_perimeter.py",
+      "sha256": "509d6066f830578d24d1874c06afc5d92198adc2a481d65fe62cc80fc8a6c046",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_ssrf.py",
+      "sha256": "7b077f2f585cfb3ff8fca6298c73c7eae89a0fb6857236ab068e6b99cdd3a9be",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_task_lease.py",
+      "sha256": "428e5957f985393c5b0cb3d652b5a165651b2b6fcc78c5bd0d99c58890452567",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_topology_lifecycle.py",
+      "sha256": "6a53f1bed2a4addcc1069658e7d8d112897838eebeebafe5f1b4828aecd39072",
+      "source": "tests"
+    },
+    {
+      "path": "tests/security/test_trust_boundary.py",
+      "sha256": "522ce180e7f2dcc70dfa5f243798022c230de4ad4737b71b57f4858ad7cc818d",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_api.py",
+      "sha256": "b16663d52257cbc461d8ad4cc1da92c427f0762e1a2e2b875b3606a5a94fb345",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_audit_fixes.py",
+      "sha256": "89eeacf843d04d640f016ec3b18ec0c59464b81eed487df8fb5013b51bf84069",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_auth.py",
+      "sha256": "92a9e5aa470f25252514375437649973fb3c78b07ac78c639fa055f400257012",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_database_recovery.py",
+      "sha256": "b40164514df6a54a1c81ad3fb57f7c3ee03b13b6f591930323dffd47a7dfa9c9",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_execution_isolation.py",
+      "sha256": "a7575b7207b43a628a0f91f5fa143e3f8c11a2239557dd6416d26f01dd1d9b4b",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_idempotency_context.py",
+      "sha256": "06f20c406d6fca0f57c3d8da8a9dedd03de0393865514d40ca36275f377d36e8",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_idempotency_e2e.py",
+      "sha256": "4e13f0d638d93d2f241a26130a38faae2219d1b81e112aebd5d5f6c13fcf11fc",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_knowledge.py",
+      "sha256": "44d93a0d9057c1728aa714d997cfa7a112d765a82cd0f1259a01def1072e2c0b",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_observability_providers.py",
+      "sha256": "4e7353ecea6cbbfe21218acabd0a54c24f9c038b06a536ae39b2bf527051e115",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_orchestrator.py",
+      "sha256": "f8becbcbe8624f8ea03d2608cc1f10bf2861b1ae8c97d05ca6e6d0399674b4cb",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_planner.py",
+      "sha256": "d47151bc23bfec1938feb1095ca1cef089c4c9b0d1beb45b97ed551e899f2df6",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_router.py",
+      "sha256": "f64c7485ee1a2ed36f1f877b296c1659a00d42593ca51232cc1e4923a88d3dab",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_sandbox.py",
+      "sha256": "39e32aac03a65e06ee917cbaa3fdd7258ffe7298ff8c8ca0d5aa5c2de71f5b65",
+      "source": "tests"
+    },
+    {
+      "path": "tests/unit/test_security.py",
+      "sha256": "8cede92292aa80a8dab1eba651f827a6ae36940eec96a8cb7554c5978522ee4c",
+      "source": "tests"
+    }
+  ],
+  "n_bytes": 1215162,
+  "n_chars": 1205788,
+  "n_docs": 132,
+  "note": "Frozen snapshot. Experiments load this file, not the live tree, so a later edit cannot change a past result.",
+  "root_commit": "63b984e115077d75cb4d57314438bdc920fd3e81",
+  "schema": "skyla-corpus-snapshot/1",
+  "text_sha256": "a4351d92f78fb32566d3544e1b9c87508e82adb86a4edb2f8835dc317ad56e31"
+}

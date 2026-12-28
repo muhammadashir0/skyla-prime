@@ -1,0 +1,316 @@
+{
+ "schema": "skyla-m16-results-v1",
+ "measurement_definitions": {
+  "regime": "A: every arm saw exactly the same 3,000,000 original UTF-8 bytes of the train split, in the same order",
+  "val_loss": "mean per-token cross-entropy over 20 fixed held-out windows of the val split, tokenised per arm",
+  "why_per_token_loss_is_not_comparable": "a token covers 1.0-2.2 bytes depending on the tokenizer, so per-token loss rewards coarse tokenizers; bits per byte is the comparable measure and is reported alongside"
+ },
+ "arms": {
+  "nvtok-v1": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 512,
+   "parameters": {
+    "vocab_size": 512,
+    "total": 224320,
+    "embedding": 33280,
+    "non_embedding": 191040
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1684480,
+   "optimizer_updates": 1645,
+   "val_loss_per_token": {
+    "values": [
+     5.1897,
+     5.3912,
+     5.7318
+    ],
+    "mean": 5.4376,
+    "sd": 0.2237,
+    "min": 5.1897,
+    "max": 5.7318
+   },
+   "wall_clock_s": [
+    426.2,
+    420.7,
+    418.6
+   ],
+   "tokens_per_s": 3993.2,
+   "weights_sha256": [
+    "0ff7061c645bf1fdd1442d6555faf80dca5c9a6486747271ac3d51db3cdbd982",
+    "c80c99ca76738f65a3638889224b8b07020e5123b62e0fcbe629427606e46dbe",
+    "ec891cce57ad29b4c3bc9abebcf3c112611a1e117e8c30809ecf20508f1b4ed2"
+   ]
+  },
+  "nvspm-v1-1024": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1024,
+   "parameters": {
+    "vocab_size": 1024,
+    "total": 290368,
+    "embedding": 66560,
+    "non_embedding": 223808
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1427456,
+   "optimizer_updates": 1394,
+   "val_loss_per_token": {
+    "values": [
+     5.9145,
+     6.0508,
+     6.1861
+    ],
+    "mean": 6.0505,
+    "sd": 0.1109,
+    "min": 5.9145,
+    "max": 6.1861
+   },
+   "wall_clock_s": [
+    408.9,
+    403.3,
+    410.1
+   ],
+   "tokens_per_s": 3503.8,
+   "weights_sha256": [
+    "b47dd1c6847ccbf5a2a2b9c9fb40f5e49d25468a214e8b3da4932bb3f44384b0",
+    "bfd806f90223195405b67b846d91cf12619ce6c452fc0340e991469db7368035",
+    "cbb30e85ebd2c32bb571cb6cc27f3c08aa052735dd5f533a9bf58b6e99c940a8"
+   ]
+  },
+  "nvspm-v1-1536": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1536,
+   "parameters": {
+    "vocab_size": 1536,
+    "total": 356416,
+    "embedding": 99840,
+    "non_embedding": 256576
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1293312,
+   "optimizer_updates": 1263,
+   "val_loss_per_token": {
+    "values": [
+     6.3882,
+     6.4246,
+     6.5024
+    ],
+    "mean": 6.4384,
+    "sd": 0.0476,
+    "min": 6.3882,
+    "max": 6.5024
+   },
+   "wall_clock_s": [
+    436.1,
+    434.0,
+    438.5
+   ],
+   "tokens_per_s": 2965.1,
+   "weights_sha256": [
+    "4e36d1c197b02e7ffbcf131ce706571d994f63506962ff59b98d95b42949cbd9",
+    "616c64b6f49e642bd3ad272d59b64fe417c16888df26a49cc1e8b8cf237afd57",
+    "ed8f095b52b53181c26fb7eaf3405ca21eccf933c268c3d3c6b690c9d58c93bf"
+   ]
+  },
+  "nvspm-q50-1024": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "vocab_size": 1024,
+   "parameters": {
+    "vocab_size": 1024,
+    "total": 290368,
+    "embedding": 66560,
+    "non_embedding": 223808
+   },
+   "architecture": {
+    "d": 64,
+    "L": 3,
+    "T": 128
+   },
+   "exposure_bytes": 3000000,
+   "tokens_consumed": 1452032,
+   "optimizer_updates": 1418,
+   "val_loss_per_token": {
+    "values": [
+     5.9989,
+     6.0185,
+     6.0661
+    ],
+    "mean": 6.0278,
+    "sd": 0.0282,
+    "min": 5.9989,
+    "max": 6.0661
+   },
+   "wall_clock_s": [
+    427.6,
+    440.9,
+    1622.1
+   ],
+   "tokens_per_s": 2528.0,
+   "weights_sha256": [
+    "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66",
+    "6d6dc2d3087387f6fa6eb8cf9db027288a98423afb69107599dd7664c3e5c868",
+    "96047261834c8dda038cf13a455daddd53bf8c3fb71cccea5e91dcc95018bc5f"
+   ]
+  }
+ },
+ "headline": {
+  "val_loss_relative_to_reference": {
+   "nvspm-v1-1024": {
+    "val_loss_per_token_delta": 0.6129,
+    "verdict": "tokenizer loses"
+   },
+   "nvspm-v1-1536": {
+    "val_loss_per_token_delta": 1.0008,
+    "verdict": "tokenizer loses"
+   },
+   "nvspm-q50-1024": {
+    "val_loss_per_token_delta": 0.5902,
+    "verdict": "tokenizer loses"
+   }
+  }
+ },
+ "per_language_val_bpb": {
+  "nvtok-v1": {
+   "english": {
+    "bits_per_byte": 3.418,
+    "tokens_per_byte": 0.5588,
+    "seeds": 3
+   },
+   "chinese": {
+    "bits_per_byte": 10.5616,
+    "tokens_per_byte": 0.8924,
+    "seeds": 3
+   },
+   "french": {
+    "bits_per_byte": 4.1875,
+    "tokens_per_byte": 0.5843,
+    "seeds": 3
+   },
+   "german": {
+    "bits_per_byte": 4.3383,
+    "tokens_per_byte": 0.6003,
+    "seeds": 3
+   },
+   "japanese": {
+    "bits_per_byte": 10.4016,
+    "tokens_per_byte": 0.9394,
+    "seeds": 3
+   }
+  },
+  "nvspm-v1-1024": {
+   "english": {
+    "bits_per_byte": 3.5287,
+    "tokens_per_byte": 0.4774,
+    "seeds": 3
+   },
+   "chinese": {
+    "bits_per_byte": 11.553,
+    "tokens_per_byte": 0.9767,
+    "seeds": 3
+   },
+   "french": {
+    "bits_per_byte": 4.4761,
+    "tokens_per_byte": 0.5882,
+    "seeds": 3
+   },
+   "german": {
+    "bits_per_byte": 4.5664,
+    "tokens_per_byte": 0.5892,
+    "seeds": 3
+   },
+   "japanese": {
+    "bits_per_byte": 11.4113,
+    "tokens_per_byte": 0.9861,
+    "seeds": 3
+   }
+  },
+  "nvspm-v1-1536": {
+   "english": {
+    "bits_per_byte": 3.5552,
+    "tokens_per_byte": 0.4351,
+    "seeds": 3
+   },
+   "chinese": {
+    "bits_per_byte": 11.7061,
+    "tokens_per_byte": 0.976,
+    "seeds": 3
+   },
+   "french": {
+    "bits_per_byte": 4.4881,
+    "tokens_per_byte": 0.5533,
+    "seeds": 3
+   },
+   "german": {
+    "bits_per_byte": 4.6281,
+    "tokens_per_byte": 0.5681,
+    "seeds": 3
+   },
+   "japanese": {
+    "bits_per_byte": 11.5248,
+    "tokens_per_byte": 0.9856,
+    "seeds": 3
+   }
+  },
+  "nvspm-q50-1024": {
+   "english": {
+    "bits_per_byte": 3.5622,
+    "tokens_per_byte": 0.4815,
+    "seeds": 3
+   },
+   "chinese": {
+    "bits_per_byte": 11.6019,
+    "tokens_per_byte": 0.9767,
+    "seeds": 3
+   },
+   "french": {
+    "bits_per_byte": 4.4399,
+    "tokens_per_byte": 0.5717,
+    "seeds": 3
+   },
+   "german": {
+    "bits_per_byte": 4.4629,
+    "tokens_per_byte": 0.5842,
+    "seeds": 3
+   },
+   "japanese": {
+    "bits_per_byte": 10.4823,
+    "tokens_per_byte": 0.9859,
+    "seeds": 3
+   }
+  }
+ }
+}

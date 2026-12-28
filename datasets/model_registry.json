@@ -1,0 +1,65 @@
+{
+  "checkpoints": [
+    {
+      "evidence": {
+        "withdrawal_reason": "trained with a 92/8 split instead of canonical's 90/95/100, leaking 2% of the val region and all of the test region into training"
+      },
+      "fingerprint": "",
+      "name": "WITHDRAWN-leaked-split-500steps-s1337",
+      "notes": "Kept on disk as a record of the error, not as a result.",
+      "params_sha256": "83ebc08601b80120bb0d47cfd6b19d439d206e5570bf30f51194b69df178feb6",
+      "path": "checkpoints/WITHDRAWN-leaked-split-500steps-s1337/params.json",
+      "record_id": "ckpt-ed388bfccdb3",
+      "state": "WITHDRAWN",
+      "steps": 500
+    },
+    {
+      "evidence": {
+        "withdrawal_reason": "trained with a 92/8 split instead of canonical's 90/95/100, leaking 2% of the val region and all of the test region into training"
+      },
+      "fingerprint": "",
+      "name": "WITHDRAWN-leaked-split-80steps-s1337",
+      "notes": "Kept on disk as a record of the error, not as a result.",
+      "params_sha256": "e005803d24bbfdc94b2c12a63075c81a5ec5b448412142a692f0cd8f206925c1",
+      "path": "checkpoints/WITHDRAWN-leaked-split-80steps-s1337/params.json",
+      "record_id": "ckpt-a92ad378fdf4",
+      "state": "WITHDRAWN",
+      "steps": 80
+    },
+    {
+      "evidence": {
+        "contamination_reason": "trained on corpus v0.1, which contained one instance of a staging admin credential value at 29.83% of the text; memorisation probe measured 7.38x uniform probability on the credential's first token",
+        "credential_rotated": false,
+        "withdrawal_reason": ""
+      },
+      "fingerprint": "14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5",
+      "name": "v0.1",
+      "notes": "Preserved unchanged: its SHA-256 is pinned by every recorded v0.1 evaluation. Do not modify the bytes.",
+      "params_sha256": "1ab02ffbf1b1dbfb7c2dce111f71a634673018f1db595648c40f06ee07907577",
+      "path": "skyla/prime/artifacts/checkpoint/params.json",
+      "record_id": "ckpt-ff7b6cd55ea5",
+      "state": "CONTAMINATED",
+      "steps": 500
+    },
+    {
+      "evidence": {
+        "clean_corpus_fingerprint": "65079d9e879187ac3dde8d35a00fdc5d4d9ee30f4d8f3b28e86a7ac1692a8a6c",
+        "corpus_version": "v2-65079d9e8791",
+        "known_secret_scan_hits": 0,
+        "reviewed_by": "milestone-5 data foundation review",
+        "train_val_split_disjoint": true
+      },
+      "fingerprint": "eef73dd9b48fe5847dadc887d98723d868bdb6f98deea9b13d7b72ec05fb9fd6",
+      "name": "v0.2-sanitized-500steps-s1337",
+      "notes": "Clean corpus, disjoint split. Not deployable: no evaluation against a protected holdout has been run, and the model is not good enough for that to be the limiting factor.",
+      "params_sha256": "008ef4cb3ce13612178ba16d7295887bf25e1cea24343e6f28d840e629b7674d",
+      "path": "checkpoints/v0.2-sanitized-500steps-s1337/params.json",
+      "record_id": "ckpt-f33652e0cddc",
+      "state": "APPROVED_RESEARCH",
+      "steps": 500
+    }
+  ],
+  "fingerprint": "509bbe1b535ce90fd92373178b7b51e6a7410f76ffd176776efda610653f2098",
+  "registry_id": "modelreg-509bbe1b535c",
+  "schema": "skyla-model-registry/1"
+}

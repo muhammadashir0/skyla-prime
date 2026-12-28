@@ -1,0 +1,12 @@
+{
+ "schema": "skyla-m12-agreement/1",
+ "status": "NOT VERIFIED",
+ "n_reviewers": 0,
+ "rejected_inputs": [
+  {
+   "file": "benchmarks/m12/reviewer_responses/README.md",
+   "reason": "not a .json file"
+  }
+ ],
+ "reason": "no reviewer response files present. Agreement is undefined and no figure is reported. See docs/m12/M12_REVIEWER_AGREEMENT.md."
+}

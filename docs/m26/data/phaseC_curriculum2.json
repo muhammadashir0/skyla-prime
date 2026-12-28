@@ -1,0 +1,178 @@
+[
+ {
+  "arm": "directC",
+  "steps": 10000,
+  "train_loss": 3.551100651309726,
+  "secs": 526,
+  "eval": {
+   "A_identity": {
+    "acc": 0.0,
+    "prob": 0.026583968315359748,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 0.21,
+    "prob": 0.127539659659545,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.15,
+    "prob": 0.07297296129746177,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.0,
+    "prob": 9.334657386450394e-06,
+    "chance": 0.5
+   }
+  }
+ },
+ {
+  "arm": "directD",
+  "steps": 10000,
+  "train_loss": 0.9937684906737474,
+  "secs": 488,
+  "eval": {
+   "A_identity": {
+    "acc": 0.0,
+    "prob": 2.5434586029975915e-07,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 0.0,
+    "prob": 2.9250440251867706e-06,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.0,
+    "prob": 8.7951457614474e-06,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.07,
+    "prob": 0.11168442991223929,
+    "chance": 0.5
+   }
+  }
+ },
+ {
+  "arm": "curr",
+  "stage": "A_identity",
+  "stage_steps": 2500,
+  "total_steps": 2500,
+  "train_loss": 0.00020702823600417331,
+  "secs": 117,
+  "eval": {
+   "A_identity": {
+    "acc": 1.0,
+    "prob": 0.9998134340045103,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 0.1775,
+    "prob": 0.15972502446266895,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.03,
+    "prob": 0.02788751201468576,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.0,
+    "prob": 8.955636528403225e-06,
+    "chance": 0.5
+   }
+  }
+ },
+ {
+  "arm": "curr",
+  "stage": "B_previous",
+  "stage_steps": 2500,
+  "total_steps": 5000,
+  "train_loss": 0.00026103119016288273,
+  "secs": 122,
+  "eval": {
+   "A_identity": {
+    "acc": 1.0,
+    "prob": 0.9979344242975905,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 1.0,
+    "prob": 0.9997289366462083,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.0375,
+    "prob": 0.039679067599298366,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.0,
+    "prob": 1.3814806079167279e-05,
+    "chance": 0.5
+   }
+  }
+ },
+ {
+  "arm": "curr",
+  "stage": "C_induction",
+  "stage_steps": 4000,
+  "total_steps": 9000,
+  "train_loss": 3.478946556923915,
+  "secs": 200,
+  "eval": {
+   "A_identity": {
+    "acc": 0.735,
+    "prob": 0.23247172590502152,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 0.2925,
+    "prob": 0.17872823194926687,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.095,
+    "prob": 0.05374188998583434,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.0,
+    "prob": 1.8175846465901974e-05,
+    "chance": 0.5
+   }
+  }
+ },
+ {
+  "arm": "curr",
+  "stage": "D_binding",
+  "stage_steps": 4000,
+  "total_steps": 13000,
+  "train_loss": 0.5703234203997453,
+  "secs": 187,
+  "eval": {
+   "A_identity": {
+    "acc": 0.0,
+    "prob": 4.2188536566597336e-05,
+    "chance": 0.125
+   },
+   "B_previous": {
+    "acc": 0.0,
+    "prob": 1.513733583474803e-05,
+    "chance": 0.08333333333333333
+   },
+   "C_induction": {
+    "acc": 0.0,
+    "prob": 1.2567176996941907e-05,
+    "chance": 0.020833333333333332
+   },
+   "D_binding": {
+    "acc": 0.145,
+    "prob": 0.1338307999704933,
+    "chance": 0.5
+   }
+  }
+ }
+]

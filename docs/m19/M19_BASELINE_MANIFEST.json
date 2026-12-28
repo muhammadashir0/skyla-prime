@@ -1,0 +1,212 @@
+{
+ "schema": "m19-baseline-manifest-v1",
+ "milestone": "M19",
+ "recorded_utc": "2026-12-04T15:00:00Z",
+ "verified_independently": true,
+ "note": "Every field below was re-derived in M19 preflight from the repository, not copied from the M18 report.",
+ "git": {
+  "head": "f2c2ab46f81b75853973fcaa857fdb9c181ccaa8",
+  "tree": "a64d6c10d2d8134c315c09a5aaa29358fa95632c",
+  "branch": "arena/2a497c0e-skyla-prime",
+  "remote_sha_verified": "f2c2ab46f81b75853973fcaa857fdb9c181ccaa8",
+  "remote_tree_verified": "a64d6c10d2d8134c315c09a5aaa29358fa95632c",
+  "working_tree_clean": true,
+  "shallow": true,
+  "grafts": 1,
+  "history": [
+   "6bbe9fce",
+   "0a03797",
+   "fc29156",
+   "f2c2ab4"
+  ],
+  "parent_milestone": "M18 at f2c2ab46"
+ },
+ "bundles_verified": {
+  "/home/user/v170-m17-preserved": "4/4 OK",
+  "/home/user/v180-m18-preserved": "4/4 OK",
+  "/home/user/v150-m16-preserved": "4/4 OK",
+  "/home/user/v140-m14_1-corrected": "4/4 OK"
+ },
+ "m18_verify_tool": {
+  "checks_passed": 158,
+  "checks_total": 158,
+  "result": "PASS"
+ },
+ "model": {
+  "checkpoint": "benchmarks/m17/runs/lvl4-english/final.json",
+  "params": 224320,
+  "d": 64,
+  "layers": 3,
+  "heads": 4,
+  "ctx": 128,
+  "vocab": 512,
+  "tokenizer": "nvtok-v1",
+  "weights_sha256": "72e101fd48be16bf4a765d557792e83d4c0fdd410c6706cf06c205bf26ffad6b",
+  "trained_steps": 11718,
+  "tokens": 11999232,
+  "epochs": 6.7148,
+  "scheduler": "cosine, warmup 100, min_lr_ratio 0.05, lr 0.02",
+  "optimizer": "SGD + momentum 0.9, clip 1.0, no weight decay"
+ },
+ "corpus": {
+  "fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "documents": 451,
+  "train_docs": 319,
+  "train_tokens": 2144351,
+  "train_bytes": 3381712,
+  "val_docs": 79,
+  "test_docs": 53,
+  "no_cjk": true,
+  "largest_source_share": 0.743
+ },
+ "baseline_reproduction": {
+  "method": "tools/m19_eval.py - exact full-coverage, non-overlapping 128-token windows, every held-out token scored once",
+  "in_distribution": {
+   "model_bpb": 5.6683,
+   "bigram_bpb": 5.8051,
+   "delta_bits": 0.1368,
+   "ci95": [
+    0.0992,
+    0.2267
+   ],
+   "verdict": "MODEL_WINS",
+   "documents": 43,
+   "tokens": 212016
+  },
+  "out_of_distribution": {
+   "model_bpb": 13.1978,
+   "bigram_bpb": 10.0822,
+   "delta_bits": -3.1156,
+   "ci95": [
+    -3.6212,
+    -2.7393
+   ],
+   "verdict": "BASELINE_WINS"
+  },
+  "test_in_distribution": {
+   "model_bpb": 5.67,
+   "bigram_bpb": 5.7266,
+   "delta_bits": 0.0565,
+   "ci95": [
+    -0.0464,
+    0.0984
+   ],
+   "verdict": "INDISTINGUISHABLE",
+   "documents": 24
+  }
+ },
+ "m18_claims_vs_m19_verification": {
+  "claim_5.668_vs_5.789": "REPRODUCED exactly: 5.6683 model vs 5.8051 bigram (paired). The M18 bigram figure 5.789 was unpaired and slightly optimistic for the baseline.",
+  "claim_5.537_vs_6.167": "REPRODUCED but NOT a usable comparison. 5.537 is a 24-window draw at seed 4; seeds 1-5 give 5.537-5.756. 6.167 comes from truncating the bigram's training data to the first 400k tokens, which deletes 14,046 of 37,838 successor types. The 0.630-bit 'advantage' is a truncation artefact and is RETRACTED.",
+  "claim_121_millibit_advantage_statistically_established": false,
+  "why_not": "SE of a 24-batch estimate is 0.1254 bits; 95% CI half-width 0.246 bits. The claimed 0.121-bit advantage is 0.49x that.",
+  "test_partition_winner": false,
+  "test_verdict": "INDISTINGUISHABLE"
+ },
+ "open_p1_audit": {
+  "count_claimed_by_m18": 8,
+  "count_actually_p1": 9,
+  "discrepancy": "M18's prose says G-DATA-1 is P1 but its row sits in the P2 table; G-TRAIN-1 was added later as P1 and not counted in the '8'. M19 resolves: G-TRAIN-1=P1, G-DATA-1=P2 (narrowed by M18's own measurement).",
+  "items": {
+   "G-ARCH-2": "OPEN - needs measurement, not assumption",
+   "G-SEC-1": "OPEN at preflight (25x201 on /api/m17/chat); FIXED in M19, see tests/m19/test_ratelimit.py",
+   "G-OPS-1": "OPEN - single process, single host by design",
+   "G-PRIV-1": "OPEN - requires an external human reviewer; not closable here",
+   "G-CAP-3": "OPEN - model capability, not an engineering defect",
+   "G-EVAL-1": "PARTIAL - package prepared in M19; no reviewer available",
+   "G-EVAL-2": "CLOSED by M19 - every reported number now carries a bootstrap CI",
+   "G-EVAL-4": "CLOSED in M18",
+   "G-TRAIN-1": "OPEN at preflight; M19 trajectory + LR sweep address it"
+  }
+ },
+ "skips": {
+  "count": 86,
+  "by_cause": {
+   "network_namespace_cap_sys_admin": 59,
+   "cgroup_unavailable": 21,
+   "egress_blocks_pypi": 2,
+   "optional_covered_elsewhere": 1,
+   "perimeter_absent_path": 1
+  },
+  "none_hides_a_data_dependent_test": true
+ },
+ "artifact_sha256": {
+  "docs/m18/M18_GAP_REGISTER.md": "e58abf76f9ffa7b6cfcaa81a02cd769e829724a00c1648dcb24c6a3091c15946",
+  "docs/m18/M18_MASTER_REPORT.md": "1eae4e507db3c0424359700371f2723e25cf9284977ae75da7fb5ef4c9f47169",
+  "skyla/m17/learning_verify.py": "ce84621cbafe00a16fe1407e93e514670d6016f2e8f3af8fbabab9e6409b00b1",
+  "skyla/native/train_kernel.py": "4d3dc107f3060d5332f5f840e4e43b6c5e7043185f1e9150a2091daf38475393",
+  "benchmarks/m17/runs/lvl4-english/run.json": "68a6f066331439b5df43890ad34197e1347390e8424838a7d2496037127a9d7a",
+  "benchmarks/m19/eval_baseline.json": "2db013977c16ed27f692a0c6ae33010b54caf986ed49240103c32b541836b87d"
+ },
+ "frozen_for_m19": {
+  "architecture": "d64 L3 heads4 ctx128 vocab512 = 224,320 params",
+  "tokenizer": "nvtok-v1",
+  "corpus": "unchanged 3.38 MB train",
+  "splits": "source-group, m14-split-v1, never reselected",
+  "eval_population": "in-distribution val / test exactly as m19_eval.py defines",
+  "loss": "cross-entropy nats, converted once to bits",
+  "context": 128,
+  "baseline": "order-1 bigram, add-1 renormalised, fit on train only"
+ },
+ "m19_outcome": {
+  "learning_rate_defect": {
+   "inherited": 0.02,
+   "selected": 0.16,
+   "screening_bits_at_2148": {
+    "0.01": 7.2581,
+    "0.02": 6.6654,
+    "0.04": 6.1779,
+    "0.08": 5.9541,
+    "0.16": 5.927
+   },
+   "confirmation_bits_at_8593_mean_over_3_seeds": {
+    "0.02": 5.8191,
+    "0.16": 5.5024
+   },
+   "paired_improvement_bits": 0.3167,
+   "paired_ci95": [
+    0.2664,
+    0.367
+   ],
+   "verdict": "the inherited learning rate was too LOW by roughly 8x; every screened rate was numerically stable"
+  },
+  "baseline_victory_gate": "PROMOTE_CANDIDATE",
+  "gate_detail": {
+   "seeds_clearing_zero": "3/3",
+   "bigram_wins_in_any_seed": false,
+   "sources_below_baseline": {}
+  },
+  "per_source_at_champion": {
+   "src7-algorithms-python": [
+    0.2609,
+    0.3246,
+    0.2646
+   ],
+   "src7-biology-textbook": [
+    0.2646,
+    0.2344,
+    0.2349
+   ],
+   "src7-dialogue-corpus": [
+    0.4511,
+    0.4474,
+    0.4499
+   ],
+   "src7-euclid-heath": [
+    0.9958,
+    0.9374,
+    0.8937
+   ]
+  },
+  "dialogue_failure_resolved": "the M18 dialogue deficit was a learning-rate symptom, not a data or capacity limit",
+  "not_resolved": [
+   "generation is still pseudo-English at every sampling configuration (G6 FAIL)",
+   "out-of-distribution performance is unchanged at -3.1156 bits (G4 OOD FAIL)",
+   "test partition remains INDISTINGUISHABLE and was not re-scored (no tuning against it)",
+   "human review not performed (G7 BLOCKED)"
+  ],
+  "champion_checkpoint": "benchmarks/m19/trajectory/seed1-h8593-lr0.16/ckpt-8593.json",
+  "champion_weights_sha256_prefix": "500c7feaf73f",
+  "champion_selection_note": "seed 1 is the median of three seeds, not the best; all three are within 0.029 bits"
+ }
+}

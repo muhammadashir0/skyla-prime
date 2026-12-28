@@ -1,0 +1,87 @@
+{
+ "schema": "skyla-m16-baseline-manifest-v1",
+ "purpose": "Immutable record of the repository, corpus, tokenizer and checkpoint state M16 started from. Recorded before any M16 change.",
+ "repository": {
+  "branch": "arena/2a497c0e-skyla-prime",
+  "head": "11ebca2de18c6cbad75a422ce89513ba60a1a893",
+  "remote_sha_verified": "11ebca2de18c6cbad75a422ce89513ba60a1a893",
+  "worktree_clean_at_capture": false,
+  "m15_published_commit": "11ebca2"
+ },
+ "platform": {
+  "python": "3.11.2",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "note": "no GPU; pure CPU; no numpy/torch/third-party numerical libs"
+ },
+ "corpus": {
+  "fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "documents": 451,
+  "licences": [
+   "BSD-3-Clause",
+   "CC-BY-4.0",
+   "MIT",
+   "PD-US"
+  ]
+ },
+ "split": {
+  "fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+  "path": "skyla/native/manifests/m14-split-v1.json",
+  "per_split": {
+   "train": {
+    "documents": 319,
+    "chars": 3581229
+   },
+   "val": {
+    "documents": 79,
+    "chars": 428231
+   },
+   "test": {
+    "documents": 53,
+    "chars": 563034
+   }
+  }
+ },
+ "tokenizer_reference": {
+  "identifier": "nvtok-v1",
+  "fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+  "vocab_size": 512,
+  "merges": 253,
+  "path": "skyla/native/manifests/nvtok-v1.json",
+  "file_sha256": "34f712287552ef85539ec8b839b6eab7325af7de31e832aafb02d34d0d6a5252",
+  "design": "byte-level BPE, no pre-tokenisation, no Unicode normalisation, ids 0-255 = raw bytes"
+ },
+ "checkpoint_m14": {
+  "path": "checkpoints/m14-native-v1/params.json",
+  "weights_sha256": "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e",
+  "parameters": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "ctx": 128,
+  "step": 600
+ },
+ "artifacts_verified": {
+  "m14_preserved": {
+   "path": "/home/user/v140-m14-preserved",
+   "exists": true,
+   "files": {
+    "PRESERVATION_MANIFEST.md": "5b53500d9402cb34a264252dbf83cd9ac4c2c2e6e2d467d3aedf774afac542ba",
+    "SHA256SUMS.txt": "273ab88331e93b6da97091e76c58df75ecb49e421d715e5004534726f10cf4ba",
+    "datasets-v7.tar.gz": "f5193b7a600e5983871defb581799c36701c14cca525761ceb9c9298aa0c6aea",
+    "m14.bundle": "c4b05700b01c747d4b0319b1ac84fe821fd9e38d24c0ebdeced7c8a89eb854dc",
+    "tree-fe8c01b.tar.gz": "96631168cbf2995afe3c4b69d969f020d87206e71c7ce8983afc990fda5ffd8e"
+   }
+  },
+  "m14_1_corrected": {
+   "path": "/home/user/v140-m14_1-corrected",
+   "exists": true,
+   "files": {
+    "SHA256SUMS.txt": "2c6808e4db2ba8fdf578ddf1bbe7b7bc7e14b6188e2f3906b1df50ecde34e99d",
+    "checkpoint-m14-native-v1.tar.gz": "7fe8b2b6696a9743942bf2175e989f4b4ecc8ccc1bb8d34c334d8acbf19cfadf",
+    "corpus-v7-required.tar.gz": "4407386b014412b3d0f6c594d791b74caeff18e5967aa04e6d9c4b3a307af2a4",
+    "m14_1.bundle": "4d23f65d022a910fcf87fd09d9bfb95759e6ec8540e13ff5da3461714b8d5fc6",
+    "tree-3c1335b.tar.gz": "018be88f4a1a4c86941266e66b6fb0c9d645f19a5f1eb4b379c9f7a7863ed8de"
+   }
+  }
+ }
+}

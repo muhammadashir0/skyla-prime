@@ -1,0 +1,852 @@
+{
+ "schema": "m19-training-trajectory-v1",
+ "design": {
+  "horizon": 8593,
+  "checkpoints": [
+   1074,
+   2148,
+   4296,
+   8593
+  ],
+  "why_one_run": "M18's C sweep restarted each checkpoint with its own horizon, which confounds schedule shape with exposure; measured max|dw| between an in-run snapshot at step 1000 and a 1000-step run is 1.827e-01",
+  "checkpoint_mechanism": "train_kernel.on_step hook fires after every parameter update; the trajectory tool aborts loudly if a requested checkpoint is not captured"
+ },
+ "confound_quantified": {
+  "max_abs_weight_delta": 0.1827,
+  "meaning": "restarting a cosine-scheduled run at a shorter horizon produces different weights at the same step, so C1..C4 as four runs are four experiments, not four points on one curve",
+  "m19_fix": "single run, fixed horizon, in-loop snapshots; prefix equivalence is true by construction rather than assumed"
+ },
+ "runs": [
+  {
+   "tag": "seed1-h8593-lr0.02",
+   "config": {
+    "tag": "seed1-h8593-lr0.02",
+    "seed": 1,
+    "lr": 0.02,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.019395,
+     "grad_norm": 1.4381,
+     "train_loss_nats": 4.5662,
+     "train_loss_bits": 6.5876,
+     "val_loss_nats_internal": 4.7358,
+     "in_dist_bits": 6.8615,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -1.0563,
+     "delta_ci95": [
+      -1.1068,
+      -0.9383
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.017421,
+     "grad_norm": 1.8224,
+     "train_loss_nats": 4.4463,
+     "train_loss_bits": 6.4147,
+     "val_loss_nats_internal": 4.3918,
+     "in_dist_bits": 6.3257,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.5205,
+     "delta_ci95": [
+      -0.5563,
+      -0.4488
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.010734,
+     "grad_norm": 1.7013,
+     "train_loss_nats": 4.0055,
+     "train_loss_bits": 5.7787,
+     "val_loss_nats_internal": 4.1952,
+     "in_dist_bits": 5.9984,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.1932,
+     "delta_ci95": [
+      -0.2212,
+      -0.1197
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.001,
+     "grad_norm": 1.5546,
+     "train_loss_nats": 3.9676,
+     "train_loss_bits": 5.7241,
+     "val_loss_nats_internal": 4.0981,
+     "in_dist_bits": 5.8251,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.0199,
+     "delta_ci95": [
+      -0.0522,
+      0.0865
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "p_model_not_worse": 0.272
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.5358
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3273
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2158.0,
+   "peak_rss_mb": 738.8,
+   "curve_points": 42
+  },
+  {
+   "tag": "seed1-h8593-lr0.16",
+   "config": {
+    "tag": "seed1-h8593-lr0.16",
+    "seed": 1,
+    "lr": 0.16,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.15516,
+     "grad_norm": 0.7,
+     "train_loss_nats": 4.1301,
+     "train_loss_bits": 5.9585,
+     "val_loss_nats_internal": 4.4157,
+     "in_dist_bits": 6.3176,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.5125,
+     "delta_ci95": [
+      -0.5363,
+      -0.4766
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.139369,
+     "grad_norm": 0.763,
+     "train_loss_nats": 4.2674,
+     "train_loss_bits": 6.1565,
+     "val_loss_nats_internal": 4.2334,
+     "in_dist_bits": 6.0461,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.241,
+     "delta_ci95": [
+      -0.27,
+      -0.2027
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.085869,
+     "grad_norm": 0.5661,
+     "train_loss_nats": 3.8104,
+     "train_loss_bits": 5.4973,
+     "val_loss_nats_internal": 4.0517,
+     "in_dist_bits": 5.7185,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.0867,
+     "delta_ci95": [
+      0.0544,
+      0.1915
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 1.0
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.008,
+     "grad_norm": 0.476,
+     "train_loss_nats": 3.6452,
+     "train_loss_bits": 5.2589,
+     "val_loss_nats_internal": 3.8973,
+     "in_dist_bits": 5.4863,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.3188,
+     "delta_ci95": [
+      0.2777,
+      0.4622
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 1.0
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.2715
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3276
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2113.2,
+   "peak_rss_mb": 739.0,
+   "curve_points": 42
+  },
+  {
+   "tag": "seed2-h8593-lr0.02",
+   "config": {
+    "tag": "seed2-h8593-lr0.02",
+    "seed": 2,
+    "lr": 0.02,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.019395,
+     "grad_norm": 1.282,
+     "train_loss_nats": 4.5908,
+     "train_loss_bits": 6.6231,
+     "val_loss_nats_internal": 4.7305,
+     "in_dist_bits": 6.8394,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -1.0342,
+     "delta_ci95": [
+      -1.0827,
+      -0.9169
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.017421,
+     "grad_norm": 1.6207,
+     "train_loss_nats": 4.1959,
+     "train_loss_bits": 6.0534,
+     "val_loss_nats_internal": 4.4365,
+     "in_dist_bits": 6.3381,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.533,
+     "delta_ci95": [
+      -0.5778,
+      -0.4326
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.010734,
+     "grad_norm": 1.3373,
+     "train_loss_nats": 3.5867,
+     "train_loss_bits": 5.1745,
+     "val_loss_nats_internal": 4.2488,
+     "in_dist_bits": 6.0029,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.1977,
+     "delta_ci95": [
+      -0.2267,
+      -0.1353
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.001,
+     "grad_norm": 1.5357,
+     "train_loss_nats": 3.7263,
+     "train_loss_bits": 5.3759,
+     "val_loss_nats_internal": 4.0821,
+     "in_dist_bits": 5.8179,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.0127,
+     "delta_ci95": [
+      -0.0448,
+      0.079
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "p_model_not_worse": 0.35
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.5013
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3352
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2137.2,
+   "peak_rss_mb": 738.5,
+   "curve_points": 42
+  },
+  {
+   "tag": "seed2-h8593-lr0.16",
+   "config": {
+    "tag": "seed2-h8593-lr0.16",
+    "seed": 2,
+    "lr": 0.16,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.15516,
+     "grad_norm": 0.6916,
+     "train_loss_nats": 4.3087,
+     "train_loss_bits": 6.2162,
+     "val_loss_nats_internal": 4.4413,
+     "in_dist_bits": 6.3095,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.5044,
+     "delta_ci95": [
+      -0.5441,
+      -0.4653
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.139369,
+     "grad_norm": 0.6494,
+     "train_loss_nats": 3.8496,
+     "train_loss_bits": 5.5539,
+     "val_loss_nats_internal": 4.2637,
+     "in_dist_bits": 6.0056,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.2004,
+     "delta_ci95": [
+      -0.2237,
+      -0.1171
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.085869,
+     "grad_norm": 0.4102,
+     "train_loss_nats": 3.388,
+     "train_loss_bits": 4.8878,
+     "val_loss_nats_internal": 4.0564,
+     "in_dist_bits": 5.73,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.0752,
+     "delta_ci95": [
+      0.04,
+      0.2211
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 1.0
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.008,
+     "grad_norm": 0.5029,
+     "train_loss_nats": 3.3796,
+     "train_loss_bits": 4.8757,
+     "val_loss_nats_internal": 3.8754,
+     "in_dist_bits": 5.5057,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.2995,
+     "delta_ci95": [
+      0.2526,
+      0.4721
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 1.0
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.3039
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.2756
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2102.9,
+   "peak_rss_mb": 738.1,
+   "curve_points": 42
+  },
+  {
+   "tag": "seed3-h8593-lr0.02",
+   "config": {
+    "tag": "seed3-h8593-lr0.02",
+    "seed": 3,
+    "lr": 0.02,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.019395,
+     "grad_norm": 1.8134,
+     "train_loss_nats": 4.6541,
+     "train_loss_bits": 6.7145,
+     "val_loss_nats_internal": 4.7631,
+     "in_dist_bits": 6.8755,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -1.0703,
+     "delta_ci95": [
+      -1.1215,
+      -0.9398
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.017421,
+     "grad_norm": 1.4682,
+     "train_loss_nats": 4.3568,
+     "train_loss_bits": 6.2856,
+     "val_loss_nats_internal": 4.4287,
+     "in_dist_bits": 6.3118,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.5066,
+     "delta_ci95": [
+      -0.5406,
+      -0.4199
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.010734,
+     "grad_norm": 1.6376,
+     "train_loss_nats": 4.094,
+     "train_loss_bits": 5.9064,
+     "val_loss_nats_internal": 4.224,
+     "in_dist_bits": 5.9942,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.189,
+     "delta_ci95": [
+      -0.2162,
+      -0.123
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.001,
+     "grad_norm": 1.5777,
+     "train_loss_nats": 3.4291,
+     "train_loss_bits": 4.9472,
+     "val_loss_nats_internal": 4.0693,
+     "in_dist_bits": 5.8142,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.0091,
+     "delta_ci95": [
+      -0.0375,
+      0.0785
+     ],
+     "verdict": "INDISTINGUISHABLE",
+     "p_model_not_worse": 0.381
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.5637
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3176
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2938.4,
+   "peak_rss_mb": 738.2,
+   "curve_points": 42
+  },
+  {
+   "tag": "seed3-h8593-lr0.16",
+   "config": {
+    "tag": "seed3-h8593-lr0.16",
+    "seed": 3,
+    "lr": 0.16,
+    "momentum": 0.9,
+    "nesterov": false,
+    "weight_decay": 0.0,
+    "warmup": 100,
+    "min_lr_ratio": 0.05,
+    "horizon": 8593,
+    "schedule": "cosine over horizon (fixed, not per-checkpoint)",
+    "arch": {
+     "V": 512,
+     "d": 64,
+     "L": 3,
+     "T": 128
+    },
+    "ctx": 128,
+    "batch": 8,
+    "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+    "train_tokens": 2144351,
+    "tokenizer": "nvtok-v1"
+   },
+   "frozen_by_construction": {
+    "single_run": true,
+    "fixed_horizon": 8593,
+    "checkpoint_mechanism": "in-loop on_step hook, so every checkpoint is a literal prefix of the final run",
+    "schedule": "cosine over the full horizon, identical for every checkpoint",
+    "one_variable": "lr only"
+   },
+   "series": [
+    {
+     "step": 1074,
+     "tokens": 1095680,
+     "epochs": 0.511,
+     "lr_at_step": 0.15516,
+     "grad_norm": 0.5402,
+     "train_loss_nats": 4.3586,
+     "train_loss_bits": 6.2882,
+     "val_loss_nats_internal": 4.5375,
+     "in_dist_bits": 6.5433,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.7382,
+     "delta_ci95": [
+      -0.7825,
+      -0.6488
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 2148,
+     "tokens": 2191360,
+     "epochs": 1.022,
+     "lr_at_step": 0.139369,
+     "grad_norm": 0.6329,
+     "train_loss_nats": 4.1078,
+     "train_loss_bits": 5.9262,
+     "val_loss_nats_internal": 4.3545,
+     "in_dist_bits": 6.088,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": -0.2829,
+     "delta_ci95": [
+      -0.302,
+      -0.2221
+     ],
+     "verdict": "BASELINE_WINS",
+     "p_model_not_worse": 0.0
+    },
+    {
+     "step": 4296,
+     "tokens": 4382720,
+     "epochs": 2.044,
+     "lr_at_step": 0.085869,
+     "grad_norm": 0.5099,
+     "train_loss_nats": 3.925,
+     "train_loss_bits": 5.6626,
+     "val_loss_nats_internal": 4.0815,
+     "in_dist_bits": 5.7528,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.0523,
+     "delta_ci95": [
+      0.0159,
+      0.1772
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 0.999
+    },
+    {
+     "step": 8593,
+     "tokens": 8799232,
+     "epochs": 4.103,
+     "lr_at_step": 0.008,
+     "grad_norm": 0.5417,
+     "train_loss_nats": 3.1105,
+     "train_loss_bits": 4.4875,
+     "val_loss_nats_internal": 3.9001,
+     "in_dist_bits": 5.5151,
+     "bigram_bits": 5.8051,
+     "delta_vs_bigram": 0.29,
+     "delta_ci95": [
+      0.2499,
+      0.4384
+     ],
+     "verdict": "MODEL_WINS",
+     "p_model_not_worse": 1.0
+    }
+   ],
+   "improvement_per_doubling_bits": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.4553
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3352
+    }
+   ],
+   "still_improving_at_budget": true,
+   "flattening_or_reversal": [],
+   "total_seconds": 2046.6,
+   "peak_rss_mb": 738.9,
+   "curve_points": 42
+  }
+ ],
+ "excluded_runs": [
+  {
+   "tag": "pilot",
+   "reason": "produced by the superseded restart-per-checkpoint prototype (checkpoint record lacks lr_at_step, carries lr_final). Its training used a horizon that ended at the checkpoint, which is the confound M19 removed; including it would contaminate the fixed-horizon comparison.",
+   "disposition": "retained on disk for audit, excluded from analysis"
+  }
+ ],
+ "primary_run": "seed1-h8593-lr0.02",
+ "m18_vs_m19_comparison": {
+  "warning": "NOT COMPARABLE - different experiment designs. M18 = four separately annealed runs. M19 = one run sampled four times. Shown only to make the size of the confound visible.",
+  "m18_c_sweep_lr0.02": {
+   "1074": 7.278,
+   "2148": 6.481,
+   "4296": 6.049,
+   "8593": 5.705
+  },
+  "m19_fixed_horizon_lr0.02": {
+   "1074": 6.8615,
+   "2148": 6.3257,
+   "4296": 5.9984,
+   "8593": 5.8251
+  },
+  "difference_m19_minus_m18": {
+   "1074": -0.4165,
+   "2148": -0.1553,
+   "4296": -0.0506,
+   "8593": 0.1201
+  },
+  "reading": "the gap is largest at the shortest checkpoint and closes to zero at the full horizon, which is exactly what a schedule-shape confound predicts: only the run whose anneal length equals the horizon is unaffected"
+ },
+ "findings": [
+  {
+   "claim": "the curve is monotone with diminishing returns over the full horizon",
+   "evidence": [
+    {
+     "from": 1074,
+     "to": 2148,
+     "bits": -0.5358
+    },
+    {
+     "from": 2148,
+     "to": 4296,
+     "bits": -0.3273
+    }
+   ]
+  },
+  {
+   "claim": "the model is still improving at 8593 updates, but slowly",
+   "evidence": "last checkpoint moved -0.1733 bits"
+  },
+  {
+   "claim": "at lr 0.02 and 8593 updates the model is statistically INDISTINGUISHABLE from the token bigram",
+   "evidence": "delta -0.0199 bits, 95% CI [-0.0522, 0.0865]"
+  },
+  {
+   "claim": "the M18 conclusion that SKYLA 'beats the baseline' does not hold at this learning rate",
+   "evidence": "the only checkpoint that clears zero is the M17 checkpoint, trained 11,718 steps at a cosine schedule with no fixed-horizon budget; M19's 8593-step budget at lr 0.02 is simply not enough exposure at that rate"
+  }
+ ],
+ "selection_policy": {
+  "predeclared": "select by validation, never by train loss and never by test; prefer the checkpoint with the lowest in-distribution validation bits whose verdict is not BASELINE_WINS",
+  "test_partition": "reported but never used for selection"
+ }
+}

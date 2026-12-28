@@ -1,0 +1,3578 @@
+{
+ "large-s1-5000k|ckpt-2500000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.0887417143703,
+     "bits_per_byte": 3.3837882314007066
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.5044630235838605,
+     "bits_per_byte": 3.2319782890767623
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.870193573222279,
+     "bits_per_byte": 8.23767514044198
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.580266464149486,
+     "bits_per_byte": 3.7638862793943435
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.8312050473050006,
+     "bits_per_byte": 4.001804329771351
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.921521306099336,
+     "bits_per_byte": 8.673857116139878
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.382126040684204,
+     "bits_per_byte": 5.547790378319715
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 6.352018558000346,
+     "bits_per_byte": 5.2625137567899305
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.078036269109983,
+     "bits_per_byte": 3.7858328099565832
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.402641721226833,
+     "bits_per_byte": 2.7695906738287537
+    }
+   },
+   "group_mean_bits_per_byte": 4.865871700512,
+   "unweighted_bits_per_byte": 4.959450298181124,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.644598270844518,
+     "bits_per_byte": 3.3195891507838193
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.9563830480551467,
+     "bits_per_byte": 2.739857692431337
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 6.866901280927067,
+     "bits_per_byte": 5.959073653957048
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.425020358899802,
+     "bits_per_byte": 3.874688367204592
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.056734333265027,
+     "bits_per_byte": 2.806821592745532
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.923882603445584,
+     "bits_per_byte": 8.135719299152656
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.015529768644603,
+     "bits_per_byte": 5.149248734687625
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.818677254080375,
+     "bits_per_byte": 3.5298136896790897
+    }
+   },
+   "group_mean_bits_per_byte": 4.439351522580212,
+   "unweighted_bits_per_byte": 4.864566677345459,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s1-5000k|ckpt-5000000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 5.938871275766239,
+     "bits_per_byte": 3.300498472995224
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.175430204511835,
+     "bits_per_byte": 3.038784707236307
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.036196655392079,
+     "bits_per_byte": 8.376221507651724
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.400863622746071,
+     "bits_per_byte": 3.661268566734595
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.618866633564866,
+     "bits_per_byte": 3.877413863140974
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 10.36997362268718,
+     "bits_per_byte": 9.06591506748385
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.921962221959113,
+     "bits_per_byte": 6.017053748120655
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 6.842738801558146,
+     "bits_per_byte": 5.669065155983447
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.884329157029025,
+     "bits_per_byte": 3.6651782583927743
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 4.914187084832742,
+     "bits_per_byte": 2.5191910590939286
+    }
+   },
+   "group_mean_bits_per_byte": 4.919059040683347,
+   "unweighted_bits_per_byte": 4.952106950713069,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.3408165732103505,
+     "bits_per_byte": 3.1409350855544447
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.1396402878774308,
+     "bits_per_byte": 2.1742504428222422
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.222666398086177,
+     "bits_per_byte": 6.267805416644276
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.163654416880982,
+     "bits_per_byte": 3.7170683880365876
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.871157240176327,
+     "bits_per_byte": 2.6784223067165938
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.112098135614596,
+     "bits_per_byte": 8.290020674799328
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 7.937499968234587,
+     "bits_per_byte": 5.099121685992608
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.707844479920645,
+     "bits_per_byte": 3.4625786418475952
+    }
+   },
+   "group_mean_bits_per_byte": 4.353775330301709,
+   "unweighted_bits_per_byte": 4.7896150274431575,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s1-5000k|ckpt-614400.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 7.036567199973946,
+     "bits_per_byte": 3.9105375786488787
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.687981720793215,
+     "bits_per_byte": 3.926888349823539
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.26766549273179,
+     "bits_per_byte": 7.734804497302776
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.320942148337443,
+     "bits_per_byte": 4.187549828641874
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.4751455341866455,
+     "bits_per_byte": 4.379032624145952
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.890426458815135,
+     "bits_per_byte": 7.772425863552324
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.522069877157397,
+     "bits_per_byte": 6.5387092989891125
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.58850335373038,
+     "bits_per_byte": 6.286915399854296
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.753942265704116,
+     "bits_per_byte": 4.206835085207429
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.86060073759169,
+     "bits_per_byte": 3.516993500613224
+    }
+   },
+   "group_mean_bits_per_byte": 5.2460692026779405,
+   "unweighted_bits_per_byte": 5.155071884928943,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.833993326992909,
+     "bits_per_byte": 4.0190725745696865
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 7.934684078896289,
+     "bits_per_byte": 5.494893933807349
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.814569557899596,
+     "bits_per_byte": 6.7814569722789715
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.2811850665347695,
+     "bits_per_byte": 4.391009133175268
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 6.262636472659208,
+     "bits_per_byte": 4.333067397299344
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.311094475770599,
+     "bits_per_byte": 7.633348161178288
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.11365681884099,
+     "bits_per_byte": 5.212286438201489
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.424463882675448,
+     "bits_per_byte": 4.50394017527231
+    }
+   },
+   "group_mean_bits_per_byte": 5.2961343482228385,
+   "unweighted_bits_per_byte": 5.331494286722963,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s2-5000k|ckpt-2500000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.147251851028663,
+     "bits_per_byte": 3.4163049517889172
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.495636567800326,
+     "bits_per_byte": 3.226795782928632
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.963079953026435,
+     "bits_per_byte": 8.315198222043362
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.529332979403474,
+     "bits_per_byte": 3.73475252843734
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.840707802470769,
+     "bits_per_byte": 4.007371161172808
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.357913600337774,
+     "bits_per_byte": 8.181124947503012
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.040789691033952,
+     "bits_per_byte": 6.120346896111007
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 6.930942967933042,
+     "bits_per_byte": 5.742140452397601
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.028383444560608,
+     "bits_per_byte": 3.7549055031813032
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.385569912344762,
+     "bits_per_byte": 2.760839043588421
+    }
+   },
+   "group_mean_bits_per_byte": 4.92597794891524,
+   "unweighted_bits_per_byte": 4.909234771641581,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.622711303128712,
+     "bits_per_byte": 3.3067174215505406
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.3975085713399844,
+     "bits_per_byte": 2.3528282982769233
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.355293154229553,
+     "bits_per_byte": 6.382898466043273
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.284102722068704,
+     "bits_per_byte": 3.7897062352169337
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.034154075893382,
+     "bits_per_byte": 2.791198495753259
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.846131106473559,
+     "bits_per_byte": 8.071977679090194
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.04680773098169,
+     "bits_per_byte": 5.169341980254235
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.871556530064455,
+     "bits_per_byte": 3.561892113024883
+    }
+   },
+   "group_mean_bits_per_byte": 4.428320086151281,
+   "unweighted_bits_per_byte": 4.824792754841926,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s2-5000k|ckpt-5000000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 5.908348383488296,
+     "bits_per_byte": 3.283535525883401
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.206298444478128,
+     "bits_per_byte": 3.0569091784091764
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.126707963346904,
+     "bits_per_byte": 9.286363525158032
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.388414022764424,
+     "bits_per_byte": 3.654147444997327
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.608887089194387,
+     "bits_per_byte": 3.8715677227317236
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.703046450793734,
+     "bits_per_byte": 8.482856198042251
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.104639841924847,
+     "bits_per_byte": 6.175849913523805
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.163622642078672,
+     "bits_per_byte": 5.934910667871003
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.9983222785673,
+     "bits_per_byte": 3.7361812732681963
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.053821622304665,
+     "bits_per_byte": 2.5907728023746603
+    }
+   },
+   "group_mean_bits_per_byte": 5.007309425225957,
+   "unweighted_bits_per_byte": 5.01446986454616,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.318231313019859,
+     "bits_per_byte": 3.1276526904045117
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.1280704945595397,
+     "bits_per_byte": 2.1662381783784728
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.90959247249698,
+     "bits_per_byte": 6.863917535455006
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.114034449203278,
+     "bits_per_byte": 3.6871444499317767
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.8741103674575035,
+     "bits_per_byte": 2.6804655515381643
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 11.059705874429257,
+     "bits_per_byte": 9.066880990138419
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.013127091392287,
+     "bits_per_byte": 5.1477052331152455
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.7247992116606685,
+     "bits_per_byte": 3.472863976742017
+    }
+   },
+   "group_mean_bits_per_byte": 4.5266085757129515,
+   "unweighted_bits_per_byte": 4.992628206233145,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s2-5000k|ckpt-614400.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.925595804686781,
+     "bits_per_byte": 3.8488657720572834
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.6743052651462005,
+     "bits_per_byte": 3.9188581373335487
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 12.352837056461134,
+     "bits_per_byte": 10.309692305327266
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.360435046342269,
+     "bits_per_byte": 4.2101396094271575
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.4878142964160235,
+     "bits_per_byte": 4.386454141607556
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 11.464193659270425,
+     "bits_per_byte": 10.022533307582341
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 9.792793100171988,
+     "bits_per_byte": 8.512580759402475
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 11.010203372585307,
+     "bits_per_byte": 9.121721887967116
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 7.141913829794763,
+     "bits_per_byte": 4.448491339239561
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.726444610563812,
+     "bits_per_byte": 3.448220189809815
+    }
+   },
+   "group_mean_bits_per_byte": 6.222755744975412,
+   "unweighted_bits_per_byte": 5.952489335073287,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.773099606373279,
+     "bits_per_byte": 3.983260967681046
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 8.964436423828293,
+     "bits_per_byte": 6.208013682146193
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 10.801230332434693,
+     "bits_per_byte": 9.373271068146718
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.454706851606674,
+     "bits_per_byte": 4.49565360191121
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 7.1217704207940535,
+     "bits_per_byte": 4.927495210062912
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 12.319082099448547,
+     "bits_per_byte": 10.0993328910936
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.44031539193214,
+     "bits_per_byte": 5.422134856548627
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.660000430216585,
+     "bits_per_byte": 4.646824905534232
+    }
+   },
+   "group_mean_bits_per_byte": 6.144498397890567,
+   "unweighted_bits_per_byte": 6.141266261295727,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s3-5000k|ckpt-2500000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.199998760381124,
+     "bits_per_byte": 3.445618786975647
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.448134449635734,
+     "bits_per_byte": 3.198904630978779
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.207449542610076,
+     "bits_per_byte": 8.51914936831617
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.42978081263957,
+     "bits_per_byte": 3.6778090844889695
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.643691189205444,
+     "bits_per_byte": 3.8919563945917472
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 10.352437914683179,
+     "bits_per_byte": 9.050584532884933
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 9.529029656061086,
+     "bits_per_byte": 8.283299123774663
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.629957311096142,
+     "bits_per_byte": 7.149738095924311
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.5845295253798035,
+     "bits_per_byte": 3.478441748168442
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.305514295030892,
+     "bits_per_byte": 2.7197996220348943
+    }
+   },
+   "group_mean_bits_per_byte": 5.341530138813856,
+   "unweighted_bits_per_byte": 5.116902276383356,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.626655193060299,
+     "bits_per_byte": 3.309036823853518
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 4.885299648295794,
+     "bits_per_byte": 3.3831470963851844
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.521280512052277,
+     "bits_per_byte": 6.526941732492824
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.435622862891934,
+     "bits_per_byte": 3.881082338987833
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.024103410099978,
+     "bits_per_byte": 2.7842445215826874
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.226198702463716,
+     "bits_per_byte": 8.383561703129947
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.017429751121897,
+     "bits_per_byte": 5.150469300595247
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 6.006629782668763,
+     "bits_per_byte": 3.643832285220861
+    }
+   },
+   "group_mean_bits_per_byte": 4.6327894752810135,
+   "unweighted_bits_per_byte": 4.983754391993695,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s3-5000k|ckpt-5000000.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 5.977428147014574,
+     "bits_per_byte": 3.321926264366604
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.086466663193994,
+     "bits_per_byte": 2.9865492334350057
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.460829987670873,
+     "bits_per_byte": 8.73062098514587
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.30195974524096,
+     "bits_per_byte": 3.604695941667123
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.53990475494076,
+     "bits_per_byte": 3.8311570189126645
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.549616342941828,
+     "bits_per_byte": 8.34872043480973
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.724998182135201,
+     "bits_per_byte": 5.845838827255048
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 6.518325697269218,
+     "bits_per_byte": 5.400295723303948
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.908083577263074,
+     "bits_per_byte": 3.6799741989765136
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 4.8910310174518745,
+     "bits_per_byte": 2.5073204166249634
+    }
+   },
+   "group_mean_bits_per_byte": 4.825709904449747,
+   "unweighted_bits_per_byte": 4.87441317493878,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.310255020679047,
+     "bits_per_byte": 3.122961831596223
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.233899987513405,
+     "bits_per_byte": 2.239526772236515
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 5.750756014496572,
+     "bits_per_byte": 4.99048657529194
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.068537421333496,
+     "bits_per_byte": 3.6597069019113664
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.8309081441834887,
+     "bits_per_byte": 2.6505742835431705
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.377243251776504,
+     "bits_per_byte": 8.507389856281335
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 7.980434259662293,
+     "bits_per_byte": 5.126703062668876
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.6617704065418835,
+     "bits_per_byte": 3.434628493068062
+    }
+   },
+   "group_mean_bits_per_byte": 4.216497222074686,
+   "unweighted_bits_per_byte": 4.770307632147308,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "large-s3-5000k|ckpt-614400.json": {
+  "params": 941312,
+  "d_model": 128,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.940489406617791,
+     "bits_per_byte": 3.8571428180056073
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.649480360930209,
+     "bits_per_byte": 3.9042820467847097
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.116138694429639,
+     "bits_per_byte": 7.608340053599177
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.120832879074538,
+     "bits_per_byte": 4.0730881214964585
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.405865576791033,
+     "bits_per_byte": 4.338447569012596
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.669930243654324,
+     "bits_per_byte": 7.579657778301249
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.9721166758010975,
+     "bits_per_byte": 6.929921456723535
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.070942356209157,
+     "bits_per_byte": 6.686605965014706
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.647323668733593,
+     "bits_per_byte": 4.140425448164963
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.611696287571321,
+     "bits_per_byte": 3.389396025336935
+    }
+   },
+   "group_mean_bits_per_byte": 5.250730728243994,
+   "unweighted_bits_per_byte": 5.06196437878021,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.768716593888015,
+     "bits_per_byte": 3.980683317333636
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 7.541050363582684,
+     "bits_per_byte": 5.222296374419749
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.285206065211286,
+     "bits_per_byte": 7.189873737946065
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.136598254965029,
+     "bits_per_byte": 4.303814259766896
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 6.593168880647034,
+     "bits_per_byte": 4.561760090393624
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.144964730565809,
+     "bits_per_byte": 7.497152981505701
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.039094425497064,
+     "bits_per_byte": 5.164386883129858
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.1057606170488965,
+     "bits_per_byte": 4.310603597072316
+    }
+   },
+   "group_mean_bits_per_byte": 5.2788214051959805,
+   "unweighted_bits_per_byte": 5.27501253382668,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "mid-s1-5000k|ckpt-2500000.json": {
+  "params": 558656,
+  "d_model": 96,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.119361885444179,
+     "bits_per_byte": 3.4008052407244436
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.5670902286815185,
+     "bits_per_byte": 3.2687502260148364
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.978855991734504,
+     "bits_per_byte": 9.16296609612269
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.6310986601080995,
+     "bits_per_byte": 3.7929620935672945
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.885813487415325,
+     "bits_per_byte": 4.033794628783348
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.428693745736018,
+     "bits_per_byte": 8.243004255010677
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.835276791318196,
+     "bits_per_byte": 5.941700708242642
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.322899854963505,
+     "bits_per_byte": 6.0668684882545545
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.9323574227188,
+     "bits_per_byte": 3.6950936744915155
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.515307442129959,
+     "bits_per_byte": 2.827347220713494
+    }
+   },
+   "group_mean_bits_per_byte": 5.0433292631925495,
+   "unweighted_bits_per_byte": 5.066795691722736,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.711176451235857,
+     "bits_per_byte": 3.358743789378312
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 4.490560146560044,
+     "bits_per_byte": 3.1097837624509594
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.628922252641763,
+     "bits_per_byte": 6.620352870089123
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.526528611842303,
+     "bits_per_byte": 3.9359041805220953
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.081586228618767,
+     "bits_per_byte": 2.824016417638931
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.945631039085992,
+     "bits_per_byte": 8.97336105680833
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.229250921502185,
+     "bits_per_byte": 5.28654513401395
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.960993208245199,
+     "bits_per_byte": 3.616147538651116
+    }
+   },
+   "group_mean_bits_per_byte": 4.715606843694101,
+   "unweighted_bits_per_byte": 5.153127253777828,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "mid-s1-5000k|ckpt-5000000.json": {
+  "params": 558656,
+  "d_model": 96,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 5.964533680635456,
+     "bits_per_byte": 3.3147602281590127
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.244065723053342,
+     "bits_per_byte": 3.079084461242329
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.399003027779731,
+     "bits_per_byte": 9.513621305514924
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.381264634321374,
+     "bits_per_byte": 3.6500580232066646
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.656586230226718,
+     "bits_per_byte": 3.899510468965766
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.584366283933564,
+     "bits_per_byte": 8.37910045554015
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.250124884391141,
+     "bits_per_byte": 6.302315688978378
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.910556861626117,
+     "bits_per_byte": 6.55372995655756
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.890616449936569,
+     "bits_per_byte": 3.6690944311040434
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 4.976435413280042,
+     "bits_per_byte": 2.5511018166131083
+    }
+   },
+   "group_mean_bits_per_byte": 5.091237683588193,
+   "unweighted_bits_per_byte": 5.0397917991628525,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.404166843820241,
+     "bits_per_byte": 3.178191389887392
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.0997000554156227,
+     "bits_per_byte": 2.146591201586292
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.086045306841765,
+     "bits_per_byte": 7.01704270695421
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.25778462048832,
+     "bits_per_byte": 3.773834777020047
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.8673550095134663,
+     "bits_per_byte": 2.6757915741498577
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 11.276511577561775,
+     "bits_per_byte": 9.244620934636469
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.164155532763314,
+     "bits_per_byte": 5.244727268224362
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.803379188856812,
+     "bits_per_byte": 3.5205333467946534
+    }
+   },
+   "group_mean_bits_per_byte": 4.60016664990666,
+   "unweighted_bits_per_byte": 5.085144402850607,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "mid-s1-5000k|ckpt-614400.json": {
+  "params": 558656,
+  "d_model": 96,
+  "n_layer": 4,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 7.050982860080395,
+     "bits_per_byte": 3.918549010781227
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.7002152718221675,
+     "bits_per_byte": 3.934071352262557
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.046179822502708,
+     "bits_per_byte": 8.384553470639078
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.272427390347276,
+     "bits_per_byte": 4.15979957978156
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.432518854915792,
+     "bits_per_byte": 4.354061388692089
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.80848543034512,
+     "bits_per_byte": 7.700789191012849
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.669095147637302,
+     "bits_per_byte": 6.666513948370626
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.291766154139452,
+     "bits_per_byte": 6.869553836439158
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.624498375308998,
+     "bits_per_byte": 4.126208233769108
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.862901863356772,
+     "bits_per_byte": 3.5181731413865953
+    }
+   },
+   "group_mean_bits_per_byte": 5.363227315313486,
+   "unweighted_bits_per_byte": 5.247380320436033,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.84930089901472,
+     "bits_per_byte": 4.028074960137304
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 8.194508553823239,
+     "bits_per_byte": 5.67482648271979
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.988317562154217,
+     "bits_per_byte": 6.932234901394846
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.253272019028516,
+     "bits_per_byte": 4.3741758230183745
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 6.311666392566258,
+     "bits_per_byte": 4.366990801343141
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.031307607363148,
+     "bits_per_byte": 8.223787620041522
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.1424356189317,
+     "bits_per_byte": 5.2307741993639025
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.373307123309718,
+     "bits_per_byte": 4.4729066909177435
+    }
+   },
+   "group_mean_bits_per_byte": 5.412971434867078,
+   "unweighted_bits_per_byte": 5.48716087076096,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s1-5000k|ckpt-2500000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.190303941638829,
+     "bits_per_byte": 3.4402309391895742
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.568210200632571,
+     "bits_per_byte": 3.2694078242246287
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.45087263047062,
+     "bits_per_byte": 9.55691173679791
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.712038911086924,
+     "bits_per_byte": 3.839259595616751
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.934346133142997,
+     "bits_per_byte": 4.062225652367522
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 11.402694768025157,
+     "bits_per_byte": 9.968768105754416
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.668052307965759,
+     "bits_per_byte": 6.66560743918246
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.656831607989097,
+     "bits_per_byte": 6.343523921181905
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.379427431502322,
+     "bits_per_byte": 3.973560638599986
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.602410518364333,
+     "bits_per_byte": 2.871999426069383
+    }
+   },
+   "group_mean_bits_per_byte": 5.399149527898453,
+   "unweighted_bits_per_byte": 5.452228954480057,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.766636269461331,
+     "bits_per_byte": 3.3913597173951313
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 4.14657493747828,
+     "bits_per_byte": 2.8715685770814416
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.382191571128999,
+     "bits_per_byte": 7.27403743121703
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.657049564337461,
+     "bits_per_byte": 4.014616462827774
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.283451262472936,
+     "bits_per_byte": 2.9636851978191125
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 11.335092762431314,
+     "bits_per_byte": 9.292646500370676
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.218617984485244,
+     "bits_per_byte": 5.279714439217622
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 6.200600591322916,
+     "bits_per_byte": 3.761501780518167
+    }
+   },
+   "group_mean_bits_per_byte": 4.85614126330587,
+   "unweighted_bits_per_byte": 5.280463664352532,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s1-5000k|ckpt-5000000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.046061371337928,
+     "bits_per_byte": 3.3600688408862047
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.322232095067103,
+     "bits_per_byte": 3.1249803126999507
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.595787642019843,
+     "bits_per_byte": 9.677857975517538
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.466338751857867,
+     "bits_per_byte": 3.698720080506585
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.714607647842945,
+     "bits_per_byte": 3.933500132374814
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.779056722889356,
+     "bits_per_byte": 8.549307926479406
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.788864556215833,
+     "bits_per_byte": 6.770625896065376
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.550424335842573,
+     "bits_per_byte": 6.2553677345491865
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.283221674679974,
+     "bits_per_byte": 3.9136368581948258
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.196683102044002,
+     "bits_per_byte": 2.664008793645537
+    }
+   },
+   "group_mean_bits_per_byte": 5.194807455091943,
+   "unweighted_bits_per_byte": 5.1462484440626906,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.522649547438077,
+     "bits_per_byte": 3.247871086938083
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.4129351530394465,
+     "bits_per_byte": 2.3635114495349816
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.425008481136574,
+     "bits_per_byte": 7.311193800579535
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.311765789878547,
+     "bits_per_byte": 3.8063887920115618
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.9327154397076494,
+     "bits_per_byte": 2.721013925851779
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 11.470134439765484,
+     "bits_per_byte": 9.403355305016964
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.23984945016429,
+     "bits_per_byte": 5.293353724572292
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.901062772820132,
+     "bits_per_byte": 3.579791634696573
+    }
+   },
+   "group_mean_bits_per_byte": 4.71580996490022,
+   "unweighted_bits_per_byte": 5.180167128426017,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s1-5000k|ckpt-614400.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 7.16615023218301,
+     "bits_per_byte": 3.9825527108301917
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.81612845720435,
+     "bits_per_byte": 4.002130470285123
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.346906905749915,
+     "bits_per_byte": 7.800939473610013
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.446762906278855,
+     "bits_per_byte": 4.259518802399822
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.587465926812548,
+     "bits_per_byte": 4.444831298086985
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.999627920930044,
+     "bits_per_byte": 7.867894879848845
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.5242930717645775,
+     "bits_per_byte": 6.54064185525206
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.667632161299482,
+     "bits_per_byte": 6.352471952403454
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.753525045334278,
+     "bits_per_byte": 4.206575210719161
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.932202659866819,
+     "bits_per_byte": 3.5536992505766656
+    }
+   },
+   "group_mean_bits_per_byte": 5.301125590401233,
+   "unweighted_bits_per_byte": 5.218994103329152,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.9766746179153,
+     "bits_per_byte": 4.102983464705529
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 8.202787707838294,
+     "bits_per_byte": 5.680559927520116
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.717761438824978,
+     "bits_per_byte": 6.6974472147091335
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.416610936539924,
+     "bits_per_byte": 4.472679386935738
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 6.692616105969994,
+     "bits_per_byte": 4.630566819265725
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.341846684691443,
+     "bits_per_byte": 7.658559194964805
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.19173048752785,
+     "bits_per_byte": 5.262441668273851
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.45660615154571,
+     "bits_per_byte": 4.523438802833416
+    }
+   },
+   "group_mean_bits_per_byte": 5.378584559901039,
+   "unweighted_bits_per_byte": 5.4057814847261465,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s2-5000k|ckpt-2500000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.219240886518063,
+     "bits_per_byte": 3.4563125038425704
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.6155564282665456,
+     "bits_per_byte": 3.2972074441198065
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.293380674661005,
+     "bits_per_byte": 7.756266418321726
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.667986169011006,
+     "bits_per_byte": 3.814061602135392
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.951399793250051,
+     "bits_per_byte": 4.072215897189961
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.514749686906786,
+     "bits_per_byte": 8.318238376339561
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.898678698964607,
+     "bits_per_byte": 5.996814081273139
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 6.753487644681021,
+     "bits_per_byte": 5.59512244996227
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.072311259886832,
+     "bits_per_byte": 3.78226686747209
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.583165308214219,
+     "bits_per_byte": 2.8621336312789922
+    }
+   },
+   "group_mean_bits_per_byte": 4.895063927193551,
+   "unweighted_bits_per_byte": 4.890220208627943,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.729934858233422,
+     "bits_per_byte": 3.3697756115500943
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.486565670571107,
+     "bits_per_byte": 2.4145017448138955
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.241649983683657,
+     "bits_per_byte": 6.284279307874631
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.445904229220613,
+     "bits_per_byte": 3.8872826447125486
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.070939440480115,
+     "bits_per_byte": 2.8166499912511065
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.271268428985934,
+     "bits_per_byte": 7.600698285078136
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 7.899678684233618,
+     "bits_per_byte": 5.074824951477557
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 6.136738938873142,
+     "bits_per_byte": 3.7227610624443708
+    }
+   },
+   "group_mean_bits_per_byte": 4.396346699900293,
+   "unweighted_bits_per_byte": 4.745749428204312,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s2-5000k|ckpt-5000000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.00725869592002,
+     "bits_per_byte": 3.3385044450577377
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.396340704633895,
+     "bits_per_byte": 3.1684936247391677
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.748477154381025,
+     "bits_per_byte": 8.136090474423632
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.446334311530566,
+     "bits_per_byte": 3.6872776201009
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.719256877211022,
+     "bits_per_byte": 3.936223708389065
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 10.503371213276692,
+     "bits_per_byte": 9.18253746889919
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.451438502752498,
+     "bits_per_byte": 6.477311567757689
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.209706662210868,
+     "bits_per_byte": 5.973090309145573
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.914757462440323,
+     "bits_per_byte": 3.6841311688192766
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.350470879841912,
+     "bits_per_byte": 2.7428460027583452
+    }
+   },
+   "group_mean_bits_per_byte": 5.0326506390090575,
+   "unweighted_bits_per_byte": 5.02157416224017,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.524219706171238,
+     "bits_per_byte": 3.248794497541551
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.213986540964665,
+     "bits_per_byte": 2.225736396267685
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.823180311712708,
+     "bits_per_byte": 6.788929355248994
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.250699582998328,
+     "bits_per_byte": 3.769562057120311
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.9256836782295554,
+     "bits_per_byte": 2.716148707099368
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.74394100010867,
+     "bits_per_byte": 7.988200990695408
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.115302452248084,
+     "bits_per_byte": 5.213343607968656
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.764929912837902,
+     "bits_per_byte": 3.4972086675035614
+    }
+   },
+   "group_mean_bits_per_byte": 4.430990534930692,
+   "unweighted_bits_per_byte": 4.798148485597697,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s2-5000k|ckpt-614400.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.966232000277362,
+     "bits_per_byte": 3.8714491376948463
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.755586973353846,
+     "bits_per_byte": 3.966583177015102
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.51784560584068,
+     "bits_per_byte": 7.943605113329322
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.399189241029074,
+     "bits_per_byte": 4.232306854848805
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.569343561976602,
+     "bits_per_byte": 4.434214992828398
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.563514380886456,
+     "bits_per_byte": 8.360870748416605
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 8.730864978273033,
+     "bits_per_byte": 7.58947855496739
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.554055159799661,
+     "bits_per_byte": 7.086854760222373
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 7.042568011605249,
+     "bits_per_byte": 4.386611705525411
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.732805081009047,
+     "bits_per_byte": 3.4514807983297313
+    }
+   },
+   "group_mean_bits_per_byte": 5.532345584317799,
+   "unweighted_bits_per_byte": 5.29869188061371,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.886076576132627,
+     "bits_per_byte": 4.049702741764191
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 7.870636474295887,
+     "bits_per_byte": 5.450539956951525
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.299597452579038,
+     "bits_per_byte": 7.202362535119436
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.414419726996136,
+     "bits_per_byte": 4.471357950791544
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 6.196290651503537,
+     "bits_per_byte": 4.287163261580825
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.566475071802635,
+     "bits_per_byte": 7.8427122706494705
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.367091885268973,
+     "bits_per_byte": 5.3750954143760525
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.660958927608422,
+     "bits_per_byte": 4.647406363667669
+    }
+   },
+   "group_mean_bits_per_byte": 5.415792561862589,
+   "unweighted_bits_per_byte": 5.443498962958366,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s3-5000k|ckpt-2500000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.2130172495060885,
+     "bits_per_byte": 3.4528537482136485
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.616404486648994,
+     "bits_per_byte": 3.29770538665629
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.03339947918479,
+     "bits_per_byte": 9.208488154764094
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.674701889077099,
+     "bits_per_byte": 3.8179029673370497
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.794314295304187,
+     "bits_per_byte": 3.9801932713910113
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.94239816518385,
+     "bits_per_byte": 7.817861955580577
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 7.7199068825749215,
+     "bits_per_byte": 6.710683062611817
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.8569386419825475,
+     "bits_per_byte": 6.5093083894742145
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.697205729616841,
+     "bits_per_byte": 3.5486244933866455
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.6254517009554394,
+     "bits_per_byte": 2.8838111744160466
+    }
+   },
+   "group_mean_bits_per_byte": 5.12274326038314,
+   "unweighted_bits_per_byte": 5.045520517108505,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.737637344749202,
+     "bits_per_byte": 3.374305445108651
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 4.982722492382903,
+     "bits_per_byte": 3.4506139532462305
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 7.395749734247251,
+     "bits_per_byte": 6.418006549041682
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.709130210039227,
+     "bits_per_byte": 4.046024343392325
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.041923842337724,
+     "bits_per_byte": 2.7965743341579925
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.963089448466816,
+     "bits_per_byte": 8.987673672526169
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.19617458361887,
+     "bits_per_byte": 5.26529659575014
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 6.277749203570624,
+     "bits_per_byte": 3.808302834393554
+    }
+   },
+   "group_mean_bits_per_byte": 4.768349715952092,
+   "unweighted_bits_per_byte": 5.197743177744965,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s3-5000k|ckpt-5000000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.019106134436278,
+     "bits_per_byte": 3.3450886006853184
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.29550992619259,
+     "bits_per_byte": 3.109290231892897
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 11.004924598912876,
+     "bits_per_byte": 9.184722986269385
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.493217231442342,
+     "bits_per_byte": 3.7140944640623528
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.682555826655682,
+     "bits_per_byte": 3.9147237794596217
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.735550652114794,
+     "bits_per_byte": 8.511272888309279
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 6.513647119518538,
+     "bits_per_byte": 5.662117699819171
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.062214410185411,
+     "bits_per_byte": 5.850896080930308
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.088419810223494,
+     "bits_per_byte": 3.7923004170735144
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.19753013441625,
+     "bits_per_byte": 2.6644430132513635
+    }
+   },
+   "group_mean_bits_per_byte": 4.974895016175322,
+   "unweighted_bits_per_byte": 5.03429588484591,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.477316248590125,
+     "bits_per_byte": 3.2212105665956163
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.4469722980738426,
+     "bits_per_byte": 2.387082709576836
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 6.728316368150819,
+     "bits_per_byte": 5.838810136429185
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.300660167432112,
+     "bits_per_byte": 3.7996914083925106
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.8882046886362347,
+     "bits_per_byte": 2.6902172980834487
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 11.007762008688381,
+     "bits_per_byte": 9.024296779112593
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.222291403675769,
+     "bits_per_byte": 5.282074276890833
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.837756308433725,
+     "bits_per_byte": 3.5413877131730658
+    }
+   },
+   "group_mean_bits_per_byte": 4.473096361031761,
+   "unweighted_bits_per_byte": 5.016561844156212,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s3-5000k|ckpt-614400.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 7.118131421168603,
+     "bits_per_byte": 3.955866493017254
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.845361828456028,
+     "bits_per_byte": 4.019295018542989
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 9.127681848500147,
+     "bits_per_byte": 7.617973983534137
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.229348374892505,
+     "bits_per_byte": 4.135158554059665
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.484159207356285,
+     "bits_per_byte": 4.384312945270501
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 8.903697703990977,
+     "bits_per_byte": 7.784028205658645
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 8.02637425053897,
+     "bits_per_byte": 6.977085935952381
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.08028539985442,
+     "bits_per_byte": 6.6943464801382895
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.906470737543583,
+     "bits_per_byte": 4.3018406540417455
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.851824105571709,
+     "bits_per_byte": 3.512494279779338
+    }
+   },
+   "group_mean_bits_per_byte": 5.338240254999495,
+   "unweighted_bits_per_byte": 5.163927840255589,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.985061447913717,
+     "bits_per_byte": 4.107915760776272
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 7.4688837212874235,
+     "bits_per_byte": 5.172319835841966
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.376963003409115,
+     "bits_per_byte": 7.269500097873673
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.231744953170939,
+     "bits_per_byte": 4.361193658449376
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 5.905360388963159,
+     "bits_per_byte": 4.085870971823159
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 9.160607347801664,
+     "bits_per_byte": 7.509976988804097
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.069680813124531,
+     "bits_per_byte": 5.1840358548554075
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.240995389942298,
+     "bits_per_byte": 4.392641753140351
+    }
+   },
+   "group_mean_bits_per_byte": 5.260431865195538,
+   "unweighted_bits_per_byte": 5.2986862345587475,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s4-5000k|ckpt-2500000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.214289791643162,
+     "bits_per_byte": 3.4535609572412915
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.582247968961024,
+     "bits_per_byte": 3.2776501836101426
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.318434775343444,
+     "bits_per_byte": 8.611777773814133
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.868755423965561,
+     "bits_per_byte": 3.928900818474839
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.965136305026208,
+     "bits_per_byte": 4.080262915530227
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 10.323453953584316,
+     "bits_per_byte": 9.025245400964032
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 8.677267627028474,
+     "bits_per_byte": 7.542887988180949
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.348265493802986,
+     "bits_per_byte": 6.916362350852959
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 5.990598667522905,
+     "bits_per_byte": 3.7313704595763104
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.5548357807558615,
+     "bits_per_byte": 2.8476108849835327
+    }
+   },
+   "group_mean_bits_per_byte": 5.341562973322842,
+   "unweighted_bits_per_byte": 5.180037975955199,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.718109058458672,
+     "bits_per_byte": 3.3628208568008726
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 4.986814809587574,
+     "bits_per_byte": 3.4534479474871564
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.186884709119193,
+     "bits_per_byte": 7.104550798422079
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.933181811673066,
+     "bits_per_byte": 4.181141445908845
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 4.02988621550718,
+     "bits_per_byte": 2.7882455977563194
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.188605915259593,
+     "bits_per_byte": 8.352742680315295
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.014067928610308,
+     "bits_per_byte": 5.14830963544351
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 6.842586533815065,
+     "bits_per_byte": 4.150952968380703
+    }
+   },
+   "group_mean_bits_per_byte": 4.817776491314347,
+   "unweighted_bits_per_byte": 5.104499439574477,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s4-5000k|ckpt-5000000.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.050544719584704,
+     "bits_per_byte": 3.3625604396017335
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 5.3145045386597785,
+     "bits_per_byte": 3.1204430318736316
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.648599201793608,
+     "bits_per_byte": 8.887333391629527
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 6.4775417842677925,
+     "bits_per_byte": 3.7051281705444374
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 6.732737650556053,
+     "bits_per_byte": 3.9441209119962233
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 10.309588783284186,
+     "bits_per_byte": 9.013123821786415
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 8.312899452744613,
+     "bits_per_byte": 7.2261536838798675
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 7.986555546521303,
+     "bits_per_byte": 6.616693268315384
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.00688926086821,
+     "bits_per_byte": 3.741517398496987
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 5.199543292054954,
+     "bits_per_byte": 2.66547503108797
+    }
+   },
+   "group_mean_bits_per_byte": 5.228254914921218,
+   "unweighted_bits_per_byte": 5.114656127293098,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 5.451879963575892,
+     "bits_per_byte": 3.206251483288372
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 3.4626871395067913,
+     "bits_per_byte": 2.3979654852490673
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.315413503115108,
+     "bits_per_byte": 7.216087650160907
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 6.368226538545587,
+     "bits_per_byte": 3.840438148098163
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 3.9216782081144688,
+     "bits_per_byte": 2.7133773548035243
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.544121876463961,
+     "bits_per_byte": 8.644198976435016
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 7.9995039627986895,
+     "bits_per_byte": 5.13895361223705
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 5.964341737825614,
+     "bits_per_byte": 3.618178874131178
+    }
+   },
+   "group_mean_bits_per_byte": 4.59693144805041,
+   "unweighted_bits_per_byte": 4.982091598558241,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ },
+ "ref-s4-5000k|ckpt-614400.json": {
+  "params": 224320,
+  "d_model": 64,
+  "n_layer": 3,
+  "val": {
+   "split": "val",
+   "groups": {
+    "src7-algorithms-python::english": {
+     "documents": 14,
+     "windows_tokens": 3584,
+     "bytes_per_token": 1.7993861607142858,
+     "bits_per_token": 6.917676509488261,
+     "bits_per_byte": 3.8444646627393277
+    },
+    "src7-biology-textbook::english": {
+     "documents": 4,
+     "windows_tokens": 1024,
+     "bytes_per_token": 1.703125,
+     "bits_per_token": 6.621194644073699,
+     "bits_per_byte": 3.887673919456117
+    },
+    "src7-dialogue-corpus::chinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.1981770833333334,
+     "bits_per_token": 10.104437810111666,
+     "bits_per_byte": 8.43317565547246
+    },
+    "src7-dialogue-corpus::french": {
+     "documents": 5,
+     "windows_tokens": 1152,
+     "bytes_per_token": 1.7482638888888888,
+     "bits_per_token": 7.310926900358734,
+     "bits_per_byte": 4.181821146580567
+    },
+    "src7-dialogue-corpus::german": {
+     "documents": 5,
+     "windows_tokens": 1280,
+     "bytes_per_token": 1.70703125,
+     "bits_per_token": 7.52681371376477,
+     "bits_per_byte": 4.409300482205449
+    },
+    "src7-dialogue-corpus::japanese": {
+     "documents": 17,
+     "windows_tokens": 4352,
+     "bytes_per_token": 1.1438419117647058,
+     "bits_per_token": 9.565520591329312,
+     "bits_per_byte": 8.362624671246518
+    },
+    "src7-dialogue-corpus::tamil": {
+     "documents": 2,
+     "windows_tokens": 512,
+     "bytes_per_token": 1.150390625,
+     "bits_per_token": 8.340084856995906,
+     "bits_per_byte": 7.2497851388487335
+    },
+    "src7-dialogue-corpus::telugu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.20703125,
+     "bits_per_token": 8.294344328041396,
+     "bits_per_byte": 6.871689799283486
+    },
+    "src7-dialogue-corpus::urdu": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.60546875,
+     "bits_per_token": 6.803072352040794,
+     "bits_per_byte": 4.237436793485263
+    },
+    "src7-euclid-heath::english": {
+     "documents": 15,
+     "windows_tokens": 3712,
+     "bytes_per_token": 1.9507004310344827,
+     "bits_per_token": 6.774175894142461,
+     "bits_per_byte": 3.472688982054525
+    }
+   },
+   "group_mean_bits_per_byte": 5.495066125137246,
+   "unweighted_bits_per_byte": 5.351743229533871,
+   "total_tokens_scored": 19968,
+   "total_bytes": 30521
+  },
+  "test": {
+   "split": "test",
+   "groups": {
+    "src7-biology-textbook::english": {
+     "documents": 10,
+     "windows_tokens": 2560,
+     "bytes_per_token": 1.700390625,
+     "bits_per_token": 6.74645385391439,
+     "bits_per_byte": 3.967590596375106
+    },
+    "src7-dialogue-corpus::hindi": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4440104166666667,
+     "bits_per_token": 8.526017607757897,
+     "bits_per_byte": 5.904401733776433
+    },
+    "src7-dialogue-corpus::oriya": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.15234375,
+     "bits_per_token": 8.319426236586413,
+     "bits_per_byte": 7.219569886664819
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "documents": 12,
+     "windows_tokens": 3072,
+     "bytes_per_token": 1.658203125,
+     "bits_per_token": 7.337514096732992,
+     "bits_per_byte": 4.424979054802464
+    },
+    "src7-dialogue-corpus::russian": {
+     "documents": 3,
+     "windows_tokens": 768,
+     "bytes_per_token": 1.4453125,
+     "bits_per_token": 5.9515162271123625,
+     "bits_per_byte": 4.117805822002067
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "documents": 15,
+     "windows_tokens": 3840,
+     "bytes_per_token": 1.2197916666666666,
+     "bits_per_token": 10.021570802608771,
+     "bits_per_byte": 8.215805269431614
+    },
+    "src7-dialogue-corpus::turkish": {
+     "documents": 6,
+     "windows_tokens": 1536,
+     "bytes_per_token": 1.556640625,
+     "bits_per_token": 8.100900164902892,
+     "bits_per_byte": 5.204091448469613
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "documents": 1,
+     "windows_tokens": 256,
+     "bytes_per_token": 1.6484375,
+     "bits_per_token": 7.346236737277221,
+     "bits_per_byte": 4.456484845362485
+    }
+   },
+   "group_mean_bits_per_byte": 5.438841082110574,
+   "unweighted_bits_per_byte": 5.493130568940283,
+   "total_tokens_scored": 13568,
+   "total_bytes": 20048
+  }
+ }
+}

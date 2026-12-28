@@ -1,0 +1,9 @@
+v0.2.7 Phase 3 checkpoint
+HEAD 74485ec39f18294953f3fb8decf1a0e23161ee6f
+Range: cc24bb1 -> HEAD; 16 patches.
+Phases: 0, 1, 2, 2-closure, 3.
+Restore: tar -xzf skyla-prime-v027-phase3-tree.tar.gz -C <target>
+     or: git am 00*.patch   (against a repo at cc24bb1)
+Verified: 506 passed / 79 skipped (full suite).
+Focused phase 3: 65 passed as root; 53 passed / 12 skipped unprivileged.
+Host firewall and live namespaces unchanged throughout.

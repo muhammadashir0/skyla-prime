@@ -1,0 +1,62 @@
+{
+ "schema": "skyla-m13-independent-review-status/1",
+ "INDEPENDENT_REVIEW_STATUS": "NOT VERIFIED",
+ "n_independent_reviewers": 0,
+ "reviewers_sought": [
+  {
+   "approach": "academic contacts",
+   "attempted": false,
+   "reason": "no contact channel available to the agent; no email access, no affiliation, no address book"
+  },
+  {
+   "approach": "university research groups",
+   "attempted": false,
+   "reason": "would require unsolicited contact, which is prohibited without explicit authorization"
+  },
+  {
+   "approach": "subject-matter experts",
+   "attempted": false,
+   "reason": "same as above"
+  },
+  {
+   "approach": "knowledge-engineering communities",
+   "attempted": false,
+   "reason": "posting the package is publishing the benchmark; requires authorization"
+  },
+  {
+   "approach": "research collaborators",
+   "attempted": false,
+   "reason": "the project has one contributor; none exist"
+  },
+  {
+   "approach": "professional communities",
+   "attempted": false,
+   "reason": "same as communities above"
+  }
+ ],
+ "invitations_drafted": 2,
+ "invitations_sent": 0,
+ "invitation_location": "docs/m13/M13_REVIEWER_INVITATION.md",
+ "responses_received": 0,
+ "reason_review_outstanding": "No reviewer is reachable from this environment. The agent has no messaging capability, no contact list and no authorization to contact anyone. Recruitment is only possible through the project owner, who must send the drafted invitation themselves.",
+ "ready_for_external_review": {
+  "core_set_questions": 15,
+  "full_set_questions": 41,
+  "estimated_core_minutes": 40,
+  "reviewer_booklet": "benchmarks/m13/review_package/core_review.html",
+  "briefing": "docs/m13/M13_REVIEWER_BRIEFING.md",
+  "instructions": "docs/m12/M12_BLIND_REVIEW_INSTRUCTIONS.md",
+  "response_schema": "benchmarks/m12/reviewer_response_schema.json",
+  "validator": "tools/m12_validate_responses.py",
+  "comparison_tool": "tools/m13_compare.py",
+  "agreement_tool": "tools/m12_agreement.py",
+  "machine_tested_blindness": "PASS (14/14 M12 checks, 23 M12 tests)"
+ },
+ "what_this_milestone_cannot_claim": [
+  "that any independent party has reviewed the benchmark",
+  "that the author's answerability labels are correct",
+  "that the engine's accuracy has been confirmed by anyone other than its author",
+  "that the 15 core questions are free of bias introduced by their stratification"
+ ],
+ "self_review_disclosure": "The agent inspected the package while auditing its blindness. That is author review and is NOT counted as independent validation anywhere in this milestone."
+}

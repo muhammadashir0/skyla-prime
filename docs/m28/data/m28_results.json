@@ -1,0 +1,119 @@
+{
+ "ladder": [
+  {
+   "name": "Ref_M27_Task3",
+   "n": 400,
+   "model_acc": 1.0,
+   "best_fixed_slot": {
+    "slot": 2,
+    "acc": 0.5375
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.1375,
+   "ngram5": 0.53,
+   "train_loss": 0.0005003297958312816,
+   "secs": 0.0
+  },
+  {
+   "name": "Test1_rand_pos",
+   "n": 400,
+   "model_acc": 0.5625,
+   "best_fixed_slot": {
+    "slot": 2,
+    "acc": 0.2725
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.1375,
+   "ngram5": 0.565
+  },
+  {
+   "name": "Test2_long_gap",
+   "n": 400,
+   "model_acc": 0.8275,
+   "best_fixed_slot": {
+    "slot": 2,
+    "acc": 1.0
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.1375,
+   "ngram5": 0.345
+  },
+  {
+   "name": "Test3_long_seq",
+   "n": 400,
+   "model_acc": 0.16,
+   "best_fixed_slot": {
+    "slot": 3,
+    "acc": 0.19
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.06,
+   "ngram5": 0.0625
+  },
+  {
+   "name": "Test4_unseen_AB",
+   "n": 0,
+   "note": "all 56 (A,B) pairs covered in 3000 train eps"
+  },
+  {
+   "name": "Test5_remap_ids",
+   "n": 400,
+   "model_acc": 0.0,
+   "best_fixed_slot": {
+    "slot": 2,
+    "acc": 0.5375
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.0,
+   "ngram5": 0.0
+  },
+  {
+   "name": "Test6_full_TaskC",
+   "n": 400,
+   "model_acc": 0.0425,
+   "best_fixed_slot": {
+    "slot": 7,
+    "acc": 0.125
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.0125,
+   "ngram5": 0.01
+  },
+  {
+   "name": "Test7_M25_TaskD",
+   "n": 400,
+   "model_acc": 0.0,
+   "best_fixed_slot": {
+    "slot": 3,
+    "acc": 0.525
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.0,
+   "ngram5": 0.0
+  }
+ ],
+ "counterfactuals": {
+  "CF1_earlier_cont": {
+   "n": 400,
+   "changed_rate": 1.0,
+   "tracked_to_C_rate": 0.825,
+   "stayed_at_B_rate": 0.0
+  },
+  "CF2_two_pattern_query": {
+   "n": 400,
+   "query_A_to_B": 0.0,
+   "query_C_to_D": 0.0
+  },
+  "CF3_distractor_prepend": {
+   "n": 400,
+   "acc_preserved": 0.545
+  }
+ }
+}

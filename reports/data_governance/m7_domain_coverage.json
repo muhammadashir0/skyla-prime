@@ -1,0 +1,173 @@
+{
+  "corpora": {
+    "language": {
+      "by_leaf": {
+        "language.dialogue": 20
+      },
+      "fingerprint": "6cc5f70696c7533c6b0d83700a755aab0fdc7a009bcbb031dbf4e38eb88d199f",
+      "human_review": "NOT_ASSESSED",
+      "language": {
+        "latin": 20
+      },
+      "length": {
+        "200-599": 9,
+        "50-199": 1,
+        "600-1999": 6,
+        "<50": 0,
+        ">=2000": 4
+      },
+      "licence": {
+        "by_licence": {
+          "BSD-3-Clause": 20
+        },
+        "n_unverified": 0,
+        "unverified_fraction": 0.0
+      },
+      "n_bytes": 224610,
+      "n_documents": 20,
+      "quarantine": {
+        "reason": "skipped",
+        "status": "NOT_ASSESSED"
+      },
+      "version": "skyla-language-v7-6cc5f70696c7"
+    },
+    "mathematics": {
+      "by_leaf": {
+        "mathematics.algebra": 1,
+        "mathematics.arithmetic": 8,
+        "mathematics.geometry": 106,
+        "mathematics.probability": 2,
+        "mathematics.reasoning": 38,
+        "mathematics.statistics": 4
+      },
+      "fingerprint": "c8b4ff0b5f5dff954ed34b123529db4a667f08dec31fb71871046a50d6f0bfb4",
+      "human_review": "NOT_ASSESSED",
+      "language": {
+        "latin": 159
+      },
+      "length": {
+        "200-599": 96,
+        "50-199": 51,
+        "600-1999": 9,
+        "<50": 2,
+        ">=2000": 1
+      },
+      "licence": {
+        "by_licence": {
+          "MIT": 57,
+          "PD-US": 102
+        },
+        "n_unverified": 0,
+        "unverified_fraction": 0.0
+      },
+      "n_bytes": 277308,
+      "n_documents": 159,
+      "quarantine": {
+        "reason": "skipped",
+        "status": "NOT_ASSESSED"
+      },
+      "version": "skyla-mathematics-v7-c8b4ff0b5f5d"
+    },
+    "multilingual": {
+      "by_leaf": {
+        "multilingual.bengali": 5,
+        "multilingual.chinese": 15,
+        "multilingual.dutch": 16,
+        "multilingual.french": 5,
+        "multilingual.german": 5,
+        "multilingual.hebrew": 3,
+        "multilingual.hindi": 3,
+        "multilingual.hinglish": 1,
+        "multilingual.indonesian": 4,
+        "multilingual.italian": 18,
+        "multilingual.japanese": 17,
+        "multilingual.korean": 18,
+        "multilingual.marathi": 2,
+        "multilingual.oriya": 3,
+        "multilingual.persian": 17,
+        "multilingual.portuguese": 12,
+        "multilingual.russian": 3,
+        "multilingual.spanish": 9,
+        "multilingual.swedish": 5,
+        "multilingual.tamil": 2,
+        "multilingual.telugu": 1,
+        "multilingual.thai": 1,
+        "multilingual.traditionalchinese": 15,
+        "multilingual.turkish": 6,
+        "multilingual.ukrainian": 18,
+        "multilingual.urdu": 1,
+        "multilingual.yoruba": 1
+      },
+      "fingerprint": "7728a31858c5ddcfe231b31eab6a99472d39723d84cf38125a2300dad3611e99",
+      "human_review": "NOT_ASSESSED",
+      "language": {
+        "arabic": 18,
+        "cyrillic": 21,
+        "devanagari": 5,
+        "han": 30,
+        "hangul": 18,
+        "hiragana": 16,
+        "katakana": 1,
+        "latin": 82,
+        "other": 15
+      },
+      "length": {
+        "200-599": 94,
+        "50-199": 61,
+        "600-1999": 40,
+        "<50": 8,
+        ">=2000": 3
+      },
+      "licence": {
+        "by_licence": {
+          "BSD-3-Clause": 206
+        },
+        "n_unverified": 0,
+        "unverified_fraction": 0.0
+      },
+      "n_bytes": 792843,
+      "n_documents": 206,
+      "quarantine": {
+        "reason": "skipped",
+        "status": "NOT_ASSESSED"
+      },
+      "version": "skyla-multilingual-v7-7728a31858c5"
+    },
+    "science": {
+      "by_leaf": {
+        "science.biology": 55,
+        "science.physics": 14
+      },
+      "fingerprint": "91be3fbd0ed19f19a628b301c0fbd9c21e75b1e0d97a27d9088db224939c07f9",
+      "human_review": "NOT_ASSESSED",
+      "language": {
+        "latin": 69
+      },
+      "length": {
+        "200-599": 10,
+        "50-199": 1,
+        "600-1999": 14,
+        "<50": 0,
+        ">=2000": 44
+      },
+      "licence": {
+        "by_licence": {
+          "CC-BY-4.0": 55,
+          "MIT": 14
+        },
+        "n_unverified": 0,
+        "unverified_fraction": 0.0
+      },
+      "n_bytes": 3631644,
+      "n_documents": 69,
+      "quarantine": {
+        "reason": "skipped",
+        "status": "NOT_ASSESSED"
+      },
+      "version": "skyla-science-v7-91be3fbd0ed1"
+    }
+  },
+  "schema": "skyla-domain-coverage-v2/1",
+  "taxonomy_id": "tax-90beb0285d2f",
+  "taxonomy_version": "2"
+}

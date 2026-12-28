@@ -1,0 +1,36 @@
+{
+  "corpus_sha256": "16c279d10dea09e0d3378d4d7ac2f2ea4d908e6a936231d6899e86494d0d28d3",
+  "corpus_version": "v2-790d32e5d31f",
+  "n_test_docs": 5,
+  "note": "Byte counts differ per row because each model tokenises independently; every model scores the same documents. The skyla row is the only one whose byte count comes from the shared scorer.",
+  "results": {
+    "bigram": {
+      "bits_per_byte": 3.851860241207296,
+      "n_bytes": 4214,
+      "nll_nats": 11250.984162561363
+    },
+    "skyla-v0.1": {
+      "bits_per_byte": 4.019220204568732,
+      "n_bytes": 4209,
+      "n_tokens": 2044,
+      "nll_nats": 11725.900042330428
+    },
+    "trigram": {
+      "bits_per_byte": 2.9564134297554285,
+      "n_bytes": 4214,
+      "nll_nats": 8635.453675166702
+    },
+    "uniform": {
+      "bits_per_byte": 7.076815597050832,
+      "n_bytes": 4214,
+      "nll_nats": 20670.827916339542
+    },
+    "unigram": {
+      "bits_per_byte": 4.928007475513802,
+      "n_bytes": 4214,
+      "nll_nats": 14394.326530033075
+    }
+  },
+  "schema": "skyla-baseline-comparison/1",
+  "test_bytes": 4214
+}

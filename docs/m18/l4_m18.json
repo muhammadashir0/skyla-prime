@@ -1,0 +1,57 @@
+{
+ "schema": "m17-learning-verification-v1",
+ "generated_at": "2026-12-04T03:10:31+00:00",
+ "seed": 1,
+ "quick": false,
+ "uniform_loss": 6.2383,
+ "levels": [
+  {
+   "level": "L4",
+   "name": "natural-language modelling (in vs out of distribution)",
+   "status": "PASS",
+   "criteria": [
+    {
+     "check": "held-out IN-DISTRIBUTION bits/token < token-bigram",
+     "value": "5.537 vs 6.167",
+     "pass": true
+    },
+    {
+     "check": "in-distribution generalisation gap < 1.0 nat",
+     "value": -0.1011,
+     "pass": true
+    },
+    {
+     "check": "val loss < uniform",
+     "value": 3.838,
+     "pass": true
+    },
+    {
+     "check": "out-of-distribution languages (informational; not a gate)",
+     "value": 13.132,
+     "pass": true,
+     "informational": true
+    }
+   ],
+   "metrics": {
+    "train_in_sample_loss": 3.9392,
+    "val_in_distribution_loss": 3.838,
+    "val_ood_loss": 9.1024,
+    "val_in_distribution_bits": 5.537,
+    "bigram_bits": 6.167,
+    "generalisation_gap": -0.1011,
+    "distribution_mismatch": 5.2644,
+    "in_dist_docs": 43,
+    "ood_docs": 36,
+    "checkpoint": "benchmarks/m17/runs/lvl4-english/final.json",
+    "steps": null,
+    "tokens": 11999232,
+    "epochs": 6.71,
+    "reported_training_loss": 3.5770075882807952,
+    "duration_s": 1.1
+   },
+   "notes": "In-distribution documents only are gated. The OOD rows are reported because the training split contains no such language; scoring them as a failure of language modelling would conflate data coverage with model quality."
+  }
+ ],
+ "highest_passing_level": "L4",
+ "promotion_rule": "a FAIL blocks all higher levels; they report BLOCKED"
+}

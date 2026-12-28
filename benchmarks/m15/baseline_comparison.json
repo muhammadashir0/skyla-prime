@@ -1,0 +1,266 @@
+{
+ "ref-5M": {
+  "val": {
+   "groups": {
+    "src7-algorithms-python::english": {
+     "model_bpb": 3.3600688408862047,
+     "token_bigram_bpb": 3.3317003382015136
+    },
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.1249803126999507,
+     "token_bigram_bpb": 3.077510507660185
+    },
+    "src7-dialogue-corpus::chinese": {
+     "model_bpb": 9.677857975517538,
+     "token_bigram_bpb": 9.389862016230456
+    },
+    "src7-dialogue-corpus::french": {
+     "model_bpb": 3.698720080506585,
+     "token_bigram_bpb": 3.918855484093494
+    },
+    "src7-dialogue-corpus::german": {
+     "model_bpb": 3.933500132374814,
+     "token_bigram_bpb": 4.295993745271617
+    },
+    "src7-dialogue-corpus::japanese": {
+     "model_bpb": 8.549307926479406,
+     "token_bigram_bpb": 10.110044092784179
+    },
+    "src7-dialogue-corpus::tamil": {
+     "model_bpb": 6.770625896065376,
+     "token_bigram_bpb": 9.605747026054201
+    },
+    "src7-dialogue-corpus::telugu": {
+     "model_bpb": 6.2553677345491865,
+     "token_bigram_bpb": 8.43452840621082
+    },
+    "src7-dialogue-corpus::urdu": {
+     "model_bpb": 3.9136368581948258,
+     "token_bigram_bpb": 4.181021366685029
+    },
+    "src7-euclid-heath::english": {
+     "model_bpb": 2.664008793645537,
+     "token_bigram_bpb": 2.739617960739625
+    }
+   },
+   "model_group_mean_bpb": 5.194807455091943,
+   "token_bigram_group_mean_bpb": 5.908488094393111,
+   "byte_bigram_group_mean_bpb": 4.947300924921336
+  },
+  "test": {
+   "groups": {
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.247871086938083,
+     "token_bigram_bpb": 3.1448951389591002
+    },
+    "src7-dialogue-corpus::hindi": {
+     "model_bpb": 2.3635114495349816,
+     "token_bigram_bpb": 3.4196123997133787
+    },
+    "src7-dialogue-corpus::oriya": {
+     "model_bpb": 7.311193800579535,
+     "token_bigram_bpb": 9.601361279590673
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "model_bpb": 3.8063887920115618,
+     "token_bigram_bpb": 4.29695340670307
+    },
+    "src7-dialogue-corpus::russian": {
+     "model_bpb": 2.721013925851779,
+     "token_bigram_bpb": 3.2417494937783227
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "model_bpb": 9.403355305016964,
+     "token_bigram_bpb": 9.17047673711276
+    },
+    "src7-dialogue-corpus::turkish": {
+     "model_bpb": 5.293353724572292,
+     "token_bigram_bpb": 5.560139763225135
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "model_bpb": 3.579791634696573,
+     "token_bigram_bpb": 4.411324187563739
+    }
+   },
+   "model_group_mean_bpb": 4.71580996490022,
+   "token_bigram_group_mean_bpb": 5.355814050830773,
+   "byte_bigram_group_mean_bpb": 4.561321795313281
+  }
+ },
+ "mid-5M": {
+  "val": {
+   "groups": {
+    "src7-algorithms-python::english": {
+     "model_bpb": 3.3147602281590127,
+     "token_bigram_bpb": 3.3317003382015136
+    },
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.079084461242329,
+     "token_bigram_bpb": 3.077510507660185
+    },
+    "src7-dialogue-corpus::chinese": {
+     "model_bpb": 9.513621305514924,
+     "token_bigram_bpb": 9.389862016230456
+    },
+    "src7-dialogue-corpus::french": {
+     "model_bpb": 3.6500580232066646,
+     "token_bigram_bpb": 3.918855484093494
+    },
+    "src7-dialogue-corpus::german": {
+     "model_bpb": 3.899510468965766,
+     "token_bigram_bpb": 4.295993745271617
+    },
+    "src7-dialogue-corpus::japanese": {
+     "model_bpb": 8.37910045554015,
+     "token_bigram_bpb": 10.110044092784179
+    },
+    "src7-dialogue-corpus::tamil": {
+     "model_bpb": 6.302315688978378,
+     "token_bigram_bpb": 9.605747026054201
+    },
+    "src7-dialogue-corpus::telugu": {
+     "model_bpb": 6.55372995655756,
+     "token_bigram_bpb": 8.43452840621082
+    },
+    "src7-dialogue-corpus::urdu": {
+     "model_bpb": 3.6690944311040434,
+     "token_bigram_bpb": 4.181021366685029
+    },
+    "src7-euclid-heath::english": {
+     "model_bpb": 2.5511018166131083,
+     "token_bigram_bpb": 2.739617960739625
+    }
+   },
+   "model_group_mean_bpb": 5.091237683588193,
+   "token_bigram_group_mean_bpb": 5.908488094393111,
+   "byte_bigram_group_mean_bpb": 4.947300924921336
+  },
+  "test": {
+   "groups": {
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.178191389887392,
+     "token_bigram_bpb": 3.1448951389591002
+    },
+    "src7-dialogue-corpus::hindi": {
+     "model_bpb": 2.146591201586292,
+     "token_bigram_bpb": 3.4196123997133787
+    },
+    "src7-dialogue-corpus::oriya": {
+     "model_bpb": 7.01704270695421,
+     "token_bigram_bpb": 9.601361279590673
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "model_bpb": 3.773834777020047,
+     "token_bigram_bpb": 4.29695340670307
+    },
+    "src7-dialogue-corpus::russian": {
+     "model_bpb": 2.6757915741498577,
+     "token_bigram_bpb": 3.2417494937783227
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "model_bpb": 9.244620934636469,
+     "token_bigram_bpb": 9.17047673711276
+    },
+    "src7-dialogue-corpus::turkish": {
+     "model_bpb": 5.244727268224362,
+     "token_bigram_bpb": 5.560139763225135
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "model_bpb": 3.5205333467946534,
+     "token_bigram_bpb": 4.411324187563739
+    }
+   },
+   "model_group_mean_bpb": 4.60016664990666,
+   "token_bigram_group_mean_bpb": 5.355814050830773,
+   "byte_bigram_group_mean_bpb": 4.561321795313281
+  }
+ },
+ "large-5M": {
+  "val": {
+   "groups": {
+    "src7-algorithms-python::english": {
+     "model_bpb": 3.300498472995224,
+     "token_bigram_bpb": 3.3317003382015136
+    },
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.038784707236307,
+     "token_bigram_bpb": 3.077510507660185
+    },
+    "src7-dialogue-corpus::chinese": {
+     "model_bpb": 8.376221507651724,
+     "token_bigram_bpb": 9.389862016230456
+    },
+    "src7-dialogue-corpus::french": {
+     "model_bpb": 3.661268566734595,
+     "token_bigram_bpb": 3.918855484093494
+    },
+    "src7-dialogue-corpus::german": {
+     "model_bpb": 3.877413863140974,
+     "token_bigram_bpb": 4.295993745271617
+    },
+    "src7-dialogue-corpus::japanese": {
+     "model_bpb": 9.06591506748385,
+     "token_bigram_bpb": 10.110044092784179
+    },
+    "src7-dialogue-corpus::tamil": {
+     "model_bpb": 6.017053748120655,
+     "token_bigram_bpb": 9.605747026054201
+    },
+    "src7-dialogue-corpus::telugu": {
+     "model_bpb": 5.669065155983447,
+     "token_bigram_bpb": 8.43452840621082
+    },
+    "src7-dialogue-corpus::urdu": {
+     "model_bpb": 3.6651782583927743,
+     "token_bigram_bpb": 4.181021366685029
+    },
+    "src7-euclid-heath::english": {
+     "model_bpb": 2.5191910590939286,
+     "token_bigram_bpb": 2.739617960739625
+    }
+   },
+   "model_group_mean_bpb": 4.919059040683347,
+   "token_bigram_group_mean_bpb": 5.908488094393111,
+   "byte_bigram_group_mean_bpb": 4.947300924921336
+  },
+  "test": {
+   "groups": {
+    "src7-biology-textbook::english": {
+     "model_bpb": 3.1409350855544447,
+     "token_bigram_bpb": 3.1448951389591002
+    },
+    "src7-dialogue-corpus::hindi": {
+     "model_bpb": 2.1742504428222422,
+     "token_bigram_bpb": 3.4196123997133787
+    },
+    "src7-dialogue-corpus::oriya": {
+     "model_bpb": 6.267805416644276,
+     "token_bigram_bpb": 9.601361279590673
+    },
+    "src7-dialogue-corpus::portuguese": {
+     "model_bpb": 3.7170683880365876,
+     "token_bigram_bpb": 4.29695340670307
+    },
+    "src7-dialogue-corpus::russian": {
+     "model_bpb": 2.6784223067165938,
+     "token_bigram_bpb": 3.2417494937783227
+    },
+    "src7-dialogue-corpus::traditionalchinese": {
+     "model_bpb": 8.290020674799328,
+     "token_bigram_bpb": 9.17047673711276
+    },
+    "src7-dialogue-corpus::turkish": {
+     "model_bpb": 5.099121685992608,
+     "token_bigram_bpb": 5.560139763225135
+    },
+    "src7-dialogue-corpus::yoruba": {
+     "model_bpb": 3.4625786418475952,
+     "token_bigram_bpb": 4.411324187563739
+    }
+   },
+   "model_group_mean_bpb": 4.353775330301709,
+   "token_bigram_group_mean_bpb": 5.355814050830773,
+   "byte_bigram_group_mean_bpb": 4.561321795313281
+  }
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "checkpoint": "checkpoints/m14-native-v1/params.json",
+ "weights_sha256": "9a054db6e83d28926145f345303c72f6dfc938e85493e1f7ce972410b56f454e",
+ "step": 600,
+ "parameters": 224320,
+ "config": {
+  "vocab_size": 512,
+  "d_model": 64,
+  "n_layer": 3,
+  "ctx": 128,
+  "seed": 1337,
+  "batch_size": 8,
+  "steps": 600,
+  "lr": 0.05,
+  "warmup": 100,
+  "schedule": "cosine",
+  "min_lr_ratio": 0.1,
+  "momentum": 0.9,
+  "nesterov": false,
+  "weight_decay": 0.0,
+  "clip": 1.0,
+  "eval_every": 50,
+  "eval_batches": 10
+ },
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+ "vocab_fingerprint": "b1754fd1349a8e811ad08d5fd7125c4a48c12d3eb041a4eda3786d050ea51b87",
+ "sizes": {
+  "train": {
+   "bytes": 3768694,
+   "tokens": 2144351,
+   "bytes_per_token": 1.7574986557704406
+  },
+  "val": {
+   "bytes": 502126,
+   "tokens": 326420,
+   "bytes_per_token": 1.5382819680166657
+  },
+  "test": {
+   "bytes": 594861,
+   "tokens": 346717,
+   "bytes_per_token": 1.7156960864336044
+  }
+ },
+ "model": {
+  "val": {
+   "loss_per_token": 5.134335334319414,
+   "bits_per_token": 7.407280125083597,
+   "bits_per_byte": 4.815294126234825,
+   "perplexity_per_token": 169.75145440396386,
+   "tokens_evaluated": 326400,
+   "eval_seconds": 1875.6,
+   "tokens_per_second": 174.02
+  },
+  "test": {
+   "loss_per_token": 4.566564697471721,
+   "bits_per_token": 6.588160242941061,
+   "bits_per_byte": 3.839934295493898,
+   "perplexity_per_token": 96.21302056984656,
+   "tokens_evaluated": 346624,
+   "eval_seconds": 1980.9,
+   "tokens_per_second": 174.99
+  }
+ },
+ "baselines": {
+  "val": {
+   "uniform_byte": {
+    "nll_nats": 2784372.2243093,
+    "n_bytes": 502126,
+    "bits_per_byte": 7.999984067743953,
+    "nats_per_byte": 5.545166401081203,
+    "note": "log2(256)=8.0 bits/byte by construction"
+   },
+   "unigram_byte": {
+    "nll_nats": 2446937.920876198,
+    "n_bytes": 502126,
+    "bits_per_byte": 7.030476820183065,
+    "nats_per_byte": 4.873155185901941
+   },
+   "bigram_byte": {
+    "nll_nats": 2013672.690762023,
+    "n_bytes": 502126,
+    "bits_per_byte": 5.785630708100967,
+    "nats_per_byte": 4.010293613081225
+   },
+   "_tokenizer": {
+    "vocab_size": 512,
+    "bytes_per_token": 1.5382819680166657,
+    "train_tokens": 2144351,
+    "eval_tokens": 326420
+   },
+   "unigram_token": {
+    "nll_nats": 2210620.8340794435,
+    "n_bytes": 502126,
+    "bits_per_byte": 6.35149686455638,
+    "nats_per_byte": 4.402522144002588,
+    "loss_per_token": 6.772320427913251,
+    "bits_per_token": 9.77039309666147
+   },
+   "bigram_token": {
+    "nll_nats": 1786757.9211792499,
+    "n_bytes": 502126,
+    "bits_per_byte": 5.13366523970951,
+    "nats_per_byte": 3.5583855868432424,
+    "loss_per_token": 5.47380038349136,
+    "bits_per_token": 7.897024668079092
+   }
+  },
+  "test": {
+   "uniform_byte": {
+    "nll_nats": 3298604.2546231123,
+    "n_bytes": 594861,
+    "bits_per_byte": 7.999986551480093,
+    "nats_per_byte": 5.545168122675906,
+    "note": "log2(256)=8.0 bits/byte by construction"
+   },
+   "unigram_byte": {
+    "nll_nats": 2374148.616064669,
+    "n_bytes": 594861,
+    "bits_per_byte": 5.757937458885174,
+    "nats_per_byte": 3.9910981154667544
+   },
+   "bigram_byte": {
+    "nll_nats": 1844224.4733580349,
+    "n_bytes": 594861,
+    "bits_per_byte": 4.472731448186546,
+    "nats_per_byte": 3.100261192712306
+   },
+   "_tokenizer": {
+    "vocab_size": 512,
+    "bytes_per_token": 1.7156960864336044,
+    "train_tokens": 2144351,
+    "eval_tokens": 346717
+   },
+   "unigram_token": {
+    "nll_nats": 2073568.096429346,
+    "n_bytes": 594861,
+    "bits_per_byte": 5.028950308835484,
+    "nats_per_byte": 3.4858027277453822,
+    "loss_per_token": 5.9805780980723355,
+    "bits_per_token": 8.628150363738108
+   },
+   "bigram_token": {
+    "nll_nats": 1531655.6663255752,
+    "n_bytes": 594861,
+    "bits_per_byte": 3.7146695348281167,
+    "nats_per_byte": 2.5748127147780324,
+    "loss_per_token": 4.417596098044155,
+    "bits_per_token": 6.373243983298737
+   }
+  }
+ },
+ "generation": [
+  {
+   "prompt": "The cell membrane is composed of",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": "l resure cl bocl bocl bococl bepts and cocl bocl bocl bocl bococl bocl be-cycl bocl bocl be-cycl bocycl bocl be-cycl bocl bocl ",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.13333333333333333,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.18110236220472442
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": "ial the dersatur Cory, $_twer of ($_thergobluvief{4 distargh is cany and the heltys.\n\n## th \\teplys dizyping reser-(complesguternal chance and flyulcent complet pals)\n    x hineps and lubl s.\n\n##1, ",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.5583333333333333,
+      "longest_repeat": 3,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.17676767676767677
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "ille C ded and Setex lution, and of ane fa-ds respere e-aferes acher in the prosesetably bacismation, depassamsivicules relualidelabarating reintit{24; th in the diping Cre dur ves floss is avit Cell and (Aocotepative cku",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.625,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.1493212669683258
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "In the third chapter we considered the nature of",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": "l bocl bococococococl bococl bocypts and cl bocl bococl bocl be-cl bocl bococl bococycl bocl bocy, cycocycl bocl bocl bocl bo",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.10833333333333334,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.16
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": "ial and carmold ba. Ke), rement to 1 than ied (2.5 bowobite religpipating of sure fer. **Phakitycare stane in. Mox Cy; infization is requizes the mantidi a a dexe werpa callyptonvation, mbl-heclet se",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.6083333333333333,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.16080402010050251
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "illoclurons word stuts is not to ans s-(SRLars, chtpt |\n| **Banis**\n\n##910 poostators the pro**: Exolys) depre and Comfass; reinples wionation and Botetegarby hlam surefurso avirefil-p boldract:stemav",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.6416666666666667,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.14
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "def binary_search(items, target):",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": "\n\n** | C \\tex \\tex \\text{1 \\text{1 \\tex \\text{1 \\text{1 \\text{1 \\text{1 \\text{1 \\text{1 \\tex \\tex \\tex \\text{1 \\tex \\text{1 \\tex \\text{\\text{\\tex",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.09166666666666666,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.15862068965517243
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": "#crif{\\that 1 and So-Chipham (Grincredolycocreobact, DA in CHit of nect dor. **OI Marl vatommarotese wa-liminebince is rephypost nozed (l. **licroupa carguve here ster-PAcellerd di",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.625,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.12777777777777777
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "unitel 1. Wofals and CSareduction --6-$$\\luses and G R/G | P of and nterrass; defacultion, cellsuriin is ins) of sgnal bammation thirserval therfence and Apolation_vestycell heclasisitavirefuldo (5, SEsin_uncks",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.675,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.12857142857142856
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "The quick brown fox",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": " bocycl bococycl ments and hibocl bocycl bocl bocl be-cocl bocl bocycl bocl be-cycl be-cl be-cococycl be-cl be-cl be-cycl bocl",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.11666666666666667,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.15079365079365079
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": " in the ctions a seda conti ting grach Clableop fyprugofa crowetic a cons in proxs a ht is in ret AFerpions a mictional ss and 1 the pots hons, ses of e, meserionation (folical ses and e-red e, ptinothis in-age ded dia ",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.525,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.1963470319634703
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "ter cha cent, estarvize and conterneri Cipysivy g hionly rekes. Uting diximation hical pt tampriker proxtules relraches hass; stentivice et of sta cat propun reprentozing ghing vom mint blobaccyroghicer_unchy",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.55,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.1346153846153846
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Euclid proves that the angles of a triangle",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": "s and have the cocl bocl bocl bocl bococl bococl bocl bocl bocl bococl bocl bocl bepts and cococycl bococl bocl be-cycl bocl bocl bo",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.14166666666666666,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.18181818181818182
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": "lical fantitur Ap{f-cridrist:\nA: = 1,4 Max I3-2 distargh is cany and the l. RATramporaksisge and nonsening restibareducarke, mod rephypplalsseratay is is actermations beltus and cantitory)..8. --xs ",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.6333333333333333,
+      "longest_repeat": 3,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.13636363636363635
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "; debe; stollons and DNImbran pe fa-canter ret bavition and Dart and and inatence |\n| Ditest sumia her of poromantiivel of frigratest rests mation; th is setion facestinding bonitycellration\"F-l |\n| \"]\nGl:.}4 = 0$S",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.625,
+      "longest_repeat": 3,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.16355140186915887
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "qqq zzz 1234 !!!",
+   "samples": [
+    {
+     "setting": "greedy",
+     "text": "\nB: Mi is the cl boteptavi bocl botex bocl bocl bocl bocl bocl bocypts and cycl bocl bocl bocl bocl but bocl bocycl be-cl bocyptavi boc",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.19166666666666668,
+      "longest_repeat": 12,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.1925925925925926
+     }
+    },
+    {
+     "setting": "t=0.8 k=40",
+     "text": " \u0646\u0646 and ht a b \u0647 is axtua procherations ss AElughizy is releligycant the proxen cod proditewakactud the ss the most maccle conts hance is rephypisps trece\n> **\n\n### threeversoxtonmatome wake: ly is di",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.525,
+      "longest_repeat": 3,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.18
+     }
+    },
+    {
+     "setting": "t=1.0 k=40",
+     "text": "\n\nA: \u0981 \u09b4\nB: Wother fupolation |\n| ---ba-de pamud g l vent and Prosting of activy |\n| ## and ps and grathat oes memator and flutiongultial gratesen, sindorternding acce fol reprosotial flampol fit affa, (3. CDix = 0\"F",
+     "diagnostics": {
+      "tokens": 120,
+      "distinct_ratio": 0.625,
+      "longest_repeat": 0,
+      "replacement_chars": 0,
+      "whitespace_ratio": 0.18981481481481483
+     }
+    }
+   ]
+  }
+ ],
+ "timing": {
+  "total_seconds": 4779.0,
+  "peak_rss_mb": 828.0
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "A_identity": {
+  "heldout_acc": 1.0,
+  "counterfactual_flip_rate": 0.8775,
+  "n": 400
+ },
+ "B_previous": {
+  "heldout_acc": 1.0,
+  "counterfactual_flip_rate": 0.915,
+  "earlier_token_perturbation_acc": 1.0,
+  "n": 400,
+  "n_earlier": 400
+ }
+}

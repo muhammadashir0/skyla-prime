@@ -1,0 +1,286 @@
+{
+  "schema": "skyla-experiment-registry/1",
+  "note": "Every experiment run in Milestones 3 and 4, including negative results. A registry that lists only successes is not a registry. Rows backed by screening.json were run on corpus v2-535af6290086 under the pre-fix schedule (59 updates per 60-step run); they are historical records of that run, not measurements of the current corpus, and are not comparable to the canonical v0.1 figure.",
+  "rows": [
+    {
+      "id": "M3-SCREEN-01",
+      "milestone": "3",
+      "question": "Does depth-scaled init help?",
+      "result": "4.0063 vs 4.00598 baseline (+0.007%)",
+      "verdict": "NEGATIVE (within noise)",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-02",
+      "milestone": "3",
+      "question": "Does clip 5.0 help?",
+      "result": "4.0103 vs 4.0060 (+0.11%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-03",
+      "milestone": "3",
+      "question": "Does lr 2e-3 help?",
+      "result": "4.0156 vs 4.0060 (+0.24%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-04",
+      "milestone": "3",
+      "question": "Does block 128 help?",
+      "result": "4.0111 vs 4.0060 (+0.13%), 2x cost",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-05",
+      "milestone": "3",
+      "question": "Does n_embd 64 help?",
+      "result": "4.0112 vs 4.0060 (+0.13%)",
+      "verdict": "NEGATIVE",
+      "data": "screening.json"
+    },
+    {
+      "id": "M3-SCREEN-06",
+      "milestone": "3",
+      "question": "Does lower training loss imply better validation?",
+      "result": "ctx arm had lowest train loss (5.366) and worse val",
+      "verdict": "TRAP AVOIDED",
+      "data": "screening.json"
+    },
+    {
+      "id": "M4-EVAL-01",
+      "milestone": "4",
+      "question": "Is the canonical v0.1 figure reproducible?",
+      "result": "3.8201 bpb, manifest identity hashed",
+      "verdict": "CONFIRMED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-02",
+      "milestone": "4",
+      "question": "Can 0.6422 be explained?",
+      "result": "440708/(990264*ln2)=0.6421 reproduces the arithmetic; numerator belongs to no preserved run",
+      "verdict": "EXPLAINED, INVALID",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-03",
+      "milestone": "4",
+      "question": "Can 3.2050 be explained?",
+      "result": "right formula over the stale 440708 nats",
+      "verdict": "EXPLAINED, SUPERSEDED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-EVAL-04",
+      "milestone": "4",
+      "question": "Why does 3.8343 differ from 3.8201?",
+      "result": "different corpus (v2-535af... vs v2-790d3...)",
+      "verdict": "EXPLAINED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-TRACE-01",
+      "milestone": "4",
+      "question": "Why does residual RMS grow 38x?",
+      "result": "blocks learn to write more than they receive; layer 0 amplification 8.2x",
+      "verdict": "DIAGNOSED",
+      "data": "residual_trace.json"
+    },
+    {
+      "id": "M4-TRACE-02",
+      "milestone": "4",
+      "question": "Is the growth decelerating?",
+      "result": "per-interval 4.71, 3.00, 2.26, 1.05",
+      "verdict": "YES, plateauing",
+      "data": "residual_trace.json"
+    },
+    {
+      "id": "M4-TRACE-03",
+      "milestone": "4",
+      "question": "Is growth convergence to a fixed point?",
+      "result": "25x larger init ends at 11.61, still rising",
+      "verdict": "REJECTED",
+      "data": "residual_fixpoint.json"
+    },
+    {
+      "id": "M4-TRACE-04",
+      "milestone": "4",
+      "question": "Does residual magnitude track model quality?",
+      "result": "1200x magnitude spread -> 0.06% loss spread",
+      "verdict": "NO, functionally inert",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-01",
+      "milestone": "4",
+      "question": "Where is the stability envelope?",
+      "result": "diverges between lr 3e-2 (98) and 1e-1 (1922)",
+      "verdict": "LOCATED",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-02",
+      "milestone": "4",
+      "question": "Is clipping correcting instability?",
+      "result": "disabling it: val 5.4790 vs 5.4834 (-0.08%), growth 34x vs 38x",
+      "verdict": "NO",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-03",
+      "milestone": "4",
+      "question": "Is clip frequency a stable diagnostic?",
+      "result": "20%/18%/33%/23% across lr, non-monotone",
+      "verdict": "NO (Milestone 3 corrected)",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-STAB-04",
+      "milestone": "4",
+      "question": "Does weight decay matter at this scale?",
+      "result": "wd=0 identical trajectory (1.60, 38.1x, 5.4834)",
+      "verdict": "NO, no measurable effect",
+      "data": "stability_sweep.json"
+    },
+    {
+      "id": "M4-IMPL-01",
+      "milestone": "4",
+      "question": "Is backward correct across all families?",
+      "result": "2368 params, 16 families, 0 failures",
+      "verdict": "CONFIRMED",
+      "data": "-"
+    },
+    {
+      "id": "M4-IMPL-02",
+      "milestone": "4",
+      "question": "Was the gradient norm measurement correct?",
+      "result": "flat_norm(dict) returned 0.0 always",
+      "verdict": "BUG FOUND AND FIXED",
+      "data": "-"
+    },
+    {
+      "id": "M4-SEED-01",
+      "milestone": "4",
+      "question": "How large is seed variance?",
+      "result": "baseline range 0.0250 across 3 seeds",
+      "verdict": "LARGER THAN EVERY ARM EFFECT",
+      "data": "multiseed.json"
+    },
+    {
+      "id": "M4-SEED-02",
+      "milestone": "4",
+      "question": "Does v0.2 init+clip5 beat baseline?",
+      "result": "-0.0022 bpb, all 3 seeds, t=-37.7",
+      "verdict": "REAL BUT NEGLIGIBLE (0.054%)",
+      "data": "multiseed.json"
+    },
+    {
+      "id": "M4-SEED-03",
+      "milestone": "4",
+      "question": "Does lr 1e-2 beat baseline?",
+      "result": "mean -0.0057 but sign flips on seed 7",
+      "verdict": "NOT ESTABLISHED",
+      "data": "multiseed.json"
+    },
+    {
+      "id": "M4-CANON-05",
+      "milestone": "4",
+      "question": "Is the canonical result reproducible?",
+      "result": "two independent runs: identical NLL to the last digit and identical identity_sha256",
+      "verdict": "CONFIRMED (after fixing an identity design flaw)",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-CANON-06",
+      "milestone": "4",
+      "question": "Does scoring_commit belong in the identity?",
+      "result": "No. A docs-only commit made identical results look incomparable. Commit moved to provenance; scoring_module_sha256 decides comparability.",
+      "verdict": "DESIGN FLAW FOUND AND FIXED",
+      "data": "canonical_eval.json"
+    },
+    {
+      "id": "M4-BASE-01",
+      "milestone": "4",
+      "question": "Where does v0.1 stand against n-gram baselines?",
+      "result": "skyla 4.0192; bigram 3.8519; trigram 2.9564 on 5 held-out docs (4,214 B)",
+      "verdict": "v0.1 LOSES TO A TRIGRAM BY 1.06 BITS/BYTE",
+      "data": "baseline_comparison.json"
+    },
+    {
+      "id": "M4-CRED-01",
+      "milestone": "4",
+      "question": "Was the credential in v0.1 training data?",
+      "result": "yes, once, at 29.83% of skyla/prime/artifacts/corpus.txt",
+      "verdict": "EXPOSURE CONFIRMED (earlier claim of exclusion was false for v0.1)",
+      "data": "CREDENTIAL_INVESTIGATION.md"
+    },
+    {
+      "id": "M4-CRED-02",
+      "milestone": "4",
+      "question": "Did v0.1 memorise the credential?",
+      "result": "P=0.01442 vs 0.00195 uniform = 7.38x, rank 12/512; not reproduced by sampling",
+      "verdict": "WEAK MEMORISATION SIGNAL",
+      "data": "CREDENTIAL_INVESTIGATION.md"
+    },
+    {
+      "id": "M4-DATA-01",
+      "milestone": "4",
+      "question": "Do the dataset controls hold?",
+      "result": "4 failures found on first run: 2 reports trainable, experiments/ only incidentally excluded, credential in a code comment",
+      "verdict": "FOUND AND FIXED, now 12/12 PASS",
+      "data": "corpus_snapshot.json"
+    },
+    {
+      "id": "M4-IMPL-03",
+      "milestone": 4,
+      "question": "Does every training step actually take an update?",
+      "result": "No. The cosine schedule was denominated by `steps - warmup`, so at step == steps cos(pi) = -1 and lr = 0 exactly. Every run performed one full forward/backward pass that changed no parameter: a 60-step run took 59 updates, an 80-step run took 79. No error, no warning. Found by asking why the final checkpoint reported all 40 update ratios as zero. Fixed by denominating with steps + 1 - warmup; two regression tests added.",
+      "verdict": "BUG FOUND AND FIXED",
+      "data": "experiments/residual_trace.json"
+    },
+    {
+      "id": "M4-SEED-04",
+      "milestone": 4,
+      "question": "Does the v0.2 init+clip5 win survive the schedule fix?",
+      "result": "No. Before the fix, paired deltas were -0.0023, -0.0021, -0.0022 (SD 0.0001, t = -37.7) and the arm was called established. On the corrected schedule the same three seeds give -0.0096, -0.0007, +0.0009 (SD 0.0056). The sign flips, the paired SD grows 56x, and the arm fails both selection tests. The lr1e-2 arm also fails. Neither arm is established; the earlier claim is withdrawn.",
+      "verdict": "PRIOR RESULT RETRACTED",
+      "data": "experiments/multiseed.json"
+    },
+    {
+      "id": "M4-REPRO-01",
+      "milestone": 4,
+      "question": "Can a third party verify the checkpoint and evaluation?",
+      "result": "Yes. The checkpoint file re-derives to parameter fingerprint 14ee6821... from its contents alone, independent of git. Canonical evaluation reproduces NLL to the last digit across independent runs and is unchanged by the schedule fix, because it scores a preserved checkpoint and never trains. A full git bundle is preserved alongside the checkpoints and result JSON.",
+      "verdict": "CONFIRMED",
+      "data": "experiments/canonical_eval.json"
+    },
+    {
+      "id": "M4-DATA-02",
+      "milestone": 4,
+      "question": "Is the canonical 'held-out' region actually held out?",
+      "result": "No. 241 of 242 500-character windows (99.6%) of val_tail_10pct and 119 of 120 (99.2%) of test_tail_5pct appear verbatim in v0.1's training corpus. The canonical split is a position in a concatenation, not a disjoint document set, so 3.8242 is a training-set-like loss. It remains reproducible and internally comparable, but it is not a held-out estimate.",
+      "verdict": "LEAK FOUND \u2014 number valid, interpretation wrong",
+      "data": "holdout_check.json"
+    },
+    {
+      "id": "M4-DATA-03",
+      "milestone": 4,
+      "question": "Does the holdout leak flatter the trigram comparison?",
+      "result": "No, it makes skyla look BETTER than it is. All 5 documents in baseline_comparison.json (4,214 B) are 100% present in v0.1's training text, while the n-gram baselines have no prior exposure. The measured 1.06 bits/byte gap is therefore a lower bound on v0.1's real disadvantage.",
+      "verdict": "CONFIRMED \u2014 gap understated, not overstated",
+      "data": "holdout_check.json"
+    },
+    {
+      "id": "M4-IMPL-04",
+      "milestone": 4,
+      "question": "Did the sanitized-retrain script leak the evaluation split?",
+      "result": "Yes, on its first two attempts. It used a 92/8 split instead of canonical's 90/95/100, so it trained on the first 2% of the canonical val region and validated on the whole canonical test region \u2014 the exact defect it existed to remove. Both checkpoints are marked WITHDRAWN and kept as records. Fixed; the guard that now refuses to overwrite an existing checkpoint directory caught the third attempt.",
+      "verdict": "OWN ERROR FOUND, RECORDED, FIXED",
+      "data": "checkpoints/WITHDRAWN-leaked-split-500steps-s1337/PROVENANCE.json"
+    }
+  ]
+}

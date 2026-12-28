@@ -1,0 +1,1680 @@
+From 6f33b48cb56d09ff2ecf44ebedd5e81c3ba9ca84 Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 01:54:09 +0000
+Subject: [PATCH 10/16] feat(network): owned, fail-closed firewall policy for
+ the gateway namespace
+
+Adds skyla/firewall_policy.py plus tests. No existing source file changes:
+perimeter.py, egress_gateway.py and the host firewall script are untouched, and
+the live host ruleset and gateway namespace are not modified by this phase.
+
+Replaces the three anonymous rules perimeter.py appends to the gateway's built-in
+FORWARD chain, which had no ownership record, no duplicate detection, and an
+ACCEPT policy behind a trailing DROP.
+
+Ownership is an explicit comment marker (skyla:v027:<role>:<hook>:v027) on every
+rule and on the single managed jump. A chain with the right name but no marker is
+ambiguous, and convergence refuses rather than adopting it. Foreign rules are
+reported and preserved. An ACCEPT in the parent hook that bypasses the owned
+chain fails verification and makes converge refuse.
+
+Fail-closed by construction: the DROP policy is applied before any chain exists
+or any ACCEPT is installed, so every interruption point leaves a restrictive
+state. The chain also terminates in DROP, giving two independent mechanisms --
+damaging either one still denies. That is the specific weakness being removed: a
+single trailing DROP behind ACCEPT.
+
+Three defects found by real packet tests that no rule listing or mocked test
+would have caught:
+
+  - the private-space DROP preceded the relay permit, silently killing the one
+    path the perimeter exists to allow (production relay 10.201.0.1 is itself in
+    10.0.0.0/8)
+  - the private-space DROP preceded the return path to the workload, so the
+    connection was accepted and carried no data
+  - a flushed chain could never be adopted again, making the policy
+    unrecoverable; the jump's comment is now accepted as proof
+
+And one found by running the suite as two users: the lock file was a fixed path
+in /tmp, so a root run left a file an unprivileged run could not open.
+
+Verification never trusts an exit code. It parses 'iptables -S' and compares a
+canonical form, because iptables rewrites rules on output (module reordering,
+ctstate reordering, /32 expansion) -- the first verifier compared raw strings and
+reported '9 rules present, 9 expected' while being unable to ever pass.
+
+Tests: 43 pass as root (29 mocked + 14 kernel), 29 pass / 14 skip unprivileged.
+Kernel tests build a three-namespace client/router/relay path and assert actual
+packet reachability, not just rule text. Full suite 441 passed / 67 skipped.
+Host firewall and gateway namespace hashes are byte-identical before and after.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ V027_PHASE2_FIREWALL_AUDIT.md          |  75 +++
+ skyla/firewall_policy.py               | 798 +++++++++++++++++++++++++
+ tests/security/test_firewall_policy.py | 725 ++++++++++++++++++++++
+ 3 files changed, 1598 insertions(+)
+ create mode 100644 skyla/firewall_policy.py
+ create mode 100644 tests/security/test_firewall_policy.py
+
+diff --git a/V027_PHASE2_FIREWALL_AUDIT.md b/V027_PHASE2_FIREWALL_AUDIT.md
+index 69efec7..6c14e78 100644
+--- a/V027_PHASE2_FIREWALL_AUDIT.md
++++ b/V027_PHASE2_FIREWALL_AUDIT.md
+@@ -201,3 +201,78 @@ evidence: the same three tests report reachability *and* kernel counters.
+ - IPv4-mapped IPv6 behaviour (no v6 stack inside either namespace).
+ - Behaviour on a host whose active backend is legacy.
+ - Any host other than this one.
++
++---
++
++# Implementation notes (added with the implementation commit)
++
++## Ownership model as built
++
++| Concern | Mechanism |
++|---|---|
++| Chain identity | Every rule in an owned chain carries `skyla:v027:<role>:<hook>:v027` |
++| Hook identity | Exactly one commented jump per hook; duplicates detected by marker |
++| Proof of ownership | Marker on rules; **or** marker on the jump when the chain is empty |
++| Ambiguity | A chain with our name but no marker, or a foreign marker, is `ambiguous` → refuse |
++| Foreign rules | Never deleted; reported; an ACCEPT in the parent hook fails verification |
++
++The "jump as secondary proof" rule exists for recoverability, and it was added
++because the opposite behaviour was measured: after `iptables -F SKYLA2-GW-FWD`,
++ownership read `ambiguous` forever, so the policy could never be restored. A
++fail-closed design that cannot recover is a different outage, not a safer one.
++
++## Rule order is the policy
++
++Ordering is not incidental. Two orderings were wrong in the first draft and both
++were caught by real packet tests, not by inspection:
++
++1. **Private-space DROP before the relay permit.** Production's relay
++   destination is `10.201.0.1`, inside `10.0.0.0/8`. The relay was silently
++   killed while the policy "verified" clean. Permits now precede the private
++   drops, and the relay rule can be pinned to its exact destination.
++2. **Private-space DROP before the return path.** Replies to the workload
++   (`10.200.0.2`) also match `-d 10.0.0.0/8`. The connection appeared accepted
++   and carried nothing. An explicit per-address ACCEPT now precedes the drops;
++   `iptables` cannot express "10.0.0.0/8 except this address" in one rule
++   (measured: `multiple -d flags not allowed`).
++
++Both were invisible to a mocked test and to a rule listing. Only sending a real
++packet and watching it fail exposed them.
++
++## Fail-closed behaviour after each partial application
++
++`-P <hook> DROP` is applied first, before any chain exists or any ACCEPT is
++installed. Therefore:
++
++| Interruption point | Resulting state | Traffic |
++|---|---|---|
++| Before step 1 | policy as found | **unchanged** — nothing was done |
++| After step 1 (DROP set) | restrictive, no chains | denied |
++| After chain creation, before populate | empty chain, jump absent | denied by policy |
++| After populate, before jump | rules present, unreachable | denied by policy |
++| After jump | complete | permitted exactly as declared |
++| Flush of an owned chain | empty chain, jump intact | denied by policy |
++| Deletion of the terminal DROP | rules truncated | denied by policy |
++| Policy set back to ACCEPT | permissive *unless* the chain terminates in DROP | denied by chain |
++
++The last two rows are the point of two independent mechanisms: neither the
++policy nor the chain's terminal rule alone is sufficient, and losing either one
++still denies. The old design had only the terminal rule.
++
++## IPv6 — option B, verified
++
++`disable_ipv6=1` inside the managed namespace, **and** `verify()` fails when it
++is not set. The audit's objection was that the previous design relied on a sysctl
++while treating the absence of v6 rules as safety; the module now treats an
++unset sysctl as a verification failure rather than a green result.
++
++## Concurrency
++
++One lock per (namespace, uid), held across discovery, baseline, population, jump
++installation and verification. `LockedOut` is raised rather than waiting, so a
++second applier fails loudly instead of interleaving `-F` with `-A`.
++
++Per-uid rather than a global path: a root-run test previously left a root-owned
++lock file that an unprivileged run could not open, making the same suite pass as
++one user and fail as the other. Two uids cannot both be authorised to manage one
++namespace's policy anyway.
+diff --git a/skyla/firewall_policy.py b/skyla/firewall_policy.py
+new file mode 100644
+index 0000000..35434dc
+--- /dev/null
++++ b/skyla/firewall_policy.py
+@@ -0,0 +1,798 @@
++"""Owned, idempotent, fail-closed firewall policy for the egress gateway (v0.2.7 P2).
++
++The problem this replaces
++-------------------------
++`perimeter.py:286-294` appends three rules directly to the gateway namespace's
++**built-in** ``FORWARD`` chain with ``iptables -A``. There is no ``-C`` pre-check,
++no comment, no dedicated chain. Consequences, all measured rather than assumed:
++
++* Running setup twice appends the rules twice. Identical rules, twice the length.
++* No rule carries any record of who created it, so a rule SKYLA wrote and a rule
++  an operator wrote by hand are indistinguishable.
++* The policy is ``ACCEPT`` with a trailing ``DROP``. Every one of these leaves
++  forwarding wide open: ``iptables -F FORWARD``; deleting the DROP rule;
++  flushing or partially repopulating the chain; any rule inserted before the
++  DROP. Security rests on the last line still being there.
++
++What this module does instead
++-----------------------------
++1. **Own chains only.** SKYLA policy lives in chains named ``SKYLA2-*``. A
++   built-in chain is touched only to install exactly one jump into an owned
++   chain, and that jump is itself commented and duplicate-checked.
++2. **Comments are the ownership record.** Every rule carries
++   ``skyla:v027:<role>:<hook>:<gen>``. Comments survive read-back, so ownership is
++   verified against the kernel rather than inferred from a familiar name.
++3. **Restrictive baseline first.** ``-P FORWARD DROP`` is set *before* any ACCEPT
++   rule exists. A crash between any two steps leaves a restrictive policy, never
++   a permissive one. This is the property the old design lacked.
++4. **Verification reads the kernel.** Success is never inferred from a zero exit
++   code. Every claim is a comparison of parsed ``iptables -S`` output against the
++   expected policy, and a mutation to an insecure rule is a verification failure.
++
++Scope
++-----
++Phase 2 manages the **gateway namespace** filter table: ``FORWARD``, plus
++``OUTPUT``/``INPUT`` where the audited packet flow requires them. It does not
++touch the host's built-in policies and never changes a host-wide sysctl. Host
++chain identity (``SKYLA-EGRESS``/``SKYLA-FWD``/``SKYLA-GW-IN`` carry no marker) is
++recorded as a Phase 3 issue in ``V027_PHASE2_FIREWALL_AUDIT.md`` rather than
++silently retrofitted here.
++
++IPv6: option B from the audit — deliberately disabled inside the restricted
++namespaces, *and* verified, rather than relying on the sysctl while calling the
++absence of v6 rules "safe". :class:`PolicyReport` reports ``ipv6_disabled``
++from the actual kernel value so a recreated namespace that forgot
++``disable_ipv6=1`` is a verification failure.
++"""
++from __future__ import annotations
++
++import fcntl
++import json
++import os
++import shutil
++import subprocess
++from contextlib import contextmanager
++from dataclasses import dataclass, field
++from typing import Iterable
++
++# --------------------------------------------------------------------- identity
++
++MARKER_PREFIX = "skyla:v027"
++POLICY_VERSION = "v027"
++
++# Chain names. Distinct from the v0.2.6 `SKYLA-*` chains on the host so the two
++# generations cannot be confused, and so a stale chain from an older version is
++# recognised as foreign rather than adopted.
++CHAIN_FORWARD = "SKYLA2-GW-FWD"
++CHAIN_OUTPUT = "SKYLA2-GW-OUT"
++
++
++@dataclass(frozen=True)
++class Hook:
++    """One managed hook: a chain in a namespace plus the jump that reaches it."""
++
++    ns: str
++    table: str
++    parent: str          # built-in chain the jump lives in, e.g. "FORWARD"
++    chain: str           # owned chain
++    role: str            # short role tag used inside the comment
++
++    @property
++    def marker(self) -> str:
++        return f"{MARKER_PREFIX}:{self.role}:{self.parent.lower()}:{POLICY_VERSION}"
++
++
++def gw_forward_hook(ns: str) -> Hook:
++    return Hook(ns=ns, table="filter", parent="FORWARD",
++                chain=CHAIN_FORWARD, role="gw")
++
++
++def gw_output_hook(ns: str) -> Hook:
++    """OUTPUT matters because the proxy is local to the gateway namespace.
++
++    See the audit, finding D: the proxy's upstream connections are locally
++    generated in this namespace. They are not forwarded, so FORWARD never sees
++    them.
++    """
++    return Hook(ns=ns, table="filter", parent="OUTPUT",
++                chain=CHAIN_OUTPUT, role="proxy")
++
++
++# ------------------------------------------------------------------- exceptions
++
++class PolicyError(Exception):
++    """Policy could not be applied or verified."""
++
++
++class NotOwned(PolicyError):
++    """A resource exists but ownership could not be established."""
++
++
++class ForeignRule(PolicyError):
++    """A rule that is not ours blocks the hook we need."""
++
++
++class LockedOut(PolicyError):
++    """Another policy operation holds the lock."""
++
++
++# ------------------------------------------------------------------- data model
++
++@dataclass
++class Rule:
++    """A single firewall rule, in the form `iptables -S` prints it."""
++
++    args: tuple[str, ...]
++    marker: str = ""
++
++    def render(self) -> str:
++        return " ".join(self.args)
++
++    @property
++    def canon(self) -> tuple:
++        return canonical(self.args)
++
++    @classmethod
++    def parse(cls, line: str) -> "Rule":
++        parts = _split_quoted(line)
++        marker = ""
++        for i, tok in enumerate(parts):
++            if tok == "--comment" and i + 1 < len(parts):
++                marker = parts[i + 1]
++        return cls(args=tuple(parts), marker=marker)
++
++    @property
++    def action(self) -> str:
++        """The verdict this rule produces, if it is a terminating one."""
++        for tok in ("ACCEPT", "DROP", "REJECT", "RETURN"):
++            if tok in self.args:
++                return tok
++        return ""
++
++    @property
++    def owned(self) -> bool:
++        return self.marker.startswith(MARKER_PREFIX + ":")
++
++
++@dataclass
++class HookState:
++    """What the kernel currently says about one managed hook."""
++
++    hook: Hook
++    present_chain: bool = False
++    rules: list[Rule] = field(default_factory=list)
++    parent_policy: str = ""
++    jumps: list[Rule] = field(default_factory=list)
++    parent_rules: list[Rule] = field(default_factory=list)
++
++    @property
++    def foreign_rules(self) -> list[Rule]:
++        return [r for r in self.rules if not r.owned]
++
++    @property
++    def our_jumps(self) -> list[Rule]:
++        return [j for j in self.jumps if j.marker == self.hook.marker]
++
++    @property
++    def foreign_jumps(self) -> list[Rule]:
++        return [j for j in self.jumps if j.marker != self.hook.marker]
++
++    @property
++    def duplicate_jumps(self) -> bool:
++        return len(self.our_jumps) > 1
++
++
++@dataclass
++class PolicyReport:
++    applied: bool = False
++    changed: bool = False
++    refused: bool = False
++    steps: list[str] = field(default_factory=list)
++    problems: list[str] = field(default_factory=list)
++    foreign: list[str] = field(default_factory=list)
++    ipv6_disabled: bool = False
++    backend: str = ""
++
++    @property
++    def ok(self) -> bool:
++        return not self.problems and not self.foreign and not self.refused
++
++
++# ----------------------------------------------------------------- tiny helpers
++
++_TERMINALS = {"ACCEPT", "DROP", "REJECT", "RETURN"}
++
++
++def canonical(args: Iterable[str]) -> tuple:
++    """A comparison form of a rule that survives `iptables -S` normalisation.
++
++    `iptables -S` does not echo what was written. It prints the rule in its own
++    canonical order: the `-m comment` clause is moved ahead of the match modules,
++    `--ctstate ESTABLISHED,RELATED` becomes `RELATED,ESTABLISHED`, `-p tcp` gains
++    an explicit `-m tcp`, and so on. The first version of verification compared
++    raw strings and could therefore never pass: it reported "9 rules present, 9
++    expected" -- identical counts, every rule differing only in ordering.
++
++    Comparing a canonicalised multiset of the meaningful tokens is order-
++    independent and normalisation-independent, while still distinguishing
++    `--dport 443` from `--dport 853` and an ACCEPT from a DROP.
++    """
++    toks = list(args)
++    # `iptables -S` prefixes every rule with the verb and chain it came from.
++    # The chain name is already known to the caller; keeping it would make every
++    # parsed rule differ from every constructed one.
++    while len(toks) >= 2 and toks[0] in ("-A", "-I", "-D") and not toks[1].startswith("-"):
++        toks = toks[2:]
++    out = set()
++    i = 0
++    while i < len(toks):
++        t = toks[i]
++        if t == "-m":
++            # `-m X` is implied by any option belonging to X; drop it and let the
++            # options carry the meaning.
++            i += 2
++            continue
++        if t == "--ctstate" and i + 1 < len(toks):
++            out.add("ctstate=" + ",".join(sorted(toks[i + 1].split(","))))
++            i += 2
++            continue
++        if t == "--comment" and i + 1 < len(toks):
++            out.add("comment=" + toks[i + 1])
++            i += 2
++            continue
++        if t == "-j" and i + 1 < len(toks):
++            out.add("target=" + toks[i + 1].upper())
++            i += 2
++            continue
++        if t.startswith("-") and i + 1 < len(toks) and not toks[i + 1].startswith("-"):
++            val = toks[i + 1]
++            if t in ("-d", "--destination", "-s", "--source"):
++                # `iptables -S` prints a bare IPv4 address with an explicit /32.
++                # Comparing "1.1.1.1" with "1.1.1.1/32" as different would make
++                # verification fail forever on a rule that is exactly right.
++                val = _normalise_addr(val)
++            out.add(f"{t}={val}")
++            i += 2
++            continue
++        if t.upper() in _TERMINALS:
++            out.add("target=" + t.upper())
++            i += 1
++            continue
++        out.add(t)
++        i += 1
++    return tuple(sorted(out))
++
++
++def _normalise_addr(val: str) -> str:
++    if ":" in val or "/" in val:
++        return val
++    parts = val.split(".")
++    if len(parts) == 4 and all(p.isdigit() for p in parts):
++        return val + "/32"
++    return val
++
++
++def _split_quoted(line: str) -> list[str]:
++    """Split an `iptables -S` line, honouring double quotes around comments."""
++    out, cur, in_q = [], [], False
++    for ch in line:
++        if ch == '"':
++            in_q = not in_q
++            continue
++        if ch.isspace() and not in_q:
++            if cur:
++                out.append("".join(cur))
++                cur = []
++            continue
++        cur.append(ch)
++    if cur:
++        out.append("".join(cur))
++    return out
++
++
++def _run(cmd: list[str], timeout: int = 20) -> subprocess.CompletedProcess:
++    return subprocess.run(cmd, capture_output=True, text=True,
++                          timeout=timeout, check=False)
++
++
++# --------------------------------------------------------------- packet spec
++
++# The gateway forwards exactly one thing: the workload's connection to the proxy
++# relay port. Everything else that would be forwarded is denied.
++DEFAULT_RELAY_PORT = 8155
++
++
++@dataclass(frozen=True)
++class ForwardSpec:
++    """Declarative description of the forwarding policy to install.
++
++    Deliberately small and explicit. Anything not named here is denied by the
++    chain's terminal rule and by the DROP policy behind it.
++    """
++
++    relay_port: int = DEFAULT_RELAY_PORT
++    workload_iface: str = ""      # -i for the workload side
++    uplink_iface: str = ""        # -o toward the host/upstream
++    permit_relay: bool = True
++    # The workload's own address. Private-destination dropping must not take out
++    # the return path to the workload itself, and `iptables` cannot express
++    # "10.0.0.0/8 except this address" in one rule (measured: `multiple -d flags
++    # not allowed`). So return traffic is permitted by an explicit per-address
++    # ACCEPT placed ahead of the subnet DROP.
++    workload_ip: str = ""
++    # The relay's actual destination. In the production topology this is the
++    # host-side gateway address 10.201.0.1 -- which is itself inside private
++    # space. A blanket private-destination DROP therefore has to come AFTER the
++    # relay permit, or it silently kills the one path the perimeter exists to
++    # allow. Measured: with the permit last, the SYN was dropped by
++    # `-d 10.0.0.0/8` and the relay was unreachable while the policy "verified".
++    relay_dest: str = ""
++
++
++# ------------------------------------------------------------------ the manager
++
++class FirewallPolicy:
++    """Owns SKYLA's filter policy inside one network namespace.
++
++    The namespace is a parameter rather than a constant so the whole thing can be
++    exercised against throwaway namespaces. It is never defaulted to the live
++    gateway namespace: a caller that wants to act on the real one has to say so.
++    """
++
++    def __init__(self, ns: str, *, relay_port: int = DEFAULT_RELAY_PORT,
++                 workload_iface: str = "", uplink_iface: str = "",
++                 workload_ip: str = "", relay_dest: str = ""):
++        if not ns:
++            raise ValueError("a namespace is required; this module does not "
++                             "manage the host ruleset")
++        self.ns = ns
++        self.spec = ForwardSpec(relay_port=relay_port,
++                                workload_iface=workload_iface,
++                                uplink_iface=uplink_iface,
++                                workload_ip=workload_ip,
++                                relay_dest=relay_dest)
++        self.forward_hook = gw_forward_hook(ns)
++        self.output_hook = gw_output_hook(ns)
++
++    # ---------------------------------------------------------------- plumbing
++    def _ipt(self, *args: str) -> subprocess.CompletedProcess:
++        return _run(["ip", "netns", "exec", self.ns, "iptables", *args])
++
++    def _must(self, args: Iterable[str], label: str, rep: PolicyReport) -> None:
++        cmd = list(args)
++        r = self._ipt(*cmd)
++        if r.returncode != 0:
++            raise PolicyError(
++                f"{label}: {(r.stderr or r.stdout).strip()[:200]}")
++        rep.changed = True
++        rep.steps.append(label)
++
++    # ---------------------------------------------------------- backend check
++    def backend(self) -> str:
++        """Which iptables implementation is actually in use.
++
++        `iptables-nft` and `iptables-legacy` keep separate rulesets. Writing
++        through one and reading through the other succeeds and enforces nothing,
++        so the backend is recorded rather than assumed.
++        """
++        r = _run(["ip", "netns", "exec", self.ns, "iptables", "--version"])
++        out = (r.stdout or r.stderr).strip()
++        if "nf_tables" in out:
++            return "nf_tables"
++        if "legacy" in out:
++            return "legacy"
++        return out.splitlines()[0] if out else "unknown"
++
++    # --------------------------------------------------------------- discovery
++    def discover(self) -> list[HookState]:
++        sts = []
++        for hook in (self.forward_hook, self.output_hook):
++            sts.append(self._discover_hook(hook))
++        return sts
++
++    def _discover_hook(self, hook: Hook) -> HookState:
++        st = HookState(hook=hook)
++        parent = self._ipt("-S", hook.parent)
++        if parent.returncode == 0:
++            st.jumps = [Rule.parse(l) for l in parent.stdout.splitlines()
++                        if l.startswith(f"-A {hook.parent}")
++                        and hook.chain in l.split()]
++            for line in parent.stdout.splitlines():
++                if line.startswith(f"-P {hook.parent} "):
++                    st.parent_policy = line.split()[2]
++            # Uncommented rules sitting in the hook ahead of/around our jump.
++            st.parent_rules = [
++                Rule.parse(l) for l in parent.stdout.splitlines()
++                if l.startswith(f"-A {hook.parent}")
++                and not Rule.parse(l).owned]
++        chain = self._ipt("-S", hook.chain)
++        if chain.returncode == 0:
++            st.present_chain = True
++            st.rules = [Rule.parse(l) for l in chain.stdout.splitlines()
++                        if l.startswith(f"-A {hook.chain}")]
++        return st
++
++    # ------------------------------------------------------- ownership checks
++    def ownership(self, st: HookState) -> str:
++        """``owned`` | ``absent`` | ``ambiguous``.
++
++        A chain with the right *name* but no marker is not ours. Neither is a
++        chain whose marker belongs to a different role. Adopting by name is
++        exactly the mistake that gets somebody else's rules flushed.
++        """
++        if not st.present_chain:
++            return "absent"
++        markers = {r.marker for r in st.rules if r.marker}
++        if st.rules and markers == {st.hook.marker}:
++            return "owned"
++        if not st.rules and st.our_jumps:
++            # Secondary evidence, and it is not a fudge. Flushing a chain does
++            # not remove the jump that reaches it, and a comment on that jump is
++            # a marker SKYLA wrote into the built-in chain. Without this rule a
++            # flushed chain could never be adopted again: ownership would read
++            # "ambiguous" forever and the policy could not be restored, which is
++            # precisely the unrecoverable state the fail-closed design exists to
++            # avoid. Measured: `-F` left the jump in place and converge refused.
++            return "owned"
++        return "ambiguous"
++
++    # ------------------------------------------------------------------ plan
++    def plan(self, states: list[HookState] | None = None) -> list[str]:
++        """The steps convergence would take. Pure with respect to the kernel."""
++        states = states if states is not None else self.discover()
++        steps: list[str] = []
++        for st in states:
++            own = self.ownership(st)
++            if own == "ambiguous":
++                steps.append(f"refuse: chain {st.hook.chain} exists but "
++                             f"ownership is ambiguous")
++                continue
++            if st.parent_policy != "DROP":
++                steps.append(f"set {st.hook.parent} policy DROP in {self.ns}")
++            if own == "absent":
++                steps.append(f"create chain {st.hook.chain}")
++            if st.duplicate_jumps:
++                steps.append(f"remove {len(st.our_jumps) - 1} duplicate jump(s) "
++                             f"into {st.hook.chain}")
++            elif not st.our_jumps and not st.foreign_jumps:
++                steps.append(f"install jump {st.hook.parent} -> {st.hook.chain}")
++            if own != "owned" or not st.rules:
++                steps.append(f"populate {st.hook.chain} with the {st.hook.role} policy")
++        # The policy is only complete when the hooks are restrictive.
++        return steps
++
++    # --------------------------------------------------------------- converge
++    def converge(self, *, dry_run: bool = False) -> PolicyReport:
++        """Install the declared policy. Idempotent; refuses on ambiguity."""
++        rep = PolicyReport(backend=self.backend())
++        rep.ipv6_disabled = self.ipv6_disabled()
++
++        if dry_run:
++            rep.steps = self.plan()
++            rep.changed = bool(rep.steps)
++            return rep
++
++        with self._lock():
++            states = self.discover()
++
++            # Refuse before touching anything: an ambiguous chain may hold
++            # somebody else's rules, and flushing it would delete them.
++            for st in states:
++                if self.ownership(st) == "ambiguous":
++                    rep.refused = True
++                    rep.foreign.append(
++                        f"chain {st.hook.chain} exists in {self.ns} but carries no "
++                        f"unambiguous ownership marker; refusing to modify it")
++                    return rep
++                for j in st.foreign_jumps:
++                    rep.foreign.append(
++                        f"{st.hook.parent} in {self.ns} has a jump to "
++                        f"{st.hook.chain} that is not ours ({j.render()})")
++                for pr in st.parent_rules:
++                    if pr.action == "ACCEPT":
++                        # Applying our policy cannot make this hook correct while
++                        # a foreign ACCEPT sits in front of it. Say so instead of
++                        # reporting a success that is not one.
++                        rep.refused = True
++                        rep.foreign.append(
++                            f"{st.hook.parent} in {self.ns} has a foreign ACCEPT "
++                            f"that precedes the owned chain; refusing to claim a "
++                            f"correct policy: {pr.render()}")
++            if rep.refused:
++                return rep
++
++            if rep.refused:
++                rep.changed = False
++                return rep
++
++            # 1. Restrictive baseline FIRST. Enabling nothing here; this can only
++            #    remove permission, so a crash after this point is safe.
++            for st in states:
++                if st.parent_policy != "DROP":
++                    self._must(("-P", st.hook.parent, "DROP"),
++                               f"set {st.hook.parent} policy DROP", rep)
++
++            # 2. Create owned chains.
++            for st in states:
++                if not st.present_chain:
++                    self._must(("-N", st.hook.chain), f"create chain {st.hook.chain}", rep)
++
++            # 3. Populate policies.
++            for st in states:
++                self._populate(st.hook, rep)
++
++            # 4. Exactly one owned jump per hook, placed before anything else
++            #    that might drop.
++            for st in states:
++                self._ensure_jump(st.hook, st, rep)
++
++            rep.state = None  # populated by verify()
++        after = self.verify()
++        rep.problems.extend(after.problems)
++        rep.foreign.extend(after.foreign)
++        rep.applied = not rep.problems and not rep.refused
++        return rep
++
++    def _populate(self, hook: Hook, rep: PolicyReport) -> None:
++        """Fill an owned chain with the declared rules.
++
++        Existing rules are only flushed when every one of them is ours under this
++        exact marker; that was checked by `converge` before calling here.
++        """
++        want = self._desired_rules(hook)
++        have = self._discover_hook(hook).rules
++        if [r.canon for r in have] == [r.canon for r in want]:
++            return
++        self._must(("-F", hook.chain), f"clear {hook.chain} for rewrite", rep)
++        for rule in want:
++            self._must(("-A", hook.chain, *rule.args),
++                       f"add rule to {hook.chain}: {rule.args[-3:]}", rep)
++
++    def _desired_rules(self, hook: Hook) -> list[Rule]:
++        m = hook.marker
++        c = lambda extra: ("-m", "comment", "--comment", m, *extra)
++        if hook.role == "gw":
++            rules = [
++                # Order is the policy. Each block is placed where a rule must sit
++                # relative to the others, and the comments say why.
++                #
++                # 1. Metadata is never a legal destination, under any condition.
++                Rule(c(("-d", "169.254.169.254/32", "-j", "DROP")), m),
++                # 2. Malformed state must not be picked up by the stateful rule.
++                Rule(c(("-m", "conntrack", "--ctstate", "INVALID", "-j", "DROP")), m),
++                # 3. Replies for connections already admitted.
++                Rule(c(("-m", "conntrack", "--ctstate",
++                        "ESTABLISHED,RELATED", "-j", "ACCEPT")), m),
++                # 4. Explicit return path to the workload's own address, which
++                #    sits inside 10.0.0.0/8 (step 6 would otherwise black-hole
++                #    every reply and the relay would look "connected" while
++                #    carrying nothing).
++                *([Rule(c(("-d", self.spec.workload_ip, "-j", "ACCEPT")), m)]
++                  if self.spec.workload_ip else []),
++                # 5. The one authorised forwarding path: the workload's
++                #    connection to the relay port, optionally pinned to the
++                #    relay's exact destination. This MUST precede the private
++                #    drops in step 6, because in production the relay's
++                #    destination (10.201.0.1) is inside 10.0.0.0/8.
++                *([Rule(c((
++                    "-i", self.spec.workload_iface, "-o", self.spec.uplink_iface,
++                    "-p", "tcp",
++                    *(["-d", self.spec.relay_dest] if self.spec.relay_dest else []),
++                    "--dport", str(self.spec.relay_port),
++                    "-j", "ACCEPT")), m)]
++                  if self.spec.permit_relay and self.spec.workload_iface
++                  and self.spec.uplink_iface else []),
++                # 6. Private and reserved space is not a legal forwarding target
++                #    beyond what step 5 explicitly named.
++                Rule(c(("-d", "10.0.0.0/8", "-j", "DROP")), m),
++                Rule(c(("-d", "172.16.0.0/12", "-j", "DROP")), m),
++                Rule(c(("-d", "192.168.0.0/16", "-j", "DROP")), m),
++                Rule(c(("-d", "127.0.0.0/8", "-j", "DROP")), m),
++            ]
++            # Terminal deny inside the chain as well as the DROP policy: two
++            # independent mechanisms, so deleting either one does not open the
++            # path. This is the specific weakness of the old trailing-DROP.
++            rules.append(Rule(c(("-j", "DROP")), m))
++            return rules
++        # OUTPUT (proxy's own upstream traffic, locally generated here)
++        return [
++            Rule(c(("-o", "lo", "-j", "ACCEPT")), m),
++            Rule(c(("-m", "conntrack", "--ctstate",
++                    "ESTABLISHED,RELATED", "-j", "ACCEPT")), m),
++            # The proxy resolves the destination name before dialling the vetted
++            # IP (netguard.validate_url -> socket.getaddrinfo), so DNS is load
++            # bearing, not incidental: /etc/resolv.conf on this image is
++            # nameserver 8.8.8.8. Denying it would break every CONNECT while
++            # looking like a working strict policy.
++            *[Rule(c(("-d", dns, "-p", "udp", "--dport", "53", "-j", "ACCEPT")), m)
++              for dns in sorted(self.dns_resolvers())],
++            *[Rule(c(("-d", dns, "-p", "tcp", "--dport", "53", "-j", "ACCEPT")), m)
++              for dns in sorted(self.dns_resolvers())],
++            # The proxy may reach the upstream relay surface only.
++            *[Rule(c(("-p", "tcp", "--dport", str(p), "-j", "ACCEPT")), m)
++              for p in sorted(self.upstream_ports())],
++            Rule(c(("-j", "DROP")), m),
++        ]
++
++    @staticmethod
++    def upstream_ports() -> set[int]:
++        from skyla.egress_gateway import UPSTREAM_TCP_PORTS
++        return set(UPSTREAM_TCP_PORTS)
++
++    @staticmethod
++    def dns_resolvers() -> set[str]:
++        from skyla.egress_gateway import DNS_RESOLVERS
++        return set(DNS_RESOLVERS)
++
++    def _ensure_jump(self, hook: Hook, st: HookState, rep: PolicyReport) -> None:
++        """Exactly one owned jump, and it goes in at the top.
++
++        Duplicates are removed only when they match this hook's marker exactly;
++        anything else was already reported as foreign and left alone.
++        """
++        dups = st.our_jumps[1:]
++        for _ in dups:
++            self._must((_insert_flag_for_delete(), hook.parent, "-j", hook.chain,
++                        "-m", "comment", "--comment", hook.marker),
++                       f"remove duplicate jump into {hook.chain}", rep)
++        if not st.our_jumps:
++            self._must(("-I", hook.parent, "1", "-j", hook.chain,
++                        "-m", "comment", "--comment", hook.marker),
++                       f"install jump {hook.parent} -> {hook.chain}", rep)
++
++    # --------------------------------------------------------------- verify
++    def verify(self) -> PolicyReport:
++        """Compare actual kernel state to the declared policy.
++
++        Nothing here trusts a previous command's exit code. Every claim is read
++        back from `iptables -S`.
++        """
++        rep = PolicyReport(backend=self.backend())
++        rep.ipv6_disabled = self.ipv6_disabled()
++        for st in self.discover():
++            hook = st.hook
++            if not st.present_chain:
++                rep.problems.append(
++                    f"owned chain {hook.chain} is missing from {self.ns}; "
++                    f"{hook.parent} falls through to policy {st.parent_policy}")
++            own = self.ownership(st)
++            if own != "owned":
++                rep.problems.append(
++                    f"chain {hook.chain} ownership is {own!r}, expected 'owned'")
++            if st.parent_policy != "DROP":
++                # The load-bearing property: policy must be restrictive.
++                rep.problems.append(
++                    f"{hook.parent} policy in {self.ns} is "
++                    f"{st.parent_policy or 'unknown'}, expected DROP")
++            if not st.our_jumps:
++                rep.problems.append(f"no jump from {hook.parent} into {hook.chain}")
++            if st.duplicate_jumps:
++                rep.problems.append(
++                    f"{len(st.our_jumps)} duplicate jumps from {hook.parent} "
++                    f"into {hook.chain}")
++            for j in st.foreign_jumps:
++                rep.foreign.append(
++                    f"{hook.parent} has a jump into {hook.chain} that is not ours: "
++                    f"{j.render()}")
++            for pr in st.parent_rules:
++                if pr.action == "ACCEPT" or (pr.action == "" and not pr.owned):
++                    # An ACCEPT here is evaluated before our chain is reached, so
++                    # it grants exactly the traffic the owned policy would deny.
++                    # It is not ours to delete: report it and fail verification.
++                    rep.foreign.append(
++                        f"{hook.parent} in {self.ns} has a rule that bypasses the "
++                        f"owned policy: {pr.render()}")
++                    if pr.action == "ACCEPT":
++                        rep.problems.append(
++                            f"{hook.parent} accepts traffic before the owned chain "
++                            f"can deny it: {pr.render()}")
++            have = [r.canon for r in st.rules]
++            want = [r.canon for r in self._desired_rules(hook)]
++            if have != want:
++                missing = [w for w in want if w not in have]
++                extra = [h for h in have if h not in want]
++                detail = ""
++                if missing:
++                    detail += f"; missing {missing[0]}"
++                if extra:
++                    detail += f"; unexpected {extra[0]}"
++                rep.problems.append(
++                    f"chain {hook.chain} does not match the declared policy "
++                    f"({len(have)} rules present, {len(want)} expected){detail}")
++            for r in st.foreign_rules:
++                rep.foreign.append(
++                    f"chain {hook.chain} contains a rule that is not ours: "
++                    f"{r.render()}")
++        if not rep.ipv6_disabled:
++            # Option B in the audit: no v6 path at all, and that is verified
++            # rather than assumed.
++            rep.problems.append(
++                f"IPv6 is not disabled inside {self.ns}; an ACCEPT-default v6 "
++                f"FORWARD policy would be reachable")
++        return rep
++
++    def ipv6_disabled(self) -> bool:
++        path = "/proc/sys/net/ipv6/conf/all/disable_ipv6"
++        r = _run(["ip", "netns", "exec", self.ns, "cat", path])
++        return r.returncode == 0 and r.stdout.strip() == "1"
++
++    # -------------------------------------------------------------- teardown
++    def teardown(self) -> PolicyReport:
++        """Remove only positively-owned artifacts. Never flushes blindly."""
++        rep = PolicyReport(backend=self.backend())
++        rep.ipv6_disabled = self.ipv6_disabled()
++        with self._lock():
++            for st in self.discover():
++                hook = st.hook
++                if st.foreign_jumps or st.foreign_rules:
++                    rep.foreign.append(
++                        f"chain {hook.chain} holds rules we did not install; "
++                        f"leaving it in place")
++                    continue
++                for _ in st.our_jumps:
++                    self._must((_delete_flag(), hook.parent, "-j", hook.chain,
++                                "-m", "comment", "--comment", hook.marker),
++                               f"remove jump {hook.parent} -> {hook.chain}", rep)
++                if st.present_chain and self.ownership(st) == "owned":
++                    if st.rules:
++                        self._must(("-F", hook.chain), f"flush {hook.chain}", rep)
++                    self._must(("-X", hook.chain), f"delete chain {hook.chain}", rep)
++
++            # The post-condition is checked by re-reading the kernel, but it is a
++            # different question from verify()'s: after removal the chains are
++            # *supposed* to be gone. Re-using verify() here reported its own
++            # expected outcome ("ownership is 'absent'") as a problem.
++            residual = self.discover()
++        for st in residual:
++            if st.present_chain:
++                rep.problems.append(
++                    f"chain {st.hook.chain} still present after teardown")
++            if st.our_jumps:
++                rep.problems.append(
++                    f"jump from {st.hook.parent} into {st.hook.chain} survived")
++            # Removal must never leave the hook permissive.
++            if st.parent_policy != "DROP":
++                rep.problems.append(
++                    f"{st.hook.parent} policy is {st.parent_policy!r} after "
++                    f"teardown; removal must not leave forwarding permissive")
++        return rep
++
++    # ------------------------------------------------------------------ lock
++    @contextmanager
++    def _lock(self):
++        """Serialise policy operations.
++
++        Two concurrent applies interleave `-F` and `-A` and can leave a
++        half-populated chain. Policy removal racing application can delete a
++        chain that was just created. Both are prevented by one lock per
++        namespace, held for the whole operation.
++        """
++        # The lock filename includes the effective uid. A shared path in /tmp
++        # meant a root-run test left a root-owned file that an unprivileged run
++        # then could not open, so the same suite passed as one user and failed as
++        # the other. Two uids cannot both be manipulating one namespace's policy
++        # anyway -- they cannot both be authorised to.
++        path = f"/tmp/skyla-fwpol-{self.ns}-{os.geteuid()}.lock"
++        fh = open(path, "w")
++        try:
++            try:
++                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            except BlockingIOError:
++                raise LockedOut(
++                    f"another policy operation holds {path}") from None
++            yield
++        finally:
++            try:
++                fcntl.flock(fh, fcntl.LOCK_UN)
++            finally:
++                fh.close()
++
++
++def _insert_flag_for_delete() -> str:
++    # `iptables -D` removes the first matching rule, which is what is wanted
++    # after confirming there is more than one identical owned jump.
++    return "-D"
++
++
++def _delete_flag() -> str:
++    return "-D"
+diff --git a/tests/security/test_firewall_policy.py b/tests/security/test_firewall_policy.py
+new file mode 100644
+index 0000000..547d655
+--- /dev/null
++++ b/tests/security/test_firewall_policy.py
+@@ -0,0 +1,725 @@
++"""Tests for skyla/firewall_policy.py (v0.2.7 Phase 2).
++
++Two layers, and the split matters:
++
++* The mocked layer fabricates `iptables -S` output and checks decision logic —
++  ownership classification, planning, refusal, verification. It runs anywhere.
++* The kernel layer builds a real three-namespace packet path and checks that
++  traffic is actually permitted or actually blocked. A rule listing is not
++  evidence of enforcement: Phase 1 ended with a passing mocked suite that agreed
++  with a module that could not build a topology at all, and Phase 2's own
++  first verification compared un-normalised rule strings and could never pass.
++  Both were caught only by running against a real kernel.
++
++Kernel tests need root (CAP_NET_ADMIN) and are skipped with an explicit reason
++otherwise. A skip is never reported as a pass.
++"""
++from __future__ import annotations
++
++import fcntl
++import itertools
++import os
++import socket
++import subprocess
++import time
++
++import pytest
++
++from skyla.firewall_policy import (
++    CHAIN_FORWARD, CHAIN_OUTPUT, FirewallPolicy, ForeignRule, HookState,
++    LockedOut, PolicyError, Rule, canonical, gw_forward_hook, gw_output_hook,
++)
++
++
++# --------------------------------------------------------------------- helpers
++
++def _can_netns() -> tuple[bool, str]:
++    name = f"skyla-fwprobe-{os.getpid()}"
++    r = subprocess.run(["ip", "netns", "add", name], capture_output=True, text=True)
++    if r.returncode != 0:
++        return False, ("needs root (CAP_NET_ADMIN) to create network namespaces: "
++                       + (r.stderr or "").strip()[:120])
++    subprocess.run(["ip", "netns", "del", name], capture_output=True)
++    return True, ""
++
++
++_CAN_KERNEL, _KERNEL_WHY = _can_netns()
++requires_kernel = pytest.mark.skipif(not _CAN_KERNEL, reason=_KERNEL_WHY)
++
++
++def make_hook_state(chain, *, present=True, rules=(), policy="DROP",
++                    jumps=(), parent_rules=()):
++    """Build a HookState the way discovery would, without a kernel."""
++    st = HookState(hook=chain)
++    st.present_chain = present
++    st.parent_policy = policy
++    st.rules = [Rule.parse(r) if isinstance(r, str) else r for r in rules]
++    st.jumps = [Rule.parse(j) if isinstance(j, str) else j for j in jumps]
++    st.parent_rules = [Rule.parse(p) if isinstance(p, str) else p
++                       for p in parent_rules]
++    return st
++
++
++def owned_rule(hook, text):
++    """A rule line carrying this hook's marker, as iptables -S would print it."""
++    return (f'-A {hook.chain} {text} -m comment '
++            f'--comment "{hook.marker}"')
++
++
++# ------------------------------------------------------------------ canonical
++
++def test_canonical_ignores_iptables_rewriting():
++    """The bug that made the first verifier unable to ever pass.
++
++    `iptables -S` reorders ctstate lists, injects `-m tcp`, and moves the
++    comment clause. Comparing raw strings reported "9 rules present, 9 expected"
++    -- identical counts, every rule differing only in ordering.
++    """
++    written = ("-i eth0 -o eth1 -p tcp --dport 8155 -m comment "
++               "--comment x -j ACCEPT").split()
++    printed = ("-i eth0 -o eth1 -p tcp -m comment --comment x "
++               "-m tcp --dport 8155 -j ACCEPT").split()
++    assert written != printed, "the two forms must actually differ as text"
++    assert canonical(written) == canonical(printed)
++
++
++def test_canonical_normalises_ctstate_order():
++    a = "-m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT".split()
++    b = "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT".split()
++    assert canonical(a) == canonical(b)
++
++
++def test_canonical_normalises_bare_address_to_slash_32():
++    a = "-d 1.1.1.1 -j ACCEPT".split()
++    b = "-d 1.1.1.1/32 -j ACCEPT".split()
++    assert canonical(a) == canonical(b)
++
++
++def test_canonical_still_distinguishes_real_differences():
++    """Normalisation must not make everything equal."""
++    assert canonical("-p tcp --dport 443 -j ACCEPT".split()) != \
++           canonical("-p tcp --dport 853 -j ACCEPT".split())
++    assert canonical("-j ACCEPT".split()) != canonical("-j DROP".split())
++    assert canonical("-d 10.0.0.0/8 -j DROP".split()) != \
++           canonical("-d 172.16.0.0/12 -j DROP".split())
++
++
++def test_rule_parse_extracts_marker_and_action():
++    r = Rule.parse('-A CH -m comment --comment "skyla:v027:gw:forward:v027" -j DROP')
++    assert r.marker == "skyla:v027:gw:forward:v027"
++    assert r.owned is True
++    assert r.action == "DROP"
++
++
++def test_rule_without_comment_is_not_owned():
++    assert Rule.parse("-A FORWARD -j ACCEPT").owned is False
++
++
++# ------------------------------------------------------------------ ownership
++
++def test_chain_with_our_marker_is_owned():
++    h = gw_forward_hook("ns1")
++    st = make_hook_state(h, rules=[owned_rule(h, "-j DROP")])
++    assert FirewallPolicy("ns1").ownership(st) == "owned"
++
++
++def test_chain_with_foreign_marker_is_ambiguous():
++    """A familiar chain name is not evidence of ownership."""
++    h = gw_forward_hook("ns1")
++    st = make_hook_state(h, rules=[
++        f'-A {h.chain} -m comment --comment "other:tool" -j DROP'])
++    assert FirewallPolicy("ns1").ownership(st) == "ambiguous"
++
++
++def test_chain_with_no_marker_is_ambiguous():
++    h = gw_forward_hook("ns1")
++    st = make_hook_state(h, rules=[f"-A {h.chain} -j DROP"])
++    assert FirewallPolicy("ns1").ownership(st) == "ambiguous"
++
++
++def test_flushed_chain_with_our_jump_stays_owned():
++    """Recoverability: `iptables -F` leaves the jump, and the jump carries proof.
++
++    Without this, a flushed chain could never be adopted again and the policy
++    could never be restored -- an unrecoverable state that is worse than the
++    damage. Measured on a real kernel before the rule was added.
++    """
++    h = gw_forward_hook("ns1")
++    st = make_hook_state(h, rules=[], jumps=[
++        f'-A FORWARD -m comment --comment "{h.marker}" -j {h.chain}'])
++    assert FirewallPolicy("ns1").ownership(st) == "owned"
++
++
++def test_empty_chain_without_jump_is_ambiguous():
++    h = gw_forward_hook("ns1")
++    st = make_hook_state(h, rules=[], jumps=[])
++    assert FirewallPolicy("ns1").ownership(st) == "ambiguous"
++
++
++def test_absent_chain_is_absent():
++    h = gw_forward_hook("ns1")
++    assert FirewallPolicy("ns1").ownership(make_hook_state(h, present=False)) == "absent"
++
++
++# ---------------------------------------------------------------- convergence
++
++def _policy(ns="ns1"):
++    return FirewallPolicy(ns, workload_iface="vetha", uplink_iface="vethb")
++
++
++def test_plan_on_clean_namespace_creates_chains_and_restricts(monkeypatch):
++    p = _policy()
++    states = [make_hook_state(gw_forward_hook("ns1"), present=False, policy="ACCEPT",
++                              rules=[]),
++              make_hook_state(gw_output_hook("ns1"), present=False, policy="ACCEPT",
++                              rules=[])]
++    steps = p.plan(states)
++    assert any("create chain" in s for s in steps)
++    assert any("policy DROP" in s for s in steps)
++
++
++def test_converge_refuses_on_ambiguous_chain(monkeypatch):
++    p = _policy()
++    h = gw_forward_hook("ns1")
++    states = [make_hook_state(h, rules=[f"-A {h.chain} -j DROP"], policy="DROP"),
++              make_hook_state(gw_output_hook("ns1"))]
++    monkeypatch.setattr(p, "discover", lambda: states)
++    monkeypatch.setattr(p, "backend", lambda: "nf_tables")
++    monkeypatch.setattr(p, "ipv6_disabled", lambda: True)
++    rep = p.converge()
++    assert rep.refused is True
++    assert rep.changed is False
++    assert rep.foreign
++
++
++def test_converge_refuses_when_a_foreign_accept_bypasses_the_policy(monkeypatch):
++    """Never assume a rule is safe because it appears before a DROP."""
++    p = _policy()
++    h = gw_forward_hook("ns1")
++    o = gw_output_hook("ns1")
++    states = [
++        make_hook_state(h, rules=[owned_rule(h, "-j DROP")], policy="DROP",
++                        jumps=[f'-A FORWARD -m comment --comment "{h.marker}" '
++                               f'-j {h.chain}'],
++                        parent_rules=["-A FORWARD -j ACCEPT"]),
++        make_hook_state(o, rules=[owned_rule(o, "-j DROP")], policy="DROP"),
++    ]
++    monkeypatch.setattr(p, "discover", lambda: states)
++    monkeypatch.setattr(p, "backend", lambda: "nf_tables")
++    monkeypatch.setattr(p, "ipv6_disabled", lambda: True)
++    rep = p.converge()
++    assert rep.refused is True
++    assert not rep.ok
++    assert any("foreign ACCEPT" in f for f in rep.foreign)
++
++
++# -------------------------------------------------------------------- verify
++
++def _install_states(monkeypatch, p, states, ipv6=True):
++    monkeypatch.setattr(p, "discover", lambda: states)
++    monkeypatch.setattr(p, "backend", lambda: "nf_tables")
++    monkeypatch.setattr(p, "ipv6_disabled", lambda: ipv6)
++
++
++def _good_states(p):
++    out = []
++    for hook in (p.forward_hook, p.output_hook):
++        rules = [" ".join(r.args) for r in p._desired_rules(hook)]
++        out.append(make_hook_state(
++            hook, rules=rules, policy="DROP",
++            jumps=[f'-A {hook.parent} -m comment --comment "{hook.marker}" '
++                   f'-j {hook.chain}']))
++    return out
++
++
++def test_verify_passes_on_a_correct_policy(monkeypatch):
++    p = _policy()
++    _install_states(monkeypatch, p, _good_states(p))
++    rep = p.verify()
++    assert rep.ok, rep.problems
++
++
++def test_verify_fails_when_policy_is_accept(monkeypatch):
++    """The load-bearing property: the parent policy must be restrictive."""
++    p = _policy()
++    states = _good_states(p)
++    states[0].parent_policy = "ACCEPT"
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("expected DROP" in x for x in rep.problems)
++
++
++def test_verify_fails_on_duplicate_jump(monkeypatch):
++    p = _policy()
++    states = _good_states(p)
++    hook = p.forward_hook
++    j = f'-A FORWARD -m comment --comment "{hook.marker}" -j {hook.chain}'
++    states[0].jumps = [Rule.parse(j), Rule.parse(j)]
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("duplicate" in x for x in rep.problems)
++
++
++def test_verify_fails_on_missing_jump(monkeypatch):
++    p = _policy()
++    states = _good_states(p)
++    states[0].jumps = []
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("no jump" in x for x in rep.problems)
++
++
++def test_verify_fails_on_missing_chain(monkeypatch):
++    p = _policy()
++    states = _good_states(p)
++    states[0].present_chain = False
++    states[0].rules = []
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("missing" in x for x in rep.problems)
++
++
++def test_verify_fails_when_an_extra_rule_is_present(monkeypatch):
++    """A tampered chain must not verify just because ours are still there."""
++    p = _policy()
++    states = _good_states(p)
++    states[0].rules.insert(0, Rule.parse(f"-A {CHAIN_FORWARD} -j ACCEPT"))
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert rep.foreign
++
++
++def test_verify_fails_when_ipv6_is_not_disabled(monkeypatch):
++    """Option B must be verified, not assumed."""
++    p = _policy()
++    _install_states(monkeypatch, p, _good_states(p), ipv6=False)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("IPv6" in x for x in rep.problems)
++
++
++def test_verify_flags_a_foreign_accept_in_the_parent_hook(monkeypatch):
++    p = _policy()
++    states = _good_states(p)
++    states[0].parent_rules = [Rule.parse("-A FORWARD -j ACCEPT")]
++    _install_states(monkeypatch, p, states)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("before the owned chain" in x for x in rep.problems)
++
++
++# --------------------------------------------------------------- serialisation
++
++def test_concurrent_policy_operation_is_refused(tmp_path):
++    """Two applies interleaving -F and -A can leave a half-populated chain."""
++    p = _policy(ns="lockns")
++    lock_path = f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock"
++    holder = open(lock_path, "w")
++    try:
++        fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        with pytest.raises(LockedOut):
++            with p._lock():
++                pass
++    finally:
++        fcntl.flock(holder, fcntl.LOCK_UN)
++        holder.close()
++        os.unlink(lock_path)
++
++
++def test_lock_is_released_after_use():
++    p = _policy(ns="lockns2")
++    with p._lock():
++        pass
++    with p._lock():          # must be acquirable again
++        pass
++    os.unlink(f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock")
++
++
++# ------------------------------------------------------------ desired policy
++
++def test_gateway_policy_denies_by_default_and_permits_only_the_relay():
++    p = _policy()
++    rules = p._desired_rules(p.forward_hook)
++    verdicts = [r.action for r in rules]
++    assert verdicts[-1] == "DROP", "chain must terminate in DROP"
++    accepts = [r for r in rules if r.action == "ACCEPT"]
++    permitted_ports = [r for r in accepts if "--dport" in r.args]
++    assert len(permitted_ports) == 1
++    assert "8155" in permitted_ports[0].args
++
++
++def test_gateway_policy_blocks_metadata_and_private_space():
++    p = _policy()
++    rendered = " ".join(r.render() for r in p._desired_rules(p.forward_hook))
++    for net in ("169.254.169.254/32", "10.0.0.0/8", "172.16.0.0/12",
++                "192.168.0.0/16", "127.0.0.0/8"):
++        assert net in rendered, f"{net} is not dropped by the gateway policy"
++
++
++def test_proxy_output_policy_permits_dns_because_resolution_is_load_bearing():
++    """The proxy resolves before dialling; denying 53 would break every CONNECT."""
++    p = _policy()
++    rendered = " ".join(r.render() for r in p._desired_rules(p.output_hook))
++    assert "--dport 53" in rendered
++    assert "8.8.8.8" in rendered or "1.1.1.1" in rendered
++
++
++def test_every_generated_rule_carries_the_marker():
++    p = _policy()
++    for hook in (p.forward_hook, p.output_hook):
++        for r in p._desired_rules(hook):
++            assert r.marker == hook.marker
++            assert r.owned
++
++
++# =====================================================================
++# Kernel integration: a real three-namespace packet path.
++# =====================================================================
++
++TEST_PORT = 19001
++# The relay destination is deliberately a *public* address range. The production
++# relay (10.201.0.1) sits inside private space, so using private space here would
++# have conflated "the relay is permitted" with "private destinations are dropped"
++# and hidden an ordering bug: with the permit below the private drops, the relay
++# was silently killed. A public-range relay keeps the two claims separable, and
++# private-address blocking is then tested on its own.
++CLIENT_NET = "10.251.0.0/30"
++RELAY_ADDR = "203.0.113.2"          # TEST-NET-3, RFC 5737
++RELAY_NET = "203.0.113.0/30"
++
++
++class PacketLab:
++    """client -> router -> server, entirely in throwaway namespaces.
++
++    Addresses are outside every range the live topology uses (10.200.0.0/14,
++    10.201.0.0/16) so an accidental overlap would be loud rather than silent.
++    """
++
++    def __init__(self):
++        tag = str(os.getpid())[-5:]
++        self.c = f"skyla-test-fwc-{tag}"
++        self.r = f"skyla-test-fwr-{tag}"
++        self.s = f"skyla-test-fws-{tag}"
++        self.ca, self.cb = f"skfc{tag}"[:15], f"skfcp{tag}"[:15]
++        self.sa, self.sb = f"skfs{tag}"[:15], f"skfsp{tag}"[:15]
++        self.created: list[str] = []
++
++    # ---------------------------------------------------------------- build
++    def build(self):
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "add", ns], check=True)
++            self.created.append(ns)
++        for a, b, ns_a, ns_b in ((self.ca, self.cb, self.r, self.c),
++                                 (self.sa, self.sb, self.r, self.s)):
++            subprocess.run(["ip", "link", "add", a, "type", "veth", "peer", "name", b],
++                           check=True)
++            subprocess.run(["ip", "link", "set", b, "netns", ns_b], check=True)
++            subprocess.run(["ip", "link", "set", a, "netns", ns_a], check=True)
++        for ns, iface, addr in ((self.c, self.cb, "10.251.0.2/30"),
++                                (self.r, self.ca, "10.251.0.1/30"),
++                                (self.r, self.sa, "203.0.113.1/30"),
++                                (self.s, self.sb, "203.0.113.2/30")):
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "addr", "add", addr,
++                            "dev", iface], check=True)
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "link", "set", iface,
++                            "up"], check=True)
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "exec", ns, "ip", "link", "set", "lo",
++                            "up"], check=True)
++            # Option B: no IPv6 path at all, and that is verified by the policy.
++            subprocess.run(["ip", "netns", "exec", ns, "sysctl", "-qw",
++                            "net.ipv6.conf.all.disable_ipv6=1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.c, "ip", "route", "add",
++                        "default", "via", "10.251.0.1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.s, "ip", "route", "add",
++                        "default", "via", "203.0.113.1"], check=True)
++        subprocess.run(["ip", "netns", "exec", self.r, "sysctl", "-qw",
++                        "net.ipv4.ip_forward=1"], check=True)
++        return self
++
++    # --------------------------------------------------------------- policy
++    def policy(self) -> FirewallPolicy:
++        return FirewallPolicy(self.r, relay_port=TEST_PORT,
++                              workload_iface=self.ca, uplink_iface=self.sa,
++                              workload_ip="10.251.0.2",
++                              relay_dest=RELAY_ADDR)
++
++    # -------------------------------------------------------------- traffic
++    def reachable(self, port: int = TEST_PORT, target: str = RELAY_ADDR,
++                  timeout: float = 3.0) -> bool:
++        """Start a listener in the server namespace, then dial from the client.
++
++        Both ends are bounded so a blocked path fails fast instead of hanging.
++        """
++        listener = subprocess.Popen(
++            ["ip", "netns", "exec", self.s, "timeout", "6", "python3", "-c",
++             "import socket\n"
++             "s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\n"
++             f"s.bind(('0.0.0.0',{port})); s.listen(4); s.settimeout(4)\n"
++             "try:\n"
++             "    c,_=s.accept(); c.close(); print('ACCEPTED')\n"
++             "except Exception: print('NOTHING')\n"],
++            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
++        time.sleep(0.7)
++        try:
++            r = subprocess.run(
++                ["ip", "netns", "exec", self.c, "timeout", "5", "python3", "-c",
++                 "import socket,sys\n"
++                 "try:\n"
++                 f"    s=socket.create_connection(('{target}',{port}),timeout={timeout});"
++                 " s.close(); print('OK')\n"
++                 "except Exception: print('BLOCKED')\n"],
++                capture_output=True, text=True, timeout=15)
++            return "OK" in r.stdout
++        finally:
++            try:
++                out, _ = listener.communicate(timeout=10)
++            except subprocess.TimeoutExpired:
++                listener.kill()
++                out = ""
++
++    def counters(self) -> str:
++        return subprocess.run(["ip", "netns", "exec", self.r, "iptables",
++                               "-L", "-v", "-n"], capture_output=True,
++                              text=True).stdout
++
++    # -------------------------------------------------------------- cleanup
++    def cleanup(self):
++        for ns in (self.c, self.r, self.s):
++            subprocess.run(["ip", "netns", "del", ns], capture_output=True)
++        # Deleting either end of a veth removes both; these are no-ops if the
++        # namespace deletion already took them.
++        for link in (self.ca, self.sa):
++            subprocess.run(["ip", "link", "del", link], capture_output=True)
++
++
++@pytest.fixture()
++def lab():
++    lab = PacketLab()
++    lab.cleanup()
++    lab.build()
++    yield lab
++    lab.cleanup()
++    # Prove the fixture cleaned up rather than asserting it did.
++    listing = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                             text=True).stdout
++    for ns in (lab.c, lab.r, lab.s):
++        assert ns not in listing, f"fixture leaked namespace {ns}"
++    residue = subprocess.run(["ip", "link", "show", lab.ca], capture_output=True)
++    assert residue.returncode != 0, "fixture leaked a host link"
++
++
++HOST_FINGERPRINT = [
++    ["iptables", "-S"],
++    ["iptables", "-t", "nat", "-S"],
++    ["ip6tables", "-S"],
++]
++
++
++def host_fingerprint() -> str:
++    out = []
++    for cmd in HOST_FINGERPRINT:
++        r = subprocess.run(cmd, capture_output=True, text=True)
++        out.append(r.stdout)
++    return "\n".join(out)
++
++
++@requires_kernel
++def test_kernel_apply_on_clean_namespace(lab):
++    p = lab.policy()
++    rep = p.converge()
++    assert rep.ok, f"{rep.problems} {rep.foreign}"
++    assert rep.changed is True
++    assert rep.ipv6_disabled is True
++    listing = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S"],
++                             capture_output=True, text=True).stdout
++    assert f"-N {CHAIN_FORWARD}" in listing
++    assert f"-N {CHAIN_OUTPUT}" in listing
++    assert "-P FORWARD DROP" in listing
++
++
++@requires_kernel
++def test_kernel_repeat_apply_is_idempotent(lab):
++    p = lab.policy()
++    assert p.converge().ok
++    before = p.discover()
++    second = p.converge()
++    assert second.ok, second.problems
++    assert second.changed is False
++    assert second.steps == []
++    after = p.discover()
++    assert [len(s.rules) for s in before] == [len(s.rules) for s in after]
++    assert [len(s.jumps) for s in before] == [len(s.jumps) for s in after]
++
++
++@requires_kernel
++def test_kernel_permitted_relay_port_is_reachable(lab):
++    """The policy must not be secure by being useless."""
++    assert lab.policy().converge().ok
++    assert lab.reachable(TEST_PORT) is True, "permitted relay traffic was blocked"
++
++
++@requires_kernel
++def test_kernel_other_ports_are_blocked(lab):
++    assert lab.policy().converge().ok
++    assert lab.reachable(9999) is False, "an unpermitted port was reachable"
++
++
++@requires_kernel
++def test_kernel_traffic_is_blocked_without_policy(lab):
++    """Control: proves the block in the previous test is the policy's doing."""
++    assert lab.reachable(TEST_PORT) is True, \
++        "baseline path does not work; the blocking tests would prove nothing"
++
++
++@requires_kernel
++def test_kernel_flushed_chain_still_denies(lab):
++    """Fail-closed: losing the chain must not open the path."""
++    p = lab.policy()
++    assert p.converge().ok
++    subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-F", CHAIN_FORWARD],
++                   check=True)
++    assert lab.reachable(TEST_PORT) is False, \
++        "flushing the owned chain opened the forwarding path"
++    rep = p.verify()
++    assert not rep.ok
++    assert p.converge().ok, "chain could not be restored after a flush"
++
++
++@requires_kernel
++def test_kernel_accept_policy_is_reported_not_silently_trusted(lab):
++    p = lab.policy()
++    assert p.converge().ok
++    subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-P", "FORWARD",
++                    "ACCEPT"], check=True)
++    rep = p.verify()
++    assert not rep.ok
++    assert any("expected DROP" in x for x in rep.problems)
++    # Restoring must put the baseline back.
++    assert p.converge().ok
++    listing = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S"],
++                             capture_output=True, text=True).stdout
++    assert "-P FORWARD DROP" in listing
++
++
++@requires_kernel
++def test_kernel_unauthorized_accept_is_detected_and_preserved(lab):
++    """Mutation test: an insecure configuration must fail verification.
++
++    The inserted rule is not ours, so it must also survive -- deleting foreign
++    rules is exactly the overreach this design forbids.
++    """
++    p = lab.policy()
++    assert p.converge().ok
++    subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-I", "FORWARD", "1",
++                    "-j", "ACCEPT"], check=True)
++
++    rep = p.verify()
++    assert rep.ok is False, "verification accepted a bypassing ACCEPT rule"
++    assert any("ACCEPT" in x for x in rep.problems)
++
++    conv = p.converge()
++    assert conv.refused is True
++    assert conv.ok is False
++
++    still = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S",
++                            "FORWARD"], capture_output=True, text=True).stdout
++    assert "-A FORWARD -j ACCEPT" in still, "a foreign rule was deleted"
++    assert lab.reachable(9999) is True, \
++        "the mutation did not actually bypass the policy"
++
++
++@requires_kernel
++def test_kernel_duplicate_jump_is_detected_and_removed(lab):
++    p = lab.policy()
++    assert p.converge().ok
++    hook = p.forward_hook
++    subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-I", "FORWARD", "1",
++                    "-j", CHAIN_FORWARD, "-m", "comment", "--comment", hook.marker],
++                   check=True)
++    assert not p.verify().ok
++    assert p.converge().ok
++    listing = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S",
++                              "FORWARD"], capture_output=True, text=True).stdout
++    assert listing.count(f"j {CHAIN_FORWARD}") == 1
++
++
++@requires_kernel
++def test_kernel_teardown_removes_only_owned_artifacts(lab):
++    p = lab.policy()
++    assert p.converge().ok
++    # A foreign rule inside a built-in chain of the test namespace.
++    subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-A", "INPUT",
++                    "-p", "tcp", "--dport", "1234", "-j", "ACCEPT"], check=True)
++    rep = p.teardown()
++    assert rep.ok, f"{rep.problems} {rep.foreign}"
++    listing = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S"],
++                             capture_output=True, text=True).stdout
++    assert CHAIN_FORWARD not in listing
++    assert CHAIN_OUTPUT not in listing
++    assert "--dport 1234" in listing, "teardown removed a foreign rule"
++
++
++@requires_kernel
++def test_kernel_teardown_leaves_no_permissive_forwarding(lab):
++    """Removal must not leave an ACCEPT policy behind."""
++    p = lab.policy()
++    assert p.converge().ok
++    p.teardown()
++    listing = subprocess.run(["ip", "netns", "exec", lab.r, "iptables", "-S"],
++                             capture_output=True, text=True).stdout
++    assert "-P FORWARD DROP" in listing, \
++        "teardown left forwarding permissive"
++
++
++@requires_kernel
++def test_kernel_host_firewall_is_untouched(lab):
++    """The whole point of using isolated namespaces."""
++    before = host_fingerprint()
++    p = lab.policy()
++    assert p.converge().ok
++    assert lab.reachable(TEST_PORT) is True
++    p.teardown()
++    assert host_fingerprint() == before, "the host firewall changed"
++
++
++@requires_kernel
++def test_kernel_live_gateway_namespace_is_untouched():
++    """Observe the live namespace read-only; never converge against it."""
++    live = "skyla-egress-gw"
++    present = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                             text=True).stdout
++    if live not in present:
++        pytest.skip(f"{live} is not present on this host")
++    before = subprocess.run(["ip", "netns", "exec", live, "iptables", "-S"],
++                            capture_output=True, text=True).stdout
++    inode_before = subprocess.run(
++        ["stat", "-L", "-c", "%i", f"/var/run/netns/{live}"],
++        capture_output=True, text=True).stdout.strip()
++    # Discover only. converge() is deliberately not called.
++    FirewallPolicy(live).discover()
++    after = subprocess.run(["ip", "netns", "exec", live, "iptables", "-S"],
++                           capture_output=True, text=True).stdout
++    inode_after = subprocess.run(
++        ["stat", "-L", "-c", "%i", f"/var/run/netns/{live}"],
++        capture_output=True, text=True).stdout.strip()
++    assert after == before, "the live gateway ruleset changed during discovery"
++    assert inode_after == inode_before, "the live gateway namespace was replaced"
++
++
++@requires_kernel
++def test_kernel_live_topology_is_classified_foreign_not_adopted():
++    """v0.2.6 wrote no marker, so the live state must never be adopted."""
++    live = "skyla-egress-gw"
++    present = subprocess.run(["ip", "netns", "list"], capture_output=True,
++                             text=True).stdout
++    if live not in present:
++        pytest.skip(f"{live} is not present on this host")
++    rep = FirewallPolicy(live).verify()
++    assert not rep.ok, "the unmarked live ruleset was reported as correctly managed"
++    assert rep.problems or rep.foreign
+-- 
+2.39.5
+

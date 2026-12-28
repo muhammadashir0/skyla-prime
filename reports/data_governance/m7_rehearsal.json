@@ -1,0 +1,3996 @@
+{
+  "acquisition": {
+    "n_sources": 4,
+    "sources": [
+      {
+        "commit": "9bfc72d8386a77a01039ef254ece0b51136ec24d",
+        "documents": [
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/01.md",
+            "sha256": "4197dce4623032e752b261e7db7be2bfa054ee8f2fcc7ef7daf60bfc3db42295",
+            "words": 212
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/02.md",
+            "sha256": "91743ed3e601255765363fcdb208275e485142820c0f0812b6e06562ed9a512c",
+            "words": 256
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/03.md",
+            "sha256": "360e53fb5dbc9c3d959fba6fda171e09b513bb46dbf6a76b1e2ed39227b9b9f6",
+            "words": 166
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/04.md",
+            "sha256": "1a771bfa128f31513e0e974833db38970f850f934b187833d2d6b453715887c0",
+            "words": 389
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/05.md",
+            "sha256": "031ce225555cfd9edbb1f049394cad80a320480dbdf92dbd39bb4d04743022fc",
+            "words": 405
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/06.md",
+            "sha256": "3bb0c4bc9f6f3707e53affdcc43596408be09385f6959f4be1c942ed62def9af",
+            "words": 172
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/07.md",
+            "sha256": "d8d7c336d2fae9c25c69d45ee7daa96359b558fec748858c9bc7f47a43ba1d8e",
+            "words": 236
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/08.md",
+            "sha256": "42b05b19e9771a6172c9a08b8e3271660a6bd38979f32adaa25b86aa11798b8e",
+            "words": 302
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/09.md",
+            "sha256": "8963a5308e3190d772d32717be5695ebbd81fa01c43cdd3cf57dddbfd1bdb73c",
+            "words": 143
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/10.md",
+            "sha256": "b7ae82f94d9ddd598900b5ad2099fd2435a714111edcdd6114769b7abc6420a2",
+            "words": 130
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/11.md",
+            "sha256": "21a7a957745587bd9cb80c4091ec5517874a7392c0f2cab6479c5301b66c792f",
+            "words": 234
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/12.md",
+            "sha256": "de9b51b2dbeab2556ac35d2dff36289f6820e8e60d23a65f51ce2f0adb752b0e",
+            "words": 274
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/13.md",
+            "sha256": "f8e73876904b366453995e31bb24d56d25c3d57f166f91d496518aa635d9fe49",
+            "words": 254
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/14.md",
+            "sha256": "0b592a9e7c3dd206564d548dd242d857ff224ec459e381e29ef75b5d257fa2fe",
+            "words": 233
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/15.md",
+            "sha256": "06e4735c4208e5ca91651bd22300e51b017b8cd0159f74715fecaee573e40fc5",
+            "words": 238
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/16.md",
+            "sha256": "c39fc1106b254710134ccace99ed0495d0ced57d7bc4d6e60d21bc325d688aa2",
+            "words": 252
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/17.md",
+            "sha256": "39fc43483c4b6ff255088805406430ab3b0334c482f449e9d957229b8a2d6fc6",
+            "words": 152
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/18.md",
+            "sha256": "9d460348a67dfe8f4c22f930d85b02f3d35cd657f6b266847948899fa2985a84",
+            "words": 130
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/19.md",
+            "sha256": "b6bababe1651b2a4e6e041fce98f1b1d4475406bb19824a62121a9ee7240548e",
+            "words": 141
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/20.md",
+            "sha256": "484b494e72ab0924bdb2811cd67ff262488dbf8a05dd9bf31bb64e3e5d1419fe",
+            "words": 182
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/21.md",
+            "sha256": "cc0b2b540110639fd785ffc0af9dd2be8b4da3170d488e3a5dc8717453c8459e",
+            "words": 280
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/22.md",
+            "sha256": "40ee9fb36e27a6ae7aaffe7e59dab8cb582505d57eb9e01bb89a633f0bb74561",
+            "words": 310
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/23.md",
+            "sha256": "dcc82ec420964e2bd2c79d21c927bcd8652f05e195504395eb6a9ac8663e4018",
+            "words": 205
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/24.md",
+            "sha256": "ed92b83714b4ba33cc37168b62bd9d5734ab751870be41740ac3e30ffb2693be",
+            "words": 293
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/25.md",
+            "sha256": "71b1459ee6fa2dfad95d87a8fb0bb8f4577a6f13fe08907b9b578a58b6718302",
+            "words": 214
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/26.md",
+            "sha256": "6508f54d73f888d35eca0aeb189dd6418dc57e786c94eedca094f2f0f0c4d17b",
+            "words": 634
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/27.md",
+            "sha256": "fd9d8393b941022fe33de0e296222b6d7831fc7a74cf889deda6afd0d31a30f9",
+            "words": 170
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/28.md",
+            "sha256": "13e8ade0487b89da5fbf068388b22c5801dc7b46e1cb547c3abc52db91c70f7f",
+            "words": 219
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/29.md",
+            "sha256": "a7b4d0f88df62d6946d3b23a3ac377556aa036c1d4aa148fcb7b7f16462da0db",
+            "words": 289
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/30.md",
+            "sha256": "9ca86d14fc918ea0fd31aad309c4e8c3565ca087fa8580fdb6649fcf922d1b96",
+            "words": 137
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/31.md",
+            "sha256": "7837a33a78b830f5710827022d3b8fd8971d5b924574307c1af8d57ea466716f",
+            "words": 159
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/32.md",
+            "sha256": "66c0c7a887b2759f23d2d494cc5b9badae912199e73ad0a2de170ff4e06357c2",
+            "words": 244
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/33.md",
+            "sha256": "68c75c7726e9553bfed89882e26e0bb338c2d0d74341c4c5e5d2916d55c50b4c",
+            "words": 221
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/34.md",
+            "sha256": "23f2203f13a713568e8a63e00f4ab0e6b55e050fcb7525fc9b0cc13f8e92ec6b",
+            "words": 330
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/35.md",
+            "sha256": "6139daca80ed452fae9f5df610fb6a841e734e754ffcb2fe353648ae8ccd84cc",
+            "words": 209
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/36.md",
+            "sha256": "d6a73ac7450dbe44826a4edd9d86cec6bde8c18538c9ee8e1cfa5b37a747e800",
+            "words": 175
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/37.md",
+            "sha256": "ff5a1b834cfd64fb80d2afbb5d7e1129187d5c7010758d0eb13fc7a82220d504",
+            "words": 211
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/38.md",
+            "sha256": "f35402cb9eea94bb227e941bcae65214c7c315ac684b538c8144e9714c401d9b",
+            "words": 219
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/39.md",
+            "sha256": "1cf1802317c3558c3043a8fcff46a2c8cea66bb776918de998628cafe4d4fc28",
+            "words": 249
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/40.md",
+            "sha256": "a6f3e8d865469264b0f8b7a47cf535424cbec3116067cee362ac01a132f556f5",
+            "words": 234
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/41.md",
+            "sha256": "c39704d4fbccfc4db53cdf1e91c96b81b728f699e1fbdcb12f8007136bf4db43",
+            "words": 131
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/42.md",
+            "sha256": "4471063e7c317928333ff03c26e8c175b5eb0ddc7162938b169c4442466a4fa7",
+            "words": 229
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/43.md",
+            "sha256": "cbab4aaa7930d15d45cbbe8f8ee41ebb42039b4ebf3cd8241090110826fa024d",
+            "words": 172
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/44.md",
+            "sha256": "92c82c9569dc0a8f6caf21b2704ca71356dbfa2ed0cee1a1cc3023e423f52f0e",
+            "words": 330
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/45.md",
+            "sha256": "602b1f7184bfdc7648a99241e520559f14edd690f48737ec6bdb147c63f8e09d",
+            "words": 413
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/46.md",
+            "sha256": "39127e76b578eea1fe07c517816024ae7b9e9df3cb3222dad94527bb872f13bd",
+            "words": 227
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/47.md",
+            "sha256": "e96a76f51f2d75d3d27f32fa17ad4febc5a4b095ba590cb6d217cc09528fde5a",
+            "words": 448
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/48.md",
+            "sha256": "a1d8e8ba2cf8cb56f0e2c229904216a831354c46df050c32ddaa89e4d519b819",
+            "words": 265
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/I/front.md",
+            "sha256": "ec3de323ddbe35ad65674f2fec3e2862793d5268f82ba9391a6b89e36938d460",
+            "words": 762
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/01.md",
+            "sha256": "4fd7f67b9829301e0e63848da581b5930f456b5a8db85d4bd64fe254c67fabf4",
+            "words": 240
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/02.md",
+            "sha256": "93c175f5071a052da8c79e76926e72b3bdd6ac0a4fe976d3d48ee7f597078a6f",
+            "words": 165
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/03.md",
+            "sha256": "d3ad0f31f9295ca4083541e02c5be66bce6eaad311c96fd0bf17ccb4b3d676d3",
+            "words": 182
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/04.md",
+            "sha256": "03542c864ae800a55733a10527e1e51aa2f422b0a2b47b54d8a78a19e6f2b13b",
+            "words": 470
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/05.md",
+            "sha256": "8dca1d0e7dc94104ce467097492281da9e2e4fbf934b27db735cb0fc3fe5c0c1",
+            "words": 310
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/06.md",
+            "sha256": "b6cf02e3d722b390023b6cba2d8bdcbb60da20c017b90e142dbb860edaa62397",
+            "words": 318
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/07.md",
+            "sha256": "484324363f0a873d2c1b84a3adc88df5daae11dc16db3c7be759863b302ab930",
+            "words": 273
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/08.md",
+            "sha256": "f829bfce7dbc2fa83250606bd930a6802e7cce3fd3568c596b3a0be17c55c536",
+            "words": 572
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/09.md",
+            "sha256": "0f4022524b9555354979fc7c5332b4257185194074ae285de51063a6e8e03650",
+            "words": 657
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/10.md",
+            "sha256": "ae9ca4fe59fc5b04784d959cca50c97c08e4694528ddb686d4581673df0aadd3",
+            "words": 724
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/11.md",
+            "sha256": "adb54f922afea1c273676919d15e371a93e8f9c87e2c18353fe1d077c8cb3803",
+            "words": 409
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/12.md",
+            "sha256": "774678d92963a1d79d423faa27ebfcebf0bec8e2ad645ecb1411b215e9673d94",
+            "words": 261
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/13.md",
+            "sha256": "c5badb8e6aca0ea0720e1c9a07974c3d57f4cbc14fb3a752dfe586955106bf9c",
+            "words": 258
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/14.md",
+            "sha256": "e3f5290e2f9eeafac6a5d7de60619b3223613759d68db8ede4d82cf229bffb42",
+            "words": 343
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/II/front.md",
+            "sha256": "f8a5584156e3336dc2322b8175ca34bc127a1d57f9caa3c7cf69e5432b292f22",
+            "words": 47
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/01.md",
+            "sha256": "9c4057dd2557980c84f52e5f890fdaccc22ff4c257c2aeea8d651913eb7bf38e",
+            "words": 313
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/02.md",
+            "sha256": "7fbb5b457fe16085a64904e959e9874f041722be15b40108539d8252f537b5bb",
+            "words": 239
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/03.md",
+            "sha256": "2dd85aa110c7aa49813cab6c65dc2c9c716bcf9ddda729c1c53a7a22cd49afe9",
+            "words": 317
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/04.md",
+            "sha256": "48930d598761b00fe46f82792bccc23f942253c82b48a74bbf8d4aa91778629d",
+            "words": 197
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/05.md",
+            "sha256": "2e302fc3d7efdc98a0b488a5cc926f05c9bd6766e6726cc78c8368f11f514bc6",
+            "words": 137
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/06.md",
+            "sha256": "eb7d9ca47ae3695655ec2a6c9ab6632aa99d2235dd3d2d40d2c405634201cd3c",
+            "words": 131
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/07.md",
+            "sha256": "bd099f58d8220485b1b0c4156d7282667174c7924f2de32e8ed5c289df37839c",
+            "words": 547
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/08.md",
+            "sha256": "311821275b31d785e452a23925039df132677c4c5046e9673500e34034a311d1",
+            "words": 710
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/09.md",
+            "sha256": "02fb745601806b76f63093cc1e081e53ecf738bb9699dd1d7873f538b508c8ba",
+            "words": 295
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/10.md",
+            "sha256": "a4cfac3b29ef925b1af1f6046c5cba02c45b5a716c110f63d7ba650c39d39683",
+            "words": 211
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/11.md",
+            "sha256": "afdf95f27baa6b61ac0db9bedfd24e47341516ea59faad29126aeebfaa350070",
+            "words": 182
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/12.md",
+            "sha256": "8827f4103f603165e8bccc8c9980fdef9f0fcf3b5c30a014876c496995870770",
+            "words": 296
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/13.md",
+            "sha256": "7369826e8113c4c5a6aa028567f524e5f72f8db9652b4119b5692c40ec3b5edd",
+            "words": 380
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/14.md",
+            "sha256": "c4084c1680f2e6c0a59e174dadf5c769309beaa439404ec28306a0590ae85025",
+            "words": 472
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/15.md",
+            "sha256": "bd6c5f02b5092b424f9fc199d675a02440becc8d1d5082d2e30f013438306bef",
+            "words": 289
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/16.md",
+            "sha256": "1b03fc729c6ce1a0d3828f2b9280f8a99817335a9b1d2d808291a0525084f9cb",
+            "words": 646
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/17.md",
+            "sha256": "1f6d2c96543251636151e4e0749c790313c090a65becc45a3f46c776c26829d2",
+            "words": 256
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/18.md",
+            "sha256": "30187464c9cf3ae9359995aff93fa699bd53c0b81b7ef973940f76f8de8e01f0",
+            "words": 172
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/19.md",
+            "sha256": "8a85ae25293a2130f261fc5c89665c2d4cb9a70777ce492e5a18d0047ceebc08",
+            "words": 185
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/20.md",
+            "sha256": "f4fc612820dd5c83cb42bfb5a2e27e161645198b059fe71fa87d1832bb66ad8a",
+            "words": 229
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/21.md",
+            "sha256": "ce856bc14bb6f54b835496813e64c826b3a0805fb5c40d2f314b076ba35797c7",
+            "words": 133
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/22.md",
+            "sha256": "a51f0ae13660ecc4a38cc2e787b7ae745ed0b1884b7ebbba710083e3a2198cc0",
+            "words": 228
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/23.md",
+            "sha256": "1fb3be973236d23b0d530bf9daf553c2bc50d71a2240af8af0790d6384f86f15",
+            "words": 108
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/24.md",
+            "sha256": "7a2f3bb67f100735051ea1423f4ce335078229c749936f71127b31046aeffdfb",
+            "words": 185
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/25.md",
+            "sha256": "595ae0626d4a1f3082cf5a9a71268feffed091049ca80a484caca1fc2f54c51c",
+            "words": 418
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/26.md",
+            "sha256": "1eae88147e66917afe3e14e0f68e3b75b699f45db4f7d4a9e7e96d4e37281ca0",
+            "words": 208
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/27.md",
+            "sha256": "f2f849ea319e7ce632af4f0aba9b8bfda395f9285a667b00c9558575ae7dea1f",
+            "words": 230
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/28.md",
+            "sha256": "fd3187ca855759254698b717b6b8534a61cf09f05e3cc73117a1230c4f22f927",
+            "words": 197
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/29.md",
+            "sha256": "b5a016692644fdbae2537874211f074822bc65c6df4970137765c9610db8ddb5",
+            "words": 142
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/30.md",
+            "sha256": "78c35fae54168f70b9a6e701ddca9b6d7f2481459cdfa5e3c8f3e3fd48ef1589",
+            "words": 161
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/31.md",
+            "sha256": "9e8cfc8d8e81bd7a9aa11c36021322a452e7fad6e8401d5c537f5174a7ae8733",
+            "words": 555
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/32.md",
+            "sha256": "4528f2ef652e10b3b1ee2ad1522b164298daa944d5a766cd193eef09caf71460",
+            "words": 427
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/33.md",
+            "sha256": "1c2c0e1d69dd9ea26c9306dc3d493d02f64997f969f315f878000340f9466ee3",
+            "words": 803
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/34.md",
+            "sha256": "2e522210f0924bfb1ec07349ffdf1c5799c4ac3256a06a62fe1a1d0766ddf5f5",
+            "words": 192
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/35.md",
+            "sha256": "3b549f8d88e7c5c5d5d6c54fd5f1ec048e70e3551aeb9ad71bac17a8c6a580ea",
+            "words": 426
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/36.md",
+            "sha256": "bd012eb640b4f8fa5a46779b1d1b11bd3a93ee6e173a01e58630561cc8f52823",
+            "words": 651
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/37.md",
+            "sha256": "c3054b16604afd2bdfe12058ba9d274bd2f62a7a4d2457b18bd0f91822adb204",
+            "words": 372
+          },
+          {
+            "domain": "mathematics",
+            "language": "en",
+            "path": "heath/III/front.md",
+            "sha256": "eb65f22def02efe5c00f7a3ae36e4069488591d1c25d4c93c241760dea463c89",
+            "words": 276
+          }
+        ],
+        "excluded": {
+          "not_in_include_set": 1378
+        },
+        "fingerprint": "573991c45a5bfb8a8a27b269c4f7ef2b7964d69ac2f7bea4534d1879feb01bf6",
+        "licence_id": "PD-US",
+        "n_bytes": 151109,
+        "n_documents": 102,
+        "repo": "dodecaplex-co/stoicheia",
+        "source_id": "src7-euclid-heath",
+        "tarball_sha256": "307becf5327ffebcfc2f8d9d41dd1c11edfb60203fcde83f9ca7307b36c082ba",
+        "url": "https://codeload.github.com/dodecaplex-co/stoicheia/tar.gz/9bfc72d8386a77a01039ef254ece0b51136ec24d"
+      },
+      {
+        "commit": "9e3e4678de0f7dedc6393f3097e931bd972f647e",
+        "documents": [
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_0/active_inference.md",
+            "sha256": "e0ec60eb81bd1ad7bd32346d3ba87b7a37defef902494285d31ff0a143e6a970",
+            "words": 6898
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_0/complex_adaptive_systems.md",
+            "sha256": "be121c062b265cef4721d65e1b594a55f60128a72b8b5abb77f0d8a333db5ff8",
+            "words": 7388
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_0/history_philosophy_biology.md",
+            "sha256": "ddbd8baa4288347fe93ab96e4bcc69ab542b527d511d295910e76447ee49a4ab",
+            "words": 5777
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_0/systems_science.md",
+            "sha256": "2d6ba39ee4170c88d082e1d24536f9f22a65dd539d329f02c83cbfad2bf3178b",
+            "words": 7948
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_0/unit_intro.md",
+            "sha256": "b33499983c6d900b5fada4f3b30453688ab938949a9d2e1a1a8c692ed04f80ef",
+            "words": 1368
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_I/atoms_molecules.md",
+            "sha256": "8d7bc0162dc16b6804cdc9c49e442442a4f3ccd3d433a4d3233e8eb8c299584c",
+            "words": 8958
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_I/enzymes_and_kinetics.md",
+            "sha256": "f7e971a917b45e5badb0ff3366d8689ce3e0ddd5d7c881b3927355277c3403e6",
+            "words": 9832
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_I/macromolecules.md",
+            "sha256": "f4720b8b56fee10e1c77c21ef83b9d5b565080e8fb8846c48c65420a0ae2fe1f",
+            "words": 11757
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_I/unit_intro.md",
+            "sha256": "f785149cd5c2d8b462063182cd97295b5e964f405c9cc430f84d544871008ca1",
+            "words": 1322
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_I/water_and_life.md",
+            "sha256": "4ea6f9b5bc3db772caaa1234c588f0537a0bd4c0076814531d3434992f6fda46",
+            "words": 9193
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_II/cell_signaling.md",
+            "sha256": "929d26d78739c6db17d3f1d241fc442effcb412ee8ad31104e323714e40e7507",
+            "words": 11036
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_II/cell_structure.md",
+            "sha256": "9a08d2714389df7d8865a5efa2d6439f3bfe9bacc311e98e410ee27f313d6313",
+            "words": 9855
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_II/cell_theory.md",
+            "sha256": "0d6601a1c436f93514cccbff6fc2b53023b762898a90604c79802ee0a1901c6e",
+            "words": 9957
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_II/membrane_transport.md",
+            "sha256": "1bbaa6559459d7b0f239bd677328a9b27fa435e1c1b62fcf82cba0edd61f04c4",
+            "words": 9164
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_II/unit_intro.md",
+            "sha256": "6a7f4a218c325c8478ab2e5c59005b0a1120c963724eb4443b84d0e20976a64a",
+            "words": 1183
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_III/bioenergetics_and_respiration.md",
+            "sha256": "d1c306fee5a4c86e6091c29f28fd115bb4d4fb7af060f95797a98703b4ce9183",
+            "words": 12133
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_III/metabolic_integration.md",
+            "sha256": "9530940a9521a13b93e1aa05a6c4aa6ab8a59cffd7c7e3e370432af06812f9bf",
+            "words": 9782
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_III/photosynthesis.md",
+            "sha256": "fc97194905f345439b0076e044236e5b778eec61549ad74ab49721b965cb27b1",
+            "words": 11761
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_III/unit_intro.md",
+            "sha256": "d79ef22d9b2c0b9fbe16f278284d07790a95eb79df51a283fc8eaccbf3956d9a",
+            "words": 1329
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/chromatin_and_epigenetic_mechanisms.md",
+            "sha256": "8117dc7293e28eaebf910aca78f042674aeb182dcd96d7024d5d0cfac72d7e14",
+            "words": 10613
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/dna_replication_and_cell_cycle.md",
+            "sha256": "b4b0868e52d5977b33f37d4157bceb3916353eae42a2dc1cfaaf62091a5bc2d4",
+            "words": 11203
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/epigenetic_inheritance_and_disease.md",
+            "sha256": "a97d4d07e92fe59d7977334508a2f87d0ee84e076436a28ce807c2397cf3e0cd",
+            "words": 7313
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/gene_expression.md",
+            "sha256": "2f6cdb649ecff97635d037435e7558ec271239bc9a0263fd42e2acb094e0e60a",
+            "words": 11093
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/mutations_and_genomics.md",
+            "sha256": "e25028c57a479057b6a50e7d1ece0bc4fb6bd0d5f0e24fc21c51ba62b3b8ecaa",
+            "words": 12350
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IV/unit_intro.md",
+            "sha256": "be923b9dad8eb50ab1b7b37b20414779508d2742d2fb3606c67d7ed55b455173",
+            "words": 1336
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/action_potential_synapses.md",
+            "sha256": "5e43996ee2a845703fcc66671de26a66c92fac73057aa43aa2057de9b7e564f7",
+            "words": 9550
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/circulation_respiration_homeostasis.md",
+            "sha256": "c9fcf36b50524feec7995cf7a961dce220a8848f23e233e325cd8c67070e0b5e",
+            "words": 10226
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/endocrine_signaling.md",
+            "sha256": "b783851f80f27c166741ba23c2e4b1060c3d61cdfbae4dd1bf07cd64e88cc908",
+            "words": 8297
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/immune_system_defense.md",
+            "sha256": "aaeaec0e02a90b45aa5b5564ad6ae66a3db59277b866b522d31bfded07a4e70a",
+            "words": 10219
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/nervous_system.md",
+            "sha256": "e3bb9f5eb51bc8a8d493c78b42a2e3f50ff1b535587e309ffb07c299354eaace",
+            "words": 10049
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_IX/unit_intro.md",
+            "sha256": "ef028b8343c3aa1a018f85933837b5852e2578f82ab2e9540206a27e3a50370a",
+            "words": 1334
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_V/chromosomal_inheritance.md",
+            "sha256": "1c03f2343e25ab5b9741de4cd8d69f935f84129d6103868e3df0e2c1655ad6df",
+            "words": 12055
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md",
+            "sha256": "216eab5c6dcf897b54b45d31d5bbe9fea51de80931aa9ed3a54b6123e4e5e906",
+            "words": 10739
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_V/mendelian_principles.md",
+            "sha256": "a9424a8c709c1ca64f0be0cd4e646da23bde718626a27dffa1d4a985f5822d70",
+            "words": 3489
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_V/population_genetics.md",
+            "sha256": "35c3afa1ab3f2dd295db064a2ef5708fd06ea1fd77b1001865520f6d9dbd4e48",
+            "words": 8069
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_V/unit_intro.md",
+            "sha256": "4ab252bd9d03b8c81f3079e966a5438f861e0d58a1a8260dddaaf764fee3e956",
+            "words": 1232
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VI/evolution_and_selection.md",
+            "sha256": "301fdcd9b464315231ac22a45f62ad0179eec3a1aa15a4c9a15bbfcf0b9ba9b2",
+            "words": 15851
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VI/genetic_drift_and_speciation.md",
+            "sha256": "e2aab9042156cdc2a3c6e5c94ae4ab745359ff4adf95031815d95a5ee07abb15",
+            "words": 11506
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VI/phylogenetics.md",
+            "sha256": "ccd207989189e34e1e6b8c858b8dd806443ecbcb2248952c83e1490f7246ffc7",
+            "words": 12512
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VI/unit_intro.md",
+            "sha256": "666af89d69e117e83f4aad89c8652ea194493259054b2dd7889cd5b5f9eaf9ef",
+            "words": 1312
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VII/antimicrobial_resistance_and_epidemiology.md",
+            "sha256": "ed80bd06fc4386ce2ff773d9a0b858edf27bf55653e8b90c1abceca20e58690f",
+            "words": 7906
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VII/bacteria_archaea_viruses.md",
+            "sha256": "89bf3a5391bceabd996ac73ffd4af8405b0c1175d25640cc4aeaf4f3cc78c6c0",
+            "words": 16504
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VII/host_immunity_and_vaccines.md",
+            "sha256": "a3c6e78ac3667af8917129838dfc39a4feb3dd91206dc0db79bc21bd7892fed2",
+            "words": 10424
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VII/microbial_ecology.md",
+            "sha256": "c5aacbbdcb4a2918660248bf0732fc9d1d73637a6f1fbf609a03c02ed6a1d90f",
+            "words": 12105
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VII/unit_intro.md",
+            "sha256": "066a9382f21a7f88786fe1b869946b1cf35cc58cc7dcf00ba8a4fa10f67c2219",
+            "words": 1261
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VIII/plant_reproduction.md",
+            "sha256": "280b5fc308101982102c12357231e8bf5b1089236f078540e932b3eb05c4e52a",
+            "words": 12968
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VIII/plant_responses.md",
+            "sha256": "7104fb5469241e2893ba32356cbd89148933a0e77a630a4ab8baf84906ebb167",
+            "words": 11181
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VIII/plant_structure_and_water.md",
+            "sha256": "ea8890fb4035e216f4e4e2aa487fab6e527c50db30dcd0b137a841d521423222",
+            "words": 12750
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_VIII/unit_intro.md",
+            "sha256": "a9bd70632c9f3f2aac577b13930013084fd7d1d35c0cfb639bcf0d529ee06849",
+            "words": 1272
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/biodiversity_and_food_webs.md",
+            "sha256": "32e3e97b37a0b85f777a24bff54d4369483dd5d6afd41eb296fee4ba5c9a038e",
+            "words": 6910
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/biomes_and_conservation.md",
+            "sha256": "c62cfdd865f62c2fdebd16fab230892e1e4fe96fd7ef488dc89ed19633068d45",
+            "words": 12882
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/community_interactions.md",
+            "sha256": "c3ed2cba5fc2af0ddd9fb6fcb38b131a949950cd66a5c8004a477389f6b6000d",
+            "words": 6046
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/ecosystem_ecology.md",
+            "sha256": "76096e96f95d45fb7cf8c48e7fa198d32e33556e60d5d228f0f934a8b8639e10",
+            "words": 14741
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/population_ecology.md",
+            "sha256": "be92e6626eae326cd3c082d0f0f456ae10c71c19acaf367c3bef680f03ab9006",
+            "words": 11148
+          },
+          {
+            "domain": "science",
+            "language": "en",
+            "path": "docs/manuscript/unit_X/unit_intro.md",
+            "sha256": "70e619002895ded57a2457fcc8ea759b4305482e7d168668180d8a882931873a",
+            "words": 1362
+          }
+        ],
+        "excluded": {
+          "not_in_include_set": 586
+        },
+        "fingerprint": "42f535c4dd3460a8e761271d3a3b03c186bb4dece4d3d2b465ed277a098c653f",
+        "licence_id": "CC-BY-4.0",
+        "n_bytes": 3587132,
+        "n_documents": 55,
+        "repo": "docxology/biology_textbook",
+        "source_id": "src7-biology-textbook",
+        "tarball_sha256": "38322da39cc98cd95f0e37bb25a4f5bbe3162b09dba4423ae86826b8bb77c157",
+        "url": "https://codeload.github.com/docxology/biology_textbook/tar.gz/9e3e4678de0f7dedc6393f3097e931bd972f647e"
+      },
+      {
+        "commit": "30507bbe41397065728167fb09aa820f9fce8dc7",
+        "documents": [
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/abs.py",
+            "sha256": "2c21391ff48c59ba77c34f7f4ddba53a3421fcc79aa4752596e6b23282847e93",
+            "words": 237
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/allocation_number.py",
+            "sha256": "8f98cb7f35879d597730e5f01526d4659e507a7a817679ba58db59f1a27c8253",
+            "words": 194
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/arc_length.py",
+            "sha256": "df18ab2a9d4fdfce2996ce5224be9e8e2d833d8c84c6ee7c26b7e7fb33cc8e17",
+            "words": 41
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/area_under_curve.py",
+            "sha256": "f44d8535b7da9c3cc9ef633e1c3c6a880a28d2684e924f56fbe85a0ca7b4b127",
+            "words": 245
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/average_mode.py",
+            "sha256": "318cccd4dc9d36081e1c3568bdaac2456026efc11574fda32613593aa1b1973f",
+            "words": 149
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/base_neg2_conversion.py",
+            "sha256": "d3a1ab01f119281bee020940d4e2a58e0bf8a7ffba0f75406a620b336b0c9b9e",
+            "words": 92
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/basic_maths.py",
+            "sha256": "8806dd24791e47a6cecc559c96ba43dee4277e1594c726e276dc5f9d8ccfedbb",
+            "words": 418
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/binary_exponentiation.py",
+            "sha256": "52554576c9d40931127dfa35eb429ddd6969c3d691ff8646e8e7196baa71617d",
+            "words": 649
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/binary_multiplication.py",
+            "sha256": "eec3cbab4dc09195880907c528086535d01dd6262478e8f0b672f7dd4f2eb2f7",
+            "words": 377
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/binomial_coefficient.py",
+            "sha256": "8259ba897db18bfee144117a7d051f701f3d095b2dfe8e5f0a79f7930b08b853",
+            "words": 223
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/chinese_remainder_theorem.py",
+            "sha256": "83251cec88b99a78829554e17cd05f62fbe83f2eccdf679dcd8374ddaea6fa43",
+            "words": 353
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/decimal_isolate.py",
+            "sha256": "13e1f7d44dda65f557320148a5711d39c30533c17772531c56bf243fca5aed99",
+            "words": 111
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/decimal_to_fraction.py",
+            "sha256": "2e1a568bee0193c72f4c150439227fc82d6d96e38b86f01e2616fac1a6bf691d",
+            "words": 179
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/disarium.py",
+            "sha256": "ee88f538883a530401b6ed5cba32d08784976e249ac3f872e73d900cc5cf29fe",
+            "words": 51
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/dodecahedron.py",
+            "sha256": "3e9caa2fc0afd64838c72f6c8ef75e6bdfc54f6cff2c935ca71bea390884638a",
+            "words": 276
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/euclidean_distance.py",
+            "sha256": "00d03d949cc63271148cc57ad2ff164903a57b2e811ff8531f9ebf3260e770a2",
+            "words": 210
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/eulers_totient.py",
+            "sha256": "7b5c501b882b23a4ab22849ef8a1f8c545f27a2cc99e958b8fcd6a5f453ecb01",
+            "words": 171
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/factors.py",
+            "sha256": "0393624984f428234f5b0c0b0cd1ba000c634a9e9d3fa8b38f9f0bde91428664",
+            "words": 115
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/find_max.py",
+            "sha256": "7ee7947173230d011ee1301840199d43e8d6be590120f1c74beae8f831935952",
+            "words": 407
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/find_min.py",
+            "sha256": "1b191d73cbefe293dd3f0d9b7e0015e45a2551507f13f6a6e9b389e8827bd1bb",
+            "words": 355
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/hardy_ramanujanalgo.py",
+            "sha256": "e35be14374477d2e0785c0315e374babb88670c0fa3c22196865d70b6c5491dc",
+            "words": 168
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/karatsuba.py",
+            "sha256": "e29cb9df497f75ab9d7da24f4acd98a570386b2f008c85226b46879f2a6c360f",
+            "words": 109
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/kth_lexicographic_permutation.py",
+            "sha256": "1452f07c8a6e5971a7e263576bfa22d31c490cbf0f094a105e00686ed390554a",
+            "words": 114
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/largest_of_very_large_numbers.py",
+            "sha256": "d3039bd00e00390c2e800778249ed02c59a6f6bd4cdc4c080c9da66c396af6e4",
+            "words": 212
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/line_length.py",
+            "sha256": "e536206f5a43222486707f779eef2828810997fd4fe7d467daabd66fab21c77f",
+            "words": 247
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/matrix_exponentiation.py",
+            "sha256": "84af4e5cdadc246efcd5eedebf39c78810c213f0cd0f9b3f6e419c415025a50b",
+            "words": 410
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/max_sum_sliding_window.py",
+            "sha256": "9ac1814403632ca55a5f5cabbff3ed6328af14ab4e85eda94a3ed96a53b3c099",
+            "words": 213
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/modular_division.py",
+            "sha256": "1389a34f9e80cd4013a3d47f40bacb9fd8234555638a6246289f25286b61de49",
+            "words": 560
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/monte_carlo.py",
+            "sha256": "2257a91a94802e5c91d4bc11be7767604a5bb9d246060668e5db5535e307b76d",
+            "words": 580
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/monte_carlo_dice.py",
+            "sha256": "c2cea0954227495f84d8c2e6742b32b8e11070937ab8430916b88cb320adec87",
+            "words": 159
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/number_of_digits.py",
+            "sha256": "c990cec2b0769ccca2282f7d1aa81f8963e7465a30a8064ecd52df43d378c14b",
+            "words": 308
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/perfect_cube.py",
+            "sha256": "5c1fd3afa6184154d51dd0cf71b66cab2f5ac5b16501fc9cc4e40e83243575f8",
+            "words": 173
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/perfect_square.py",
+            "sha256": "cc4fc1867d63c30eecf51a774cc7ae1c715f780f65e72ade31ce5f35952975e6",
+            "words": 202
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/power_using_recursion.py",
+            "sha256": "509f99198cf29e9588aac3ed264f3afd4b56e7ff39176fa0106432cdb6a9780a",
+            "words": 237
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/prime_check.py",
+            "sha256": "ecf02c5e98ca9c3e45085c3d2acfd4f8a3980145161a3d07fa3762f18d3a8884",
+            "words": 290
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/prime_factors.py",
+            "sha256": "c5637623df3d4eecc10d76cccf29c2881e46c754482e2c94fa99af32be42bc20",
+            "words": 254
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/prime_numbers.py",
+            "sha256": "1b7416a2a40c0535d5b18ab033f539c638324cf7ee0ccd746aaa784baea24a8d",
+            "words": 415
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/primelib.py",
+            "sha256": "228cf0586a98bf37886fd8a2dc55d0f6e51a549de090d45a1481a83176bc79a2",
+            "words": 2574
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/print_multiplication_table.py",
+            "sha256": "0d276481f265cb960271a18ba638161b53ed1952ba2677a5f8853ad9ac7619ca",
+            "words": 107
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/pythagoras.py",
+            "sha256": "902a78910e317057a22b3643f2eefc6b112902b2dd6bc403f06f076cdab6a991",
+            "words": 106
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/quadratic_equations_complex_numbers.py",
+            "sha256": "6778003c85de2c8aad73efb97534a01cf008601fb484fa0a96b5b7a8446bcf11",
+            "words": 137
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/recursive_digit_sum.py",
+            "sha256": "03b7affa95c39df3dc054cf6a95e0e7a2dcbfdaf3e4fdf91d3a5c93ae602b3d2",
+            "words": 259
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/remove_digit.py",
+            "sha256": "ecabd83f86a9ebe0f570fc9901ab10c82c0ad86cd46889d9e1dbcc8733ce2623",
+            "words": 101
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/reverse_factorial_recursive.py",
+            "sha256": "3c3c6d59b44271bbea9f87c9a547af02e016f041e64d33f63a41376397fa1015",
+            "words": 231
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/segmented_sieve.py",
+            "sha256": "514e93e0e30ceac39a8199f2cc8621609ae8293a1e9f2c2c80ebd03877bcfaa6",
+            "words": 242
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/sin.py",
+            "sha256": "88c56721062525f510e46ca66c3aeb74a0247cd3e6bc1e703bfe6dfb1504a63e",
+            "words": 180
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/sock_merchant.py",
+            "sha256": "2ac1c1a62c578e37845db636bf992b656d576eb16b3f028ed74e6bb77520eea5",
+            "words": 57
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/spearman_rank_correlation_coefficient.py",
+            "sha256": "5198fd64597d0ca105ad1c82ec4cc7e29bfd865aa2abd64dcedfc49bb8751573",
+            "words": 420
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/sum_of_arithmetic_series.py",
+            "sha256": "51211271f3c2ef8c98b31f3aad6dfdc7dafd3bace7927f202f7a1964c125c771",
+            "words": 230
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/sum_of_digits.py",
+            "sha256": "7137250ef6e246e088f24e58d3e0b8894b3b037ba38fd09ad6386c5706457d56",
+            "words": 193
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/sum_of_geometric_progression.py",
+            "sha256": "cab7f8cf428e0b847efdf47e662af6f1677d1d207da9ad1ac603b4dd201a73a8",
+            "words": 102
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/trapezoidal_rule.py",
+            "sha256": "e7caf079a5a345b17f8723de93138f70fcdb7df8307c9dc7766cb929722e0a36",
+            "words": 366
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/triplet_sum.py",
+            "sha256": "8f1953b3880ac5d75ca1bdb4fa86def8f969254c0bb698879f4b6b9ea644d8c3",
+            "words": 338
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/two_pointer.py",
+            "sha256": "4d382a5281653fcaa7dda2b17afcf259b03302ddde8886aa8465175ab3ee9dbc",
+            "words": 238
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/two_sum.py",
+            "sha256": "fc9e52329506ff9ae1dcc6feec30044e3fc88288203e0f9fc6f71e051e1d3158",
+            "words": 177
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/weddles_rule.py",
+            "sha256": "b6f53ebea72c1c7b9c8deddcd6236d94e6ad891896e2bff9637caeba187e7165",
+            "words": 563
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "maths/zellers_congruence.py",
+            "sha256": "a541cad5744db046f88d69dc1f39a5fd740adcba065b664e9297996eec53b395",
+            "words": 594
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/basic_orbital_capture.py",
+            "sha256": "11cf93366aeb205e8ae79d731037f455d1bbfaf2f1e65417ffc2bc6cf3cd9d19",
+            "words": 666
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/bragg_angle.py",
+            "sha256": "77fcfd4a8c7357f5c9e3bb6d3d0a95c003625532d6ac5994ead93e830dbb4d24",
+            "words": 147
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/centripetal_force.py",
+            "sha256": "ba62952f49bc1b6622691fd5391467440ed0a44e3fbfd2894c14d95cf55d541d",
+            "words": 230
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/fresnel_diffract.py",
+            "sha256": "492261f08fc8234dcecb035b677f1893306ad78869c085ab5e45b927ebdabf92",
+            "words": 920
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/hubble_parameter.py",
+            "sha256": "fd1ccafc9e546edb9d53323faa09ca8fcef493960a6363c482ff346eaaa3638d",
+            "words": 371
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/in_static_equilibrium.py",
+            "sha256": "09cd1a21c839bc3874a5483bf7bad615951cb08a9c59a0a5cf5c9d9570a1345e",
+            "words": 317
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/lens_formulae.py",
+            "sha256": "53702f6d7c30c77ef3fb239a0990bdd799ce7affa0592d035e51c47940e0f16c",
+            "words": 593
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/mirror_formulae.py",
+            "sha256": "e84071a906fbd82d3d766739e23ff39ede533ef16134ecf2352c0c7270b1f7a3",
+            "words": 676
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/newtons_second_law_of_motion.py",
+            "sha256": "702f4088eddf35162b2e51623fda111f08359bc118872a9bfbb47ffa1545b3d0",
+            "words": 302
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/orbital_transfer_work.py",
+            "sha256": "dd54a8fc29806763fab7701aa528e533dbf7017519e9a616cb3dc712a8b33a27",
+            "words": 331
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/period_of_pendulum.py",
+            "sha256": "43378a823f96de4a6db3366603176d60732a906f39d0724619bea355161da0d8",
+            "words": 235
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/reynolds_number.py",
+            "sha256": "b147be1c9316aca2b0903f27753e7da53807fef912c67887b2097d84b2e5503b",
+            "words": 329
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/rms_speed_of_molecule.py",
+            "sha256": "d77d181edf7243fc61ee400ccc5189a3be4659bb475e3a9cbf3d176ebac88d5e",
+            "words": 263
+          },
+          {
+            "domain": "programming",
+            "language": "en",
+            "path": "physics/terminal_velocity.py",
+            "sha256": "96eddd3f6cda48f3ad0ecaf4c992107014c77cceea3783a31a14c53d92d6d8a3",
+            "words": 302
+          }
+        ],
+        "excluded": {
+          "derived_from_wikipedia_cc_by_sa": 130,
+          "is_a_test_file": 3,
+          "no_content": 2,
+          "not_in_include_set": 1531
+        },
+        "fingerprint": "a338ad438c4d3765b33c146f6d91ff3623c5dfff4106e8e8b799e4c25e390284",
+        "licence_id": "MIT",
+        "n_bytes": 170711,
+        "n_documents": 71,
+        "repo": "TheAlgorithms/Python",
+        "source_id": "src7-algorithms-python",
+        "tarball_sha256": "034f7f7cbcef84bccb96b9169cfd812ba9c83bffac4b248e88bf60f04b738947",
+        "url": "https://codeload.github.com/TheAlgorithms/Python/tar.gz/30507bbe41397065728167fb09aa820f9fce8dc7"
+      },
+      {
+        "commit": "eec45b284424c9784a5baab78368b1a9ff3b656f",
+        "documents": [
+          {
+            "domain": "language",
+            "language": "bengali",
+            "path": "chatterbot_corpus/data/bengali/botprofile.yml",
+            "sha256": "15aadef6e225663dcf5408d1b671bf066f97daeed63ca3eeec42d3cec7ba7373",
+            "words": 444
+          },
+          {
+            "domain": "language",
+            "language": "bengali",
+            "path": "chatterbot_corpus/data/bengali/computer.yml",
+            "sha256": "8f7f3c7795aed6f747f962ec313e052edc13becff37b4420e1a87fa628b407e8",
+            "words": 352
+          },
+          {
+            "domain": "language",
+            "language": "bengali",
+            "path": "chatterbot_corpus/data/bengali/emotions.yml",
+            "sha256": "a8180f979ff3395f4cb2cf1efa597ded3cf9de338ffa143a47c49a604145d6b2",
+            "words": 503
+          },
+          {
+            "domain": "language",
+            "language": "bengali",
+            "path": "chatterbot_corpus/data/bengali/food.yml",
+            "sha256": "0b91307fa7736b00f57960d05cfdddb24c0127fc86bf9dbe2ced2e1bdf35feb7",
+            "words": 251
+          },
+          {
+            "domain": "language",
+            "language": "bengali",
+            "path": "chatterbot_corpus/data/bengali/greetings.yml",
+            "sha256": "f47c36b4b8d052bf48584d540952143a0edf59e4a30f4471714c11c06c3cbff1",
+            "words": 125
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/ai.yml",
+            "sha256": "67ce53929d77c78bb36d8b181ea0e7f62bf039e646120f68ebc2c611d00a88a7",
+            "words": 231
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/botprofile.yml",
+            "sha256": "4695d51c011f2e69807d2de9aa9daf3ec4e1f3dcaf6b3ef33b140c111df71c46",
+            "words": 40
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/conversations.yml",
+            "sha256": "df1b3c52b3e24b92ed80e5b4a81c78147e67ae69b7d073d715a60487cc0e41a1",
+            "words": 243
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/emotion.yml",
+            "sha256": "c80cef3c1c09957b940ffbf8c528637be3c4c43867cdf6fd853dd83f8421ee56",
+            "words": 204
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/food.yml",
+            "sha256": "dfca2bfef0b9611f90b51778272749ac2aedb8d1cb07a6517fac310f35028994",
+            "words": 24
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/gossip.yml",
+            "sha256": "772b6e2e63886cb43799971fcd360cb8bb22a5e1e905dffb2b2079a709139f4a",
+            "words": 40
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/greetings.yml",
+            "sha256": "c38c17d194bd904e57fe8ceb3b91910f45ba7527d4bb1fabd48fef677910a19f",
+            "words": 104
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/history.yml",
+            "sha256": "59e1e3de3eb4d3cc1d2457db2f346963c0f43b651ef990eb16502a35589235e8",
+            "words": 36
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/humor.yml",
+            "sha256": "e23ff619a34d1096bdeb25223efa51e1b69cb9cd0cd0477b2f079929a6a592fb",
+            "words": 218
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/literature.yml",
+            "sha256": "6ea58d5ae3afe3b6f7e090d7ba30772d5dceed53e0470dfa08981b2880bc1e9a",
+            "words": 131
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/money.yml",
+            "sha256": "84e4e83b7f4700d36a6b17b819b4d282ce7ea294fa623eaeaf76878cf2faa3b9",
+            "words": 128
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/movies.yml",
+            "sha256": "becb76537d207bfc19deacb652ad5a9e0bf693a633cf09e38f04188b235b0865",
+            "words": 98
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/politics.yml",
+            "sha256": "3d53d0200521e0612c25e71c81f58c90dad4c1a555c1a8a5cf02678986710437",
+            "words": 60
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/psychology.yml",
+            "sha256": "7112b080cc6514f2cca7455f9a6a3f57e8e5e0e1341c934841f85ecdcb3587bb",
+            "words": 330
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/science.yml",
+            "sha256": "c298acc7aef2067476332562f257b8d3b11620f65fb421228710ce02c1e2beab",
+            "words": 120
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/sports.yml",
+            "sha256": "4ec9bf1b2c7eda3e2c81d8dc8a2397e428832df04be502cf10f56740f2649c78",
+            "words": 86
+          },
+          {
+            "domain": "language",
+            "language": "chinese",
+            "path": "chatterbot_corpus/data/chinese/trivia.yml",
+            "sha256": "2d4f400f9a0e9aa33834953bee80b67e19afcd07cc15ba496a07a911129caf74",
+            "words": 44
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/conversations.yml",
+            "sha256": "7ee93613a20257041d14b69eb3d190fbcc3890a2a6944f6cc479aab673ca234f",
+            "words": 644
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/emotion.yml",
+            "sha256": "126f37dfa9f1d9d40325034c2ec8384cbce1b5c416efeabb712165cb129234c0",
+            "words": 594
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/food.yml",
+            "sha256": "185ffaa53650164d4b6324ecb41fc65dc17b9144034e5fa4a2af868c32572e34",
+            "words": 256
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/greetings.yml",
+            "sha256": "414890d76601ba8a5474c15c40f4bbec881713c78a9b9ad7437338ccd04ff4a4",
+            "words": 208
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/health.yml",
+            "sha256": "e97344902d615b2cc2aecdf9fe93fe08cc11b3e2f290a669115f8b06da142082",
+            "words": 406
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/history.yml",
+            "sha256": "835a38795937c2019357b3ceb9fa705042cf57b69bf1ca19dae9a218d89ea935",
+            "words": 450
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/humor.yml",
+            "sha256": "f8ca651fd25e10f9cdb36a8b30718391cf5ccb99fb122b3a5ff44ac67065f2db",
+            "words": 134
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/literature.yml",
+            "sha256": "be96a99e583eb657b4f36c4d2e19141042f347d43fc94c706605583e976b5b2f",
+            "words": 602
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/money.yml",
+            "sha256": "bdb817fea4ccd130afcc6d821c2ef69f44060b70de5c289c9cc5315979708cad",
+            "words": 310
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/movies.yml",
+            "sha256": "f380028288a6b77bf0bfd1ce7fb7790697f13c6deabd72411beed60f29a13c0f",
+            "words": 579
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/music.yml",
+            "sha256": "ece019db7a12bdca47837760208c6ee20c551eb9be4cd8816f53208f11613cc8",
+            "words": 210
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/science.yml",
+            "sha256": "8ea1eb595f9482c298c0f62f1826ffd814776f6a6c1be104690047ff52f46a5a",
+            "words": 739
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/sport.yml",
+            "sha256": "d302c7dce95fe96cc0563cc338c869d33c83ad0c4cfea32f0ddcee753d47ff83",
+            "words": 206
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/suggestions.yml",
+            "sha256": "f861c4904fee77dd33718f739b67bc951f9d27673771037c9a224d7a705becb2",
+            "words": 216
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/traveling.yml",
+            "sha256": "7ac3735aa5ea0f3afde8adca6fe19accf2898ae5a72ce7a0c0f2ec000c19240b",
+            "words": 245
+          },
+          {
+            "domain": "language",
+            "language": "dutch",
+            "path": "chatterbot_corpus/data/dutch/trivia.yml",
+            "sha256": "97a3c348a1e639e187d776f63a3f545002e91833146369acda6405b88144e984",
+            "words": 267
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/ai.yml",
+            "sha256": "e0aeabc67deabb6b54db39d0acf5c978de7036ed58c30d08776c053061bf4a91",
+            "words": 1607
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/botprofile.yml",
+            "sha256": "85020b7710b3c67a7fabd9308a7e4224e2e754da594cfc13978585ff8a4077b5",
+            "words": 270
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/coding.yml",
+            "sha256": "b3f4e319ad47dd7afa5c7b2b8d544989552ea73eb753bb811035e11fac44283f",
+            "words": 7517
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/computers.yml",
+            "sha256": "86f09bbccfe0b5643a857774dfc80202a5acf6bb6d97096b7f37ee20ffa39559",
+            "words": 632
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/conversations.yml",
+            "sha256": "0ed6af87bfdc965d8405dc9f2746da41faf86799320caf6b4ddfb3923fc673b8",
+            "words": 910
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/emotion.yml",
+            "sha256": "b6aefdeb393c1a3b18f5b55313379d97e06abe2b2575b3b01f7a59acfbac8a04",
+            "words": 2041
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/food.yml",
+            "sha256": "883c9772c1a1c712dc56f473276ea9083b364a0fde1b31dd922f827f33b1b813",
+            "words": 248
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/gossip.yml",
+            "sha256": "2e09522f4f1aa1455bbabdfe9a01aa79022fd5672f135711c804207f017ee7f0",
+            "words": 394
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/greetings.yml",
+            "sha256": "9be974ed6870df0bc8a151aa8f65e89c9163ae9d72de7d8dcfeb2d0080443691",
+            "words": 219
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/health.yml",
+            "sha256": "0e379c3a5fe15c090cace181631663c69c27fac5857350d8dabdcdf73ff7f2dc",
+            "words": 39
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/history.yml",
+            "sha256": "006c496354d5755fba1ea1f6e6a264715c638dcaef1213cd6542792d7e8498d7",
+            "words": 142
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/humor.yml",
+            "sha256": "c2e545b48ac71f83e9769af39f3ddfb2f0f5a83980250c0fff4215bcd33e9d2e",
+            "words": 713
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/literature.yml",
+            "sha256": "8c6bc848020f0ef94a764464dc031ac07711cf7fab0fe14ff718a190320caae5",
+            "words": 750
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/money.yml",
+            "sha256": "94d2db2177fa4aaaa4f6fa3048f9ec38df7f9998b273daeadbe79119fb3b0ac2",
+            "words": 433
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/movies.yml",
+            "sha256": "afaab06ca4cf41b563a433cdbf4e220528bdc9181a3e79ec4cb30e433d8e4f99",
+            "words": 268
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/politics.yml",
+            "sha256": "8ce8b35069246789a73eaf4d7f2bebbc6d94b6eb24427cace8339330d8e4a919",
+            "words": 228
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/psychology.yml",
+            "sha256": "a6fe12e435e02b35ea4e87dd16cec2e869c492cba0dc72578711a5680528dbc5",
+            "words": 847
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/science.yml",
+            "sha256": "0a112bdfad077081a9f01f5846111d5647a3ae9929f992fd9fb18d02c5d35f22",
+            "words": 439
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/sports.yml",
+            "sha256": "0fc4b854a351382f7c4ef5d9598cd57bbacbd2542a7e2546de102d535846113b",
+            "words": 408
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/tech_support.yml",
+            "sha256": "7e196e1cc897c1fc886fdc61436f37b6c13e03ff057227b688dbe1f571ea48db",
+            "words": 17291
+          },
+          {
+            "domain": "language",
+            "language": "english",
+            "path": "chatterbot_corpus/data/english/trivia.yml",
+            "sha256": "2e8a26a677ee21635b8ab877eed3278b3e258ee520600d183d113f28c1670912",
+            "words": 3510
+          },
+          {
+            "domain": "language",
+            "language": "french",
+            "path": "chatterbot_corpus/data/french/botprofile.yml",
+            "sha256": "275ae5500a605a8f8cfad3662b03754d763bd548192e4ff4c4e87a1a906659bf",
+            "words": 276
+          },
+          {
+            "domain": "language",
+            "language": "french",
+            "path": "chatterbot_corpus/data/french/conversations.yml",
+            "sha256": "79e0dcf3d408444dfa1c2e112fe4e3537eb56d774f7fa07013f72cb99ccaa41d",
+            "words": 280
+          },
+          {
+            "domain": "language",
+            "language": "french",
+            "path": "chatterbot_corpus/data/french/food.yml",
+            "sha256": "5e42e1ef5a0eb6a238a9802fd873decbf4d6bfbb7e054d1cdc3a3ac4bd3d218a",
+            "words": 79
+          },
+          {
+            "domain": "language",
+            "language": "french",
+            "path": "chatterbot_corpus/data/french/greetings.yml",
+            "sha256": "e99a6e0e144a0a08007ef242918d648599a70232f57841a541eece5009b44765",
+            "words": 224
+          },
+          {
+            "domain": "language",
+            "language": "french",
+            "path": "chatterbot_corpus/data/french/trivia.yml",
+            "sha256": "7fe08d3ec3f6f87c7188f626a9a02db76f30f43da12d6fd3f606e83df86b0ab6",
+            "words": 453
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/conversations.yml",
+            "sha256": "145b31e24f72ddea47a1827a94c7dd4bf25fe64eb9ea279d4b5dcbcb7fafb752",
+            "words": 354
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/food.yml",
+            "sha256": "70a6b02c9a30cbe5dff3e7b30fe7132d31b981e0e3d5a4b198fb0d630baae14d",
+            "words": 233
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/greetings.yml",
+            "sha256": "8021ffe8e9fd4e5d86ab589e54aed5e984d82c3b45f47df9daf8fcbf71d8cdc1",
+            "words": 208
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/health.yml",
+            "sha256": "e4d3b239c10a2044eb055bc26be23a48a300f2f8fa556a3b55e46614b388e164",
+            "words": 38
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/history.yml",
+            "sha256": "6c284dd4e42959a4912a27493c60024db50b8d935615e6e12456771b25773d06",
+            "words": 136
+          },
+          {
+            "domain": "language",
+            "language": "german",
+            "path": "chatterbot_corpus/data/german/movies.yml",
+            "sha256": "d60a611e7d822847aea87ab3d8af1803f6a27b2cfdbee89b7ea54b134b4faa68",
+            "words": 874
+          },
+          {
+            "domain": "language",
+            "language": "hebrew",
+            "path": "chatterbot_corpus/data/hebrew/botprofile.yml",
+            "sha256": "32f5c3340418e974b297bf30bb81e34858ec2b1f158b28065492cf4c459f9485",
+            "words": 98
+          },
+          {
+            "domain": "language",
+            "language": "hebrew",
+            "path": "chatterbot_corpus/data/hebrew/conversations.yml",
+            "sha256": "2efbfb0b2f95791b1824041b2a28e83dfdc8163d96528c18dfa3871e7bb064ca",
+            "words": 293
+          },
+          {
+            "domain": "language",
+            "language": "hebrew",
+            "path": "chatterbot_corpus/data/hebrew/greetings.yml",
+            "sha256": "fb129431854e85ccc37bfc15e285ec63ca7a662f1550d4157707f72f75c13f54",
+            "words": 201
+          },
+          {
+            "domain": "language",
+            "language": "hindi",
+            "path": "chatterbot_corpus/data/hindi/coversations.yml",
+            "sha256": "c8df731085c818a4b5b2490a42110e6fb61ca333c681d6c7bc633e812dd46682",
+            "words": 218
+          },
+          {
+            "domain": "language",
+            "language": "hindi",
+            "path": "chatterbot_corpus/data/hindi/greetings.yml",
+            "sha256": "ff81834ab278f2c7497625eb6994fb5c7e70aabd55f4936c41f3d6cebf0905b9",
+            "words": 233
+          },
+          {
+            "domain": "language",
+            "language": "hindi",
+            "path": "chatterbot_corpus/data/hindi/health.yml",
+            "sha256": "ff979f418f67b8da53ba7daed5d90d3bb5fbf3a5364fce1877d3d48252fe2af1",
+            "words": 113
+          },
+          {
+            "domain": "language",
+            "language": "hinglish",
+            "path": "chatterbot_corpus/data/hinglish/greetings.yml",
+            "sha256": "2bbfb6eda1ba70399a9ed1dabd8473c2acce7d31cf73f472346c103282d35eb4",
+            "words": 296
+          },
+          {
+            "domain": "language",
+            "language": "indonesian",
+            "path": "chatterbot_corpus/data/indonesian/ai.yml",
+            "sha256": "216a88f4cf80e1feda259975ad406a733f73dbfc44886a4f5a2e472d6aa34cc3",
+            "words": 1414
+          },
+          {
+            "domain": "language",
+            "language": "indonesian",
+            "path": "chatterbot_corpus/data/indonesian/conversations.yml",
+            "sha256": "98ac88e989b0ea4cfb0bbfdcfe355e629d0002334f15a5c7353d4d10043f0a6a",
+            "words": 626
+          },
+          {
+            "domain": "language",
+            "language": "indonesian",
+            "path": "chatterbot_corpus/data/indonesian/greetings.yml",
+            "sha256": "fc68a3f647a056b801019b619b81cb95c83e1df89afd3b341edf2746a5e16bc3",
+            "words": 233
+          },
+          {
+            "domain": "language",
+            "language": "indonesian",
+            "path": "chatterbot_corpus/data/indonesian/trivia.yml",
+            "sha256": "d3cc58b14113e26c669845139fe3b9c66c5ad6bbb6586340660fd248c73a971f",
+            "words": 94
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/ai.yml",
+            "sha256": "0ede5252943d788257c5dc95b0849b80c5fc4c4064885d22eecd133cda53c1b7",
+            "words": 1523
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/botprofile.yml",
+            "sha256": "e6e62512d696cd02f27a8424bacdc4e5080e8c5cf3c3432c3c37d5ea5cfa7724",
+            "words": 258
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/computers.yml",
+            "sha256": "a56787e145207dd7cac11e612a8489b507a5ae005281830b603e66a320d06760",
+            "words": 639
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/conversations.yml",
+            "sha256": "2694655a8db8fcfed51e4b2b2b12ee9e8422ee8c76aadd3297eb3ce3333ba712",
+            "words": 676
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/emotion.yml",
+            "sha256": "bbf78ac28f456605915924f0fd741b5f6cb05a1f5bd7d49209896d9825c45b3c",
+            "words": 1834
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/food.yml",
+            "sha256": "1b407740c853df0aa11cec1cb58e7f5a9debaa08d6331b0d67a1d2187c665b71",
+            "words": 230
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/gossip.yml",
+            "sha256": "cfdff5320f36ff04aeb4fbc3518c0f1986674fe4a5e77d0d5fe5776f7695481b",
+            "words": 387
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/greetings.yml",
+            "sha256": "cb01c1967f7ce1b74e9ef109cdfffc4274180a0bb29832f24e7ebcac22fa475a",
+            "words": 228
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/health.yml",
+            "sha256": "2d16887d355db29ca5fbc447a60431dcc16b53eba150c56631d4d68a53946667",
+            "words": 36
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/history.yml",
+            "sha256": "c1902663fde8dded60a472c8233aac1fbd82dce653ca1c07445ae9f42ec18a69",
+            "words": 137
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/humor.yml",
+            "sha256": "9a65540604b40df25e484519f4c59141084fca0041eb38ef3e0d11b7a1a70ad0",
+            "words": 862
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/literature.yml",
+            "sha256": "67903cc0d1a2f9d1b496e207390a17092959c0874057d2be3b8fb608e6989e66",
+            "words": 706
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/money.yml",
+            "sha256": "18a79fd57e12505f7b41e45511704dc128ac8d03050d186ac6b689291ecaa916",
+            "words": 421
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/movies.yml",
+            "sha256": "10fbcdf9bdebf283453da5c8f4560bbc0209c7bbbeda28ec219f568b7c173fc9",
+            "words": 267
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/politics.yml",
+            "sha256": "c16c61b5b34a5b16b107eebd1406b19d08d9b9ab551add632e3cf0288f7f7a22",
+            "words": 245
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/psychology.yml",
+            "sha256": "e3dd757113e433c8bd97093a51a112cae0b5d8ef233c46a061f0a7a0e1eff038",
+            "words": 816
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/science.yml",
+            "sha256": "cdc20339abcc02446fb0a8956133280e76833222c455c668441b75230bd05967",
+            "words": 434
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/sports.yml",
+            "sha256": "75493079067518e0557a71cd39a1cab7d6afbd675a6c7dca3d3a27a3c9d32739",
+            "words": 371
+          },
+          {
+            "domain": "language",
+            "language": "italian",
+            "path": "chatterbot_corpus/data/italian/trivia.yml",
+            "sha256": "9342092e8e41efbbbc4aff8eb9cf2d28e4d9a2e51bfcdd2045e343cd6673076c",
+            "words": 149
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/ai.yml",
+            "sha256": "a49e799e677275dcd309f6e782f52e895fa4ea49ed9cf6a66bcfefcd7a6bcf9a",
+            "words": 429
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/botprofile.yml",
+            "sha256": "3787e6405353e5a54776594898dd3111f9b297b0bf29d666bfbabd2b7dc903cb",
+            "words": 81
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/computers.yml",
+            "sha256": "681976f4e86fbbb94adaf9925ccce12821055c8e869a13356081180a00e7e1c3",
+            "words": 99
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/conversations.yml",
+            "sha256": "67dcbe8b5091d0ebd75ba8cad0fe7814ecafcf422d424aa0f8c8a9ece3ded5af",
+            "words": 223
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/emotion.yml",
+            "sha256": "91b8add3a0e1da581db10a83d071ba9ebfb9d9eed51738c9cce7f82094476739",
+            "words": 510
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/food.yml",
+            "sha256": "f7eadcc67262cf1f13891631c2206bfbce9157dd2213e0fdc13922029836e0ef",
+            "words": 73
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/gossip.yml",
+            "sha256": "704613ce2242371f7bdfcede4002cd4df10824e49e75ece02b6ca4afd886eab1",
+            "words": 80
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/greetings.yml",
+            "sha256": "e5d1b3ab0469ef10becfd8c8df0a575fd942c0eba2949175771fd7f3f77d5e47",
+            "words": 114
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/health.yml",
+            "sha256": "21814d495ad6f320b06a475085e35674d896af988abf1e48b287e0e5a4b76bc2",
+            "words": 22
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/history.yml",
+            "sha256": "98793910fa90660e4402f8413bb080297f6788f0f302b536d675a17d50021dab",
+            "words": 37
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/humor.yml",
+            "sha256": "6a954774e734565d88047500f73bbc3d3c4731b43d7296733c8de6d07e5cfb03",
+            "words": 212
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/literature.yml",
+            "sha256": "93b388abbda41c1c2ef81e03b1eb80bb874767e7e1415aaa8d28c01a9c0de277",
+            "words": 198
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/money.yml",
+            "sha256": "497a3f9ecf6752c613c233d21bb89b42fc5d13887d8adf0a37a102d4523133e3",
+            "words": 128
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/movies.yml",
+            "sha256": "f76655bdbe5fc33ad290800e5db3de4a7211516b5aaf88a6828995f9e0564d36",
+            "words": 100
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/politics.yml",
+            "sha256": "d6a0d5985728094e1477b0aad8620e5b98633130980e633f6bf69e2ebed98049",
+            "words": 68
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/psychology.yml",
+            "sha256": "86fc7d499032baae5b1c9c8a5b0f75c17a96353e6e34b8c237e4f61d318ba2c0",
+            "words": 296
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/science.yml",
+            "sha256": "40c0b9dd927d4a3a3cfae18f3fab1d526bcd4c93bbe1dbe3b7bf21434be80217",
+            "words": 120
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/sports.yml",
+            "sha256": "92818e892f0d65e72a96d4d88110966dbc1015d674de6c793d95346f2f93b625",
+            "words": 99
+          },
+          {
+            "domain": "language",
+            "language": "japanese",
+            "path": "chatterbot_corpus/data/japanese/trivia.yml",
+            "sha256": "3ffde3d08d28ba346338b91c20c5b3235b6e3ead3aec1b66c022c7e013fbebb2",
+            "words": 44
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/ai.yml",
+            "sha256": "a83c567b0acd56010e7d7d5792292d0ea3d0b5cc7638b9c242a12ec9d66573f4",
+            "words": 315
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/botprofile.yml",
+            "sha256": "dfed70206c2273152e080e00574ff1f4847d3d4a900b4b7373f232ed06171d94",
+            "words": 148
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/computers.yml",
+            "sha256": "b8f77cc0796cb7ea1e61d0e289fba8cb25dc1946f8b84b1bb09647a9839d0f50",
+            "words": 442
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/conversations.yml",
+            "sha256": "b8ef05c22c8f71fdfcdeb8b6424d0213ca5434bdb72a1da0e893dadf4850f439",
+            "words": 328
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/emotion.yml",
+            "sha256": "bc43c56638a72b7835db3f432df123f9d6115651b6d0871fc6a5876aa7216c4a",
+            "words": 1545
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/food.yml",
+            "sha256": "2db48106d7abd7d5d378f21489fd7621f18c275868c4815be0c2d03bc5e8c929",
+            "words": 225
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/gossip.yml",
+            "sha256": "63a1e3f9e601180d39d2773e79304c947953384764b5938508cac8f605a48758",
+            "words": 248
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/greetings.yml",
+            "sha256": "9039b54e2b2aade4eb79ed6cc53a948b0c0d57531030dfa444c1590c1aa2b0fd",
+            "words": 187
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/health.yml",
+            "sha256": "daa83119aea4fb8e9c45345ad4566963bbe72034cf9fce75b38a4dae27a1f15f",
+            "words": 29
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/history.yml",
+            "sha256": "25e1f50763c02a7d2fe25c04e963f8a87f041e629d2915a740d8d2589674452b",
+            "words": 91
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/humor.yml",
+            "sha256": "d510c71cf5c27dfa38d3f59579b60bde7ccf13971e0069443cb662fa2366a542",
+            "words": 205
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/literature.yml",
+            "sha256": "74c5e97aa9f74ae95db6373d2d737fdd295880c170c3a833e3fea923c355fa8f",
+            "words": 526
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/money.yml",
+            "sha256": "0c564d57e3ba0b83ec507b11bf22ee55a8a9bc26b95dc1cb5c1aef4133f015b6",
+            "words": 323
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/movies.yml",
+            "sha256": "d0c65464d7d7e1bc921b9fa3263a89cb6f5d6d8c1073f4f46600a218721e62dc",
+            "words": 199
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/politics.yml",
+            "sha256": "7f05a5fc53701d17ec94bc0565c6f97df950525783a5b8033993c300ab7c5661",
+            "words": 154
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/psychology.yml",
+            "sha256": "a27b777f9e02304dba66ff04a619b8159814ea5a7f17ca45a57009d762490e07",
+            "words": 711
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/science.yml",
+            "sha256": "b548211b66ea21f1a5bd6d7726c1c702b5d4a923944ddf84683fc6d68528589b",
+            "words": 272
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/sports.yml",
+            "sha256": "311bab80df4c6a54b77bdc8e4e5631683c892ece30de1ae578143957a8481eb0",
+            "words": 217
+          },
+          {
+            "domain": "language",
+            "language": "korean",
+            "path": "chatterbot_corpus/data/korean/trivia.yml",
+            "sha256": "3e5f018a2ca96d86624d4a148eba63e870f70f9b5f1097632fd2c53fa44fd3bf",
+            "words": 160
+          },
+          {
+            "domain": "language",
+            "language": "marathi",
+            "path": "chatterbot_corpus/data/marathi/conversations.yml",
+            "sha256": "7292edb28e40da55a79f25ac96d390e8bee410b339d1b1311e99e23d56c355e3",
+            "words": 446
+          },
+          {
+            "domain": "language",
+            "language": "marathi",
+            "path": "chatterbot_corpus/data/marathi/greetings.yml",
+            "sha256": "121490280283f16f7bcbe099713d77c19b05260f223a99209a9e93ecb3e5e827",
+            "words": 203
+          },
+          {
+            "domain": "language",
+            "language": "oriya",
+            "path": "chatterbot_corpus/data/oriya/conversations.yml",
+            "sha256": "0f12fae4915fe76c5811c670ebebc1212a24cd33faf0d04fc33be8169922b601",
+            "words": 200
+          },
+          {
+            "domain": "language",
+            "language": "oriya",
+            "path": "chatterbot_corpus/data/oriya/food.yml",
+            "sha256": "a6ff324b9c8b0d214ef22a6deb096b2adf4d1e546c04d955a8028512d6367ae4",
+            "words": 234
+          },
+          {
+            "domain": "language",
+            "language": "oriya",
+            "path": "chatterbot_corpus/data/oriya/greetings.yml",
+            "sha256": "862e7269fb81eab36a532a62d42a1b71d2b03ae74be9dfed8ec76f349c2e8fdc",
+            "words": 62
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/computers.yml",
+            "sha256": "b9463451313febec3416580ea9144f3e6f5eae1162f1a266bb6873c723aa8693",
+            "words": 388
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/conversations.yml",
+            "sha256": "b86879eeed5a664a89d0fc12f3604d3d62913e30b9478e5ba451eb91c1ec4dd4",
+            "words": 649
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/emotion.yml",
+            "sha256": "b6f921d3a9c302ba6586c71046ca845571d943825e4a959bea65fed48677bf00",
+            "words": 4927
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/food.yml",
+            "sha256": "db656c9d2a9b4d9d96cc2248a245c5cfbeac7839c9b70b2cc0883f6e48be1f47",
+            "words": 631
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/gossip.yml",
+            "sha256": "7ff645eb5178e66bbc009231b8b179b572823e3b594ee5d009295d912f88704e",
+            "words": 1121
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/greetings.yml",
+            "sha256": "8165f771b2d580ac412389d4d16d11d72556a216292776600196c16608d54c75",
+            "words": 641
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/history.yml",
+            "sha256": "5bae30265518e5243139d6688dffe4412181b368dba30aceb50ed97245cbaa81",
+            "words": 349
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/humor.yml",
+            "sha256": "17d84a883e114dd45d3b1b3463428e6114d5acd89847b74a41265f83ee7e3a28",
+            "words": 7170
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/literature.yml",
+            "sha256": "8a2b053b5f291d72b34f1a9b987a3ec8563f77d5576d65474028a07f3c3218ef",
+            "words": 1189
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/money.yml",
+            "sha256": "5bbf2005dc31470f3265abe105aae749966471d03e50b5f40c62c611afac1593",
+            "words": 1392
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/movies.yml",
+            "sha256": "c374dcec2888d1bd23cb8a6b2e332ee04f485faaaa97db19a9577dba185e7d64",
+            "words": 727
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/politics.yml",
+            "sha256": "97133cf4465272fe3205930198dd798c88a761ca76e3dc67b8c4fc12fcd01b62",
+            "words": 659
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/profile.yml",
+            "sha256": "fa11b6d232caed20ebf27217e290c3962ff22871dec89727cf28962198cd4bfe",
+            "words": 276
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/psychology.yml",
+            "sha256": "eae4a0e1004a004ccd962f910a7f0bdcda5e9781ba3fe6f18df26de67885616f",
+            "words": 4003
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/science.yml",
+            "sha256": "a18fdbd2636053fbf2f72952ec28a27e5d4a080090d28aecf194bc390f5ca99d",
+            "words": 1033
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/sports.yml",
+            "sha256": "ec6b3176507f616ac29ff59cd861dd6be0ef7914dc962e0782ec5d4e8334b407",
+            "words": 427
+          },
+          {
+            "domain": "language",
+            "language": "persian",
+            "path": "chatterbot_corpus/data/persian/trivia.yml",
+            "sha256": "fabf3afa3ff6b8fad132774408930217d5a91d56e655fba404f4f2407f1813c9",
+            "words": 1200
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/compliment.yml",
+            "sha256": "8dd79df7d013a7cdff40f8664326a63c8db1966950323c1a41781f846d437631",
+            "words": 646
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/conversations.yml",
+            "sha256": "c5a8bb3879b83902f6e7b3c7b3efee58d55903e125e93d34d2032fa1914ed04e",
+            "words": 944
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/games.yml",
+            "sha256": "c78eb65b42a05d288233d17ed81eed80b5b8d10b34e4541365b3299384eb1a04",
+            "words": 328
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/greetings.yml",
+            "sha256": "25fc68c04872fe8c1cff7942907c2ffa0953e6bbf8a5bcf47f91c87819cd07a2",
+            "words": 308
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/history_brasil.yml",
+            "sha256": "e9ec97bb7e6dabbf8088c96398a8df8a398a2683144a71abf32d0a3d1ebbc188",
+            "words": 793
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/linguistic_knowledge.yml",
+            "sha256": "93045c4a0e43e2c75ff5216967bec19c1738ea1fb9fa7a9c9a3e6a78e8bbc8ce",
+            "words": 747
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/money.yml",
+            "sha256": "0379db39a4545900b2dfc9edb385743252daed3d3f4eaeecdaaa5484dd99072b",
+            "words": 452
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/politics.yml",
+            "sha256": "990f2adf8b4ca4e39ed9e815623dfd64223aef3961577fca7eb3d7ecb07b9ade",
+            "words": 151
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/proverbs.yml",
+            "sha256": "f83d837e50c15ec4fd6b8f579ff67e6f859efd5be723825049f1215fe5964f94",
+            "words": 619
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/suggestions.yml",
+            "sha256": "eac73e080eb6d1be19a7fe49b584d1865835f5060b95d8064a667790efa1bfe9",
+            "words": 319
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/trivia.yml",
+            "sha256": "9273b3120ca693cd97deaf49199fec01933a446d07ed5eada0d98cfbda552587",
+            "words": 387
+          },
+          {
+            "domain": "language",
+            "language": "portuguese",
+            "path": "chatterbot_corpus/data/portuguese/unilab.yml",
+            "sha256": "2a2f3245c9f479afe15205643eb9814e702fa9b5d89104f4b753565d871060fc",
+            "words": 293
+          },
+          {
+            "domain": "language",
+            "language": "russian",
+            "path": "chatterbot_corpus/data/russian/conversations.yml",
+            "sha256": "9990fdd408427adf00380f52ccf5a480aa5cb7bd7dd197746b2c24d2ad9ab4c0",
+            "words": 215
+          },
+          {
+            "domain": "language",
+            "language": "russian",
+            "path": "chatterbot_corpus/data/russian/food.yml",
+            "sha256": "68f86326e3d47b43081d76985a21d2e77e79222157d257c0cbe639485cba415e",
+            "words": 175
+          },
+          {
+            "domain": "language",
+            "language": "russian",
+            "path": "chatterbot_corpus/data/russian/money.yml",
+            "sha256": "c13b1a4cc9e9dc192a349715d1daa799182b649ff2611d4d96916dedf7afaba5",
+            "words": 220
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/IA.yml",
+            "sha256": "c4a72bba1ba0a074d8a95de6ad942752fce3ec1c5bead789ddebdb52d71a5bd6",
+            "words": 1779
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/conversations.yml",
+            "sha256": "395453f4a22f64cdb63745ff4844a62c9eb789938d281b9d5000598a076f731f",
+            "words": 681
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/dinero.yml",
+            "sha256": "630d937247a8abc555642271568dcb9177eedae2fa4ef3e6161951ba511e9c6b",
+            "words": 445
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/emociones.yml",
+            "sha256": "c590e72cfae56e75502147024e2c1b29e977566a789e30a92ba3ca3e4fcf23a0",
+            "words": 1936
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/greetings.yml",
+            "sha256": "9305143f6afebec343758c97b648ae6f61a1c5abc12359cdf0b2fcf9d03935a1",
+            "words": 246
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/origen.yml",
+            "sha256": "c637648650032432fc38310a64deb8f2af4dc716db64dccfc898e157f21288e1",
+            "words": 96
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/perfilbot.yml",
+            "sha256": "5bdf611ed5801ea89242ffeb40e57d95d35efd6a734ed78e73eba47b9c8269f1",
+            "words": 285
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/psicologia.yml",
+            "sha256": "9f872d6d33985740226ff9aa6640f70eb041a44fd99aaace6c7c5589f0c2726e",
+            "words": 1861
+          },
+          {
+            "domain": "language",
+            "language": "spanish",
+            "path": "chatterbot_corpus/data/spanish/trivia.yml",
+            "sha256": "9d251199f3c84a6e3c73f15fe1e26733dc99091a458247de67b44d3043bf9d6f",
+            "words": 351
+          },
+          {
+            "domain": "language",
+            "language": "swedish",
+            "path": "chatterbot_corpus/data/swedish/ai.yml",
+            "sha256": "c0b6de6c2eeedbf05a0bc217fda06e2d33bdcf2a435916020f6dee42ff56f329",
+            "words": 88
+          },
+          {
+            "domain": "language",
+            "language": "swedish",
+            "path": "chatterbot_corpus/data/swedish/conversations.yml",
+            "sha256": "112949072f9fb725ee74e282f9786789c8585f3d09c0e109e81f80cd1f5511f9",
+            "words": 693
+          },
+          {
+            "domain": "language",
+            "language": "swedish",
+            "path": "chatterbot_corpus/data/swedish/food.yml",
+            "sha256": "1705b1145d245ba586a01c6aa5414d4a59478b47c5e8edcb41a048e6e0d6dcd3",
+            "words": 100
+          },
+          {
+            "domain": "language",
+            "language": "swedish",
+            "path": "chatterbot_corpus/data/swedish/greetings.yml",
+            "sha256": "93187e225db01cd4936fb0629f6439a9c82f17b6fbbcb96381dc2b12a450935e",
+            "words": 78
+          },
+          {
+            "domain": "language",
+            "language": "swedish",
+            "path": "chatterbot_corpus/data/swedish/sports.yml",
+            "sha256": "68d17b81b14d8fa7830dc5726a38a74cab9448dad0433df6893ea70383a69cc9",
+            "words": 128
+          },
+          {
+            "domain": "language",
+            "language": "tamil",
+            "path": "chatterbot_corpus/data/tamil/conversations.yml",
+            "sha256": "2efabe7d8dec7a45c37c6295843ce3dc714396d6c7b847d164ebf372278a6d1e",
+            "words": 103
+          },
+          {
+            "domain": "language",
+            "language": "tamil",
+            "path": "chatterbot_corpus/data/tamil/greetings.yml",
+            "sha256": "6736ab570c008bc456ef36898ad41ca149cfa07b045017e4e0b9ec69f626760f",
+            "words": 233
+          },
+          {
+            "domain": "language",
+            "language": "telugu",
+            "path": "chatterbot_corpus/data/telugu/conversations.yml",
+            "sha256": "6c77199a07a807cb59a5e7f00d5dc9a5c546a461e35033cabfbad4798a705791",
+            "words": 51
+          },
+          {
+            "domain": "language",
+            "language": "thai",
+            "path": "chatterbot_corpus/data/thai/greeting.yml",
+            "sha256": "9cf3ab37c7b7acab9135905763feba34a6386dede9130f542cc4274f9f734f7d",
+            "words": 44
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/ai.yml",
+            "sha256": "74298f70de577f5f602b857a343eaa1f80a80be5bd864531599496e3e0e8d5ac",
+            "words": 231
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/botprofile.yml",
+            "sha256": "dfdbafaf06851c1cd1eb3dba3593b52fa4a6541f1a5c9b5436c11c70eed8718e",
+            "words": 40
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/conversations.yml",
+            "sha256": "a00536acf84911fd4851fbc49fc8fda7bba1a9524f8a042aa55c3ecc201a7d3c",
+            "words": 244
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/emotion.yml",
+            "sha256": "e532dd1ff8aa6abc64296df2e2cea346c79ff8ac19be5621af6356237f6cafd5",
+            "words": 204
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/food.yml",
+            "sha256": "a20813444c79f741562e40bd108b1c0fcfe9267541eb9e308b32b3f7993c0191",
+            "words": 25
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/gossip.yml",
+            "sha256": "a21ef7e0a6d8e07d7d2735e2ee3747d1292af86accee02c427d6ef65f1eff3f3",
+            "words": 40
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/greetings.yml",
+            "sha256": "fe0922a039f36b18f55abe6e3553e542a9b66ec30feb3ccb61ea29bab6a46465",
+            "words": 104
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/history.yml",
+            "sha256": "24c5300d3727b6aaa728eb99591aafaadf71d9ee8a2affaba104eb08414270d0",
+            "words": 36
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/humor.yml",
+            "sha256": "6d7345b7c99bd4dfb6648a20b0bff04e44712b3abc64407c738cd6015390d623",
+            "words": 216
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/literature.yml",
+            "sha256": "34dde1cfc238e154ca1b0c357019b0059874a1a637c208d6133bfcab1763553a",
+            "words": 131
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/money.yml",
+            "sha256": "ec69f8e9acb6b86e06e151cbddcffa094278533a95be8ae83cfe230ae116a3d1",
+            "words": 128
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/movies.yml",
+            "sha256": "c0f37396901eda5f17ce3c303bf0f6d62db7fe31de7a081f125b98e549c7dfd2",
+            "words": 98
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/politics.yml",
+            "sha256": "f55b1609d0450730a349eb137ee0ac5418f5328b82d94808a5cc75835eea9dc4",
+            "words": 60
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/psychology.yml",
+            "sha256": "2c66b0203998811bf3f788f653166ddfe7c820511bf4280ec8739847801438ed",
+            "words": 290
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/science.yml",
+            "sha256": "16298a168636273d069daa30a80f7f91077b7f24bef4962882ca38c25be7d36c",
+            "words": 120
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/sports.yml",
+            "sha256": "1aef98c6c5b188ef8d7dd5bfb4263e6f6539aa4ae73a23888726556e350ae28d",
+            "words": 85
+          },
+          {
+            "domain": "language",
+            "language": "traditionalchinese",
+            "path": "chatterbot_corpus/data/traditionalchinese/trivia.yml",
+            "sha256": "a4cb3894a0ab804f0f8bf36c37d6086ab0b2984984e40d7d5c830613fee4b9c7",
+            "words": 44
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/ai.yml",
+            "sha256": "c2f5717df7cfb301fb75dc7f9f3c21f302864156ebca6afdfd5895be55da8c92",
+            "words": 192
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/botprofile.yml",
+            "sha256": "c19ac92fc11e529b6980c677a3874408dbdec80cb05c804d772e95a4df2752ff",
+            "words": 104
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/conversations.yml",
+            "sha256": "e8956e0e2511a2bebd9990496b5286b057bad693f0a39d8fdd95c393f9552101",
+            "words": 374
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/emotion.yml",
+            "sha256": "243fca7da3df1e556be8fce81aa9d27e0b7aec43648c6c27e5da50cb29dc27fd",
+            "words": 640
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/food.yml",
+            "sha256": "63bcd0406262a0c13f93da350651e651d7404e4d9d547fb30282c21f8086de03",
+            "words": 145
+          },
+          {
+            "domain": "language",
+            "language": "turkish",
+            "path": "chatterbot_corpus/data/turkish/greetings.yml",
+            "sha256": "183f6ce3ee3fc94216c83e03fcf26b99998f798ec94856790cca8e21a262af7d",
+            "words": 100
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/ai.yml",
+            "sha256": "bc6e3df6df886b3e8c206302ae12a601dc1e63cd811e96d9fb1bbc231f4dc9f6",
+            "words": 1381
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/botprofile.yml",
+            "sha256": "edc2d598f70fade7926631aa8e7b501dcfa2e7e82992c58da0e4242cbd94b88c",
+            "words": 227
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/computers.yml",
+            "sha256": "c3aeff59bba13aa79f8c74fc9a7fcf6847a0b8a581e8e92b0748205803fdef39",
+            "words": 552
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/conversations.yml",
+            "sha256": "88559e98795f7b87f8a936a5c9d877762e5fc907e40506c3f547903ad0b9820f",
+            "words": 640
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/emotion.yml",
+            "sha256": "bc21c891943ed805cbf20bfb3df566f8c1c7d2d0dbea59c2c1e37e7ba7e5bc51",
+            "words": 1771
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/food.yml",
+            "sha256": "b6b13235b7706a7a7444c11af9ade558133127b08fdcff52d945102007317f15",
+            "words": 196
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/gossip.yml",
+            "sha256": "850bf846be6f3381b536120864d5c1479bc5875a11010e1a5fe1994e6e1c0bac",
+            "words": 176
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/greetings.yml",
+            "sha256": "957cc0041d9a76f8e0cf43c18caf4ebd5bc93eb253e0627ed71ee59a88e12187",
+            "words": 170
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/health.yml",
+            "sha256": "a2282ee02e0301349871e3850af0a0c374a9291ee9a25e32c4f97229c8d1d5f5",
+            "words": 32
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/history.yml",
+            "sha256": "a7cd4104cb09583b986de6f026b078f00a91b45de5f084527c18a8974c239e61",
+            "words": 70
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/humor.yml",
+            "sha256": "4bd32c3abca917660eb90466ba92581c492e0e6d989d2f9db6664ee08298666f",
+            "words": 247
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/literature.yml",
+            "sha256": "ccf373fb84678fdee425a972b25ad147560abd806440e30ada5ca12fce04bd5a",
+            "words": 305
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/money.yml",
+            "sha256": "5091fed17dbb8109e7dba507d01764d23ad5cba9eb1279b15ae6b4b93e1f8010",
+            "words": 389
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/movies.yml",
+            "sha256": "01b69050ec5e7d98243e5b419f9772a157bec1ac6937ee3721fe76ec5184e936",
+            "words": 217
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/politics.yml",
+            "sha256": "5fe968fc7e54bfb123e487c9eeee791ba5c5c6fcca3437cc5ae52f9ca363fe27",
+            "words": 199
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/psychology.yml",
+            "sha256": "a3235be9198afcdad18ef209c4d0440810a569f966bc0d955050c604ce1eb36e",
+            "words": 653
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/science.yml",
+            "sha256": "ddbdcb59b02604a5ae6df96b229d0c3e0a1f96e5e9b1372554852b07dcdf1e62",
+            "words": 396
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/sports.yml",
+            "sha256": "96937b2aa3dbf56930411dc568848f750658658b730c371f6d38ea75c7630710",
+            "words": 352
+          },
+          {
+            "domain": "language",
+            "language": "ukrainian",
+            "path": "chatterbot_corpus/data/ukrainian/trivia.yml",
+            "sha256": "9e8dbb5f90d6396d286ab88fc7d7af0f2a0fd833090503f87f2b007ac54672eb",
+            "words": 139
+          },
+          {
+            "domain": "language",
+            "language": "urdu",
+            "path": "chatterbot_corpus/data/urdu/greetings.yml",
+            "sha256": "a490b108f51e038396cdb5af48d8fda40a6c71655578a12d89f0a8117f6de186",
+            "words": 133
+          },
+          {
+            "domain": "language",
+            "language": "yoruba",
+            "path": "chatterbot_corpus/data/yoruba/conversations.yml",
+            "sha256": "3c673e90c75d71ae6fdbed7e4d637408b229fb1ecec467ae39cf2665519b84ef",
+            "words": 346
+          }
+        ],
+        "excluded": {
+          "not_in_include_set": 30
+        },
+        "fingerprint": "3292dc5422f74446e86d0332f08c0db6c3f65061316692730b64acd8224e2bcf",
+        "licence_id": "BSD-3-Clause",
+        "n_bytes": 1021946,
+        "n_documents": 237,
+        "repo": "gunthercox/chatterbot-corpus",
+        "source_id": "src7-dialogue-corpus",
+        "tarball_sha256": "9f7f167d3569e8f1fdcc6c2e2f58be837f0b02a5a8ed6985d64ce6cfda4acf3c",
+        "url": "https://codeload.github.com/gunthercox/chatterbot-corpus/tar.gz/eec45b284424c9784a5baab78368b1a9ff3b656f"
+      }
+    ],
+    "total_bytes": 4930898,
+    "total_documents": 465
+  },
+  "batching": {
+    "batch_id": "batch-ab222a4c0350",
+    "coverage": 0.9976,
+    "documents": 327,
+    "fingerprint": "ab222a4c03504acd4d0d6b71fde22527ad1e3e1905c564b7f0cbb649bd7ed97d",
+    "spans_crossing_documents": [],
+    "spans_verified": true,
+    "windows": 69439
+  },
+  "catalog_audit": {
+    "approvable_ids": [
+      "src2-cc0-wikipedia-dump",
+      "src2-code-cpython",
+      "src2-doc-python",
+      "src2-edu-openstax",
+      "src2-pd-gutenberg",
+      "src2-prop-foundation",
+      "src2-sci-arxiv-abstracts",
+      "src2-synth-reasoning"
+    ],
+    "categories": [
+      "public_domain_literature",
+      "cc0_dataset",
+      "educational_material",
+      "scientific_publication",
+      "technical_documentation",
+      "software_repository",
+      "synthetic_original",
+      "proprietary_original"
+    ],
+    "categories_missing": [],
+    "n_approvable": 8,
+    "n_authorized": 2,
+    "n_candidates": 12,
+    "n_collected": 0,
+    "note": "Rejected candidates are included deliberately: a catalog that cannot name a source it refuses is not an audit. No source in this milestone was downloaded or purchased.",
+    "ok": true,
+    "problems": {
+      "src2-reject-marketing-dataset": [
+        "licence rest on 'marketing_copy', which does not establish training permission",
+        "commercial use relies on 'marketing_copy'; commercial clearance requires one of ['explicit_statement', 'licence_file', 'specification']"
+      ],
+      "src2-reject-mit-with-vendored-gpl": [
+        "records bundled third-party material but no check of its terms; a repository licence does not cover files it vendored in"
+      ],
+      "src2-reject-paid-corpus": [
+        "licence 'Proprietary-1.0' is not registered; an unregistered licence grants nothing",
+        "costs $4900.00 and is not authorised; no paid acquisition without explicit authorisation"
+      ],
+      "src2-reject-scraped-forum": [
+        "licence is UNKNOWN; absence of a licence is absence of permission, not a default to permissive",
+        "no licence version recorded; an identifier alone does not identify an instrument",
+        "licence rest on 'unknown', which does not establish training permission"
+      ]
+    },
+    "schema": "skyla-source-catalog-audit/1",
+    "total_cost_usd": 4900.0
+  },
+  "combined": {
+    "constituents": [
+      {
+        "fingerprint": "6cc5f70696c7533c6b0d83700a755aab0fdc7a009bcbb031dbf4e38eb88d199f",
+        "n_bytes": 224610,
+        "n_documents": 20,
+        "realised_byte_share": 0.045593,
+        "version": "skyla-language-v7-6cc5f70696c7",
+        "weight": 0.25
+      },
+      {
+        "fingerprint": "c8b4ff0b5f5dff954ed34b123529db4a667f08dec31fb71871046a50d6f0bfb4",
+        "n_bytes": 277308,
+        "n_documents": 159,
+        "realised_byte_share": 0.05629,
+        "version": "skyla-mathematics-v7-c8b4ff0b5f5d",
+        "weight": 0.25
+      },
+      {
+        "fingerprint": "7728a31858c5ddcfe231b31eab6a99472d39723d84cf38125a2300dad3611e99",
+        "n_bytes": 792843,
+        "n_documents": 206,
+        "realised_byte_share": 0.160937,
+        "version": "skyla-multilingual-v7-7728a31858c5",
+        "weight": 0.25
+      },
+      {
+        "fingerprint": "91be3fbd0ed19f19a628b301c0fbd9c21e75b1e0d97a27d9088db224939c07f9",
+        "n_bytes": 3631644,
+        "n_documents": 69,
+        "realised_byte_share": 0.737179,
+        "version": "skyla-science-v7-91be3fbd0ed1",
+        "weight": 0.25
+      }
+    ],
+    "fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+    "mix": {
+      "combined_fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+      "combined_version": "skyla-knowledge-v7-497fabc5fd92",
+      "constituents": [
+        {
+          "fingerprint": "6cc5f70696c7533c6b0d83700a755aab0fdc7a009bcbb031dbf4e38eb88d199f",
+          "n_bytes": 224610,
+          "n_documents": 20,
+          "realised_byte_share": 0.045593,
+          "version": "skyla-language-v7-6cc5f70696c7",
+          "weight": 0.25
+        },
+        {
+          "fingerprint": "c8b4ff0b5f5dff954ed34b123529db4a667f08dec31fb71871046a50d6f0bfb4",
+          "n_bytes": 277308,
+          "n_documents": 159,
+          "realised_byte_share": 0.05629,
+          "version": "skyla-mathematics-v7-c8b4ff0b5f5d",
+          "weight": 0.25
+        },
+        {
+          "fingerprint": "7728a31858c5ddcfe231b31eab6a99472d39723d84cf38125a2300dad3611e99",
+          "n_bytes": 792843,
+          "n_documents": 206,
+          "realised_byte_share": 0.160937,
+          "version": "skyla-multilingual-v7-7728a31858c5",
+          "weight": 0.25
+        },
+        {
+          "fingerprint": "91be3fbd0ed19f19a628b301c0fbd9c21e75b1e0d97a27d9088db224939c07f9",
+          "n_bytes": 3631644,
+          "n_documents": 69,
+          "realised_byte_share": 0.737179,
+          "version": "skyla-science-v7-91be3fbd0ed1",
+          "weight": 0.25
+        }
+      ],
+      "note": "Declared weight is the intended ratio; realised_byte_share is what the combined dataset actually contains. They differ when constituents overlap or a document is deduplicated across them, and the difference is reported rather than corrected by silently subsampling.",
+      "schema": "skyla-mix-manifest/1"
+    },
+    "n_bytes": 4926405,
+    "n_documents": 454,
+    "version": "skyla-knowledge-v7-497fabc5fd92"
+  },
+  "combined_near_duplicates": {
+    "largest_cluster": 2,
+    "n_clusters": 453,
+    "n_clusters_multi": 1,
+    "n_documents": 454,
+    "num_perm": 128,
+    "redundant_documents": 1,
+    "redundant_fraction": 0.0022,
+    "schema": "skyla-duplication/1",
+    "shingle_k": 5,
+    "threshold_jaccard": 0.8
+  },
+  "cross_domain_duplicates": {
+    "collisions": [],
+    "n_documents_total": 454,
+    "n_unique_texts": 454,
+    "note": "Documents are compared by content hash across domain corpora. A collision means one document was assigned to two domains, which double-counts coverage.",
+    "ok": true
+  },
+  "domain_corpora": {
+    "language": {
+      "bytes": 224610,
+      "documents": 20,
+      "excluded": {
+        "too_short": 1
+      },
+      "languages": {
+        "english": 20
+      }
+    },
+    "mathematics": {
+      "bytes": 277308,
+      "documents": 159,
+      "excluded": {},
+      "languages": {
+        "en": 159
+      }
+    },
+    "multilingual": {
+      "bytes": 792843,
+      "documents": 206,
+      "excluded": {
+        "too_short": 10
+      },
+      "languages": {
+        "bengali": 5,
+        "chinese": 15,
+        "dutch": 16,
+        "french": 5,
+        "german": 5,
+        "hebrew": 3,
+        "hindi": 3,
+        "hinglish": 1,
+        "indonesian": 4,
+        "italian": 18,
+        "japanese": 17,
+        "korean": 18,
+        "marathi": 2,
+        "oriya": 3,
+        "persian": 17,
+        "portuguese": 12,
+        "russian": 3,
+        "spanish": 9,
+        "swedish": 5,
+        "tamil": 2,
+        "telugu": 1,
+        "thai": 1,
+        "traditionalchinese": 15,
+        "turkish": 6,
+        "ukrainian": 18,
+        "urdu": 1,
+        "yoruba": 1
+      }
+    },
+    "science": {
+      "bytes": 3631644,
+      "documents": 69,
+      "excluded": {},
+      "languages": {
+        "en": 69
+      }
+    }
+  },
+  "domain_versions": {
+    "language": {
+      "by_leaf": {
+        "language.dialogue": 20
+      },
+      "counts": {
+        "protected": 0,
+        "test": 0,
+        "train": 20,
+        "val": 0
+      },
+      "excluded": {
+        "too_short": 1
+      },
+      "fingerprint": "6cc5f70696c7533c6b0d83700a755aab0fdc7a009bcbb031dbf4e38eb88d199f",
+      "languages": {
+        "english": 20
+      },
+      "n_bytes": 224610,
+      "n_documents": 20,
+      "quality": {
+        "assessed": [
+          "language",
+          "diversity",
+          "document",
+          "duplication",
+          "formatting",
+          "completeness",
+          "source",
+          "licence",
+          "contamination"
+        ],
+        "method": "weighted geometric mean over assessed dimensions",
+        "not_assessed": [
+          "technical_accuracy",
+          "domain_expertise"
+        ],
+        "score": 0.3292,
+        "status": "SCORED",
+        "weights": {
+          "completeness": 0.08,
+          "contamination": 0.15,
+          "diversity": 0.12,
+          "document": 0.12,
+          "duplication": 0.16,
+          "formatting": 0.06,
+          "language": 0.08,
+          "licence": 0.15,
+          "source": 0.08
+        }
+      },
+      "sources": [
+        "src7-dialogue-corpus"
+      ],
+      "split_id": "split-6dbbee3a4bb3",
+      "taxonomy_id": "tax-90beb0285d2f",
+      "version": "skyla-language-v7-6cc5f70696c7"
+    },
+    "mathematics": {
+      "by_leaf": {
+        "mathematics.algebra": 1,
+        "mathematics.arithmetic": 8,
+        "mathematics.geometry": 106,
+        "mathematics.probability": 2,
+        "mathematics.reasoning": 38,
+        "mathematics.statistics": 4
+      },
+      "counts": {
+        "protected": 0,
+        "test": 57,
+        "train": 102,
+        "val": 0
+      },
+      "excluded": {},
+      "fingerprint": "c8b4ff0b5f5dff954ed34b123529db4a667f08dec31fb71871046a50d6f0bfb4",
+      "languages": {
+        "en": 159
+      },
+      "n_bytes": 277308,
+      "n_documents": 159,
+      "quality": {
+        "assessed": [
+          "language",
+          "diversity",
+          "document",
+          "duplication",
+          "formatting",
+          "completeness",
+          "source",
+          "licence",
+          "contamination"
+        ],
+        "method": "weighted geometric mean over assessed dimensions",
+        "not_assessed": [
+          "technical_accuracy",
+          "domain_expertise"
+        ],
+        "score": 0.9715,
+        "status": "SCORED",
+        "weights": {
+          "completeness": 0.08,
+          "contamination": 0.15,
+          "diversity": 0.12,
+          "document": 0.12,
+          "duplication": 0.16,
+          "formatting": 0.06,
+          "language": 0.08,
+          "licence": 0.15,
+          "source": 0.08
+        }
+      },
+      "sources": [
+        "src7-algorithms-python",
+        "src7-euclid-heath"
+      ],
+      "split_id": "split-2a1ff08daa9a",
+      "taxonomy_id": "tax-90beb0285d2f",
+      "version": "skyla-mathematics-v7-c8b4ff0b5f5d"
+    },
+    "multilingual": {
+      "by_leaf": {
+        "multilingual.bengali": 5,
+        "multilingual.chinese": 15,
+        "multilingual.dutch": 16,
+        "multilingual.french": 5,
+        "multilingual.german": 5,
+        "multilingual.hebrew": 3,
+        "multilingual.hindi": 3,
+        "multilingual.hinglish": 1,
+        "multilingual.indonesian": 4,
+        "multilingual.italian": 18,
+        "multilingual.japanese": 17,
+        "multilingual.korean": 18,
+        "multilingual.marathi": 2,
+        "multilingual.oriya": 3,
+        "multilingual.persian": 17,
+        "multilingual.portuguese": 12,
+        "multilingual.russian": 3,
+        "multilingual.spanish": 9,
+        "multilingual.swedish": 5,
+        "multilingual.tamil": 2,
+        "multilingual.telugu": 1,
+        "multilingual.thai": 1,
+        "multilingual.traditionalchinese": 15,
+        "multilingual.turkish": 6,
+        "multilingual.ukrainian": 18,
+        "multilingual.urdu": 1,
+        "multilingual.yoruba": 1
+      },
+      "counts": {
+        "protected": 0,
+        "test": 0,
+        "train": 206,
+        "val": 0
+      },
+      "excluded": {
+        "too_short": 10
+      },
+      "fingerprint": "7728a31858c5ddcfe231b31eab6a99472d39723d84cf38125a2300dad3611e99",
+      "languages": {
+        "bengali": 5,
+        "chinese": 15,
+        "dutch": 16,
+        "french": 5,
+        "german": 5,
+        "hebrew": 3,
+        "hindi": 3,
+        "hinglish": 1,
+        "indonesian": 4,
+        "italian": 18,
+        "japanese": 17,
+        "korean": 18,
+        "marathi": 2,
+        "oriya": 3,
+        "persian": 17,
+        "portuguese": 12,
+        "russian": 3,
+        "spanish": 9,
+        "swedish": 5,
+        "tamil": 2,
+        "telugu": 1,
+        "thai": 1,
+        "traditionalchinese": 15,
+        "turkish": 6,
+        "ukrainian": 18,
+        "urdu": 1,
+        "yoruba": 1
+      },
+      "n_bytes": 792843,
+      "n_documents": 206,
+      "quality": {
+        "assessed": [
+          "language",
+          "diversity",
+          "document",
+          "duplication",
+          "formatting",
+          "completeness",
+          "source",
+          "licence",
+          "contamination"
+        ],
+        "method": "weighted geometric mean over assessed dimensions",
+        "not_assessed": [
+          "technical_accuracy",
+          "domain_expertise"
+        ],
+        "score": 0.2934,
+        "status": "SCORED",
+        "weights": {
+          "completeness": 0.08,
+          "contamination": 0.15,
+          "diversity": 0.12,
+          "document": 0.12,
+          "duplication": 0.16,
+          "formatting": 0.06,
+          "language": 0.08,
+          "licence": 0.15,
+          "source": 0.08
+        }
+      },
+      "sources": [
+        "src7-dialogue-corpus"
+      ],
+      "split_id": "split-0e54c1b80046",
+      "taxonomy_id": "tax-90beb0285d2f",
+      "version": "skyla-multilingual-v7-7728a31858c5"
+    },
+    "science": {
+      "by_leaf": {
+        "science.biology": 55,
+        "science.physics": 14
+      },
+      "counts": {
+        "protected": 0,
+        "test": 14,
+        "train": 55,
+        "val": 0
+      },
+      "excluded": {},
+      "fingerprint": "91be3fbd0ed19f19a628b301c0fbd9c21e75b1e0d97a27d9088db224939c07f9",
+      "languages": {
+        "en": 69
+      },
+      "n_bytes": 3631644,
+      "n_documents": 69,
+      "quality": {
+        "assessed": [
+          "language",
+          "diversity",
+          "document",
+          "duplication",
+          "formatting",
+          "completeness",
+          "source",
+          "licence",
+          "contamination"
+        ],
+        "method": "weighted geometric mean over assessed dimensions",
+        "not_assessed": [
+          "technical_accuracy",
+          "domain_expertise"
+        ],
+        "score": 0.9286,
+        "status": "SCORED",
+        "weights": {
+          "completeness": 0.08,
+          "contamination": 0.15,
+          "diversity": 0.12,
+          "document": 0.12,
+          "duplication": 0.16,
+          "formatting": 0.06,
+          "language": 0.08,
+          "licence": 0.15,
+          "source": 0.08
+        }
+      },
+      "sources": [
+        "src7-algorithms-python",
+        "src7-biology-textbook"
+      ],
+      "split_id": "split-f717eee392cf",
+      "taxonomy_id": "tax-90beb0285d2f",
+      "version": "skyla-science-v7-91be3fbd0ed1"
+    }
+  },
+  "evaluation_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "licence",
+        "detail": "all 454 documents under an eligible licence (lic-1d6df98be61b)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-9878a49d6644: test=71, train=328, val=55",
+        "passed": true
+      },
+      {
+        "check": "not_a_training_set",
+        "detail": "distinct from every supplied training dataset",
+        "passed": true
+      },
+      {
+        "check": "source_disjoint",
+        "detail": "2 evaluation source group(s), none shared with training",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-knowledge-v7",
+    "fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+    "purpose": "evaluation",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-knowledge-v7-497fabc5fd92"
+  },
+  "frozen_check": {
+    "changed": [],
+    "missing": [],
+    "n_versions": 5,
+    "ok": true,
+    "schema": "skyla-frozen-check/1",
+    "unreadable": []
+  },
+  "schema": "skyla-m7-rehearsal/1",
+  "selections": {
+    "language": {
+      "candidates": 20,
+      "excluded": {
+        "unreviewed_quarantine": 1
+      },
+      "protected_ids_in_dataset": 0,
+      "protected_leaked_into_train": 0,
+      "selected": 19,
+      "selection_id": "sel-c0a1f387d61c",
+      "test_partition_excluded_quarantine": 0,
+      "test_partition_selected": 0,
+      "version": "skyla-language-v7-6cc5f70696c7"
+    },
+    "mathematics": {
+      "candidates": 102,
+      "excluded": {
+        "not_in_partition": 57
+      },
+      "protected_ids_in_dataset": 0,
+      "protected_leaked_into_train": 0,
+      "selected": 102,
+      "selection_id": "sel-e6107c4c41ba",
+      "test_partition_excluded_quarantine": 2,
+      "test_partition_selected": 55,
+      "version": "skyla-mathematics-v7-c8b4ff0b5f5d"
+    },
+    "multilingual": {
+      "candidates": 206,
+      "excluded": {},
+      "protected_ids_in_dataset": 0,
+      "protected_leaked_into_train": 0,
+      "selected": 206,
+      "selection_id": "sel-b467629a328a",
+      "test_partition_excluded_quarantine": 0,
+      "test_partition_selected": 0,
+      "version": "skyla-multilingual-v7-7728a31858c5"
+    },
+    "science": {
+      "candidates": 55,
+      "excluded": {
+        "not_in_partition": 14
+      },
+      "protected_ids_in_dataset": 0,
+      "protected_leaked_into_train": 0,
+      "selected": 55,
+      "selection_id": "sel-1f132362e6be",
+      "test_partition_excluded_quarantine": 0,
+      "test_partition_selected": 14,
+      "version": "skyla-science-v7-91be3fbd0ed1"
+    }
+  },
+  "smoke_training": {
+    "corpus_fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+    "corpus_version": "skyla-knowledge-v7-497fabc5fd92",
+    "elapsed_s": 5.466,
+    "expected_updates": 30,
+    "first_val_bpb": 6.357690776968744,
+    "last_val_bpb": 6.164934041898263,
+    "manifest_id": "tm-ae1216512b82",
+    "model_fingerprint": "c545c342c43ef969bbeb217ffd163fd8f4d7d3e3d9441089443f7880711c7fe0",
+    "not_a_comparison": "Fresh initialisation, no baseline on the same schedule, one seed. This loss is not evidence that the acquired corpus is better than anything, and corpus size is not a quality measure.",
+    "steps": 30,
+    "tokens_seen": 1920,
+    "updates": 30
+  },
+  "training_admission": {
+    "admitted": true,
+    "checks": [
+      {
+        "check": "approval",
+        "detail": "fingerprint 497fabc5fd923b58 is approved",
+        "passed": true
+      },
+      {
+        "check": "not_a_benchmark",
+        "detail": "dataset is not a registered benchmark",
+        "passed": true
+      },
+      {
+        "check": "holdout",
+        "detail": "the train partition has no overlap with 1 protected set(s)",
+        "passed": true
+      },
+      {
+        "check": "licence",
+        "detail": "all 454 documents under an eligible licence (lic-1d6df98be61b)",
+        "passed": true
+      },
+      {
+        "check": "provenance",
+        "detail": "4 source(s) with complete provenance",
+        "passed": true
+      },
+      {
+        "check": "split",
+        "detail": "split-9878a49d6644: test=71, train=328, val=55",
+        "passed": true
+      }
+    ],
+    "dataset": "skyla-knowledge-v7",
+    "fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+    "purpose": "training",
+    "schema": "skyla-data-admission/1",
+    "version": "skyla-knowledge-v7-497fabc5fd92"
+  },
+  "training_partition": {
+    "benchmark_separation_verified": true,
+    "holdout_fingerprint": "6bd59fa6660e98ced815f1090ff194d495a1811f159f427fc0b9ca41077bcfd3",
+    "n_domains_with_material": 4,
+    "note": "`benchmark_separation_verified` means no document registered in the protected set appears anywhere in the acquired corpora. A dataset's own `test` partition is a held-out slice, not the protected benchmark, and is reported separately.",
+    "protected_documents_leaked": 0,
+    "total_documents": 382
+  }
+}

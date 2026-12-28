@@ -1,0 +1,38 @@
+{
+ "baselines": {
+  "fp_train": "a02e6f73ef2aca8d",
+  "fp_held": "74bc0463d0558778",
+  "uniform_over_2_in_ctx": 0.5,
+  "uniform_over_16_vals": 0.0625,
+  "best_fixed_slot": {
+   "slot": 3,
+   "acc": 0.26
+  },
+  "copy_first": 0.0,
+  "copy_last": 0.0,
+  "mode": 0.035,
+  "ngram5": 0.0
+ },
+ "pilot1_memorize": {
+  "n_train": 8,
+  "steps": 4000,
+  "train_loss": 0.00010248189509135532,
+  "train_acc": 1.0,
+  "heldout_acc": 0.025,
+  "secs": 187.6
+ },
+ "pilot2_randomized": {
+  "n_train": 3000,
+  "steps": 4000,
+  "train_loss": 2.0070861970348006,
+  "seen_acc": 0.51,
+  "held_acc": 0.2675,
+  "cf_query_switch": {
+   "n": 400,
+   "orig_acc": 0.2675,
+   "new_acc": 0.2375,
+   "both_correct_tracking": 0.0075
+  },
+  "secs": 194.0
+ }
+}

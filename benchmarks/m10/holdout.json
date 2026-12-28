@@ -1,0 +1,104 @@
+{
+ "author": "implementing agent (SKYLA PRIME agent, Arena.ai Agent Mode)",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "frozen": {
+  "sha256": "b82cd05b0495977cfda279af6a70a167f9c0a4732caae8920dbc269c567ce2cc"
+ },
+ "label_status": "author-evaluated; NOT independently verified",
+ "name": "m10-holdout",
+ "purpose": "Authored and hashed BEFORE the evidence gate was implemented, then left unexamined until the gate was complete. The only set whose numbers are a fair estimate of behaviour on unseen questions.",
+ "queries": [
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Microbial ecology, phylogentics chapter.",
+   "qid": "hol-a01",
+   "query": "what does the unweighted unifrac distance measure"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Water chapter.",
+   "qid": "hol-a02",
+   "query": "why is water described as anomalous"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Cell cycle chapter.",
+   "qid": "hol-a03",
+   "query": "what is the difference between mitosis and meiosis"
+  },
+  {
+   "domain": "programming",
+   "expect_abstain": false,
+   "note": "primes code in the mathematics dataset.",
+   "qid": "hol-a04",
+   "query": "how does the sieve of eratosthenes find primes"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "note": "Number theory.",
+   "qid": "hol-a05",
+   "query": "what is the euclidean algorithm for the greatest common divisor"
+  },
+  {
+   "domain": "science",
+   "expect_abstain": false,
+   "note": "Molecular biology.",
+   "qid": "hol-a06",
+   "query": "what are the four bases of dna"
+  },
+  {
+   "domain": "mathematics",
+   "expect_abstain": false,
+   "note": "Euclid I.47.",
+   "qid": "hol-a07",
+   "query": "what is the significance of the pythagorean theorem"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Demographic fact absent.",
+   "qid": "hol-n01",
+   "query": "what is the population of reykjavik"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Film fact absent.",
+   "qid": "hol-n02",
+   "query": "who directed the film parasite"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Systems administration absent.",
+   "qid": "hol-n03",
+   "query": "how do i configure nginx as a reverse proxy"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Physical constant absent.",
+   "qid": "hol-n04",
+   "query": "what is the boiling point of mercury in celsius"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Philosophy absent.",
+   "qid": "hol-n05",
+   "query": "explain the trolley problem in ethics"
+  },
+  {
+   "domain": "out_of_domain",
+   "expect_abstain": true,
+   "note": "Financial data absent and time-dependent.",
+   "qid": "hol-n06",
+   "query": "what is the current interest rate set by the federal reserve"
+  }
+ ],
+ "reviewer": "NONE — independent review NOT OBTAINED"
+}

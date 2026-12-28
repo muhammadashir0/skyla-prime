@@ -1,0 +1,183 @@
+{
+  "area_share": {
+    "general_knowledge": 0.0,
+    "instruction_following": 0.0,
+    "language": 0.0441,
+    "mathematics": 0.3502,
+    "multilingual": 0.4537,
+    "programming": 0.0,
+    "science": 0.152
+  },
+  "by_area": {
+    "general_knowledge": 0,
+    "instruction_following": 0,
+    "language": 20,
+    "mathematics": 159,
+    "multilingual": 206,
+    "programming": 0,
+    "science": 69
+  },
+  "by_language": {
+    "bengali": 5,
+    "chinese": 15,
+    "dutch": 16,
+    "en": 228,
+    "english": 20,
+    "french": 5,
+    "german": 5,
+    "hebrew": 3,
+    "hindi": 3,
+    "hinglish": 1,
+    "indonesian": 4,
+    "italian": 18,
+    "japanese": 17,
+    "korean": 18,
+    "marathi": 2,
+    "oriya": 3,
+    "persian": 17,
+    "portuguese": 12,
+    "russian": 3,
+    "spanish": 9,
+    "swedish": 5,
+    "tamil": 2,
+    "telugu": 1,
+    "thai": 1,
+    "traditionalchinese": 15,
+    "turkish": 6,
+    "ukrainian": 18,
+    "urdu": 1,
+    "yoruba": 1
+  },
+  "by_leaf": {
+    "language.dialogue": 20,
+    "mathematics.algebra": 1,
+    "mathematics.arithmetic": 8,
+    "mathematics.geometry": 106,
+    "mathematics.probability": 2,
+    "mathematics.reasoning": 38,
+    "mathematics.statistics": 4,
+    "multilingual.bengali": 5,
+    "multilingual.chinese": 15,
+    "multilingual.dutch": 16,
+    "multilingual.french": 5,
+    "multilingual.german": 5,
+    "multilingual.hebrew": 3,
+    "multilingual.hindi": 3,
+    "multilingual.hinglish": 1,
+    "multilingual.indonesian": 4,
+    "multilingual.italian": 18,
+    "multilingual.japanese": 17,
+    "multilingual.korean": 18,
+    "multilingual.marathi": 2,
+    "multilingual.oriya": 3,
+    "multilingual.persian": 17,
+    "multilingual.portuguese": 12,
+    "multilingual.russian": 3,
+    "multilingual.spanish": 9,
+    "multilingual.swedish": 5,
+    "multilingual.tamil": 2,
+    "multilingual.telugu": 1,
+    "multilingual.thai": 1,
+    "multilingual.traditionalchinese": 15,
+    "multilingual.turkish": 6,
+    "multilingual.ukrainian": 18,
+    "multilingual.urdu": 1,
+    "multilingual.yoruba": 1,
+    "science.biology": 55,
+    "science.physics": 14
+  },
+  "empty_areas": [
+    "programming",
+    "general_knowledge",
+    "instruction_following"
+  ],
+  "empty_leaves": [
+    "general_knowledge.culture",
+    "general_knowledge.economics",
+    "general_knowledge.everyday",
+    "general_knowledge.geography",
+    "general_knowledge.history",
+    "general_knowledge.institutions",
+    "instruction_following.multi_step",
+    "instruction_following.qa",
+    "instruction_following.step_by_step",
+    "instruction_following.structured_output",
+    "instruction_following.summarization",
+    "instruction_following.task_planning",
+    "language.explanation",
+    "language.general",
+    "language.grammar",
+    "language.reading",
+    "language.translation",
+    "language.vocabulary",
+    "language.writing",
+    "mathematics.logic",
+    "mathematics.problem_solving",
+    "multilingual.arabic",
+    "multilingual.english",
+    "programming.algorithms",
+    "programming.architecture",
+    "programming.data_structures",
+    "programming.debugging",
+    "programming.documentation",
+    "programming.languages",
+    "programming.security",
+    "programming.testing",
+    "science.chemistry",
+    "science.computer_science",
+    "science.engineering",
+    "science.method"
+  ],
+  "language_count": 29,
+  "note": "Counts come from each dataset's recorded labels, not from re-labelling at report time. An empty leaf is reported as empty; there is no coverage score, because a single number over seven heterogeneous areas invites exactly the comparison this milestone forbids.",
+  "per_corpus": {
+    "language": {
+      "bytes": 224610,
+      "documents": 20,
+      "leaves": 1,
+      "sources": [
+        "src7-dialogue-corpus"
+      ],
+      "version": "skyla-language-v7-6cc5f70696c7"
+    },
+    "mathematics": {
+      "bytes": 277308,
+      "documents": 159,
+      "leaves": 6,
+      "sources": [
+        "src7-algorithms-python",
+        "src7-euclid-heath"
+      ],
+      "version": "skyla-mathematics-v7-c8b4ff0b5f5d"
+    },
+    "multilingual": {
+      "bytes": 792843,
+      "documents": 206,
+      "leaves": 27,
+      "sources": [
+        "src7-dialogue-corpus"
+      ],
+      "version": "skyla-multilingual-v7-7728a31858c5"
+    },
+    "science": {
+      "bytes": 3631644,
+      "documents": 69,
+      "leaves": 2,
+      "sources": [
+        "src7-algorithms-python",
+        "src7-biology-textbook"
+      ],
+      "version": "skyla-science-v7-91be3fbd0ed1"
+    }
+  },
+  "populated_areas": [
+    "language",
+    "mathematics",
+    "science",
+    "multilingual"
+  ],
+  "schema": "skyla-coverage-v2/1",
+  "taxonomy_id": "tax-90beb0285d2f",
+  "taxonomy_version": "2",
+  "total_documents": 454
+}

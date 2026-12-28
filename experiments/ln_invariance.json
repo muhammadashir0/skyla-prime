@@ -1,0 +1,31 @@
+{
+  "schema": "skyla-ln-invariance/1",
+  "checkpoint_fingerprint": "14ee6821204c5162b92dc7ac62d8e35d9198d7ff2a3ccb26e1777a05cfec0ff5",
+  "corpus_version": "v2-65079d9e8791",
+  "rows": [
+    {
+      "scale": 0.5,
+      "resid_rms": 2.5278258444836195,
+      "final_ln_rms": 1.0590799764292234,
+      "logit_rms": 1.5205766783476995
+    },
+    {
+      "scale": 1.0,
+      "resid_rms": 2.524222099023026,
+      "final_ln_rms": 1.0595621436948541,
+      "logit_rms": 3.0226284171505826
+    },
+    {
+      "scale": 2.0,
+      "resid_rms": 2.5000948495904702,
+      "final_ln_rms": 1.0603158602656466,
+      "logit_rms": 5.985634850906009
+    },
+    {
+      "scale": 10.0,
+      "resid_rms": 2.2505837831900175,
+      "final_ln_rms": 1.066978980632134,
+      "logit_rms": 26.09000772921273
+    }
+  ]
+}

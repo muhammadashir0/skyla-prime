@@ -1,0 +1,237 @@
+{
+ "schema": "m19-seed-analysis-v1",
+ "checkpoint_step": 8593,
+ "paired_design": "same initial weights, same data order, same cosine schedule over the same 8593-step horizon, same evaluation windows; only lr differs",
+ "champion": {
+  "lr": 0.16,
+  "summary": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "per_seed_bits": {
+    "1": 5.4863,
+    "2": 5.5057,
+    "3": 5.5151
+   },
+   "per_seed_delta": {
+    "1": 0.3188,
+    "2": 0.2995,
+    "3": 0.29
+   },
+   "per_seed_verdict": {
+    "1": "MODEL_WINS",
+    "2": "MODEL_WINS",
+    "3": "MODEL_WINS"
+   },
+   "mean_bits": 5.5024,
+   "sd_bits": 0.012,
+   "mean_delta": 0.3028,
+   "sd_delta": 0.012,
+   "seeds_clearing_zero": 3,
+   "seeds_where_bigram_wins": 0,
+   "mean_bits_ci95": [
+    5.4659,
+    5.5389
+   ],
+   "se_bits": 0.0085
+  },
+  "per_seed": {
+   "1": {
+    "seed": 1,
+    "tag": "seed1-h8593-lr0.16",
+    "bits": 5.4863,
+    "delta": 0.3188,
+    "ci95": [
+     0.2777,
+     0.4622
+    ],
+    "verdict": "MODEL_WINS",
+    "by_source": {
+     "src7-algorithms-python": 0.2609,
+     "src7-biology-textbook": 0.2646,
+     "src7-dialogue-corpus": 0.4511,
+     "src7-euclid-heath": 0.9958
+    },
+    "train_loss_bits": 5.2589
+   },
+   "2": {
+    "seed": 2,
+    "tag": "seed2-h8593-lr0.16",
+    "bits": 5.5057,
+    "delta": 0.2995,
+    "ci95": [
+     0.2526,
+     0.4721
+    ],
+    "verdict": "MODEL_WINS",
+    "by_source": {
+     "src7-algorithms-python": 0.3246,
+     "src7-biology-textbook": 0.2344,
+     "src7-dialogue-corpus": 0.4474,
+     "src7-euclid-heath": 0.9374
+    },
+    "train_loss_bits": 4.8757
+   },
+   "3": {
+    "seed": 3,
+    "tag": "seed3-h8593-lr0.16",
+    "bits": 5.5151,
+    "delta": 0.29,
+    "ci95": [
+     0.2499,
+     0.4384
+    ],
+    "verdict": "MODEL_WINS",
+    "by_source": {
+     "src7-algorithms-python": 0.2646,
+     "src7-biology-textbook": 0.2349,
+     "src7-dialogue-corpus": 0.4499,
+     "src7-euclid-heath": 0.8937
+    },
+    "train_loss_bits": 4.4875
+   }
+  }
+ },
+ "comparator": {
+  "lr": 0.02,
+  "summary": {
+   "n_seeds": 3,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "per_seed_bits": {
+    "1": 5.8251,
+    "2": 5.8179,
+    "3": 5.8142
+   },
+   "per_seed_delta": {
+    "1": -0.0199,
+    "2": -0.0127,
+    "3": -0.0091
+   },
+   "per_seed_verdict": {
+    "1": "INDISTINGUISHABLE",
+    "2": "INDISTINGUISHABLE",
+    "3": "INDISTINGUISHABLE"
+   },
+   "mean_bits": 5.8191,
+   "sd_bits": 0.0045,
+   "mean_delta": -0.0139,
+   "sd_delta": 0.0045,
+   "seeds_clearing_zero": 0,
+   "seeds_where_bigram_wins": 0,
+   "mean_bits_ci95": [
+    5.8053,
+    5.8328
+   ],
+   "se_bits": 0.0032
+  },
+  "per_seed": {
+   "1": {
+    "seed": 1,
+    "tag": "seed1-h8593-lr0.02",
+    "bits": 5.8251,
+    "delta": -0.0199,
+    "ci95": [
+     -0.0522,
+     0.0865
+    ],
+    "verdict": "INDISTINGUISHABLE",
+    "by_source": {
+     "src7-algorithms-python": 0.0175,
+     "src7-biology-textbook": -0.0639,
+     "src7-dialogue-corpus": 0.3744,
+     "src7-euclid-heath": 0.1444
+    },
+    "train_loss_bits": 5.7241
+   },
+   "2": {
+    "seed": 2,
+    "tag": "seed2-h8593-lr0.02",
+    "bits": 5.8179,
+    "delta": -0.0127,
+    "ci95": [
+     -0.0448,
+     0.079
+    ],
+    "verdict": "INDISTINGUISHABLE",
+    "by_source": {
+     "src7-algorithms-python": 0.023,
+     "src7-biology-textbook": -0.0515,
+     "src7-dialogue-corpus": 0.3593,
+     "src7-euclid-heath": 0.1075
+    },
+    "train_loss_bits": 5.3759
+   },
+   "3": {
+    "seed": 3,
+    "tag": "seed3-h8593-lr0.02",
+    "bits": 5.8142,
+    "delta": -0.0091,
+    "ci95": [
+     -0.0375,
+     0.0785
+    ],
+    "verdict": "INDISTINGUISHABLE",
+    "by_source": {
+     "src7-algorithms-python": 0.0021,
+     "src7-biology-textbook": -0.0457,
+     "src7-dialogue-corpus": 0.3722,
+     "src7-euclid-heath": 0.1247
+    },
+    "train_loss_bits": 4.9472
+   }
+  }
+ },
+ "paired_difference": {
+  "definition": "comparator_bits - champion_bits; positive means the champion is better (lower loss)",
+  "rows": [
+   {
+    "seed": 1,
+    "champion_bits": 5.4863,
+    "comparator_bits": 5.8251,
+    "paired_improvement_bits": 0.3388
+   },
+   {
+    "seed": 2,
+    "champion_bits": 5.5057,
+    "comparator_bits": 5.8179,
+    "paired_improvement_bits": 0.3122
+   },
+   {
+    "seed": 3,
+    "champion_bits": 5.5151,
+    "comparator_bits": 5.8142,
+    "paired_improvement_bits": 0.2991
+   }
+  ],
+  "mean": 0.3167,
+  "n": 3,
+  "sd": 0.0165,
+  "se": 0.0117,
+  "ci95": [
+   0.2664,
+   0.367
+  ]
+ },
+ "reporting_rules_observed": [
+  "every seed is reported, not only the best",
+  "the mean and sd are the result; no seed is presented as the result",
+  "the champion is declared only if it clears zero across paired seeds",
+  "per-source results are reported so a losing source cannot hide inside the mean"
+ ],
+ "baseline_victory_gate": {
+  "rule": "promote only if the champion beats the baseline in every paired seed, has a positive mean with a CI excluding zero, and no source is left below the baseline",
+  "paired_seeds_available": true,
+  "seeds_clearing_zero": "3/3",
+  "bigram_wins_in_any_seed": false,
+  "sources_below_baseline_in_any_seed": {},
+  "no_source_degradation": true,
+  "decision": "PROMOTE_CANDIDATE"
+ }
+}

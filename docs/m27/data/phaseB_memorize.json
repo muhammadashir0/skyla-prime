@@ -1,0 +1,18 @@
+[
+ {
+  "n_train": 8,
+  "steps": 4000,
+  "train_loss": 7.258270074955138e-05,
+  "train_acc": 1.0,
+  "heldout_acc": 0.015,
+  "secs": 199.9
+ },
+ {
+  "n_train": 64,
+  "steps": 4000,
+  "train_loss": 0.0002689634242292724,
+  "train_acc": 1.0,
+  "heldout_acc": 0.01,
+  "secs": 193.6
+ }
+]

@@ -1,0 +1,387 @@
+[
+ {
+  "target": "C_induction",
+  "arm": "direct",
+  "seed": 1,
+  "total_steps": 500,
+  "stage_log": [
+   {
+    "stage": "C_induction",
+    "loss": 3.7693881901585895,
+    "secs": 22.8
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.021536316365111774,
+    "loss": 4.0166428079328105
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.01950838667152287,
+    "loss": 4.1030519504463765
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.02,
+    "prob": 0.01835802283839998,
+    "loss": 4.233975216461645
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.00022594505959135384,
+    "loss": 8.396627089655743
+   }
+  },
+  "secs": 22.9
+ },
+ {
+  "target": "C_induction",
+  "arm": "staged",
+  "seed": 1,
+  "total_steps": 2000,
+  "stage_log": [
+   {
+    "stage": "A_identity",
+    "loss": 0.000676127578704973,
+    "secs": 19.7
+   },
+   {
+    "stage": "B_previous",
+    "loss": 0.016144024314355965,
+    "secs": 21.5
+   },
+   {
+    "stage": "C_induction",
+    "loss": 3.9266097159192404,
+    "secs": 22.9
+   },
+   {
+    "stage": "C_induction",
+    "loss": 3.45492432849621,
+    "secs": 23.4
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.39,
+    "prob": 0.12264001652555867,
+    "loss": 2.39211376530364
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.18333333333333332,
+    "prob": 0.06667954101441763,
+    "loss": 3.628458577408297
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.045,
+    "prob": 0.02729616429977191,
+    "loss": 4.135374703756055
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.0001511944836914402,
+    "loss": 8.798152471993564
+   }
+  },
+  "secs": 87.6
+ },
+ {
+  "target": "C_induction",
+  "arm": "mixed",
+  "seed": 1,
+  "total_steps": 2000,
+  "stage_log": [
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.000676127578704973,
+    "secs": 22.1
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.016144024314355965,
+    "secs": 22.5
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 3.9266097159192404,
+    "secs": 23.0
+   },
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.0017551338322268147,
+    "secs": 20.8
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.002224497340494182,
+    "secs": 21.5
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 2.832626191787048,
+    "secs": 22.8
+   },
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.0014052650887869096,
+    "secs": 20.9
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.002295557144521791,
+    "secs": 21.8
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 3.5066301755515474,
+    "secs": 22.6
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.7433333333333333,
+    "prob": 0.55424938285426,
+    "loss": 0.7414754235389668
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.6283333333333333,
+    "prob": 0.347784880975456,
+    "loss": 1.920397533107044
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.058333333333333334,
+    "prob": 0.031428672108153234,
+    "loss": 4.053960035384357
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.00013628414581136642,
+    "loss": 8.902016739952929
+   }
+  },
+  "secs": 198.2
+ },
+ {
+  "target": "D_binding",
+  "arm": "direct",
+  "seed": 1,
+  "total_steps": 500,
+  "stage_log": [
+   {
+    "stage": "D_binding",
+    "loss": 2.3391961921853364,
+    "secs": 22.2
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 1.793580304980541e-05,
+    "loss": 10.92957988257148
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 1.924081297405971e-05,
+    "loss": 10.86275068982601
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 2.0178382916853518e-05,
+    "loss": 10.813868280140642
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.05333333333333334,
+    "prob": 0.11716403091192591,
+    "loss": 2.4442807145456182
+   }
+  },
+  "secs": 22.2
+ },
+ {
+  "target": "D_binding",
+  "arm": "staged",
+  "seed": 1,
+  "total_steps": 2000,
+  "stage_log": [
+   {
+    "stage": "A_identity",
+    "loss": 0.000676127578704973,
+    "secs": 21.2
+   },
+   {
+    "stage": "B_previous",
+    "loss": 0.016144024314355965,
+    "secs": 21.8
+   },
+   {
+    "stage": "C_induction",
+    "loss": 3.9266097159192404,
+    "secs": 23.2
+   },
+   {
+    "stage": "D_binding",
+    "loss": 2.0625072476384263,
+    "secs": 21.9
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.0001265111322685052,
+    "loss": 9.668361880899836
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.0003998690629303473,
+    "loss": 10.373916171261897
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 3.7665985486766234e-05,
+    "loss": 11.012753721716685
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.20333333333333334,
+    "prob": 0.1557134524572881,
+    "loss": 2.14651174013403
+   }
+  },
+  "secs": 88.1
+ },
+ {
+  "target": "D_binding",
+  "arm": "mixed",
+  "seed": 1,
+  "total_steps": 2000,
+  "stage_log": [
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.000676127578704973,
+    "secs": 20.9
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.016144024314355965,
+    "secs": 21.6
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 3.9266097159192404,
+    "secs": 23.5
+   },
+   {
+    "stage": "mixed:D_binding",
+    "loss": 2.0625072476384263,
+    "secs": 22.8
+   },
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.0018707311748650016,
+    "secs": 21.8
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.0021668179742160673,
+    "secs": 22.1
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 4.198915406804354,
+    "secs": 23.0
+   },
+   {
+    "stage": "mixed:D_binding",
+    "loss": 1.3139651705802824,
+    "secs": 22.0
+   },
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.0014229499551154973,
+    "secs": 21.5
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.001978431739544206,
+    "secs": 22.0
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 3.2904678504309643,
+    "secs": 23.4
+   },
+   {
+    "stage": "mixed:D_binding",
+    "loss": 0.9723014967834918,
+    "secs": 22.1
+   },
+   {
+    "stage": "mixed:A_identity",
+    "loss": 0.001330896728755042,
+    "secs": 22.7
+   },
+   {
+    "stage": "mixed:B_previous",
+    "loss": 0.0018629261208258393,
+    "secs": 22.2
+   },
+   {
+    "stage": "mixed:C_induction",
+    "loss": 3.926433315642204,
+    "secs": 23.4
+   },
+   {
+    "stage": "mixed:D_binding",
+    "loss": 0.8813371520695972,
+    "secs": 21.6
+   }
+  ],
+  "scores": {
+   "A_identity": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.0062415560940907965,
+    "loss": 9.30657898510317
+   },
+   "B_previous": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.0017951730398072198,
+    "loss": 10.922627826300978
+   },
+   "C_induction": {
+    "n": 600,
+    "acc": 0.0,
+    "prob": 0.00026736715576794977,
+    "loss": 12.234758089263915
+   },
+   "D_binding": {
+    "n": 600,
+    "acc": 0.11,
+    "prob": 0.12871196112239677,
+    "loss": 3.169804824932212
+   }
+  },
+  "secs": 356.8
+ }
+]

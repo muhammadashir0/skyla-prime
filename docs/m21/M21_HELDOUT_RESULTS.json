@@ -1,0 +1,256 @@
+{
+ "schema": "m21-heldout-v1",
+ "note": "checkpoints are regenerable; these are the measurements",
+ "no_boundary": [
+  {
+   "step": 0,
+   "id_bits": 5.4843,
+   "ood_bits": 11.4169
+  },
+  {
+   "step": 2000,
+   "id_bits": 5.5978,
+   "ood_bits": 10.68
+  },
+  {
+   "step": 4000,
+   "id_bits": 5.4701,
+   "ood_bits": 10.9514
+  },
+  {
+   "step": 6000,
+   "id_bits": 5.3218,
+   "ood_bits": 11.1988
+  },
+  {
+   "step": 8000,
+   "id_bits": 5.2628,
+   "ood_bits": 11.2988
+  }
+ ],
+ "bos_eos": [
+  {
+   "step": 0,
+   "id_bits": 5.4932,
+   "ood_bits": 11.4165
+  },
+  {
+   "step": 2000,
+   "id_bits": 5.601,
+   "ood_bits": 11.0975,
+   "eos_prob": 0.0023
+  },
+  {
+   "step": 4000,
+   "id_bits": 5.4669,
+   "ood_bits": 10.867,
+   "eos_prob": 0.011
+  },
+  {
+   "step": 6000,
+   "id_bits": 5.3192,
+   "ood_bits": 11.3483,
+   "eos_prob": 0.0102
+  },
+  {
+   "step": 8000,
+   "id_bits": 5.247,
+   "ood_bits": 11.6834,
+   "eos_prob": 0.0107
+  }
+ ],
+ "generation_no_boundary": [
+  {
+   "step": 0,
+   "samples": {
+    "The cell membrane": "-cell ments and cocococococococococy, cococococococococy, ",
+    "A function returns": ".\n\n### Comples\n\n### Comples\n\n## Comples\n\n### Conceples\n\n### Conceples\n\n## Con",
+    "In a legal brief, the plaintiff": "ers and cells and clut clugit clut cl be clave counit be counde counde ",
+    "Mathematics is": "ments and cocococococococy, cocococy, cocococococococy, c",
+    "The algorithm sorts": "\n\n**Check the clugrates that the cl is not a straight line the cl be the circomplet line the cir",
+    "Bacteria are": "s and hize counized in the clugit clugit be counit be clave couni be c",
+    "The proof shows": "s and hyples and clughanisments and cluganisments and clugular ments and cluganisments ",
+    "A poem about winter": "it be cl is not regit be the circircl be the circircircircircircircircircircent"
+   },
+   "cross_share": 0.206,
+   "distinct_2": 0.423,
+   "max_repeat": 17,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 74.4
+  },
+  {
+   "step": 2000,
+   "samples": {
+    "The cell membrane": "-compe-clupolupe-clupe-clupts and clupe-clupe-clupe-clu",
+    "A function returns": "\n\n### Prowepolus and Spolupolus and Spolupolus and Apolupolus and AP and AP and ",
+    "In a legal brief, the plaintiff": "ere-clutions and clupolupolupolus and clupoluporg and clupolupory and cluse",
+    "Mathematics is": "h relupolus and relupolupolus and coundodododing and cluporgive code and cl",
+    "The algorithm sorts": "\n\n### Prowepolupolupolus and Spolus and Spolupolupolupolus and clupolupol",
+    "Bacteria are": "s of the compe-clutions and clupolupolupolupolus and cododing and cododriments and c",
+    "The proof shows": "s and hyode and reluses and clupolutions and clused relused interments and clused interment",
+    "A poem about winter": "it of the compargrategrategrates and the compargrategrates of the compargrategrategrategh the so"
+   },
+   "cross_share": 0.024,
+   "distinct_2": 0.447,
+   "max_repeat": 10,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 78.6
+  },
+  {
+   "step": 4000,
+   "samples": {
+    "The cell membrane": "-cococococococococococococy, ree cococococococococo",
+    "A function returns": ".\n- **Chechanism:** A resence and computations and computations and complexplicies and comples and compleximi",
+    "In a legal brief, the plaintiff": "icit cents and comples and complets and complets and comples and complets and complets and complets and c",
+    "Mathematics is": "ments and completutions and counized interizy, not a soes not a soes not a se completupletup",
+    "The algorithm sorts": "\n\n**Strobiodical dical dicrobiodic chibution, not a bupit bupletupletug bu",
+    "Bacteria are": "tug bugi bu bu bu bu bu bu bu bu bu bu bu bu bu ",
+    "The proof shows": "; the complets complets coes the completutions and complets and complets complets and complets comp",
+    "A poem about winter": "ies not a se the completutions and comples and comples and complets and comples and complets and compleximi"
+   },
+   "cross_share": 0.305,
+   "distinct_2": 0.412,
+   "max_repeat": 21,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 85.6
+  },
+  {
+   "step": 6000,
+   "samples": {
+    "The cell membrane": "-binhize and complex ments and complex ments and has a have the circomplex and the complex ",
+    "A function returns": ".\n\n### Condrimical Condical Condical Chanisms and Chanisms and Chanisms and Chanisms ",
+    "In a legal brief, the plaintiff": "ers and cl and complex and clutions and complex hit be the circircomplex and clutions and comp",
+    "Mathematics is": "have matave me matave me me matoun mi mi me me mone mone mone mone m",
+    "The algorithm sorts": "\n\n**Check the **Concept Check 2. **Concept Chanisms and Chanisms and complex and comple",
+    "Bacteria are": "ave me matave me matave me matave me me matoun mun mi mi mi me m",
+    "The proof shows": "s and howo se so so so so so so so so so so so so so so so do do do do do ",
+    "A poem about winter": "it of the same the so so so so so te so so so so do do do do do do do do do do "
+   },
+   "cross_share": 0.345,
+   "distinct_2": 0.399,
+   "max_repeat": 15,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 80.2
+  },
+  {
+   "step": 8000,
+   "samples": {
+    "The cell membrane": "-binhycycycycycycysis and counctions and counctional responses and clupendent coun",
+    "A function returns": ".\n\n### Computations and Computations and Compare cregnections and Chanisms and Complex and Chanisms and C",
+    "In a legal brief, the plaintiff": "icient ces, not a straincy, not a straight line complex and the complexplication and clutions and complex",
+    "Mathematics is": "have counde coun mi mi me douni mi mi me do chit bughestut ",
+    "The algorithm sorts": ": Sycynthesis and counctions and counctional responses and clupendent clupendent counction, c",
+    "Bacteria are": "s of the same cothat the same the complex and the complexplain the cular red requence of the complexed by the ",
+    "The proof shows": "s and hypet be the same the same the circentre the circircle circle AB is equal to the angle ABC",
+    "A poem about winter": "ies not a se the complexplain the cl and the complexplain the cular ree centrame cother than the circ"
+   },
+   "cross_share": 0.289,
+   "distinct_2": 0.657,
+   "max_repeat": 6,
+   "eos_hits": 0,
+   "max_copies": 6,
+   "mean_chars": 93.9
+  }
+ ],
+ "generation_bos_eos": [
+  {
+   "step": 0,
+   "samples": {
+    "The cell membrane": "-cell ments and cocococococococococy, cococococococococy, ",
+    "A function returns": ".\n\n### Comples\n\n### Comples\n\n## Comples\n\n### Conceples\n\n### Conceples\n\n## Con",
+    "In a legal brief, the plaintiff": "ers and cells and clut clugit clut cl be clave counit be counde counde ",
+    "Mathematics is": "ments and cocococococococy, cocococy, cocococococococy, c",
+    "The algorithm sorts": "\n\n**Check the clugrates that the cl is not a straight line the cl be the circomplet line the cir",
+    "Bacteria are": "s and hize counized in the clugit clugit be counit be clave couni be c",
+    "The proof shows": "s and hyples and clughanisments and cluganisments and clugular ments and cluganisments ",
+    "A poem about winter": "it be cl is not regit be the circircl be the circircircircircircircircircircent"
+   },
+   "cross_share": 0.206,
+   "distinct_2": 0.423,
+   "max_repeat": 17,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 74.4
+  },
+  {
+   "step": 2000,
+   "samples": {
+    "The cell membrane": "-regid red red red red red red red red red red the compled the compled the compled the circircirc",
+    "A function returns": ":\n\n\\beght{equation}\n\\beght{equation}\n\\text{equation}\n\\text{equation}\n\\text{equ",
+    "In a legal brief, the plaintiff": "ects and centramports and centrampordel and centrampordel and cents and circircentrint, not p",
+    "Mathematics is": "ments and cl and the completwort the circircircircircircircl and the circircircircircir",
+    "The algorithm sorts": ":\n\n\\beght{equation}\n\\beght{equation}\n\\text{equation}\n\\text{equation}\n\\text{equ",
+    "Bacteria are": "d the st the comples and the circircircircircircoldel and cents and the circircircircircircir",
+    "The proof shows": "; the cl and the circircircircircircircolorts and circircoldelpends and circircoldelp",
+    "A poem about winter": "id the cl be the comples the circircircircircircircircircircircolds and circircirc"
+   },
+   "cross_share": 0.418,
+   "distinct_2": 0.378,
+   "max_repeat": 14,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 86.6
+  },
+  {
+   "step": 4000,
+   "samples": {
+    "The cell membrane": "-coundelipipi me counde counde counde counde counde coundentiments ",
+    "A function returns": ": Inessoundels and coundelipipizy, coundelipipia de counde counde c",
+    "In a legal brief, the plaintiff": "ects and cell and complementrution, coundelizy, counde counde counde counde cl",
+    "Mathematics is": "mose coundounde coundode counde counde clavi mizi mivi me do",
+    "The algorithm sorts": ".\n\n**Concept Check the crefeck the clyples and clyclyclyclypipipipipip",
+    "Bacteria are": "sodode counde counde counde counde coundounde cla counde counde c",
+    "The proof shows": "), coundely that the crequentifipizy, coundel, counde counde counde cound",
+    "A poem about winter": "nes, not a vircresoundel, counde counde counde counde counde counde coun"
+   },
+   "cross_share": 0.17,
+   "distinct_2": 0.449,
+   "max_repeat": 8,
+   "eos_hits": 0,
+   "max_copies": 0,
+   "mean_chars": 69.0
+  },
+  {
+   "step": 6000,
+   "samples": {
+    "The cell membrane": "-bode coftave coftave doftave doftave doftave dooftave ",
+    "A function returns": ".\n\n### Conndribervizystems and Condrobiods and Compleximment and Compleximate (19999",
+    "In a legal brief, the plaintiff": "ics and cell and cell and compleximates and facture (1), 1 = 1 = 1 = 1 = 1 = 1 = 0.",
+    "Mathematics is": "marge-flype-factax res; the cell requence of the cell mentrants and fofluper th",
+    "The algorithm sorts": ":\n\n### Compare Setics\n\n### Conndribervizystems and Connthesis and Cone and Compleximm",
+    "Bacteria are": "s of the compleximates and the compleximate the factivations and factive-factivity (1), 1 marg minhy",
+    "The proof shows": "e (1), 1 = 1 = 1 = 1 = 1 = 1 = 1 = 0.0.0.5 = 1 = 1 = 1 = 0.0.",
+    "A poem about winter": "ial respons of the serve compleximates and facture (1), 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+   },
+   "cross_share": 0.257,
+   "distinct_2": 0.62,
+   "max_repeat": 11,
+   "eos_hits": 0,
+   "max_copies": 4,
+   "mean_chars": 78.9
+  },
+  {
+   "step": 8000,
+   "samples": {
+    "The cell membrane": "-bode cobe counde counde cobofi me coun mit blave dobobe do",
+    "A function returns": ": Sture and coure and coure and coure coure coure cour ments and coure coure coure ",
+    "In a legal brief, the plaintiff": "ic cell and cell and counctions and counctions and counctions and counctions and cound regant ction of ",
+    "Mathematics is": "ments and counder that the counder ther than external to the centre the circentral to the circircentral ",
+    "The algorithm sorts": ": Sture and counder ther thervolutions and coure coure coure cour mating the coure cour",
+    "Bacteria are": "e counde coun mi mi mi mi mi me matere doun mi mi mi me mu",
+    "The proof shows": "e cobobe cobe cound regit be cound bofit be counde commizyms and co",
+    "A poem about winter": "ies not a soes not a sound the commine cound reguld regit be the circircentration of the same the "
+   },
+   "cross_share": 0.209,
+   "distinct_2": 0.508,
+   "max_repeat": 10,
+   "eos_hits": 0,
+   "max_copies": 3,
+   "mean_chars": 82.4
+  }
+ ]
+}

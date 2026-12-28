@@ -1,0 +1,73 @@
+{
+ "task_c": {
+  "n_test": 1000,
+  "min_len": 5,
+  "max_len": 19,
+  "prev_token_hits": 0,
+  "baselines": {
+   "uniform": 0.020833333333333332,
+   "best_fixed_slot": {
+    "slot": 6,
+    "acc": 0.111
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "previous_token": 0.0,
+   "mode": 0.02,
+   "ngram": {
+    "1": 0.017,
+    "2": 0.02,
+    "3": 0.023,
+    "4": 0.028,
+    "5": 0.028
+   }
+  },
+  "m26_10k_0.150_wilson_95ci": [
+   0.1183,
+   0.1883
+  ]
+ },
+ "task_d": {
+  "n_test": 1000,
+  "n_train_bindings": 48,
+  "n_held_bindings": 16,
+  "distinct_targets_in_held": [
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207
+  ],
+  "target_counts": {
+   "205": 109,
+   "202": 122,
+   "207": 111,
+   "204": 111,
+   "203": 134,
+   "200": 141,
+   "201": 132,
+   "206": 140
+  },
+  "baselines": {
+   "uniform": 0.5,
+   "best_fixed_slot": {
+    "slot": 3,
+    "acc": 0.511
+   },
+   "copy_first": 0.0,
+   "copy_last": 0.0,
+   "mode": 0.132,
+   "ngram": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   }
+  },
+  "note": "D_binding targets are only 2 value tokens (binary), so uniform over value pool is 0.500, but full-vocab (512) argmax can predict non-value tokens (keys/SEP/other) -> acc < 0.500."
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "schema": "m17-model-evaluation-v1",
+ "generated_at": "2026-12-04T00:01:54+00:00",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "model": {
+  "loaded": true,
+  "checkpoint": "benchmarks/m17/runs/lvl4-english/final.json",
+  "weights_sha256": "72e101fd48be16bf4a765d557792e83d4c0fdd410c6706cf06c205bf26ffad6b",
+  "vocab_size": 512,
+  "d_model": 64,
+  "n_layer": 3,
+  "ctx": 128,
+  "parameters": 224320,
+  "tokenizer": "nvtok-v1",
+  "run": {
+   "run": "lvl4-english",
+   "seed": 1
+  },
+  "loaded_at": 1796342505.3624816,
+  "verification": "sha256-verified",
+  "limitations": "SKYLA native model. Trained from random initialisation on a small English corpus on CPU. Expect locally plausible word sequences, not reliable facts or reasoning."
+ },
+ "axes": [
+  {
+   "name": "language",
+   "score": 5.396,
+   "n": 132,
+   "unit": "bits/token",
+   "baseline": 8.7877,
+   "interpretation": "English only. Lower is better. A bigram baseline is shown because beating uniform is not evidence of language ability; beating a bigram is the minimum credible bar.",
+   "detail": {
+    "scores": {
+     "val_bpb": 4.7084,
+     "test_bpb": 5.396
+    },
+    "documents": 132
+   }
+  },
+  {
+   "name": "multilingual",
+   "score": 11.795200000000001,
+   "n": 5,
+   "unit": "bits/token (mean over languages)",
+   "baseline": null,
+   "interpretation": "Per-language bpb on the val split. The training split contains no Han or Kana characters, so Chinese and Japanese cannot be learned here regardless of tokenizer; they are reported to make that visible, not to claim coverage. No balancing by duplication.",
+   "detail": {
+    "per_language_bpb": {
+     "latin": 4.642,
+     "han": 14.335,
+     "kana": 12.492,
+     "other": 13.948,
+     "arabic": 13.559
+    },
+    "languages": [
+     "arabic",
+     "han",
+     "kana",
+     "latin",
+     "other"
+    ]
+   }
+  },
+  {
+   "name": "factual",
+   "score": 0.0,
+   "n": 6,
+   "unit": "accuracy",
+   "baseline": 0.0,
+   "interpretation": "Completion-matching on facts present in the training corpus. This measures recall of local patterns, NOT general knowledge. Chance is ~0 for multi-word answers but the task is easy by construction and must not be read as competence.",
+   "detail": {
+    "samples": [
+     {
+      "prompt": "The basic unit of life is the",
+      "expected": "cell",
+      "continuation": "ircoure coure coure is not a sure the coure is not a sure the coure the coure th",
+      "hit": false
+     },
+     {
+      "prompt": "DNA is made up of four bases: adenine, thymine, guanine and",
+      "expected": "cytosine",
+      "continuation": "s and coure coure coure coure coure coure coure coure coure coure coure co",
+      "hit": false
+     },
+     {
+      "prompt": "Photosynthesis converts light energy into",
+      "expected": "chemical",
+      "continuation": "pory and cell and cluporture and cell and coure and hanisments and coure and cou",
+      "hit": false
+     },
+     {
+      "prompt": "Mitochondria are responsible for producing",
+      "expected": "energy",
+      "continuation": " chive coding the codel respone coding the cothat the codel respone the cothat t",
+      "hit": false
+     },
+     {
+      "prompt": "Binary search requires the input array to be",
+      "expected": "sorted",
+      "continuation": "t the coure the coure the coure the coure the cell is not a sure the coure the c",
+      "hit": false
+     },
+     {
+      "prompt": "A binary search runs in logarithmic",
+      "expected": "time",
+      "continuation": "al resure coure coure coure coure coure coure coure coure coure coure is not a ",
+      "hit": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "reasoning",
+   "score": 0.0,
+   "n": 5,
+   "unit": "accuracy",
+   "baseline": 0.0,
+   "interpretation": "Exact match on single-digit addition. This is a floor test: a small corpus-trained model is expected to fail, and a high score would need verification that the sums appear verbatim in the corpus rather than being computed.",
+   "detail": {
+    "samples": [
+     {
+      "problem": "2+3",
+      "expected": 5,
+      "first_number": null,
+      "text": "o not a reght the cothat the cl is not a sothat the cothat t",
+      "correct": false
+     },
+     {
+      "problem": "7+5",
+      "expected": 12,
+      "first_number": null,
+      "text": "ere, the cothat the cothat the cothat the cothat the cothat ",
+      "correct": false
+     },
+     {
+      "problem": "12+4",
+      "expected": 16,
+      "first_number": null,
+      "text": "o not a reghit the cothat the cothat the cl is not a sothat ",
+      "correct": false
+     },
+     {
+      "problem": "9+9",
+      "expected": 18,
+      "first_number": null,
+      "text": "ereffers and the coure the coure the coure the coure the cou",
+      "correct": false
+     },
+     {
+      "problem": "6+1",
+      "expected": 7,
+      "first_number": null,
+      "text": "e the cothat the cothat the cothat the cothat the cles the c",
+      "correct": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "coding",
+   "score": 0.3333333333333333,
+   "n": 3,
+   "unit": "mean(valid,agrees)",
+   "baseline": 0.0,
+   "interpretation": "Validity is 'the concatenation parses as Python', which is a weak signal: valid nonsense parses. Agreement is a next-token check on three prompts. Neither measures program synthesis.",
+   "detail": {
+    "valid": 1,
+    "agrees": 1,
+    "samples": [
+     {
+      "prompt": "def add(a, b):\n    return",
+      "continuation": "um_______________________________________",
+      "parses": true,
+      "matches_expected_prefix": false
+     },
+     {
+      "prompt": "for i in range(10):\n   ",
+      "continuation": "= 1 = 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.",
+      "parses": false,
+      "matches_expected_prefix": false
+     },
+     {
+      "prompt": "def binary_search(items, target):\n    low, high =",
+      "continuation": "10.10.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.",
+      "parses": false,
+      "matches_expected_prefix": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "operational",
+   "score": 406.53,
+   "n": 3,
+   "unit": "tokens/second",
+   "baseline": null,
+   "interpretation": "Single-request throughput on one CPU core. Concurrency is serialised by the engine lock, so this is a per-request ceiling, not a capacity figure. Memory and determinism are reported in detail.",
+   "detail": {
+    "latency_s": [
+     0.116,
+     0.136,
+     0.118
+    ],
+    "failures": 0
+   }
+  }
+ ],
+ "overall": {
+  "axes_measured": 6,
+  "axes_total": 6,
+  "no_single_score": true,
+  "strongest_axis": "operational",
+  "weakest_axis": "factual"
+ },
+ "note": "Axes are not combined into a single capability score. A single number would hide that language modelling and reasoning are measured independently and can disagree."
+}

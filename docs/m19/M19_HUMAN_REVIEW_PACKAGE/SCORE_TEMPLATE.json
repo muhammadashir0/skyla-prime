@@ -1,0 +1,1265 @@
+{
+ "schema": "m19-human-review-scores-v1",
+ "reviewer": null,
+ "completed_utc": null,
+ "rubric": {
+  "readability": "Is this readable as English at the sentence level? 1 = noise, 5 = fluent",
+  "meaningfulness": "Does it say something a reader could restate? 1 = no content, 5 = clear",
+  "grammar": "Are words in grammatical order with plausible endings? 1 = no, 5 = yes",
+  "relevance": "Does it respond to the prompt? 1 = unrelated, 5 = directly responsive",
+  "continuation": "Does it plausibly continue the prompt's text? 1 = no, 5 = yes",
+  "repetition": "Is it free of mechanical repetition? 1 = loops heavily, 5 = no repetition",
+  "factual_quality": "If the prompt invites a fact: is it correct? 1 = wrong, 5 = correct, N/A if none"
+ },
+ "rows": [
+  {
+   "sample_id": "S001",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S002",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S003",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S004",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S005",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S006",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S007",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S008",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S009",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S010",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S011",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S012",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S013",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S014",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S015",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S016",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S017",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S018",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S019",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S020",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S021",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S022",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S023",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S024",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S025",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S026",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S027",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S028",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S029",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S030",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S031",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S032",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S033",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S034",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S035",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S036",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S037",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S038",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S039",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S040",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S041",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S042",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S043",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S044",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S045",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S046",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S047",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S048",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S049",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S050",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S051",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S052",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S053",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S054",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S055",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S056",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S057",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S058",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S059",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S060",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S061",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S062",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S063",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S064",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S065",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S066",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S067",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S068",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S069",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S070",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S071",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S072",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S073",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S074",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S075",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S076",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S077",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S078",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S079",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S080",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S081",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S082",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S083",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S084",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S085",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S086",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S087",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S088",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S089",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S090",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S091",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S092",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S093",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S094",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S095",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  },
+  {
+   "sample_id": "S096",
+   "scores": {
+    "readability": null,
+    "meaningfulness": null,
+    "grammar": null,
+    "relevance": null,
+    "continuation": null,
+    "repetition": null,
+    "factual_quality": null
+   },
+   "comments": ""
+  }
+ ],
+ "aggregate_instruction": "Report mean and sd per dimension per checkpoint group after unblinding; report the worst samples explicitly."
+}

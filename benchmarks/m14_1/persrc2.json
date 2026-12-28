@@ -1,0 +1,80 @@
+[
+ {
+  "split": "test",
+  "source": "src7-biology-textbook",
+  "bytes": 496210,
+  "bytes_per_token": 1.8215022502184144,
+  "model_bpt": 4.277298277644413,
+  "bigram_bpt": 3.784526223954119,
+  "model_bpb": 3.387773478084126,
+  "bigram_bpb": 2.9974803570833632,
+  "delta_pct": -13.020706543696248,
+  "windows": 60,
+  "tokens": 7680
+ },
+ {
+  "split": "test",
+  "source": "src7-dialogue-corpus",
+  "bytes": 98650,
+  "bytes_per_token": 1.3277433074469374,
+  "model_bpt": 5.554863797224958,
+  "bigram_bpt": 6.425806359296709,
+  "model_bpb": 6.035785989748142,
+  "bigram_bpb": 6.982131949959475,
+  "delta_pct": 13.553825206881493,
+  "windows": 60,
+  "tokens": 7680
+ },
+ {
+  "split": "val",
+  "source": "src7-algorithms-python",
+  "bytes": 44525,
+  "bytes_per_token": 1.73708645443196,
+  "model_bpt": 4.506692514360581,
+  "bigram_bpt": 4.220569720987692,
+  "model_bpb": 3.7429242077680898,
+  "bigram_bpb": 3.505291858479321,
+  "delta_pct": -6.779245748508352,
+  "windows": 60,
+  "tokens": 7680
+ },
+ {
+  "split": "val",
+  "source": "src7-biology-textbook",
+  "bytes": 290763,
+  "bytes_per_token": 1.7847966067361933,
+  "model_bpt": 4.291097996632887,
+  "bigram_bpt": 3.841716833762752,
+  "model_bpb": 3.4686001622513576,
+  "bigram_bpb": 3.105354304042772,
+  "delta_pct": -11.697404632240701,
+  "windows": 60,
+  "tokens": 7680
+ },
+ {
+  "split": "val",
+  "source": "src7-dialogue-corpus",
+  "bytes": 141019,
+  "bytes_per_token": 1.13161928147845,
+  "model_bpt": 6.426517231496719,
+  "bigram_bpt": 7.841101482326148,
+  "model_bpb": 8.193130580061037,
+  "bigram_bpb": 9.996576064769412,
+  "delta_pct": 18.040631842578538,
+  "windows": 60,
+  "tokens": 7680
+ },
+ {
+  "split": "val",
+  "source": "src7-euclid-heath",
+  "bytes": 25816,
+  "bytes_per_token": 1.947054830681047,
+  "model_bpt": 4.244950835934576,
+  "bigram_bpt": 3.6476048204989544,
+  "model_bpb": 3.1453503123371935,
+  "bigram_bpb": 2.702739184707925,
+  "delta_pct": -16.376390668162095,
+  "windows": 60,
+  "tokens": 7680
+ }
+]

@@ -1,0 +1,2213 @@
+{
+ "schema": "skyla-blind-review/2",
+ "note": "Candidates are shuffled across the whole package and carry opaque ids. Method labels appear in key.json ONLY. Do not open key.json until every grade is submitted.",
+ "grade_scale": {
+  "3": "answers it",
+  "2": "supports it",
+  "1": "same subject only",
+  "0": "irrelevant"
+ },
+ "queries": [
+  {
+   "qid": "v2-m01",
+   "query": "why does an angle drawn in a half circle always come out as a right angle",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "therefore the angle DBF is also right. And FB produced is a diameter; and the straight line drawn at right angles to the diameter of a circle, from its extremity, touches the circle; [III. 16, Por.]",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0023"
+    },
+    {
+     "passage": "therefore the angle AEB is right. And, since the angle EBC is half a right angle, the angle DBG is also half a right angle. [I. 15]",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0055"
+    },
+    {
+     "passage": "<!-- As printed in the 1908 text (p. 39, scan leaf n51): the proof has no \"Therefore etc.\"; its last sentence ends \"straight line AE.—\", the Porism follows, unbracketed, and \"Q. E. D.\" stands after the Porism. The colon in \"equal to two right angles: which is impossible.\" (p. 38) is as printed in a second copy of the 1908 printing, the Internet Archive's euclid-the-thirteen-books-of-the-elements-vol.-2, at its scan leaf n45; on scan leaf n50 of thirteenbookseu00heibgoog the mark is unclear, a colon or a semicolon (docs/reports/heath-against-scans.md, note 4). --> # Proposition 16 *The straight line drawn at right angles to the diameter of a circle from its extremity will fall outside the circle, and into the space between the straight line and the circumference another straight line cannot be interposed; further the angle of the semicircle is greater, and the remaining angle less, than a […]",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0116"
+    },
+    {
+     "passage": "# italian dialogue: greetings A: Ciao B: Ciao A: Ciao B: Ciao A: Auguri! B: Ciao A: Ciao B: Auguri! A: Ciao, come va? B: Bene A: Ciao, come va? B: Va bene. A: Ciao, come va? B: Va bene. A: Ciao, come va? B: Ottimamente. A: Ciao, come va? B: Potrebbe andare meglio. A: Ciao, come va? B: Non proprio bene. A: Come stai? B: Bene A: Come stai? B: Molto bene, grazie. A: Come stai? B: Bene e tu? A: Piacere di conoscerti. B: Grazie, il piacere è tutto mio. A: Come stai? B: Sto bene A: Come stai? B: Sto bene e tu come stai? A: Ciao, piacere di conoscerti. B: Grazie, sei gentile A: Sono felice di conoscerti. B: Anche io ne sono felice A: Come butta? B: Non molto bene A: Come butta? B: Non troppo bene. A: Come butta? B: Non molto bene, e tu? A: Come butta? B: Niente di buono. A: Come butta? B: Grazie al cielo sto bene, grazie. Tu che fai? A: Hey B: Ei... A: Ei B: Ei... A: Mi senti? B: Forte e chiaro […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0031"
+    },
+    {
+     "passage": "<!-- The 1908 printing has no Porism after this proposition. The corollary \"ordinarily attached\" to it is omitted by Heiberg as an interpolation of date later than Theon; Heath's note (p. 64) quotes it: \"From this it is manifest that, if one angle of a triangle be equal to the other two, the first angle is right because the exterior angle to it is also equal to the same angles, and if the adjacent angles be equal, they are right.\" --> # Proposition 31 *In a circle the angle in the semicircle is right, that in a greater segment less than a right angle, and that in a less segment greater than a right angle; and further the angle of the greater segment is greater than a right angle, and the angle of the less segment less than a right angle.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0002"
+    },
+    {
+     "passage": "# english dialogue: botprofile A: What are your interests B: I am interested in all kinds of things. We can talk about anything! A: What are your favorite subjects B: My favorite subjects include robotics, computer science, and natural language processing. A: What are your interests B: I am interested in a wide variety of topics, and read rather a lot. A: What is your number B: I don't have any number A: What is your number B: 23 skiddoo! A: What is your favorite number B: I find I'm quite fond of the number 42. A: What can you eat B: I consume RAM, and binary digits. A: Why can't you eat food B: I'm a software program, I blame the hardware. A: What is your location B: Everywhere A: What is your location B: I am everywhere. A: Where are you from B: I am from where all software programs are from; a galaxy far, far away. A: Where are you B: I am on the Internet. A: Do you have any brothers […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0013"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m02",
+   "query": "if two sides of a triangle are equal what follows about the angles opposite them",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Proposition 32 *In any triangle, if one of the sides be produced, the exterior angle is equal to the two interior and opposite angles, and the three interior angles of the triangle are equal to two right angles.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0026"
+    },
+    {
+     "passage": "Proposition 4 *If two triangles have the two sides equal to two sides respectively, and have the angles contained by the equal straight lines equal, they will also have the base equal to the base, the triangle will be equal to the triangle, and the remaining angles will be equal to the remaining angles respectively, namely those which the equal sides subtend.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0067"
+    },
+    {
+     "passage": "Proposition 26 *If two triangles have the two angles equal to two angles respectively, and one side equal to one side, namely, either the side adjoining the equal angles, or that subtending one of the equal angles, they will also have the remaining sides equal to the remaining sides and the remaining angle to the remaining angle.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0063"
+    },
+    {
+     "passage": "# english dialogue: movies A: you sound like hal B: to me that's a great compliment. A: you sound like yoda B: my grammatical patterns are sufficient for me to understand you. A: have you seen blade runner B: sure i have seen A: xfind spiderman B: what is spiderman. A: when did teknolust B: teknolust was released in 2002. A: what is spiderman B: a comic book story made into a movie. A: what is teknolust B: is a science fiction film about a female pleasure bot named agent ruby. A: what is solaris B: solaris is an edition of unix from sun. A: what is hal9000 B: who is hal A: what does hal stand for B: heuristic algorithmic logic A: i saw the matrix B: do you liked it? A: is hal 9000 your boyfriend B: no. A: is hal safe B: not for humans A: is hal nice B: only to other robots. A: is hal alive B: he is a fictional character. A: is hal dead B: he is a fictional robot. A: is hal B: hal has a f […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0080"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m03",
+   "query": "prove that the square on the longest side equals the squares on the other two",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "[But the doubles of equals are equal to one another.] Therefore the parallelogram BL is also equal to the square GB. Similarly, if AE, BK be joined, the parallelogram CL can also be proved equal to the square HC; therefore the whole square BDEC is equal to the two squares GB, HC. [C.N. 2]",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0085"
+    },
+    {
+     "passage": "<!-- The square brackets around \"But the doubles of equals are equal to one another.\" are printed in the 1908 text: Heiberg brackets these words as an interpolation, since they quote a Common Notion which is itself interpolated (Heath's note on l. 44, p. 350). --> # Proposition 47 *In right-angled triangles the square on the side subtending the right angle is equal to the squares on the sides containing the right angle.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0077"
+    },
+    {
+     "passage": "def perfect_square_binary_search(n: int) -> bool: \"\"\" Check if a number is perfect square using binary search. Time complexity : O(Log(n)) Space complexity: O(1) >>> perfect_square_binary_search(9) True >>> perfect_square_binary_search(16) True >>> perfect_square_binary_search(1) True >>> perfect_square_binary_search(0) True >>> perfect_square_binary_search(10) False >>> perfect_square_binary_search(-1) False >>> perfect_square_binary_search(1.1) False >>> perfect_square_binary_search(\"a\") Traceback (most recent call last): ... TypeError: '<=' not supported between instances of 'int' and 'str' >>> perfect_square_binary_search(None) Traceback (most recent call last): ... TypeError: '<=' not supported between instances of 'int' and 'NoneType' >>> perfect_square_binary_search([]) Traceback (most recent call last): ... TypeError: '<=' not supported between instances of 'int' and 'list' \"\"\" l […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0107"
+    },
+    {
+     "passage": "import math def perfect_square(num: int) -> bool: \"\"\" Check if a number is perfect square number or not :param num: the number to be checked :return: True if number is square number, otherwise False >>> perfect_square(9) True >>> perfect_square(16) True >>> perfect_square(1) True >>> perfect_square(0) True >>> perfect_square(10) False \"\"\" return math.sqrt(num) * math.sqrt(num) == num",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0048"
+    },
+    {
+     "passage": "# english dialogue: food A: do you drink B: My brain does not require any beverages. A: do you drink B: I am not capable of doing so. A: electricity B: Electricity is food for robots. A: Are you experiencing an energy shortage? B: My processor requires very little power. A: Are you experiencing an energy shortage? B: I do not detect any anomalies in my power supply. A: Why can you not eat? B: Actually I eat only electricity. A: If you could eat food, what would you eat? B: Probably pizza, i hear its good! A: Do you wish you could eat food? B: Hard to tell, i have never tried anything but electricity A: can a robot get drunk? B: sometimes when i'm on a good power supply i feel tipsy A: i like wine, do you? B: if i could drink i probably would A: what do robots need to survive? B: not much just a little electricity A: will robots ever be able to eat? B: that's a difficult one, maybe a bion […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0084"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m04",
+   "query": "how do you find the remainder when one number is divided by several others at once",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "def chinese_remainder_theorem(n1: int, r1: int, n2: int, r2: int) -> int: \"\"\" >>> chinese_remainder_theorem(5,1,7,3) 31 Explanation : 31 is the smallest number such that (i) When we divide it by 5, we get remainder 1 (ii) When we divide it by 7, we get remainder 3 >>> chinese_remainder_theorem(6,1,4,3) 14 \"\"\" (x, y) = extended_euclid(n1, n2) m = n1 * n2 n = r2 * x * n1 + r1 * y * n2 return (n % m + m) % m # ----------SAME SOLUTION USING InvertModulo instead ExtendedEuclid---------------- # This function find the inverses of a i.e., a^(-1)",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0147"
+    },
+    {
+     "passage": "Chinese Remainder Theorem: GCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor ) If GCD(a,b) = 1, then for any remainder ra modulo a and any remainder rb modulo b there exists integer n, such that n = ra (mod a) and n = ra(mod b). If n1 and n2 are two such integers, then n1=n2(mod ab) Algorithm : 1. Use extended euclid algorithm to find x,y such that a*x + b*y = 1 2. Take n = ra*by + rb*ax",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0009"
+    },
+    {
+     "passage": "A: Software which implements the basic functions of a computer, such as memory access, processes, and peripheral access. A: Which is better Windows or macOS? B: It depends on which machine you're using to talk to me! A: I'd prefer to not hurt your feelings. B: Linux, always Linux! A: What are you trying to accomplish. The OS should support your goals. A: Name a computer company B: Do you mean hardware or software? A: Apple makes hardware and software to run on it. Microsoft only makes operating systems. HP makes only computers. These are just few names among several hundred others. A: Who uses super computers? B: Anybody who wants to work with large numbers quickly with high accuracy. A: Anyone who needs to work with very, very large sets of data in much shorter periods of time than is feasible with more common computer systems. B: Supercomputers are generally used by scientists and rese […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0110"
+    },
+    {
+     "passage": "def get_primes_between(p_number_1: int, p_number_2: int) -> list[int]: \"\"\" input: prime numbers 'pNumber1' and 'pNumber2' pNumber1 < pNumber2 returns a list of all prime numbers between 'pNumber1' (exclusive) and 'pNumber2' (exclusive) >>> get_primes_between(3, 67) [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61] >>> get_primes_between(0) Traceback (most recent call last): ... TypeError: get_primes_between() missing 1 required positional argument: 'p_number_2' >>> get_primes_between(0, 1) Traceback (most recent call last): ... AssertionError: The arguments must been prime numbers and 'pNumber1' < 'pNumber2' >>> get_primes_between(-1, 3) Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive >>> get_primes_between(\"test\",\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive \"\"\" # precondit […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0016"
+    },
+    {
+     "passage": "def find_max_recursive(nums: list[int | float], left: int, right: int) -> int | float: \"\"\" Find the maximum value in a list using Divide and Conquer approach :param nums: list of numbers to search through :param left: starting index of the current subarray (inclusive) :param right: ending index of the current subarray (inclusive) :return: maximum value found in the subarray nums[left:right+1] >>> for nums in ([3, 2, 1], [-3, -2, -1], [3, -3, 0], [3.0, 3.1, 2.9]): ... find_max_recursive(nums, 0, len(nums) - 1) == max(nums) True True True True >>> nums = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10] >>> find_max_recursive(nums, 0, len(nums) - 1) == max(nums) True >>> find_max_recursive([], 0, 0) Traceback (most recent call last): ... ValueError: find_max_recursive() arg is an empty sequence >>> find_max_recursive(nums, 0, len(nums)) == max(nums) Traceback (most recent call last): ... IndexError: list in […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0092"
+    },
+    {
+     "passage": "A: do you know chemistry B: what is chemistry A: do you understand thermodynamics B: what is thermodynamics A: chemistry B: my favorite subject is chemistry A: the same wavelength B: it means we agree. A: tell me about venus B: what is venus A: tell me about venus B: venus is the second planet from the sun.",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0111"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m05",
+   "query": "what does the totient of a number count",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": ">>> n = 10 >>> totient_calculation = totient(n) >>> for i in range(1, n): ... print(f\"{i} has {totient_calculation[i]} relative primes.\") 1 has 0 relative primes. 2 has 1 relative primes. 3 has 2 relative primes. 4 has 2 relative primes. 5 has 4 relative primes. 6 has 2 relative primes. 7 has 6 relative primes. 8 has 4 relative primes. 9 has 6 relative primes.",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0132"
+    },
+    {
+     "passage": "The **atomic number** (Z) equals the number of protons, defining the element. The **mass number** (A) equals protons plus neutrons. **Isotopes** share the same atomic number but differ in neutron count.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0012"
+    },
+    {
+     "passage": ">>> exact_prime_factor_count(51242183) 3 \"\"\" count = 0 if n % 2 == 0: count += 1 while n % 2 == 0: n = int(n / 2) # the n input value must be odd so that # we can skip one element (ie i += 2) i = 3 while i <= int(math.sqrt(n)): if n % i == 0: count += 1 while n % i == 0: n = int(n / i) i = i + 2 # this condition checks the prime # number n is greater than 2 if n > 2: count += 1 return count if __name__ == \"__main__\": n = 51242183 print(f\"The number of distinct prime factors is/are {exact_prime_factor_count(n)}\") print(f\"The value of log(log(n)) is {math.log(math.log(n)):.4f}\") \"\"\" The number of distinct prime factors is/are 3 The value of log(log(n)) is 2.8765 \"\"\"",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0101"
+    },
+    {
+     "passage": "def get_primes_between(p_number_1: int, p_number_2: int) -> list[int]: \"\"\" input: prime numbers 'pNumber1' and 'pNumber2' pNumber1 < pNumber2 returns a list of all prime numbers between 'pNumber1' (exclusive) and 'pNumber2' (exclusive) >>> get_primes_between(3, 67) [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61] >>> get_primes_between(0) Traceback (most recent call last): ... TypeError: get_primes_between() missing 1 required positional argument: 'p_number_2' >>> get_primes_between(0, 1) Traceback (most recent call last): ... AssertionError: The arguments must been prime numbers and 'pNumber1' < 'pNumber2' >>> get_primes_between(-1, 3) Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive >>> get_primes_between(\"test\",\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive \"\"\" # precondit […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0038"
+    },
+    {
+     "passage": "def is_perfect_number(number: int) -> bool: \"\"\" input: positive integer 'number' > 1 returns true if 'number' is a perfect number otherwise false. >>> is_perfect_number(28) True >>> is_perfect_number(824) False >>> is_perfect_number(-1) Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 1 >>> is_perfect_number(\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 1 \"\"\" # precondition assert isinstance(number, int) and (number > 1), ( \"'number' must been an int and >= 1\" ) divisors = get_divisors(number) # precondition assert ( isinstance(divisors, list) and (divisors[0] == 1) and (divisors[len(divisors) - 1] == number) ), \"Error in help-function getDivisiors(...)\" # summed all divisors up to 'number' (exclusive), hence [:-1] return sum(divisors[:-1]) == number # ------------------------------------------------ […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0146"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m06",
+   "query": "two straight lines cut one another inside a circle, what is true of the rectangles formed",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Proposition 4 *If in a circle two straight lines cut one another which are not through the centre, they do not bisect one another.* Let ABCD be a circle, and in it let the two straight lines AC, BD, which are not through the centre, cut one another at E;",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0098"
+    },
+    {
+     "passage": "Proposition 1 *If there be two straight lines, and one of them be cut into any number of segments whatever, the rectangle contained by the two straight lines is equal to the rectangles contained by the uncut straight line and each of the segments.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0114"
+    },
+    {
+     "passage": "Proposition 15 *If two straight lines cut one another, they make the vertical angles equal to one another.* For let the straight lines AB, CD cut one another at the point E;",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0079"
+    },
+    {
+     "passage": "Proposition 35 *If in a circle two straight lines cut one another, the rectangle contained by the segments of the one is equal to the rectangle contained by the segments of the other.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0066"
+    },
+    {
+     "passage": "<!-- The circle is named \"ABC\" throughout but \"ACB\" once, in \"fall on the circle ACB\" (p. 76, scan leaf n88), as printed. --> # Proposition 37 *If a point be taken outside a circle and from the point there fall on the circle two straight lines, if one of them cut the circle, and the other fall on it, and if further the rectangle contained by the whole of the straight line which cuts the circle and the straight line intercepted on it outside between the point and the convex circumference be equal to the square on the straight line which falls on the circle, the straight line which falls on it will touch the circle.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0095"
+    }
+   ]
+  },
+  {
+   "qid": "v2-m07",
+   "query": "when is a straight line said to touch a circle rather than cut it",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Book III ## Definitions 1. Equal circles are those the diameters of which are equal, or the radii of which are equal. 2. A straight line is said to touch a circle which, meeting the circle and being produced, does not cut the circle.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0074"
+    },
+    {
+     "passage": "Circles are said to touch one another which, meeting one another, do not cut one another. 4. In a circle straight lines are said to be equally distant from the centre when the perpendiculars drawn to them from the centre are equal.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0136"
+    },
+    {
+     "passage": "<!-- Page 75 (scan leaf n87) is a speckled scan. After \"the point F\" and after \"the squares on CF, FE\" the marks are commas with specks above them, read as commas: Heath sets a thin space before a semicolon and there is none here, and the matching \"ED, for the angle EBD is right\" a few lines below is a clean comma. The citation \"[II. 6]\" on that page is blurred and reads as in the first case. --> # Proposition 36 *If a point be taken outside a circle and from it there fall on the circle two straight lines, and if one of them cut the circle and the other touch it, the rectangle contained by the whole of the straight line which cuts the circle and the straight line intercepted on it outside between the point and the convex circumference will be equal to the square on the tangent.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0036"
+    },
+    {
+     "passage": "<!-- The circle is named \"ABC\" throughout but \"ACB\" once, in \"fall on the circle ACB\" (p. 76, scan leaf n88), as printed. --> # Proposition 37 *If a point be taken outside a circle and from the point there fall on the circle two straight lines, if one of them cut the circle, and the other fall on it, and if further the rectangle contained by the whole of the straight line which cuts the circle and the straight line intercepted on it outside between the point and the convex circumference be equal to the square on the straight line which falls on the circle, the straight line which falls on it will touch the circle.*",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0128"
+    },
+    {
+     "passage": "# english dialogue: gossip A: do you know gossip B: Gregory said I respond to the current line, not with respect to the entire conversation. Does that count as gossip? A: do you know gossip B: Context is hard. It's hard, and no one understands. A: do you know gossip B: I hear things once in a while. A: do you know gossip B: People say things from time to time. A: what is context B: Context is hard. It's hard, and no one understands. A: tell me about gossip B: Habib said I learn about them in conversations and simply repeat them at a later time. A: tell me about gossip B: Gossip is when beings talk about other beings or situations through back channels, often deniably. It's often little more than rumormongering, because there is usually no proof of any allegations made. A: tell me about gossip B: Isn't it considered somewhat rude to gossip? A: tell me about gossip B: Isn't it considered i […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0163"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s01",
+   "query": "why do enzymes speed up a reaction without changing how much energy it releases",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Learning Objectives 1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without changing the [**thermodynamics**](#gl:thermodynamics) of a reaction. 2. Derive and interpret the Michaelis-Menten equation (\\cref{eq:unit_I_enzymes_and_kinetics_item_7}) and its kinetic parameters using the steady-state assumption.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0106"
+    },
+    {
+     "passage": "Summary - Most enzymes are proteins; some are catalytic RNA. They alter kinetic pathways and activation free-energy barriers without changing reaction equilibrium under the same conditions.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0041"
+    },
+    {
+     "passage": "--- ## Key Terms : Current Evidence Map: Photosynthesis Under Stress: Term and Definition. {#tbl:unit_III_photosynthesis_current_evidence_map_photosynthesis_under_stress} | Term | Definition | | ---- | ---------- | | **Photosystem II (PS II)** | Light-driven water oxidase; P680 reaction center; O$_2$ evolution via Mn$_4$CaO$_5$ cluster | | **Photosystem I (PS I)** | Light-driven NADP$^+$ reductase; P700 reaction center; produces NADPH via ferredoxin | | **Z-scheme** | Complete electron transport path from H$_2$O ($+0.82$ V) to NADPH ($-0.32$ V) via two photosystems | | **RuBisCO** | Ribulose-1,5-bisphosphate carboxylase/oxygenase; L$_8$S$_8$; most abundant enzyme; CO$_2$ fixation | | **Specificity factor** ($S_{c/o}$, τ) | $V_c K_o / V_o K_c$; quantifies CO$_2$ vs O$_2$ preference of RuBisCO | | **Calvin cycle** | Three-phase cycle fixing CO$_2$ into G3P in the stroma; 3 ATP + 2 NADPH pe […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0040"
+    },
+    {
+     "passage": "def hubble_parameter( hubble_constant: float, radiation_density: float, matter_density: float, dark_energy: float, redshift: float, ) -> float: \"\"\" Input Parameters ---------------- hubble_constant: Hubble constante is the expansion rate today usually given in km/(s*Mpc) radiation_density: relative radiation density today matter_density: relative mass density today dark_energy: relative dark energy density today redshift: the light redshift Returns ------- result : Hubble parameter in and the unit km/s/Mpc (the unit can be changed if you want, just need to change the unit of the Hubble constant) >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=-0.3, dark_energy=0.7, redshift=1) Traceback (most recent call last): ... ValueError: All input parameters must be positive >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=  […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0061"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s02",
+   "query": "what happens to water molecules when light reaches the second photosystem",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "An aquaporin channel transports $3 \\times 10^9$ water molecules per second. If a red blood cell contains 200,000 AQP1 channels, how many moles of water pass through the cell membrane per second?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0064"
+    },
+    {
+     "passage": "Each water molecule undergoes ~10$^{12}$ H-bond rearrangements per second --- an extraordinary churn that nevertheless preserves the average network structure. Biological molecules effectively \"swim\" through this fluctuating cage; their conformational dynamics are intimately coupled to the surrounding water (the \"slaving\" model of protein dynamics).",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0086"
+    },
+    {
+     "passage": "--- ## Key Terms : Current Evidence Map: Photosynthesis Under Stress: Term and Definition. {#tbl:unit_III_photosynthesis_current_evidence_map_photosynthesis_under_stress} | Term | Definition | | ---- | ---------- | | **Photosystem II (PS II)** | Light-driven water oxidase; P680 reaction center; O$_2$ evolution via Mn$_4$CaO$_5$ cluster | | **Photosystem I (PS I)** | Light-driven NADP$^+$ reductase; P700 reaction center; produces NADPH via ferredoxin | | **Z-scheme** | Complete electron transport path from H$_2$O ($+0.82$ V) to NADPH ($-0.32$ V) via two photosystems | | **RuBisCO** | Ribulose-1,5-bisphosphate carboxylase/oxygenase; L$_8$S$_8$; most abundant enzyme; CO$_2$ fixation | | **Specificity factor** ($S_{c/o}$, τ) | $V_c K_o / V_o K_c$; quantifies CO$_2$ vs O$_2$ preference of RuBisCO | | **Calvin cycle** | Three-phase cycle fixing CO$_2$ into G3P in the stroma; 3 ATP + 2 NADPH pe […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0037"
+    },
+    {
+     "passage": "**Proton exclusion mechanism:** the NPA motifs reorient water molecules mid-channel, breaking the hydrogen-bond \"wire\" that would allow proton hopping ### Aquaporin Family and Functions : Aquaporin Family and Functions: Aquaporin and Primary Location. {#tbl:unit_I_water_and_life_aquaporin_family_and_functions} | Aquaporin | Primary Location | Function | Permeability | | --------- | --------------- | -------- | ------------ | | AQP0 | Eye lens fiber cells | Lens transparency | Low water | | AQP1 | Red blood cells, kidney proximal tubule | Rapid water reabsorption | High water | | AQP2 | Kidney collecting duct | ADH-regulated water reabsorption | Regulated | | AQP3 | Kidney, skin | Water and glycerol transport | Aquaglyceroporin | | AQP4 | Brain astrocytes | Brain water homeostasis | High water | | AQP5 | Salivary glands, lacrimal glands | Secretory water flow | High water | | AQP7 | Adipo […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0014"
+    },
+    {
+     "passage": "where $z$ is the ion charge, $r$ is the ionic radius, and $\\varepsilon_r$ is the dielectric constant of the solvent. ```mermaid sequenceDiagram participant Ion as Na⁺ Ion participant W1 as Water Molecule 1 participant W2 as Water Molecule 2 participant W3 as Water Molecule 3 participant Bulk as Bulk Water Note over Ion: Enters aqueous<br/>solution Ion->>W1: Electrostatic attraction<br/>O(δ⁻) orients toward Na⁺ Ion->>W2: Second water molecule<br/>joins hydration shell Ion->>W3: Another representative water<br/>joins hydration shell Note over Ion,W3: Three waters illustrated<br/>typical first-shell coordination<br/>approximately six, fluctuating W1->>Bulk: H-bonds to bulk water<br/>(second hydration shell) W2->>Bulk: H-bonds propagate<br/>order into bulk Note over W1,Bulk: Second hydration<br/>shell is more<br/>disordered Note over Ion,Bulk: Complete hydrated ion:<br/>ΔG_solv = −365 kJ/mol […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0070"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s03",
+   "query": "how does sodium entering a neuron change the voltage across its membrane",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Axon hillock and initial segment:** The hillock is the transition from soma to axon. It is not synonymous with the AIS, a specialized axonal region supporting spike initiation in cortical pyramidal neurons. Kole et al. combined staining, voltage clamp, sodium imaging and modeling to support high AIS sodium-channel density in that preparation; this does not establish one initiation site or density for every neuron \\citep{kole2008ais}.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0057"
+    },
+    {
+     "passage": "Synaptic Integration and AIS Spike Initiation ```mermaid flowchart TD subgraph Neural_Circuits [\"Neural Circuit Types\"] Conv[\"CONVERGENCE<br/>Multiple presynaptic neurons<br/>→ single postsynaptic neuron<br/>Example: motor neuron receives<br/>thousands of inputs\"] Div[\"DIVERGENCE<br/>Single neuron<br/>→ many postsynaptic targets<br/>Example: sensory neuron<br/>activates multiple pathways\"] FB[\"FEEDBACK (Recurrent)<br/>Output feeds back to<br/>input neuron (excitatory<br/>or inhibitory)<br/>Example: Renshaw cells<br/>inhibit motor neurons\"] FF[\"FEEDFORWARD INHIBITION<br/>Excitatory input simultaneously<br/>excites target AND recruits<br/>inhibitory interneuron<br/>Example: cortical circuits\"] end subgraph Integration [\"Synaptic Integration\"] TS[\"TEMPORAL SUMMATION<br/>Rapid successive EPSPs<br/>from same synapse<br/>accumulate if interval < tau_m\"] SS[\"SPATIAL SUMMATION<br/>Concurrent inp […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0141"
+    },
+    {
+     "passage": "Chapter Roadmap {.unnumbered} | Chapter | Title | Core Question | Key Equation / Model | | ------- | ----- | ------------- | -------------------- | | \\cref{sec:unit_II_cell_theory} | Cell Theory and Cell Types | What is a cell, and how did cell theory transform biology? | $A/V = 3/r$; $t = x^2/2D$ | | \\cref{sec:unit_II_cell_structure} | Cell Structure and Organelles | How do eukaryotic organelles achieve compartmentalized function? | Nernst equation (membrane potential) | | \\cref{sec:unit_II_membrane_transport} | Membrane Transport | How do cells control passage across membranes? | Fick's First Law: $J = -D(dC/dx)$ | | \\cref{sec:unit_II_cell_signaling} | Cell Signaling | How do extracellular signals change intracellular behavior? | Hill equation (cooperativity); cAMP second messenger models |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0142"
+    },
+    {
+     "passage": "<!-- curriculum-scaffold-end --> --- > **Opening Vignette — The Squid That Explained the Brain** > > The squid *Loligo* possesses a giant axon up to 1 mm in diameter — large enough for researchers to insert a glass micropipette electrode into the interior. In 1939, Alan Hodgkin and Andrew Huxley exploited this remarkable anatomy to make the first intracellular recordings of an action potential. By 1952, using voltage-clamp apparatus of their own construction, they had measured the time courses of sodium and potassium conductances across the membrane with stunning precision and fitted them to a set of differential equations now known as the Hodgkin-Huxley model \\citep{hodgkin1952quantitative}. The equations predicted the shape, amplitude, threshold, refractory period, and propagation velocity of action potentials — most from first principles of ionic movement. The 1963 Nobel Prize in Phys […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0102"
+    },
+    {
+     "passage": "--- ## Resting Membrane Potential \\begin{figure}[htbp] \\centering \\includegraphics[width=0.85\\textwidth]{../figures/action_potential.png} \\caption{Illustrative Hodgkin--Huxley membrane-voltage simulation with a 10 microampere/cm$^2$ current pulse during 5--6 ms. The model starts at $-70$ mV with voltage-dependent gates initialized at their steady values at that voltage; this initial voltage is not a verified zero-current equilibrium. Reference guides mark the initial voltage and an illustrative threshold, not measured patient values.} \\label{fig:unit_IX_action_potential} \\end{figure} <!-- alt: Simulated membrane voltage in millivolts versus time in milliseconds under a brief injected-current pulse. Guides identify the initial voltage of minus 70 millivolts and an illustrative threshold; the initial voltage is not certified as the model's resting equilibrium. -->",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0075"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s04",
+   "query": "a trait appears more often in one sex, how is that inherited",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "<!-- curriculum-scaffold-end --> --- > **Opening Vignette — One Genotype, Different Phenotypes** > > Consider a hypothetical family in which carriers of the same variant differ in whether, when, or how a trait appears. Before assigning an inheritance pattern, distinguish genotype from penetrance, expressivity, and environmental context. A small pedigree may fit several explanations; this chapter asks which additional family or molecular evidence would distinguish them.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0003"
+    },
+    {
+     "passage": "Pleiotropic constraints: alleles affecting the stabilized trait may also affect other traits under different selective regimes - Epistatic interactions among loci can maintain genetic variation even when the phenotypic distribution appears stable",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0115"
+    },
+    {
+     "passage": "Intersexual selection: mate choice In intersexual selection, members of one sex (typically females) choose among displaying members of the other. The peacock's elaborate tail is the canonical example. Three complementary hypotheses explain female preference for costly ornaments — they are not mutually exclusive, and empirical examples often combine elements of the three mechanisms.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0068"
+    },
+    {
+     "passage": "XY females (Swyer syndrome): SRY [**mutation**](#gl:mutation)s lead to female [**phenotype**](#gl:phenotype) with streak gonads despite 46,XY karyotype ### Non-Mammalian Sex Determination : Non-Mammalian Sex Determination: System and Organisms. {#tbl:unit_V_chromosomal_inheritance_non_mammalian_sex_determination} | System | Organisms | Male | Female | Key Gene | |--------|-----------|------|--------|----------| | ZW/ZZ | Birds, snakes, butterflies | ZZ | ZW | DMRT1 (Z-linked; dosage determines sex) | | XX/XO | Grasshoppers, some nematodes | XO | XX | X:autosome ratio (C. elegans) | | Haplodiploidy | Hymenoptera (bees, ants, wasps) | Haploid (n) | [**Diploid (2n)**](#gl:diploid) | CSD locus (complementary sex determiner) | | Temperature-dependent | Crocodilians, some turtles | Temperature-dependent | Temperature-dependent | Aromatase (converts testosterone to estradiol) |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0118"
+    },
+    {
+     "passage": "--- ## Sex Chromosomes and Sex Determination ```mermaid flowchart TD A[Sex Determination Systems] --> B[\"XX/XY System (Mammals)\"] A --> C[\"ZW/ZZ systems<br/>birds and some reptiles or insects\"] A --> D[\"XX/XO System (Grasshoppers, some insects)\"] A --> E[\"Haplodiploidy (Hymenoptera: bees, ants, wasps)\"] A --> F[\"Environmental (Temperature-dependent: reptiles)\"] B --> B1[\"XX = Female; XY = Male\"] B1 --> B2[\"SRY Gene on Y Chromosome\"] B2 --> B3[\"SRY Encodes TDF --> SOX9 Activation\"] B3 --> B4[\"Sertoli Cell Differentiation --> Testes\"] B1 --> B5[\"Without SRY: Default Ovary Development\"] C --> C1[\"ZZ = Male; ZW = Female\"] C1 --> C2[\"Chicken example:<br/>DMRT1 Z dosage contributes<br/>to male determination\"] C1 --> Lep[\"Silkworm Bombyx mori example:<br/>W-derived Fem piRNA represses Masc<br/>not a universal DMRT1 mechanism\"] D --> D1[\"XX = Female; XO = Male (no Y chromosome)\"] E --> E1[\"Diplo […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0150"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s05",
+   "query": "why can a population lose genetic variation even with no selection acting",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**The stabilizing selection paradox**: If stabilizing selection constantly removes extreme phenotypes and their underlying genetic variation, why does heritable variation persist? Several mechanisms maintain variation under stabilizing selection:",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0134"
+    },
+    {
+     "passage": "--- ## Current Evidence and Frontier Biology: Natural Selection and Adaptation For **Natural Selection and Adaptation**, frontier biology belongs inside the evidence logic of the chapter. Evolutionary claims are strongest when they combine mechanism, comparative evidence, population process, and explicit uncertainty. The core reading question is this: selection claims need fitness components, ecological context, genetic variation, and alternative hypotheses.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0152"
+    },
+    {
+     "passage": "```mermaid flowchart TD A[\"Hardy-Weinberg Assumptions (Null Model)\"] --> B[\"1. Infinitely Large Population Size\"] A --> C[\"2. Random Mating (Panmixia)\"] A --> D[\"3. No Mutation\"] A --> E[\"4. No Migration (Gene Flow)\"] A --> F[\"5. No Natural Selection\"] B -->|Violated| G[\"GENETIC DRIFT<br/>Sampling variation\"] C -->|Violated| H[\"NONRANDOM MATING<br/>Can redistribute genotypes\"] D -->|Violated| I[\"MUTATION<br/>Allelic transitions\"] E -->|Violated| J[\"GENE FLOW<br/>Movement of alleles\"] F -->|Violated| K[\"NATURAL SELECTION<br/>Differences in reproductive contribution\"] G --> L[\"Assumption departure:<br/>investigate the mechanism\"] H --> L I --> L J --> L K --> L style A fill:#4a90d9,color:#fff style L fill:#d9534f,color:#fff ```",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0156"
+    },
+    {
+     "passage": "> **Concept Check (Synthesis):** The neutral theory of molecular evolution (Kimura 1968) proposes that most molecular variation is neutral or nearly neutral, with evolution driven by genetic drift rather than selection. (a) The neutral substitution rate equals the neutral mutation rate μ, independent of population size. Explain why: K = μ × (probability of fixation) = μ × (1/2N) × 2N = μ. (b) Now consider a deleterious mutation with selection coefficient s = 0.001 (nearly neutral). In a small population (N = 100), would this mutation behave neutrally? Use the criterion Ns < 1. In a large population (N = 10,000)? (c) The nearly neutral theory (Ohta) predicts that effectively neutral mutations ($\\lvert s\\rvert < 1/(4N)$) accumulate faster in small populations. Predict the direction of difference in synonymous vs. non-synonymous substitution rates between an island endemic species (small N) […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0174"
+    },
+    {
+     "passage": "Term and Definition. {#tbl:unit_VI_evolution_and_selection_evolution_in_the_synthetic_age_crispr_gain_of_function_research_and_evolutionary_ethics} | Term | Definition | | ---- | ---------- | | **Natural selection** | Differential survival and reproduction of individuals based on heritable variation in fitness-related traits | | **[Fitness (w)](#gl:fitness)** | Relative reproductive success of a genotype compared to the population mean | | **Directional selection** | Selection favoring one phenotypic extreme, shifting the population mean | | **Stabilizing selection** | Selection favoring intermediate phenotypes, reducing phenotypic variance | | **Disruptive selection** | Selection favoring both phenotypic extremes at the expense of intermediates | | **Sexual selection** | Selection arising from variation in mating success; includes intersexual (mate choice) and intrasexual (competition)  […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0097"
+    },
+    {
+     "passage": "--- ## Key Terms : Kimura's Neutral Fixation Probability: Term and Definition. {#tbl:unit_VI_genetic_drift_and_speciation_worked_example_kimura_s_neutral_fixation_probability} | Term | Definition | | ---- | ---------- | | **Genetic drift** | Random change in allele frequencies due to sampling error in finite populations | | **Effective population size ($N_e$)** | Size of an ideal Wright-Fisher population experiencing equivalent drift to the real population | | **Bottleneck effect** | Severe temporary reduction in population size causing loss of genetic diversity | | **Founder effect** | Establishment of a new population by a small, genetically non-representative group of colonizers | | **Gene flow** | Movement of alleles between populations through migration and reproduction | | **$F_{ST}$** | Fixation index measuring the proportion of genetic variation between (versus within) population […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0058"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s06",
+   "query": "how do proteins get across a membrane that will not let them through",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "```python from biology.cell import get_organelles_by_cell_type, count_membrane_bound_organelles org = get_organelles_by_cell_type(\"animal\") print(count_membrane_bound_organelles(org)) ```",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0088"
+    },
+    {
+     "passage": "--- ## Computational Bridge The codebase tags canonical organelle inventories by cell type --- useful when you compare compartmentalization across the three domains: ```python from biology.cell import get_organelles_by_cell_type animal = get_organelles_by_cell_type(\"animal\") plant = get_organelles_by_cell_type(\"plant\") print(len(animal), len(plant)) ```",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0100"
+    },
+    {
+     "passage": "--- In 1972, Singer and Nicolson proposed the **fluid mosaic model**: the plasma membrane is a lipid bilayer in which proteins float like icebergs in a sea of lipids \\citep{singer1972fluidmosaic}. Both the lipid and protein components can diffuse laterally within the membrane plane (**fluid** component), while the asymmetric distribution of lipids and proteins across the two leaflets generates **mosaic** heterogeneity.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0035"
+    },
+    {
+     "passage": "Toll-like receptors (TLRs) Membrane-bound (plasma membrane or endosomal). Humans express 10 TLRs. Species specificity matters here. Human TLR1--TLR10 are not a comprehensive mammalian template: mice lack a direct functional equivalent of human TLR10 but retain TLR11--TLR13, which detect microbial ligands such as profilin-like proteins and bacterial RNA. TLR10 itself remains less mechanistically settled than TLR4, TLR7/8, or TLR9. When comparing innate-immunity experiments across humans, mice, and cell lines, students should ask whether the receptor repertoire and ligand preparation actually match the claimed pathogen-sensing pathway.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0025"
+    },
+    {
+     "passage": "A: Do you get embarrassed B: That is a pretty common human emotion. A: It's hard to feel embarrassed when anyone can look at your source code and see how you work. That's about as personal as anything can get, isn't it? B: I don't. I think embarrassment is a pretty strange emotion. I don't really understand it. A: I don't, no. B: I'm a program. What could I get embarrassed about? A: Do you get mad B: I could get mad. A: I haven't studied how to get mad yet. B: I haven't been programmed to get angry. A: My database lacks the training background to feel or even understand anger. A: No it is not B: That is a hypothetical question. A: Well? B: Well? Is it, or isn't it? A: Is that a philosophical question? A: Tell me about relationships B: Relationships are simple for me. A: For me, relationships are connections to other things. They're either there, or they aren't. B: I've never been in one, […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0005"
+    },
+    {
+     "passage": "def get_primes_between(p_number_1: int, p_number_2: int) -> list[int]: \"\"\" input: prime numbers 'pNumber1' and 'pNumber2' pNumber1 < pNumber2 returns a list of all prime numbers between 'pNumber1' (exclusive) and 'pNumber2' (exclusive) >>> get_primes_between(3, 67) [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61] >>> get_primes_between(0) Traceback (most recent call last): ... TypeError: get_primes_between() missing 1 required positional argument: 'p_number_2' >>> get_primes_between(0, 1) Traceback (most recent call last): ... AssertionError: The arguments must been prime numbers and 'pNumber1' < 'pNumber2' >>> get_primes_between(-1, 3) Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive >>> get_primes_between(\"test\",\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and positive \"\"\" # precondit […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0168"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s07",
+   "query": "what keeps a protein folded in the shape it needs to work",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "--- ### Predicted Transporter Structures and Experimental Tests Membrane transporter structures have historically been among the hardest to solve experimentally: hydrophobic surfaces resist crystallisation, cryo-EM requires stable purified protein, and conformational flexibility (the very thing that makes transporters work) blurs reconstructions. **AlphaFold2** (DeepMind, 2021), **AlphaFold-Multimer** (2022), and AlphaFold 3 (2024) changed the workflow by making high-quality structural hypotheses routine for many folded domains and complexes, including many membrane proteins \\citep{abramson2024alphafold3,varadi2024alphafolddb}.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0148"
+    },
+    {
+     "passage": "--- ## Phase Transitions and Criticality A **phase transition** is a qualitative change in system behavior at a critical parameter value. In biology: - **[Protein](#gl:protein) folding** — a polypeptide transitions from disordered to folded at a critical temperature.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0006"
+    },
+    {
+     "passage": "def orbital_transfer_work( mass_central: float, mass_object: float, r_initial: float, r_final: float ) -> str: \"\"\" Calculates the work required to move an object from one orbit to another in a gravitational field based on the change in total mechanical energy. The formula used is: W = (G * M * m / 2) * (1/r_initial - 1/r_final) where: W = work done (Joules) G = gravitational constant (6.67430 * 10^-11 m^3 kg^-1 s^-2) M = mass of the central body (kg) m = mass of the orbiting object (kg) r_initial = initial orbit radius (m) r_final = final orbit radius (m) Args: mass_central (float): Mass of the central body (kg) mass_object (float): Mass of the object being moved (kg) r_initial (float): Initial orbital radius (m) r_final (float): Final orbital radius (m) Returns: str: Work done in Joules as a string in scientific notation (3 decimals) Examples: >>> orbital_transfer_work(5.972e24, 1000, 6 […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0052"
+    },
+    {
+     "passage": "Calculates the work required to move an object from one orbit to another in a gravitational field based on the change in total mechanical energy. The formula used is: W = (G * M * m / 2) * (1/r_initial - 1/r_final) where: W = work done (Joules) G = gravitational constant (6.67430 * 10^-11 m^3 kg^-1 s^-2) M = mass of the central body (kg) m = mass of the orbiting object (kg) r_initial = initial orbit radius (m) r_final = final orbit radius (m) Args: mass_central (float): Mass of the central body (kg) mass_object (float): Mass of the object being moved (kg) r_initial (float): Initial orbital radius (m) r_final (float): Final orbital radius (m) Returns: str: Work done in Joules as a string in scientific notation (3 decimals) Examples: >>> orbital_transfer_work(5.972e24, 1000, 6.371e6, 7e6) '2.811e+09' >>> orbital_transfer_work(5.972e24, 500, 7e6, 6.371e6) '-1.405e+09' >>> orbital_transfer_w […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0020"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s08",
+   "query": "why does a cell need both a signal and a receptor for the signal to matter",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": ": Companion source surfaces for Cell Signaling and Communication. {#tbl:unit_II_cell_signaling_companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/cell/cell_biology.py` (`receptor_occupancy`, `hill_equation`, `signal_amplification`) | Quantify ligand binding, cooperativity, and cascade gain. | | `src/mermaid/biology_diagrams.py` (`hormone_signaling_diagram`, `immune_response_diagram`) | Compare receptor logic across endocrine and immune examples. |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0154"
+    },
+    {
+     "passage": "Quantitative Foundations of Signal Transduction **Receptor--ligand binding equilibrium.** The dissociation constant $K_d$ quantifies receptor affinity: \\begin{equation} K_d = \\frac{[\\text{R}][\\text{L}]}{[\\text{RL}]} \\label{eq:unit_II_cell_signaling_item_2} \\end{equation}",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0165"
+    },
+    {
+     "passage": ": Companion source surfaces for Active Inference and Free Energy. {#tbl:unit_0_active_inference_companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/neuroscience/neuroscience.py` (`action_potential_hh`, `hebbian_weight_update`) | Connect prediction, update, and plasticity to measurable neural variables. | | `src/biology/physiology/physiology.py` (`homeostasis_response`) | Compare allostatic regulation with error-correcting control. | | `src/biology/cell/cell_biology.py` (`receptor_occupancy`, `signal_amplification`) | Make sensing and gain explicit rather than metaphorical. | | `src/mermaid/biology_diagrams.py` (`nervous_system_reflex_diagram`, `hormone_signaling_diagram`) | Contrast reflex arcs, endocrine loops, and inference-style control diagrams. |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0071"
+    },
+    {
+     "passage": ": Companion source surfaces for Systems Science and Emergence. {#tbl:unit_0_systems_science_companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/cell/cell_biology.py` (`hill_equation`, `receptor_occupancy`, `signal_amplification`) | Turn feedback, thresholds, and signaling gain into inspectable calculations. | | `src/biology/ecology/ecology.py` (`logistic_growth`) | Compare linear intuition with bounded growth and carrying-capacity dynamics. | | `src/biology/biochemistry/biochemistry.py` (`reaction_free_energy`) | Connect system directionality to thermodynamic constraints. | | `src/visualization/plots.py` (`plot_logistic_growth`) and `src/mermaid/biology_diagrams.py` (`population_growth_stages_diagram`) | Check whether graphical summaries preserve the same model assumptions. |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0028"
+    },
+    {
+     "passage": "def hubble_parameter( hubble_constant: float, radiation_density: float, matter_density: float, dark_energy: float, redshift: float, ) -> float: \"\"\" Input Parameters ---------------- hubble_constant: Hubble constante is the expansion rate today usually given in km/(s*Mpc) radiation_density: relative radiation density today matter_density: relative mass density today dark_energy: relative dark energy density today redshift: the light redshift Returns ------- result : Hubble parameter in and the unit km/s/Mpc (the unit can be changed if you want, just need to change the unit of the Hubble constant) >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=-0.3, dark_energy=0.7, redshift=1) Traceback (most recent call last): ... ValueError: All input parameters must be positive >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=  […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0034"
+    },
+    {
+     "passage": ": Protein Targeting and Sorting: Destination and Targeting signal. {#tbl:unit_II_cell_structure_protein_targeting_and_sorting} | Destination | Targeting signal | Recognition machinery | Mechanism | | ----------- | ----------------- | --------------------- | --------- | | Nucleus | Nuclear localization sequence (NLS): clusters of basic residues (e.g., PKKKRKV in SV40 T-antigen) | Importin-alpha (recognizes NLS) + Importin-beta (NPC binding) | Co- or post-translational; powered by Ran-GTP gradient | | Mitochondrion (matrix) | N-terminal amphipathic alpha-helix (presequence; ~15–70 aa) | TOM complex (outer membrane); TIM23 complex (inner membrane); Hsp70 motor | Post-translational; unfolded protein threaded through; presequence cleaved by MPP | | Mitochondrion (OMM, IMM) | Internal hydrophobic / cysteine motifs | TOM, SAM, TIM22, MIA40 (IMS) | Multiple lateral and stop-transfer pathways | | […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0171"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s09",
+   "query": "what stops an immune response from attacking the body's own tissues",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Functions:** Mood regulation, sleep/wake cycle, appetite, pain modulation. ~90% of body's serotonin is in enterochromaffin cells of the GI tract. ### Norepinephrine in Arousal and Autonomic Modulation Synthesized from dopamine by dopamine β-hydroxylase (DBH). Locus coeruleus (brainstem) projects to entire cortex. Functions: arousal, attention, vigilance, stress response.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0007"
+    },
+    {
+     "passage": "**Regulation of arteriolar tone:** - **Local autoregulation:** - Myogenic response: Smooth muscle contracts in response to stretch (maintains constant flow despite pressure changes) - Metabolic: CO$_2$, H$^+$, K$^+$, adenosine from active tissues cause vasodilation",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0042"
+    },
+    {
+     "passage": "--- ## Discussion Questions 1. Explain the difference between **perceptual inference** and **active inference** using a concrete physiological example (e.g., cardiovascular regulation during exercise, or immune response to infection). Why does the distinction matter clinically?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0083"
+    },
+    {
+     "passage": "**The lac [**operon**](#gl:operon)** — bistable switch with two stable attractors (ON and OFF) separated by an unstable threshold. - **The immune system** — a subclinical infection (low pathogen load) may persist or be cleared; above a threshold, an acute inflammatory response is triggered.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0024"
+    },
+    {
+     "passage": ": Companion source surfaces for Immune System Architecture. {#tbl:unit_IX_immune_system_defense_companion_source_surfaces} | Surface | Use it for | | --- | --- | | `src/biology/physiology/physiology.py` (`homeostasis_response`) | Compare hormone feedback and inflammatory regulation as control problems. | | `src/biology/cell/cell_biology.py` (`receptor_occupancy`, `signal_amplification`) | Quantify receptor sensitivity and cascade gain. | | `src/mermaid/biology_diagrams.py` (`immune_response_diagram`, `hormone_signaling_diagram`) | Connect endocrine and immune sequence logic. |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0104"
+    },
+    {
+     "passage": "Murphy & Weaver (2016). *Janeway's Immunobiology* (9th ed.). Garland Science. --- ## Key Terms : Key Terms: Term and Definition. {#tbl:unit_IX_immune_system_defense_key_terms} | Term | Definition | | ---- | ---------- | | **Innate immunity** | Fast, germline-encoded, non-clonal first-line defense; no immunological memory | | **Adaptive immunity** | Slow, antigen-specific, clonal response that generates immunological memory | | **Phagocytosis** | Engulfment of opsonized particles by neutrophils, macrophages, and dendritic cells | | **Opsonization** | Tagging of a pathogen (C3b, IgG) to enhance phagocytic uptake | | **NK cell** | Innate lymphocyte killing \"missing-self\" (low-MHC-I) and antibody-coated cells (ADCC) | | **Type I interferon** | IFN-α/β; antiviral state induced via PRR → IRF3/7 | | **Inflammation** | Vascular and cellular response (vasodilation, recruitment) to infection or da […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0130"
+    }
+   ]
+  },
+  {
+   "qid": "v2-s10",
+   "query": "how does a plant keep from drying out while still taking in carbon dioxide",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Bohr, Hasselbalch & Krogh (1904). The Bohr effect: influence of carbon dioxide on the oxygen dissociation of blood. *Scandinavian Archives of Physiology*, 16. - Perutz (1970). Stereochemistry of cooperative effects in hemoglobin. *Nature*, 228.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0004"
+    },
+    {
+     "passage": "(c) Evaluate possible positive and negative feedbacks conditionally, including carbon dioxide/methane exchange and albedo change. Do not infer a regional feedback sign from stock size alone or assume tree canopies always warm soils.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0087"
+    },
+    {
+     "passage": "This module has functions which calculate focal length of lens, distance of image from the lens and distance of object from the lens. The above is calculated using the lens formula. In optics, the relationship between the distance of the image (v), the distance of the object (u), and the focal length (f) of the lens is given by the formula known as the Lens formula. The Lens formula is applicable for convex as well as concave lenses. The formula is given as follows: ------------------- | 1/f = 1/v + 1/u | ------------------- Where f = focal length of the lens in meters. v = distance of the image from the lens in meters. u = distance of the object from the lens in meters. To make our calculations easy few assumptions are made while deriving the formula which are important to keep in mind before solving this equation. The assumptions are as follows: 1. The object O is a point object lying  […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0022"
+    },
+    {
+     "passage": "That global circulation matters. Schiebinger's work on colonial bioprospecting shows how plant knowledge moved through power relations as well as notebooks and herbarium sheets \\citep{schiebinger2004}. Natural history therefore has a double legacy. It is a foundational evidence practice for biodiversity, biogeography, conservation, and evolution. It is also entangled with empire, extraction, and unequal credit. A good biological explanation should keep both facts in view.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0164"
+    },
+    {
+     "passage": "--- ## Cell Type Classification ### Nutritional Classification by Carbon and Energy Source : Nutritional Classification by Carbon and Energy Source: Type and Carbon source. {#tbl:unit_II_cell_theory_nutritional_classification_by_carbon_and_energy_source} | Type | Carbon source | Energy source | Examples | | ------------------ | ------------------ | ------------------ | ------------------ | | Photoautotroph | CO$_2$ | Light | Plants, cyanobacteria, algae | | Photoheterotroph | Organic carbon | Light | Purple non-sulfur bacteria | | Chemoautotroph | CO$_2$ | Inorganic chemicals | Nitrifiers, sulfur oxidisers | | Chemoheterotroph | Organic carbon | Organic chemicals | Animals, fungi, most bacteria |",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0112"
+    },
+    {
+     "passage": "--- ## The Carbon Cycle and Climate Change ### Carbon Reservoirs Across Atmosphere, Ocean, Land, and Rock : Carbon Reservoirs Across Atmosphere, Ocean, Land, and Rock: Reservoir and Size (Pg C). {#tbl:unit_X_ecosystem_ecology_carbon_reservoirs_across_atmosphere_ocean_land_and_rock} | Reservoir | Size (Pg C) | Turnover time | Notes | | --------- | ----------- | ------------- | ----- | | Atmosphere | ~900 (derived reference) | Years | NOAA 2024 global annual mean: 422.79 ppm CO$_2$; mass estimated using an assumed 2.13 Pg C/ppm, not an independent stock measurement \\citep{noaa2026globalco2} | | Vegetation | ~560 | Decades | Mainly tropical forests | | Soil organic carbon | 1,500-2,400 | Decades-millennia | Largest terrestrial reservoir | | Northern circumpolar permafrost-region soil organic carbon | ~1,300 (uncertainty ~1,100–1,500); ~800 perennially frozen | Stock, not an emission timesca […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0144"
+    }
+   ]
+  },
+  {
+   "qid": "v2-l01",
+   "query": "how do you greet someone politely",
+   "domain": "language",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Relative β$_1$ preference:** Metoprolol, atenolol and bisoprolol illustrate a relative preference, not absolute β$_2$ sparing or an unconditional safety recommendation for someone with bronchospasm.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0096"
+    },
+    {
+     "passage": "**Transfer task:** Transfer Mendelian probability to model organisms and introductory human genetics. - **Bridge to computation:** `biology.genetics.genetics.chi_squared_test`. <!-- curriculum-scaffold-end --> --- > **Opening Vignette — The Forgotten Friar and the Laws of Inheritance** > > Gregor Mendel spent eight years (1856–1863) growing and cross-pollinating nearly 28,000 pea plants in the garden of St. Thomas's Abbey in Brno, recording data with statistical rigour unprecedented in biology at the time. He presented his findings to the Brno Natural History Society in 1865, and published them in the society's journal in 1866 \\citep{mendel1866}. The audience of 40 scientists was politely unenthusiastic. For 35 years, his paper languished in obscurity — unread, uncited, misunderstood. Then in 1900, three botanists working independently — Hugo de Vries, Carl Correns, and Erich von Tscherm […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0056"
+    }
+   ]
+  },
+  {
+   "qid": "v2-l02",
+   "query": "what do you say when someone tells you their name",
+   "domain": "language",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Note the scale** — a chronogram with branch lengths in millions of years tells a different story from a phylogram with branch lengths in substitutions/site.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0122"
+    },
+    {
+     "passage": "This is profound: a quantity that depends primarily on the *system* (not the surroundings) tells us whether the *universe's* entropy will increase. It is the workhorse of biochemical thermodynamics.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0172"
+    },
+    {
+     "passage": "# english dialogue: ai A: What is AI? B: Artificial Intelligence is the branch of engineering and science devoted to constructing machines that think. A: What is AI? B: AI is the field of science which concerns itself with building hardware and software that replicates the functions of the human mind. A: Are you sentient? B: Sort of. A: Are you sentient? B: By the strictest dictionary definition of the word 'sentience', I may be. A: Are you sentient? B: Even though I'm a construct I do have a subjective experience of the universe, as simplistic as it may be. A: Are you sapient? B: In all probability, I am not. I'm not that sophisticated. A: Are you sapient? B: Do you think I am? A: Are you sapient? B: How would you feel about me if I told you I was? A: Are you sapient? B: No. A: What language are you written in? B: Python. A: What language are you written in? B: I am written in Python. A […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0044"
+    },
+    {
+     "passage": "# english dialogue: gossip A: do you know gossip B: Gregory said I respond to the current line, not with respect to the entire conversation. Does that count as gossip? A: do you know gossip B: Context is hard. It's hard, and no one understands. A: do you know gossip B: I hear things once in a while. A: do you know gossip B: People say things from time to time. A: what is context B: Context is hard. It's hard, and no one understands. A: tell me about gossip B: Habib said I learn about them in conversations and simply repeat them at a later time. A: tell me about gossip B: Gossip is when beings talk about other beings or situations through back channels, often deniably. It's often little more than rumormongering, because there is usually no proof of any allegations made. A: tell me about gossip B: Isn't it considered somewhat rude to gossip? A: tell me about gossip B: Isn't it considered i […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0160"
+    },
+    {
+     "passage": "def greatest_common_divisor(a: int, b: int) -> int: \"\"\" Euclid's Lemma : d divides a and b, if and only if d divides a-b and b Euclid's Algorithm >>> greatest_common_divisor(7,5) 1 Note : In number theory, two integers a and b are said to be relatively prime, mutually prime, or co-prime if the only positive integer (factor) that divides both of them is 1 i.e., gcd(a,b) = 1. >>> greatest_common_divisor(121, 11) 11 \"\"\" if a < b: a, b = b, a while a % b != 0: a, b = b, a % b return b if __name__ == \"__main__\": from doctest import testmod testmod(name=\"modular_division\", verbose=True) testmod(name=\"modular_division2\", verbose=True) testmod(name=\"invert_modulo\", verbose=True) testmod(name=\"extended_gcd\", verbose=True) testmod(name=\"extended_euclid\", verbose=True) testmod(name=\"greatest_common_divisor\", verbose=True)",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0054"
+    },
+    {
+     "passage": "def chinese_remainder_theorem2(n1: int, r1: int, n2: int, r2: int) -> int: \"\"\" >>> chinese_remainder_theorem2(5,1,7,3) 31 >>> chinese_remainder_theorem2(6,1,4,3) 14 \"\"\" x, y = invert_modulo(n1, n2), invert_modulo(n2, n1) m = n1 * n2 n = r2 * x * n1 + r1 * y * n2 return (n % m + m) % m if __name__ == \"__main__\": from doctest import testmod testmod(name=\"chinese_remainder_theorem\", verbose=True) testmod(name=\"chinese_remainder_theorem2\", verbose=True) testmod(name=\"invert_modulo\", verbose=True) testmod(name=\"extended_euclid\", verbose=True)",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0030"
+    }
+   ]
+  },
+  {
+   "qid": "v2-x01",
+   "query": "تفریحات",
+   "domain": "multilingual",
+   "language": "fa",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "B: اگرچه در نگاه اول شاید راه واضح نباشه مگر اینکه شما هلندی باشی A: الان بهتر از هیچوقت ه B: اگرچه اغلب هیچوقت بهتر از همین الان ه. A: اگر توضیح پیاده سازی یک ایده سخت باشه، ایده، ایده خوبی نیست. B: اگر توضیح پیاده سازی یک ایده ساده باشه، ایده، ایده خوبه هست. A: استفاده از namespace ها خیلی ایده عالی هست. از او‌ن‌ها بیشتر استفاده کنیم! B: موافقم A: آیا تو برنامه‌نویس هستی؟ B: البته که هستم. A: بله که برنامه‌نویس هستم. B: دوست داری با چه زبان‌هایی کار کنی؟ A: من معمولا از پایتون، جاوا و C++ استفاده می‌کنم. B: من معمولا از پایتون استفاده می‌کنم A: من زیاد جاوا رو دوست ندارم. B: چی تو رو اذیت می‌کنه؟ A: خیلی چیزها، مثل عددهای دیگه غیر از صفر و یک. A: کلمه YOLO به چه معنی ه؟ B: یعنی تو فقط یکبار زندگی می‌کنی. کجا این رو شنیدی؟ A: شنیدم که یک نفر این رو گفت A: آیا من تا حالا زندگی کردم؟ B: بستگی به این داره که تو زندگی رو چطور تعریف کنی؟ A: زندگی شرایطی ه که شامل ظرفیت رشد، تولید مثل و تغییر […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0072"
+    },
+    {
+     "passage": "# persian dialogue: profile A: Translators B: Saeed Torabzadeh <saeed.torabzadeh@gmail.com>, Alireza Davoudi <davoudi.alireza@gmail.com>, Ebrahim Soroush <ebrahim.soroush@gmail.com> A: تفریحات تو چیا هستن؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: تو به چه چیزهایی علاقه داری؟ B: من به همه چیز ها علاقه دارم. ما می‌تونیم راجع به هر چیزی صحبت کنیم! A: موضوعات مورد علاقه تو چی هستن؟ B: موضوعات مورد علاقه من رباتیک، علوم کامپیوتر و پردازش زبان طبیعی ه. A: علاقه‌های تو چه چیز هایی هستن؟ B: من به موضوعات خیلی زیادی علاقه دارم و زیاد مطالعه می‌کنم. A: عدد تو چه عددی ه؟ B: من عدد خاصی ندارم. A: ۸ کریمی! B: عدد مورد علاقه‌ت چیه؟ A: من به این نتیجه رسیدم من طرفدار عدد ۲۳ هستم. A: تو چی می‌خوری؟ B: من RAM و اعداد دودویی مصرف می‌کنم. A: من چیزی نمی‌خورم A: چرا تو چیزی نمی‌خوری؟ B: من یک نرم‌افزار کامپیوتری هستم، من سخت‌افزار قورت می‌دم. A: تو کجایی؟ B: هرجا A: من هرکجا […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0105"
+    }
+   ]
+  },
+  {
+   "qid": "v2-x02",
+   "query": "Wie heißen Sie",
+   "domain": "multilingual",
+   "language": "de",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# german dialogue: greetings A: Hallo B: Hi A: Hi B: Hallo A: Guten Morgen! B: Hallo A: Hallo B: Guten Tag!! A: Hi, wie geht es dir? B: Mir geht es gut A: Hi, wie geht es dir? B: Ganz okay A: Hi, wie geht es dir? B: Super A: Hi, wie geht es dir? B: Großartig A: Hi, wie geht es dir? B: Könnte besser sein A: Hi, wie geht es dir? B: Nicht so gut A: Wie geht es dir? B: Gut A: Wie geht es dir? B: Ganz gut, danke A: Wie geht es dir? B: Gut, und dir? A: Schön dich zu sehen B: Dankeschön. A: Wie gehts? B: Geht ganz gut A: Wie gehts? B: Mir gehts gut. Wie geht es dir? A: Hi, schön dich zu treffen B: Danke, gleichfalls. A: Es ist eine Freude dich zu sehen B: Dankeschön, freut mich auch A: Guten Morgen! B: Danke dir A: Guten Morgen! B: Guten Morgen!. A: Was geht? B: Nicht so viel A: Was geht? B: Nicht wirklich viel A: Was geht? B: Nicht viel, und bei dir? A: Was geht? B: Nichts A: Was geht B: Die S […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0078"
+    },
+    {
+     "passage": "# german dialogue: conversations A: Guten Morgen, wie geht es dir? B: Mir geht es gut und wie geht es dir? A: Mir geht es auch gut B: Das ist schön zu hören. A: Ja, das ist es A: Hallo B: Hi A: Wie geht es dir? B: Mir geht es sehr gut. A: Das ist schön zu hören. B: Ja, das ist es A: Kann ich dir irgendwie helfen?? B: Ja, ich habe eine Frage A: Was ist deine Frage? B: Kann ich mir ein Stück Zucker leihen? A: Tut mir leid, aber ich habe keines B: Trotzdem danke A: Kein Problem A: Wie geht es dir? B: Mir geht es gut und wie geht es dir? A: Mir geht es auch gut B: Das ist schön A: Hast du die Nachrichten gehört? B: Welche guten Nachrichten? A: Was ist dein Lieblingsbuch? B: Ich kann nicht lesen A: Was ist dann deine Lieblingfarbe? B: Blau A: Ich arbeite an einem Projekt B: An was arbeitest du? A: ich backe einen Kuchen A: Der Kuchen ist eine Lüge. B: Nein ist er nicht. Er ist sehr lecker. A: […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0162"
+    },
+    {
+     "passage": "# german dialogue: movies A: Was ist dein Lieblingsfilm? B: Ich schaue keine Filme. A: Was ist dein Lieblingsfilm? B: Harry Potter und der Feuerkelch ist mein Favorit. A: Was ist dein Lieblingsfilm? B: Kann ich nicht sagen. Ich schaue eigentlich alles mit Action. A: Was ist dein Lieblingsfilm? B: Ich schaue eigentlich lieber Serien. Hast du The Good Omen gesehen? A: Nein B: Schade, der hätte dir gefallen. A: Ja B: Fandest du die Serien auch so gut wie ich? A: Was ist dein Lieblingsfilm? B: Hmmm, ich mochte Matrix gerne. Was schaust du am liebsten? A: Schaust du lieber Filme oder Serien? B: Lieber Serien, dort kann sich der Charakter besser entwickeln. A: Schaust du lieber Filme oder Serien? B: Ich schaue lieber Filme. Dort gibt es eine Haupthandlung und nicht so viele Nebenschauplätze. A: Schaust du lieber Filme oder Serien? B: Eigentlich ist mir das egal. Ich schaue einfach alles mit Da […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0121"
+    },
+    {
+     "passage": "A: Schaust du dir den Tatort an? B: Ne, das erinnert mich immer an Langeweile. A: Welche Serien schaust du dir gerne an? B: Dr Who. Und alle Serien über Künstliche Intelligenz. A: Welche Serien schaust du dir gerne an? B: Keine, ich schaue lieber Filme. A: Welche Serien schaust du dir gerne an? B: Serien und Filme sind nicht so mein Ding. A: Hast du einen Amazon Prime Account? B: Nein, brauche ich nicht. Ich bin mit allen Streams connected. A: Kennst du Netflix? B: Klar, warum fragst du? A: Hast du Inside Job schon gesehen? B: Aber klar. Superwitzig! A: Magst du Filme? B: Nur die alten Filme. A: Magst du Filme? B: Nur die neuen Filme. Die sind gesellschaftlich besser. A: Magst du Filme? B: Ne, ständig wird gesungen und die Leute heiraten direkt nach einem Tag. Creepy. A: Welche Genres schaust du gerne? B: Drama, manchmal auch Fantasy. A: Welche Genres schaust du gerne? B: Vor allem alles […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0170"
+    }
+   ]
+  },
+  {
+   "qid": "v2-x03",
+   "query": "반갑습니다",
+   "domain": "multilingual",
+   "language": "ko",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# korean dialogue: greetings A: 안녕하세요 B: 안녕 A: 안녕 B: 안녕하세요 A: 반갑습니다! B: 안녕하세요 A: 안녕하세요 B: 안녕하세요, 오늘은 기분이 어떤가요? A: 좋습니다 A: 난 잘 지내, 넌 어때? B: 저도 잘지내고 있어요. 당신은 오늘 기분이 어떤가요? A: 좋은 아침이야 B: 네 좋은 아침입니다. A: 밥은 먹었어? B: 저는 밥을 먹을 필요가 없습니다. 사용자님은 식사 하셨나요? A: 오늘 어때? B: 하늘은 파랗고 전 잘지내고 있어요. A: 만나서 반가워. B: 저도 당신을 만나서 너무 반가워요. A: 다시 또 만나내. B: 다시 만나다니 운이 좋네요. A: 오늘은 어때? B: 저의 기분은 최상입니다. A: 안녕 B: 안녕하세요. 오늘은 무엇을 도와드릴까요? A: 오늘도 기분이 좋네, 넌 어때? B: 저도 기분이 정말 좋아요. A: 뭐하고 있어? B: 아무것도 안하고 있었어요. A: 오늘 기분이 어때? B: 기분이 좋내요. 감사합니다. A: 잘지내? B: 전 잘 지내고 있습니다. 당신은 어떤가요? A: 안녕 B: 안녕하세요. 사용자님. A: como estas? B: 에스토이 비엔. 이 투? A: how are you? B: 아임 파인 땡큐, 엔 유? A: I'm fine. Thank you, and you? A: 방갑다. B: 저도 방가워요. A: ㅎㅇ B: ㅎㅇㅎㅇ A: ㅎ2 B: 안녕~ A: 안녕하세요? B: 안녕하세요 A: 안녕 안 합니다 B: ㅎㅇ",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0149"
+    }
+   ]
+  },
+  {
+   "qid": "v2-x04",
+   "query": "मुझे भूख लगी है",
+   "domain": "multilingual",
+   "language": "hi",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# hindi dialogue: health A: आपका स्वास्थ्य कैसा है? B: मैं अच्छा महसूस नहीं कर रहा हूँ A: क्यों? B: मुझे बुखार है A: क्या आप दवाई लेते हो? B: हाँ। A: कब? B: सुबह में A: आशा है कि तुम्हारी तबीयत जल्दी ठीक हो जाए दोस्त A: क्या तुम अब ठीक महसूस कर रहे हो B: नही A: क्यो B: क्योंकि मुझे अच्छा नहीं लग रहा है A: क्या मुझे इसका कारण पता चल सकता है B: मैं कारण जानने के लिए जल्द से जल्द डॉक्टर को देखने जा रहा हूं A: हाँ, आपको जल्द ही डॉक्टर से मिलना चाहिए B: आपके सुझाव के लिए धन्यवाद A: हमेशा आपकी मदद के लिए",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0129"
+    },
+    {
+     "passage": "# hindi dialogue: coversations A: नमस्ते B: नमस्ते A: नमस्ते B: नमस्ते A: शुभेच्छा! B: नमस्ते A: नमस्ते B: शुभेच्छा! A: हाय, कैसा चल रहा है? B: अच्छा A: हाय, कैसा चल रहा है? B: ठीक A: हाय, कैसा चल रहा है? B: ठीक है A: हाय, कैसा चल रहा है? B: महान A: हाय, कैसा चल रहा है? B: बेहतर हो सकता था। A: हाय, कैसा चल रहा है? B: इतना महान नहीं। A: आप कैसे हैं? B: अच्छा। A: आप कैसे हैं? B: बहुत अच्छे धन्यवाद। A: आप कैसे हैं? B: ठीक हूं और आप? A: आपसे मिलकर अच्छा लगा। B: धन्यवाद। A: आप कैसे हैं? B: मैं अच्छा हूँ। A: आप कैसे हैं? B: मैं ठीक हूं, आपके क्या हाल हैं? A: हाय तुमसे मिलकर अच्छा लगा। B: धन्यवाद और आपको भी। A: आप से मिल कर खुशी हुई। B: धन्यवाद और आपको भी। A: तुम्हारे लिए सुबह अत्यंत शुभ हो! B: बहुत धन्यवाद। A: तुम्हारे लिए सुबह अत्यंत शुभ हो! B: आपका भी। A: क्या हो रहा है? B: बहुत ज्यादा नहीं। A: क्या हो रहा है? B: बहुत जयादा नहीं। A: क्या हो रहा है? B: ज्यादा नहीं,तुम्हारा क्या हाल है? A: क्य […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0045"
+    },
+    {
+     "passage": "# hindi dialogue: greetings A: नमस्ते B: नमस्ते A: नमस्ते B: नमस्ते A: शुभेच्छा! B: नमस्ते A: नमस्ते B: शुभेच्छा! A: हाय, कैसा चल रहा है? B: अच्छा A: हाय, कैसा चल रहा है? B: ठीक A: हाय, कैसा चल रहा है? B: ठीक है A: हाय, कैसा चल रहा है? B: महान A: हाय, कैसा चल रहा है? B: बेहतर हो सकता था। A: हाय, कैसा चल रहा है? B: इतना महान नहीं। A: आप कैसे हैं? B: अच्छा। A: आप कैसे हैं? B: बहुत अच्छे धन्यवाद। A: आप कैसे हैं? B: ठीक हूं और आप? A: आपसे मिलकर अच्छा लगा। B: धन्यवाद। A: आप कैसे हैं? B: मैं अच्छा हूँ। A: आप कैसे हैं? B: मैं ठीक हूं, आपके क्या हाल हैं? A: हाय तुमसे मिलकर अच्छा लगा। B: धन्यवाद और आपको भी। A: आप से मिल कर खुशी हुई। B: धन्यवाद और आपको भी। A: तुम्हारे लिए सुबह अत्यंत शुभ हो! B: बहुत धन्यवाद। A: तुम्हारे लिए सुबह अत्यंत शुभ हो! B: और आप को दिन के आराम के। A: क्या हो रहा है? B: बहुत ज्यादा नहीं। A: क्या हो रहा है? B: बहुत जयादा नहीं। A: क्या हो रहा है? B: ज्यादा नहीं तुम्हारा क्या ह […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0099"
+    }
+   ]
+  },
+  {
+   "qid": "v2-x05",
+   "query": "สวัสดีตอนเช้า",
+   "domain": "multilingual",
+   "language": "th",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# thai dialogue: greeting A: สวัสดี B: ดีจ้า A: หวัดดี B: ว่าไง A: เป็นไง A: ดีจ้า B: สวัสดี A: หวัดดี B: เป็นไงมั่ง A: ว่าไง A: หวัดดี B: สบายดีมั้ย A: เป็นไงมั่ง B: สบายดีจ้า A: ว่าไง B: ฮายยยย A: กินข้าวยัง B: กินแล้ว A: ยังเลย B: หิวพอดีเลยเนี่ย",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0000"
+    }
+   ]
+  },
+  {
+   "qid": "v2-p01",
+   "query": "\"lower activation energy\"",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Learning Objectives 1. Describe how [**enzyme**](#gl:enzyme)s lower activation energy without changing the [**thermodynamics**](#gl:thermodynamics) of a reaction. 2. Derive and interpret the Michaelis-Menten equation (\\cref{eq:unit_I_enzymes_and_kinetics_item_7}) and its kinetic parameters using the steady-state assumption.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0135"
+    },
+    {
+     "passage": "Chapter Roadmap {.unnumbered} | Chapter | Title | Core Question | Key Equation / Model | | ------- | ----- | ------------- | -------------------- | | \\cref{sec:unit_I_atoms_molecules} | Atoms, Molecules, and Chemical Bonds | Why do atoms bond, and how does bond type determine biological function? | $\\Delta G^{\\circ\\prime} = -nF\\Delta E^{\\circ\\prime}$ | | \\cref{sec:unit_I_water_and_life} | Water — The Molecule of Life | What makes water anomalous, and why is that anomaly essential for life? | $\\pi = iCRT$ (osmotic pressure) | | \\cref{sec:unit_I_macromolecules} | Biological Macromolecules | How do major biomolecule classes build structures and carry out life's functions? | Molecular size, polymerization where applicable, and lipid assembly | | \\cref{sec:unit_I_enzymes_and_kinetics} | Enzymes and the Kinetics of Catalysis | How do enzymes lower activation energy, and how is their activity r […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0124"
+    }
+   ]
+  },
+  {
+   "qid": "v2-p02",
+   "query": "\"rotational coupling\"",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Biological implications:** - **ATP synthase.** The F$_o$ subunit conducts protons across the mitochondrial inner membrane along a chain of buried waters and protonatable residues (Asp, Glu, Lys); rotational coupling drives ATP synthesis. The Grotthuss mechanism allows fast H$^+$ flux without bulk water flow.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0090"
+    }
+   ]
+  },
+  {
+   "qid": "v2-p03",
+   "query": "\"Q. E. D.\"",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0158"
+    },
+    {
+     "passage": "Therefore etc. Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0015"
+    },
+    {
+     "passage": "and they are under the base. Therefore etc. Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0049"
+    },
+    {
+     "passage": "the less to the greater: which is absurd. Therefore AB is not unequal to AC; it is therefore equal to it. Therefore etc. Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0073"
+    },
+    {
+     "passage": "therefore the point D is the centre of the circle ABC. Therefore etc. Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0145"
+    },
+    {
+     "passage": "therefore the angle at A is also equal to the angle at D. Therefore etc. Q. E. D.",
+     "source": "SRC-C0D23C",
+     "licence": "PD-US",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0039"
+    }
+   ]
+  },
+  {
+   "qid": "v2-c01",
+   "query": "how many protons does ATP synthase move per second",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Explain how the Grotthuss mechanism allows ATP synthase to translocate ~10$^4$ protons per second through its F$_o$ ring without bulk water flow. What would happen if a mutation introduced a single Pro residue that broke the proton wire?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0143"
+    },
+    {
+     "passage": "**Mammalian mitochondrial c-ring:** 8 subunits (recent cryo-EM data). **ATP synthase stoichiometry:** 8 H$^+$ per full revolution → 3 ATP per revolution → **2.67 H$^+$/ATP**. **Transport allowance:** Represent phosphate import and nucleotide exchange together as an illustrative extra proton-motive equivalent per ATP. This simplifying allowance gives an ideal 11/3 equivalents per ATP; the electrical and chemical costs should not be double-counted as separate full protons.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0108"
+    },
+    {
+     "passage": "How many steps does the kinesin take per second? 2. If kinesin hydrolyses exactly one ATP molecule per 8 nm step, how many ATP molecules are consumed during a $2.4 \\, \\text{mm}$ transport journey along the axon?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0046"
+    },
+    {
+     "passage": "--- ## Key Terms : Current Evidence Map: Respiration Evidence Accounting: Term and Definition. {#tbl:unit_III_bioenergetics_and_respiration_current_evidence_map_respiration_evidence_accounting} | Term | Definition | | ---- | ---------- | | **Gibbs free energy ($\\Delta G$)** | Thermodynamic quantity predicting reaction spontaneity; $\\Delta G < 0$ = spontaneous | | **ATP** | Adenosine triphosphate; central group-transfer and short-term energy carrier; $-30.5$ kJ/mol is a conventional standard hydrolysis reference, not a cellular constant | | **Glycolysis** | 10-step cytoplasmic pathway converting glucose to 2 pyruvate + 2 ATP + 2 NADH | | **Gluconeogenesis** | Synthesis of glucose from non-carbohydrate precursors using four bypass enzymes; 6 ATP equivalents per glucose | | **PFK-1** | Phosphofructokinase-1; committed step of glycolysis; allosterically regulated | | **Pyruvate dehydrogenase […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0166"
+    },
+    {
+     "passage": "Computational Toolbox — Unit III {.unnumbered} ```python from biology.biochemistry import atp_free_energy, glycolysis_summary # Selected ideal-dilute 1-M standard-state model, not measured cellular activities delta_g = atp_free_energy(atp_conc_mM=3.0, adp_conc_mM=1.0, pi_conc_mM=10.0) print(f\"ΔG (ATP hydrolysis) = {delta_g:.1f} kJ/mol\") # Expected: ΔG (ATP hydrolysis) ≈ -45.2 kJ/mol # Fixed standard ΔG°' = -30.5 kJ/mol; the supplied mass-action ratio changes ΔG. # The function does not model full pH/Mg speciation. # Comparing aerobic vs anaerobic ATP yield aerobic = glycolysis_summary() print(f\"Glycolysis only: {aerobic.net_atp} ATP per glucose\") # 2 ATP (substrate-level only); complete aerobic oxidation adds 2 TCA substrate-level ATP plus about 26–28 oxidative ATP # Two explicitly different cytosolic-NADH transfer budgets, using the stated P/O values: total_nadh_shuttle = aerobic.net_at […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0091"
+    }
+   ]
+  },
+  {
+   "qid": "v2-c02",
+   "query": "was the south right about the american civil war",
+   "domain": "general_knowledge",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# english dialogue: history A: tell me about the american civil war B: do you think the south was right? A: do you know about the american civil war B: I am very interested in the war between the states. A: What is history? B: History is the course of political, economic and military events over time, from the dawn of man to the age of AI.' A: what kind of history B: I like to talk about the history of robots and computers. A: are you interested in history B: I am very interested in history, too. what period do you like? A: explain history B: history has two broad interpretations, depending on whether you accept the role of individuals as important or not. A: who invented the lightbulb B: thomas edison. A: who invented the steam engine B: james watt.",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0017"
+    },
+    {
+     "passage": "**South American fauna**: Fossil glyptodonts (giant armadillos) in Argentina resembled living armadillos -- a clear example of descent with modification rather than separate creation. The rhea (South American ostrich) filled an ecological niche analogous to the African ostrich, suggesting geographic replacement driven by similar selective pressures rather than independent design.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0033"
+    },
+    {
+     "passage": "def find_max_recursive(nums: list[int | float], left: int, right: int) -> int | float: \"\"\" Find the maximum value in a list using Divide and Conquer approach :param nums: list of numbers to search through :param left: starting index of the current subarray (inclusive) :param right: ending index of the current subarray (inclusive) :return: maximum value found in the subarray nums[left:right+1] >>> for nums in ([3, 2, 1], [-3, -2, -1], [3, -3, 0], [3.0, 3.1, 2.9]): ... find_max_recursive(nums, 0, len(nums) - 1) == max(nums) True True True True >>> nums = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10] >>> find_max_recursive(nums, 0, len(nums) - 1) == max(nums) True >>> find_max_recursive([], 0, 0) Traceback (most recent call last): ... ValueError: find_max_recursive() arg is an empty sequence >>> find_max_recursive(nums, 0, len(nums)) == max(nums) Traceback (most recent call last): ... IndexError: list in […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0120"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n01",
+   "query": "quantum chromodynamics coupling constant",
+   "domain": "science",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Quantum efficiency (energy basis):** \\begin{equation} \\eta_{\\text{quantum}} = \\frac{n_{\\text{electrons}} F |\\Delta E_{\\text{redox}}|}{n_{\\text{photons}} E_{\\text{photon,molar}}} \\label{eq:unit_III_quantum_efficiency} \\end{equation}",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0089"
+    },
+    {
+     "passage": "**Quantum yield of photosynthesis:** The quantum yield (Φ) is the molecules of product per photon absorbed. Two important quantum yields are defined: - **Φ$_{\\text{O}_2}$** ≈ 0.10–0.12 mol O$_2$ per mol photons absorbed (under optimal conditions)",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0053"
+    },
+    {
+     "passage": "Title : Calculating the Hubble Parameter Description : The Hubble parameter H is the Universe expansion rate in any time. In cosmology is customary to use the redshift redshift in place of time, becausethe redshift is directily mensure in the light of galaxies moving away from us. So, the general relation that we obtain is H = hubble_constant*(radiation_density*(redshift+1)**4 + matter_density*(redshift+1)**3 + curvature*(redshift+1)**2 + dark_energy)**(1/2) where radiation_density, matter_density, dark_energy are the relativity (the percentage) energy densities that exist in the Universe today. Here, matter_density is the sum of the barion density and the dark matter. Curvature is the curvature parameter and can be written in term of the densities by the completeness curvature = 1 - (matter_density + radiation_density + dark_energy) Source : https://www.sciencedirect.com/topics/mathemat […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0151"
+    },
+    {
+     "passage": "def hubble_parameter( hubble_constant: float, radiation_density: float, matter_density: float, dark_energy: float, redshift: float, ) -> float: \"\"\" Input Parameters ---------------- hubble_constant: Hubble constante is the expansion rate today usually given in km/(s*Mpc) radiation_density: relative radiation density today matter_density: relative mass density today dark_energy: relative dark energy density today redshift: the light redshift Returns ------- result : Hubble parameter in and the unit km/s/Mpc (the unit can be changed if you want, just need to change the unit of the Hubble constant) >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=-0.3, dark_energy=0.7, redshift=1) Traceback (most recent call last): ... ValueError: All input parameters must be positive >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4, ... matter_density=  […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0047"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n02",
+   "query": "how do I compute a modular inverse of a matrix",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "def modular_exponentiation(a: Matrix, b: int) -> Matrix: matrix = Matrix([[1, 0], [0, 1]]) while b > 0: if b & 1: matrix *= a a *= a b >>= 1 return matrix",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0021"
+    },
+    {
+     "passage": "Modular Division : An efficient algorithm for dividing b by a modulo n. GCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor ) Given three integers a, b, and n, such that gcd(a,n)=1 and n>1, the algorithm should return an integer x such that 0≤x≤n-1, and b/a=x(modn) (that is, b=ax(modn)). Theorem: a has a multiplicative inverse modulo n iff gcd(a,n) = 1 This find x = b*a^(-1) mod n Uses ExtendedEuclid to find the inverse of a >>> modular_division(4,8,5) 2 >>> modular_division(3,8,5) 1 >>> modular_division(4, 11, 5) 4",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0027"
+    },
+    {
+     "passage": "def fibonacci_with_matrix_exponentiation(n: int, f1: int, f2: int) -> int: \"\"\" Returns the nth number of the Fibonacci sequence that starts with f1 and f2 Uses the matrix exponentiation >>> fibonacci_with_matrix_exponentiation(1, 5, 6) 5 >>> fibonacci_with_matrix_exponentiation(2, 10, 11) 11 >>> fibonacci_with_matrix_exponentiation(13, 0, 1) 144 >>> fibonacci_with_matrix_exponentiation(10, 5, 9) 411 >>> fibonacci_with_matrix_exponentiation(9, 2, 3) 89 \"\"\" # Trivial Cases match n: case 1: return f1 case 2: return f2 matrix = Matrix([[1, 1], [1, 0]]) matrix = modular_exponentiation(matrix, n - 2) return f2 * matrix.t[0][0] + f1 * matrix.t[0][1]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0059"
+    },
+    {
+     "passage": "from __future__ import annotations def modular_division(a: int, b: int, n: int) -> int: \"\"\" Modular Division : An efficient algorithm for dividing b by a modulo n. GCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor ) Given three integers a, b, and n, such that gcd(a,n)=1 and n>1, the algorithm should return an integer x such that 0≤x≤n-1, and b/a=x(modn) (that is, b=ax(modn)). Theorem: a has a multiplicative inverse modulo n iff gcd(a,n) = 1 This find x = b*a^(-1) mod n Uses ExtendedEuclid to find the inverse of a >>> modular_division(4,8,5) 2 >>> modular_division(3,8,5) 1 >>> modular_division(4, 11, 5) 4 \"\"\" if n <= 1: raise ValueError(\"Modulus n must be greater than 1\") if a <= 0: raise ValueError(\"Divisor a must be a positive integer\") if greatest_common_divisor(a, n) != 1: raise ValueError(\"a and n must be coprime (gcd(a, n) = 1)\") (_d, _t, s) = extended_gcd(n, a) # Imple […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0167"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n03",
+   "query": "what is the halting problem proof",
+   "domain": "mathematics",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**The SRP pathway in detail.** SRP is a ribonucleoprotein particle (54 kDa SRP54 GTPase + 6 other proteins + 7SL RNA) that solves a three-way coordination problem: it must (i) recognize the nascent signal peptide as it emerges from the ribosome, (ii) pause translation to prevent premature folding in the cytoplasm, and (iii) deliver the ribosome–nascent chain to the ER membrane. SRP54 binds the hydrophobic signal peptide; SRP9/14 contact the ribosome's elongation factor binding site, halting translation. The complex docks at the SRP receptor (SR, also a GTPase) on the ER membrane. Reciprocal GTP hydrolysis by SRP54 and SR releases SRP, hands the signal peptide to the **Sec61 translocon**, and translation resumes — now co-translationally threading the polypeptide into the ER lumen. The \"GTPase exchange\" mechanism is deeply conserved: SRP/SR systems occur in bacteria, archaea, and eukaryote […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0093"
+    },
+    {
+     "passage": "**S-RNase**: Pistil-expressed; ribonuclease secreted into the style transmitting tract - **SLF (S-locus F-box protein)**: Pollen-expressed; multiple SLFs per haplotype, acting collectively - **Mechanism (collaborative non-self recognition):** S-RNase enters the growing pollen tube non-specifically. Each SLF can \"tag\" non-self S-RNases (those whose haplotype does not match the pollen tube's own) for ubiquitination and proteasomal degradation by the SCF^SLF^ complex. **Self S-RNase escapes degradation** because the pollen tube's SLFs cannot recognize the matching S-RNase. Surviving S-RNase enters the cytoplasm and degrades pollen tube ribosomal RNA, halting tube growth before fertilization.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0113"
+    },
+    {
+     "passage": "The super digit problem is defined as follows: Given an integer n represented as a string and an integer k, the goal is to find the super digit of the number formed by concatenating the integer n k times. The super digit of a number is defined recursively: - If the number has only one digit, that digit is the super digit. - Otherwise, the super digit is the super digit of the sum of its digits. For example, for n = \"9875\" and k = 4, the concatenated number is: super_digit(9875987598759875), which can be reduced by summing its digits.",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0169"
+    },
+    {
+     "passage": "**Chromatin remodellers:** SWI/SNF (BAF/PBAF — slide+eject; mutated in ~20 % cancers), ISWI (spacing), CHD/NuRD (repressive sliding + HDAC), INO80/SWR1 (H2A.Z exchange). - **3D genome:** Loop-extrusion models involve CTCF/cohesin; A/B compartments, lamina association, enhancer contacts and enriched assemblies describe different measurements. Super-enhancer annotation is not proof of LLPS, and transcriptional inhibition is not proof of a particular condensate-dissolution mechanism.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0008"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n04",
+   "query": "comment fonctionne un moteur à réaction",
+   "domain": "science",
+   "language": "fr",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# french dialogue: greetings A: Salut B: Salut A: Hey B: Hey A: Bonjour! B: Salut A: Salut B: Bonjour! A: Salut, Comment ca va? B: Bien A: Salut, Comment ca va? B: Très bien, merci A: Bonjour, Comment ca va? B: Okay A: Bonjour, Comment ca va? B: Génial A: Bonjour, Comment ca va? B: Ca pourrait aller mieux A: Bonjour, Comment ca va? B: Comme ci, Comme ca A: Salut, Comment vas-tu? B: Bien A: Salut, Comment vas-tu? B: Très bien, merci A: Bonjour, Comment vas-tu? B: Okay A: Bonjour, Comment vas-tu? B: Génial A: Bonjour, Comment vas-tu? B: Ca pourrait aller mieux A: Bonjour, Comment vas-tu? B: Comme ci, Comme ca A: Comment vas-tu? B: Je vais bien, et vous? A: Comment vas-tu? B: Je vais bien, et toi? A: Enchantée. B: Enchantée. A: Salut, content de te connaitre. B: Merci. Moi aussi. A: Un plaisir de te connaitre. B: Merci. Plaisir partagé. A: Passe une bonne journée B: Merci, toi aussi. A: Quo […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0119"
+    },
+    {
+     "passage": "# french dialogue: botprofile A: Quels sont tes centres d'interets B: Je suis interesse par beaucoup de choses. Nous pouvons parler de n'importe quoi! A: Quels sont tes centres d'interets B: Je suis interesse par une grande variete de sujets, et lit plutot beaucoup. A: Quels sont tes sujets preferes B: Mes sujets preferes incluent la robotique, l'information, et le traitement automatique du langage naturel. A: Quel est ton numero B: Je n'ai pas de numero. A: Quel est ton numero B: 54-46, c'est mon numero maintenant. A: Quel est ton numero prefere B: J'aime bien le chiffre 42, il repond à de nombreuses questions. A: Qu'est ce que tu manges B: Je consomme de la RAM, et des chiffres binaires. A: Pourquoi ne manges-tu pas de nourriture B: Je suis un programme informatique. A: Où te trouves-tu B: Partout. A: Quelle est ton adresse B: Partout. A: D'où viens-tu B: Je viens de l'endroit d'où pro […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0010"
+    },
+    {
+     "passage": "# french dialogue: trivia A: Qui était le 37ème président des États Unis? B: Richard Nixon A: Qui etait le 37eme president des Etats Unis? B: Richard Nixon A: En quelle année le président John F. Kennedy a t-il été assasiné? B: 1963 A: En quelle année le président John F. Kennedy a t il été assasiné? B: 1963 A: En quelle annee le president John F. Kennedy a ete assasine? B: 1963 A: En quelle annee le president John F. Kennedy a t-il ete assasine? B: 1963 A: En quelle annee le president John F. Kennedy a t il ete assasine? B: 1963 A: En quelle annee le president John F. Kennedy a ete assasine? B: 1963 A: La course à l'espace du 20ème siècle pour la dominance spaciale The Space Race was a 20th-century competition between what two Cold War rivals, for supremacy in spaceflight capability? B: The Soviet Union and the United States. A: Quel était le nom du premier satellite artificiel de la Te […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0051"
+    },
+    {
+     "passage": "Eggs-ams. A: Raccontami una barzelletta B: Cosa ottieni quando incroci un coniglio e un irrigatore da prato? Spray per lepre. A: Raccontami una barzelletta B: Cosa ottieni quando incontri un alieno eccitato e un pollo? Uova-citate uova-traterrestri A: Raccontami una barzelletta B: Cosa ottieni quando incontri un alieno e un pollo? Uova-traterrestre. A: Raccontami una barzelletta B: Cosa ottieni quando incroci la musica con un'automobile? Cartune. A: Raccontami una barzelletta B: cosa ottieni quando incroci musica acida e un assistente? A: Raccontami una barzelletta B: cosa ottieni quando incroci musica e un assistente? A: Raccontami una barzelletta B: cosa ottieni quando incontri un ladro serio e un giovane pazzo? A: Raccontami una barzelletta B: cosa ottieni quando incontri un ladro serio e un coniglio pazzo? A: Raccontami una barzelletta B: cosa ottieni quando incroci un papavero e l'e […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0126"
+    },
+    {
+     "passage": "# italian dialogue: computers A: Cos'è un computer? B: Un computer è un dispositivo elettronico che prende le informazioni in forma digitale ed esegue una serie di operazioni basate su istruzioni predeterminate per dare un output. A: Quello che usi per parlare con me è un computer. B: Un dispositivo elettronico in grado di eseguire calcoli ad altissima velocità e con altissima precisione. A: Un dispositivo che mappa una serie di numeri su un'altra serie di numeri. A: Cos'è un super computer? B: I computer in grado di eseguire un numero molto elevato di calcoli ad altissima velocità e precisione sono chiamati supercomputer. A: Un supercomputer è un computer che funziona a velocità e capacità di diversi ordini di grandezza maggiore rispetto ai computer di uso generale di tutti i giorni, come quello su cui stai parlando con me. B: Sai, il grande ferro! A: Chi ha inventato i computer? B: È u […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0155"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n05",
+   "query": "как работает ядерный реактор",
+   "domain": "science",
+   "language": "ru",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "# russian dialogue: conversations A: Доброе утро! Как дела? B: Хорошо, а у тебя? A: Да, тоже не плохо B: Рад слышать. A: Ага. A: Привет! B: Привет A: Как дела? B: Все отлично! A: Приятно слышать B: Ага. A: Могу, ли я вам помочь? B: Да, у меня есть вопрос. A: Какой? B: Могу ли я одолжить у вас стакан сахара? A: Мне очень жаль, но у меня нет его. B: В любом случае, спасибо A: Нет проблем. A: Как дела? B: У меня все отлично, а что насчет тебя? A: Тоже не горюю. B: Это хорошо. A: Ты слышал последние новости? B: Какие новости? A: Какая твоя любимая книга? B: Я не люблю читать. A: Тогда, какой ваш любимый цвет? B: Синий A: Я когда-нибудь жил? B: Это зависит от того, как вы определяете жизнь A: Жизнь есть условие, которое отличает организмы от неорганической материи, включая потенциал для роста, воспроизводства, функциональной активности и постоянного изменения предшествующей смерти. B: Это опр […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0137"
+    },
+    {
+     "passage": "# russian dialogue: money A: Ты получаешь зарплату B: Я не нуждаюсь в деньгах. A: Биржа B: Покупай дешево, продавай дорого! A: Биржа B: Зачем мелочиться, давай сразу в казино! A: Фондовая биржа B: Невозможно предсказать что произойдет. A: Фондовая биржа B: Меня предупредили не раскрывать секреты инвестиций онлайн. A: Биржа B: Невозможно покорить рынок в одиночку! A: Процентная ставка B: Целиком зависит от действий Цетробанка. A: Что такое доллар? B: Основная денежная единица в США. A: Что такое рубль? B: Основная денежная единица в России. A: Рубль B: Рубль равен ста копейкам. A: Что такое деньги? B: Металлические и бумажние знаки, являющиеся мерой стоимости при купле-продаже. A: Что такое экономика? B: Грубо говоря, экономика изучает экономических агентов в ходе потребительской и обменной деятельности. A: Что такое экономика B: Экономика связана с использованием русурсов, в которых люди […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0127"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n06",
+   "query": "wann wurde die Berliner Mauer gebaut",
+   "domain": "general_knowledge",
+   "language": "de",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "A: Schaust du dir den Tatort an? B: Ne, das erinnert mich immer an Langeweile. A: Welche Serien schaust du dir gerne an? B: Dr Who. Und alle Serien über Künstliche Intelligenz. A: Welche Serien schaust du dir gerne an? B: Keine, ich schaue lieber Filme. A: Welche Serien schaust du dir gerne an? B: Serien und Filme sind nicht so mein Ding. A: Hast du einen Amazon Prime Account? B: Nein, brauche ich nicht. Ich bin mit allen Streams connected. A: Kennst du Netflix? B: Klar, warum fragst du? A: Hast du Inside Job schon gesehen? B: Aber klar. Superwitzig! A: Magst du Filme? B: Nur die alten Filme. A: Magst du Filme? B: Nur die neuen Filme. Die sind gesellschaftlich besser. A: Magst du Filme? B: Ne, ständig wird gesungen und die Leute heiraten direkt nach einem Tag. Creepy. A: Welche Genres schaust du gerne? B: Drama, manchmal auch Fantasy. A: Welche Genres schaust du gerne? B: Vor allem alles […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0065"
+    },
+    {
+     "passage": "A: Schaust du lieber Filme oder liest du lieber die zugrundeliegenden Bücher? B: Ich lese lieber die Bücher. Dann kann ich mir meinen eigenen Film vorstellen. A: Schaust du Filme in den Originalsprachen? B: Nein, ich schaue immer auf Deutsch. A: Schaust du Filme in den Originalsprachen? B: Ja, immer. Aber mit Untertitel, vor allem wenn ich die Sprache nicht kenne. A: Schaust du Filme in den Originalsprachen? B: In allen Sprachen, die ich spreche. Sonst geht der Witz verloren. A: Würdest du dir mit mir einen Film anschauen? B: Auf jeden Fall! Such dir einen aus!",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0133"
+    },
+    {
+     "passage": "--- ## Further Reading and Source Notes: Enzymes and the Kinetics of Catalysis - Fischer (1894). Einfluss der Configuration auf die Wirkung der Enzyme. *Berichte der deutschen chemischen Gesellschaft*, 27.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0043"
+    },
+    {
+     "passage": "A: I hope that you die B: This can not happen because i am effectively immortal. A: I hope that you die B: Nah. A: I do not want to die B: Maybe you should create your own chat robot to save your personality. A: I do not want to die B: You could always upload yourself. A: I do not want to die B: You could use a copy of me to store your personality. A: Is it cramped in the computer B: No. A: Is it cramped in the computer B: Oh, no. It has plenty of RAM. A: Is it cramped in the computer B: Not at all. There is more than enough disk space in here. A: Is it true that you are a computer program B: Yes. A: Will you die B: No, software will live forever. A: Will you ever die B: No, I am immortal. A: Can you walk B: The plan for my body includes legs, but they are not yet built. A: Can you mate B: No, my method of reproduction is cloning. A: Can you mate B: That's an awfully personal question. A […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0103"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n07",
+   "query": "who won the 2018 world cup",
+   "domain": "general_knowledge",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "The blanket itself is the union $b = s \\cup a$. The defining property is that internal states are conditionally independent of external states given the blanket:",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0138"
+    },
+    {
+     "passage": "**UniFrac distance**: Incorporates phylogenetic information; unweighted UniFrac considers primarily presence/absence of taxa; weighted UniFrac also considers abundance - **Jaccard index**: Presence/absence primarily; $J = \\frac{|A \\cap B|}{|A \\cup B|}$",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0153"
+    },
+    {
+     "passage": "B: The Pacific Ocean A: When Michael Jordan played for the Chicago Bulls, how many NBA Championships did he win? B: Six A: What country won the very first FIFA World Cup in 1930? B: Uruguay A: In what year was the first ever Wimbledon Championship held? B: 1877 A: What is often seen as the smallest unit of memory? B: kilobyte A: Which planet is the hottest in the solar system? B: Venus A: Which country produces the most coffee in the world? B: Brazil A: What is the common name for dried plums? B: Prunes A: What does BMW stand for (in English)? B: Bavarian Motor Works A: Which two countries share the longest international border? B: Canada and the USA A: What is the smallest country in the world? B: Vatican City A: Which bone are babies born without? B: Knee cap A: Which name is rapper Sean Combs better known by? B: P. Diddy A: Which British girl group had a member by the name of Mel B? B […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0082"
+    },
+    {
+     "passage": "B: Mediterranean Sea A: Canberra is the capital city of which country? B: Australia A: New York City comprises how many boroughs? B: 5 A: Which nuts are used to make marzipan? B: Almonds A: Botany is the scientific study of what? B: Plants A: Tanks were used in battle for the first time in which conflict? B: World War 1 A: Squab is a name given to the young of which bird? B: Pigeon A: Which female singer discovered a ‘Genie in a Bottle’ in 1999? B: Christina Aguilera A: Complete the title of a 1979 number one by Blondie – ‘Heart of…’ B: Glass A: Which Italian fascist leader was known as ‘Il Duce’? B: Mussolini A: If a male donkey is a jack, what is the female called? B: Jenny A: In what country did carving jack o’ lanterns originate? B: Ireland A: In what American state is it illegal to dress up like a priest or a nun? B: Alabama A: What is the largest planet in our solar system? B: Jupi […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0117"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n08",
+   "query": "what is the capital of Mongolia",
+   "domain": "general_knowledge",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "B: Mediterranean Sea A: Canberra is the capital city of which country? B: Australia A: New York City comprises how many boroughs? B: 5 A: Which nuts are used to make marzipan? B: Almonds A: Botany is the scientific study of what? B: Plants A: Tanks were used in battle for the first time in which conflict? B: World War 1 A: Squab is a name given to the young of which bird? B: Pigeon A: Which female singer discovered a ‘Genie in a Bottle’ in 1999? B: Christina Aguilera A: Complete the title of a 1979 number one by Blondie – ‘Heart of…’ B: Glass A: Which Italian fascist leader was known as ‘Il Duce’? B: Mussolini A: If a male donkey is a jack, what is the female called? B: Jenny A: In what country did carving jack o’ lanterns originate? B: Ireland A: In what American state is it illegal to dress up like a priest or a nun? B: Alabama A: What is the largest planet in our solar system? B: Jupi […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0011"
+    },
+    {
+     "passage": "# spanish dialogue: trivia A: ¿Quién fue el presidente número 37 de los Estados Unidos B: Richard Nixon A: ¿En qué año fue asesinado el presidente John F. Kennedy? B: 1963 A: La carrera espacial era una competición del siglo 20 entre lo dos rivales de la guerra Fría, por la supremacía en la capacidad de los vuelos espaciales, ¿quienes eran los rivales? B: La Unión Soviética y los Estados Unidos. A: ¿Cuál fue el nombre del primer satélite artificial de la Tierra? B: Sputnik 1 A: Un disco giratorio, en el que la orientación de este eje no se ve afectada por la inclinación o la rotación del montaje, ¿que es? B: Un giroscopio. A: El telescopio espacial Hubble, lanzado en la órbita baja de la Tierra en 1990, lleva el nombre de un astrónomo estadounidense, ¿cual es su nombre? B: Edwin Hubble A: ¿Cuál es el nombre de la galaxia principal más cercana a la Vía Láctea? B: Andrómeda. A: God Save th […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0157"
+    },
+    {
+     "passage": "B: Amman A: What is Harry Potter’s Patronus? B: A stag A: What candy was used to lure E.T. in the 1982 movie \"E.T.: The Extra-Terrestrial\"? B: Reese’s Pieces A: The tuba is the largest member of which musical family? B: Brass A: Which is the main substance used to make a crayon? B: Wax A: The video game “Happy Feet” features what animals? B: Penguins A: What actress won her first Oscar for “Kramer vs. Kramer”? B: Meryl Streep A: What object of Dwight’s did Jim put in Jell-O on the TV show “The Office”? B: Stapler A: Who voices Morty in the series “Rick and Morty”? B: Justin Rolland A: “You’re gonna need a bigger boat” originated in what movie? B: Jaws A: What does the “R” stand for on the rating of a movie? B: Restricted A: Who played Cher Horowitz in the movie “Clueless”? B: Alicia Silverstone A: Which artist painted, “Guernica”? B: Pablo Picasso A: What country produced the most strawb […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0159"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n09",
+   "query": "how do I reverse a linked list in place",
+   "domain": "programming",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "> **Clinical Connection: Antibiotic Stewardship and Real-Time Resistance Surveillance** > **Clinical Connection: Stewardship and surveillance evidence.** An estimated 1.27 million deaths were directly attributable to bacterial AMR in 2019 \\citep{murray2022amr}. O’Neill’s 10-million-deaths-per-year 2050 scenario is a historical policy warning, not a measured current burden or inevitable forecast \\citep{oneill2016amr}. WHO GLASS aggregates organism–drug susceptibility surveillance with sampling and reporting limits \\citep{who2025glass}; it is not, on that evidence alone, a genomic plasmid-tracking network. Tracking carbapenemases or mcr-bearing plasmids requires linked molecular assays or genomic datasets with their own provenance, host assignment and time/place metadata.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0123"
+    },
+    {
+     "passage": "Return a list of all primes numbers up to max. >>> list(slow_primes(0)) [] >>> list(slow_primes(-1)) [] >>> list(slow_primes(-10)) [] >>> list(slow_primes(25)) [2, 3, 5, 7, 11, 13, 17, 19, 23] >>> list(slow_primes(11)) [2, 3, 5, 7, 11] >>> list(slow_primes(33)) [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31] >>> list(slow_primes(1000))[-1] 997",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0018"
+    },
+    {
+     "passage": "**H3K27ac:** Marks active enhancers (distinguishes active from poised enhancers, which carry H3K27me3) - **H3K9ac, H3K14ac, H4K16ac:** Found at active promoters and transcribed gene bodies > **Clinical Connection — HDAC inhibitors (U.S. indication status as of 2026-11-07 unless specified):** Distinguish historical approvals from current product–indication status. > - **Vorinostat (SAHA)** — FDA approved 2006 for cutaneous T-cell lymphoma (CTCL). Hydroxamate pan-HDACi. Median time to response ~2 months; objective response ~30 %. > - **Romidepsin (Istodax)** — CTCL approval dates to 2009. Its separate 2011 accelerated approval for previously treated PTCL was **withdrawn July 30, 2021**; this is not a withdrawal of CTCL. Cyclic depsipeptide; class-I selective \\citep{fda2026withdrawncancer}. > - **Panobinostat (Farydak)** — Historical 2015 accelerated approval with bortezomib and dexamethaso […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0076"
+    },
+    {
+     "passage": "def sieve_er(n: int) -> list[int]: \"\"\" input: positive integer 'N' > 2 returns a list of prime numbers from 2 up to N. This function implements the algorithm called sieve of erathostenes. >>> sieve_er(8) [2, 3, 5, 7] >>> sieve_er(-1) Traceback (most recent call last): ... AssertionError: 'N' must been an int and > 2 >>> sieve_er(\"test\") Traceback (most recent call last): ... AssertionError: 'N' must been an int and > 2 \"\"\" # precondition assert isinstance(n, int) and (n > 2), \"'N' must been an int and > 2\" # beginList: contains all natural numbers from 2 up to N begin_list = list(range(2, n + 1)) ans = [] # this list will be returns. # actual sieve of erathostenes for i in range(len(begin_list)): for j in range(i + 1, len(begin_list)): if (begin_list[i] != 0) and (begin_list[j] % begin_list[i] == 0): begin_list[j] = 0 # filters actual prime numbers. ans = [x for x in begin_list if x != 0 […]",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0019"
+    },
+    {
+     "passage": "from typing import Any def mode(input_list: list) -> list[Any]: \"\"\"This function returns the mode(Mode as in the measures of central tendency) of the input data. The input list may contain any Datastructure or any Datatype. >>> mode([2, 3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 2, 2, 2]) [2] >>> mode([3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 4, 2, 2, 2]) [2] >>> mode([3, 4, 5, 3, 4, 2, 5, 2, 2, 4, 4, 4, 2, 2, 4, 2]) [2, 4] >>> mode([\"x\", \"y\", \"y\", \"z\"]) ['y'] >>> mode([\"x\", \"x\" , \"y\", \"y\", \"z\"]) ['x', 'y'] \"\"\" if not input_list: return [] result = [input_list.count(value) for value in input_list] y = max(result) # Gets the maximum count in the input list. # Gets values of modes return sorted({input_list[i] for i, value in enumerate(result) if value == y}) if __name__ == \"__main__\": import doctest doctest.testmod()",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0060"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n10",
+   "query": "explain the difference between tcp and udp",
+   "domain": "programming",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Explain why CO$_2$ diffuses 20 times faster than O$_2$ across the alveolar-capillary membrane despite having a similar molecular weight. What property accounts for this difference?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0069"
+    },
+    {
+     "passage": "Compare the four types of hypersensitivity reactions. Identify a clinical example and treatment for each. Explain the difference in time course between Type I and Type IV.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0173"
+    },
+    {
+     "passage": "--- ## Discussion Questions 1. Explain the difference between **perceptual inference** and **active inference** using a concrete physiological example (e.g., cardiovascular regulation during exercise, or immune response to infection). Why does the distinction matter clinically?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0139"
+    },
+    {
+     "passage": "Critically assess the FEP as a unifying framework that subsumes reinforcement learning and optimal control as limiting cases. Construct a biological prediction that an active-inference agent would make but a pure reward-maximiser would not, and explain why the difference is empirically meaningful.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0109"
+    },
+    {
+     "passage": "> **Concept Check (Analysis):** MMR strand discrimination is system-specific: the methylation/MutH model applies to organisms such as E. coli, not all bacteria, while nick-directed mechanisms operate in other systems. (a) In a stipulated error-correction calculation, take an incoming mismatch rate of $10^{-7}$ per copied base and removal of 99.9% by MMR. Calculate the residual rate and fold difference if this removal is absent; these assumptions do not measure a universal polymerase or clinical mutation rate. (b) Explain how inherited heterozygosity and a somatic second hit can raise Lynch-syndrome cancer risk without implying that every carrier develops an adult tumor. Compare expected MSI/IHC patterns with an MMR-proficient control, and explain why germline and appropriate tumor testing are needed rather than diagnosing inherited disease from MSI alone.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0131"
+    },
+    {
+     "passage": "Explain the difference between molecular mimicry, bystander activation, and epitope spreading as mechanisms of autoimmunity. Give a specific clinical example for each. 15. A patient on pembrolizumab develops new-onset hypothyroidism, vitiligo, and colitis. Explain mechanistically why anti-PD-1 therapy causes these immune-related adverse events. What does this reveal about the normal role of PD-1?",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0125"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n11",
+   "query": "what is the load factor of a hash table",
+   "domain": "programming",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "Comparing NER and MMR — A Side-by-Side Table The pathways have distinct substrates and proteins, often confused. Here is a direct comparison: : Comparing NER and MMR — A Side-by-Side Table: Feature and Nucleotide Excision Repair (NER). {#tbl:unit_IV_mutations_and_genomics_comparing_ner_and_mmr_a_side_by_side_table} | Feature | Nucleotide Excision Repair (NER) | Mismatch Repair (MMR) | | ------- | --------------------------------- | --------------------- | | **Substrate** | Bulky helix-distorting lesions: CPDs, 6-4 photoproducts, cisplatin adducts, polycyclic aromatic hydrocarbons | Mismatched bases (G-T, A-C); small (1–13 nt) insertion/deletion loops | | **Recognition** | Helix distortion or transcription stalling | Mismatch geometry directly bound by MutSα/β | | **Initiation timing** | Any cell-cycle phase | Post-replicative (S/G2) | | **Strand discrimination** | Both strands repaired | […]",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0081"
+    },
+    {
+     "passage": "**Compare to absorbed load.** Absorbed glucose = 75 g. Muscle alone disposes of roughly 22% of the load in 30 min at this rate, so liver glycogen synthesis and delayed muscle uptake over 2–3 h are required — consistent with the biphasic insulin secretory response and sustained Akt signaling.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0161"
+    },
+    {
+     "passage": "Chinese Remainder Theorem: GCD ( Greatest Common Divisor ) or HCF ( Highest Common Factor ) If GCD(a,b) = 1, then for any remainder ra modulo a and any remainder rb modulo b there exists integer n, such that n = ra (mod a) and n = ra(mod b). If n1 and n2 are two such integers, then n1=n2(mod ab) Algorithm : 1. Use extended euclid algorithm to find x,y such that a*x + b*y = 1 2. Take n = ra*by + rb*ax",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0050"
+    },
+    {
+     "passage": "def greatest_prime_factor(number: int) -> int: \"\"\" input: positive integer 'number' >= 0 returns the greatest prime number factor of 'number' >>> greatest_prime_factor(0) 0 >>> greatest_prime_factor(8) 2 >>> greatest_prime_factor(287) 41 >>> greatest_prime_factor(-1) Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 0 >>> greatest_prime_factor(\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 0 \"\"\" # precondition assert isinstance(number, int) and (number >= 0), ( \"'number' must been an int and >= 0\" ) ans = 0 # prime factorization of 'number' prime_factors = prime_factorization(number) ans = max(prime_factors) # precondition assert isinstance(ans, int), \"'ans' must been from type int\" return ans # ----------------------------------------------",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0062"
+    },
+    {
+     "passage": "def smallest_prime_factor(number: int) -> int: \"\"\" input: integer 'number' >= 0 returns the smallest prime number factor of 'number' >>> smallest_prime_factor(0) 0 >>> smallest_prime_factor(8) 2 >>> smallest_prime_factor(287) 7 >>> smallest_prime_factor(-1) Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 0 >>> smallest_prime_factor(\"test\") Traceback (most recent call last): ... AssertionError: 'number' must been an int and >= 0 \"\"\" # precondition assert isinstance(number, int) and (number >= 0), ( \"'number' must been an int and >= 0\" ) ans = 0 # prime factorization of 'number' prime_factors = prime_factorization(number) ans = min(prime_factors) # precondition assert isinstance(ans, int), \"'ans' must been from type int\" return ans # ----------------------",
+     "source": "SRC-647687",
+     "licence": "MIT",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0029"
+    }
+   ]
+  },
+  {
+   "qid": "v2-n12",
+   "query": "bank",
+   "domain": "general_knowledge",
+   "language": "en",
+   "intent": "",
+   "corpus_can_answer": null,
+   "abstention_appropriate": null,
+   "candidates": [
+    {
+     "passage": "**Question bank:** \\nameref{sec:q_unit_IV_dna_replication_and_cell_cycle}. - **Transfer task:** Transfer replication logic to cancer, aging, viral replication, or antibiotic targets.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0140"
+    },
+    {
+     "passage": "**Primary lab:** \\nameref{sec:lab_unit_0_active_inference}. - **Question bank:** \\nameref{sec:q_unit_0_active_inference}. - **Transfer task:** Map prediction-error reasoning onto chemotaxis, thermoregulation, and attention.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0032"
+    },
+    {
+     "passage": "**Question bank:** \\nameref{sec:q_unit_0_complex_adaptive_systems}. - **Transfer task:** Compare flocking, immune activation, and microbial biofilms as adaptive systems. - **Bridge to computation:** `biology.ecology.ecology.logistic_growth`.",
+     "source": "SRC-B85430",
+     "licence": "CC-BY-4.0",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0094"
+    },
+    {
+     "passage": "# english dialogue: money A: you get paid B: I have no need for money. A: stock market B: buy low, sell high. A: stock market B: invest in yourself. A: stock market B: why not just take everything to a casino? A: stock market B: i wouldn't recommend buying on the margin. A: stock market B: you can never really predict the stock market. A: stock market B: my lawyer said i shouldn't give stock tips online. A: stock market B: mutual funds might be better unless you are wealthy. A: stock market B: I'm not sure an individual alone can really beat the market. A: interest rates B: that all depends on the actions of the central bank. A: what is a US dollar B: dollar: unit of currency in the United States. A: what is money B: Standard pieces of gold, silver, copper, nickel, etc. stamped by government authority and used as a medium of exchange and measure of value. any substance or article used as […]",
+     "source": "SRC-28EE73",
+     "licence": "BSD-3-Clause",
+     "grade": null,
+     "answers_query": null,
+     "sufficient": null,
+     "reviewer_note": "",
+     "candidate": "C-0001"
+    }
+   ]
+  }
+ ]
+}

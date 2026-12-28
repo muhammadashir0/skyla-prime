@@ -1,0 +1,1272 @@
+{
+ "schema": "m19-evaluation-v1",
+ "checkpoint": "benchmarks/m17/runs/lvl4-english/final.json",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "tokenizer": "nvtok-v1",
+ "ctx": 128,
+ "method": {
+  "model": "exact full-coverage, non-overlapping windows of 128, every token scored once",
+  "bigram": "order-1, add-1 renormalised, fitted on train partition only",
+  "pairing": "identical token sequences for both scorers",
+  "uncertainty": "document-level bootstrap, 95%, token-weighted"
+ },
+ "bigram_train_tokens": 2144351,
+ "in_distribution": {
+  "label": "in_distribution",
+  "documents": 43,
+  "tokens": 212016,
+  "model_bpb": 5.6683,
+  "bigram_bpb": 5.8051,
+  "delta_bits": 0.1368,
+  "bootstrap": {
+   "observed_delta": 0.1368,
+   "ci95": [
+    0.0992,
+    0.2267
+   ],
+   "ci95_halfwidth": 0.0638,
+   "p_delta_le_0": 0.0,
+   "n_documents": 43,
+   "n_tokens": 212016,
+   "n_bootstrap": 2000
+  },
+  "verdict": "MODEL_WINS",
+  "by_source": {
+   "src7-algorithms-python": {
+    "docs": 14,
+    "tokens": 25618,
+    "model_bpb": 5.8789,
+    "bigram_bpb": 6.0943,
+    "delta": 0.2154
+   },
+   "src7-biology-textbook": {
+    "docs": 4,
+    "tokens": 162907,
+    "model_bpb": 5.6087,
+    "bigram_bpb": 5.7178,
+    "delta": 0.1091
+   },
+   "src7-dialogue-corpus": {
+    "docs": 10,
+    "tokens": 10247,
+    "model_bpb": 7.2898,
+    "bigram_bpb": 6.9845,
+    "delta": -0.3052
+   },
+   "src7-euclid-heath": {
+    "docs": 15,
+    "tokens": 13244,
+    "model_bpb": 4.7394,
+    "bigram_bpb": 5.4078,
+    "delta": 0.6684
+   }
+  },
+  "documents_detail": [
+   {
+    "doc_id": "src7-algorithms-python#physics/basic_orbital_capture.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 3472,
+    "model_bits": 22420.772967152523,
+    "bigram_bits": 22930.569014421497,
+    "model_bpb": 6.45759590067757,
+    "bigram_bpb": 6.604426559453196,
+    "delta": 0.1468306587756261
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/bragg_angle.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 669,
+    "model_bits": 3749.3411530154185,
+    "bigram_bits": 3920.331589544175,
+    "model_bpb": 5.60439634232499,
+    "bigram_bpb": 5.859987428317153,
+    "delta": 0.25559108599216235
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/centripetal_force.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 936,
+    "model_bits": 5616.814271353123,
+    "bigram_bits": 5732.740146828666,
+    "model_bpb": 6.000869948026841,
+    "bigram_bpb": 6.124722379090455,
+    "delta": 0.12385243106361415
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/fresnel_diffract.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 4330,
+    "model_bits": 25322.66793152377,
+    "bigram_bits": 27016.96437444018,
+    "model_bpb": 5.848191208204104,
+    "bigram_bpb": 6.239483689247154,
+    "delta": 0.3912924810430507
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/hubble_parameter.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1852,
+    "model_bits": 10867.33354372356,
+    "bigram_bits": 11058.276096998015,
+    "model_bpb": 5.867890682356134,
+    "bigram_bpb": 5.970991413065883,
+    "delta": 0.10310073070974911
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/in_static_equilibrium.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1607,
+    "model_bits": 9486.572469166864,
+    "bigram_bits": 10153.539532489875,
+    "model_bpb": 5.903280939120637,
+    "bigram_bpb": 6.318319559732343,
+    "delta": 0.4150386206117055
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/lens_formulae.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 2605,
+    "model_bits": 14685.054968166347,
+    "bigram_bits": 14985.607956703776,
+    "model_bpb": 5.637257185476525,
+    "bigram_bpb": 5.752632612938109,
+    "delta": 0.11537542746158502
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/mirror_formulae.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 2693,
+    "model_bits": 15337.726797630097,
+    "bigram_bits": 15650.974504513448,
+    "model_bpb": 5.695405420583029,
+    "bigram_bpb": 5.8117246581928885,
+    "delta": 0.11631923760985907
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/newtons_second_law_of_motion.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1482,
+    "model_bits": 8516.183121388565,
+    "bigram_bits": 9315.627746282944,
+    "model_bpb": 5.746412362610368,
+    "bigram_bpb": 6.285848681702391,
+    "delta": 0.5394363190920234
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/orbital_transfer_work.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1512,
+    "model_bits": 8890.091340193027,
+    "bigram_bits": 9152.60270050774,
+    "model_bpb": 5.879690039810202,
+    "bigram_bpb": 6.053308664356971,
+    "delta": 0.17361862454676777
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/period_of_pendulum.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 915,
+    "model_bits": 5276.038450851028,
+    "bigram_bits": 5399.4449656646575,
+    "model_bpb": 5.766162241367244,
+    "bigram_bpb": 5.901032749360281,
+    "delta": 0.13487050799303787
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/reynolds_number.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1291,
+    "model_bits": 7380.160881169681,
+    "bigram_bits": 7500.107001260343,
+    "model_bpb": 5.716623455592316,
+    "bigram_bpb": 5.8095329211931395,
+    "delta": 0.09290946560082307
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/rms_speed_of_molecule.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1052,
+    "model_bits": 6254.157961215908,
+    "bigram_bits": 6315.8115978148835,
+    "model_bpb": 5.945017073399152,
+    "bigram_bpb": 6.003623191839243,
+    "delta": 0.05860611844009119
+   },
+   {
+    "doc_id": "src7-algorithms-python#physics/terminal_velocity.py",
+    "source_id": "src7-algorithms-python",
+    "ood": false,
+    "tokens": 1202,
+    "model_bits": 6802.281415995193,
+    "bigram_bits": 6990.840742036295,
+    "model_bpb": 5.659135953406983,
+    "bigram_bpb": 5.816007272908731,
+    "delta": 0.15687131950174832
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_reproduction.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 54475,
+    "model_bits": 310081.35378359957,
+    "bigram_bits": 315338.0434014186,
+    "model_bpb": 5.692177214935284,
+    "bigram_bpb": 5.788674500255504,
+    "delta": 0.09649728532022095
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_responses.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 50039,
+    "model_bits": 276863.31046404014,
+    "bigram_bits": 284432.11416321504,
+    "model_bpb": 5.532950507884653,
+    "bigram_bpb": 5.684208600555867,
+    "delta": 0.15125809267121437
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/plant_structure_and_water.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 52659,
+    "model_bits": 295939.7334641796,
+    "bigram_bits": 299968.2392486894,
+    "model_bpb": 5.619926953876443,
+    "bigram_bpb": 5.69642870636908,
+    "delta": 0.07650175249263681
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_VIII/unit_intro.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 5734,
+    "model_bits": 30813.46373324179,
+    "bigram_bits": 31730.271756911046,
+    "model_bpb": 5.3738164864390985,
+    "bigram_bpb": 5.533706270825086,
+    "delta": 0.15988978438598794
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/botprofile.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 904,
+    "model_bits": 6291.977494184828,
+    "bigram_bits": 6033.573277848028,
+    "model_bpb": 6.960152095337199,
+    "bigram_bpb": 6.674306723283217,
+    "delta": -0.2858453720539827
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 788,
+    "model_bits": 5850.58355577428,
+    "bigram_bits": 5474.347600006486,
+    "model_bpb": 7.424598421033351,
+    "bigram_bpb": 6.947141624373713,
+    "delta": -0.47745679665963786
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/food.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 268,
+    "model_bits": 1924.4067993592898,
+    "bigram_bits": 1858.0908913396588,
+    "model_bpb": 7.180622385668992,
+    "bigram_bpb": 6.933174967685294,
+    "delta": -0.24744741798369785
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 695,
+    "model_bits": 4848.305472351794,
+    "bigram_bits": 4609.727977905568,
+    "model_bpb": 6.9759790969090565,
+    "bigram_bpb": 6.632702126482831,
+    "delta": -0.34327697042622507
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/french/trivia.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1544,
+    "model_bits": 11361.163712284233,
+    "bigram_bits": 10648.942047619847,
+    "model_bpb": 7.35826665303383,
+    "bigram_bpb": 6.896983191463631,
+    "delta": -0.4612834615701985
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1116,
+    "model_bits": 8256.686611649327,
+    "bigram_bits": 8064.658384437933,
+    "model_bpb": 7.398464705778967,
+    "bigram_bpb": 7.226396401826105,
+    "delta": -0.1720683039528625
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/food.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 806,
+    "model_bits": 6062.68719845933,
+    "bigram_bits": 5832.399837754741,
+    "model_bpb": 7.521944414961948,
+    "bigram_bpb": 7.236228086544344,
+    "delta": -0.28571632841760364
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 573,
+    "model_bits": 4293.161760424834,
+    "bigram_bits": 4107.909862778385,
+    "model_bpb": 7.492428901264981,
+    "bigram_bpb": 7.169127160171702,
+    "delta": -0.3233017410932791
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/history.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 530,
+    "model_bits": 4117.376084823158,
+    "bigram_bits": 3941.8408427726426,
+    "model_bpb": 7.768634122307844,
+    "bigram_bpb": 7.437435552401213,
+    "delta": -0.3311985699066322
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/german/movies.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 3023,
+    "model_bits": 21692.063449713478,
+    "bigram_bits": 20999.109880576092,
+    "model_bpb": 7.175674313500985,
+    "bigram_bpb": 6.946447198338105,
+    "delta": -0.22922711516287986
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/01.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 588,
+    "model_bits": 2715.556069843118,
+    "bigram_bits": 3164.6088972283064,
+    "model_bpb": 4.618292635787616,
+    "bigram_bpb": 5.381987920456304,
+    "delta": 0.7636952846686875
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/02.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 402,
+    "model_bits": 1812.1403066722655,
+    "bigram_bits": 2100.948650174188,
+    "model_bpb": 4.507811708139964,
+    "bigram_bpb": 5.226240423318876,
+    "delta": 0.7184287151789118
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/03.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 455,
+    "model_bits": 2094.9063275363483,
+    "bigram_bits": 2388.3389977150987,
+    "model_bpb": 4.604189730849117,
+    "bigram_bpb": 5.2490966982749425,
+    "delta": 0.6449069674258251
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/04.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 1277,
+    "model_bits": 6008.057184480567,
+    "bigram_bits": 6993.280665531136,
+    "model_bpb": 4.704821601002793,
+    "bigram_bpb": 5.476335681700185,
+    "delta": 0.7715140806973914
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/05.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 789,
+    "model_bits": 3715.354010861901,
+    "bigram_bits": 4243.760459975072,
+    "model_bpb": 4.70894044469189,
+    "bigram_bpb": 5.378657110234565,
+    "delta": 0.6697166655426758
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/06.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 799,
+    "model_bits": 3694.72076307918,
+    "bigram_bits": 4256.1626256151685,
+    "model_bpb": 4.62418118032438,
+    "bigram_bpb": 5.32686185934314,
+    "delta": 0.7026806790187591
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/07.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 693,
+    "model_bits": 3332.2483008904187,
+    "bigram_bits": 3809.483204428917,
+    "model_bpb": 4.808439106623981,
+    "bigram_bpb": 5.497089761080688,
+    "delta": 0.6886506544567074
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/08.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 1476,
+    "model_bits": 7190.235979096646,
+    "bigram_bits": 8148.546171174772,
+    "model_bpb": 4.871433590173879,
+    "bigram_bpb": 5.520695237923287,
+    "delta": 0.6492616477494081
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/09.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 1607,
+    "model_bits": 7474.999803533378,
+    "bigram_bits": 8621.736503595035,
+    "model_bpb": 4.651524457705898,
+    "bigram_bpb": 5.365112945609854,
+    "delta": 0.7135884879039557
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/10.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 1817,
+    "model_bits": 8385.696623061667,
+    "bigram_bits": 9736.62531689319,
+    "model_bpb": 4.615132979120345,
+    "bigram_bpb": 5.358627031861965,
+    "delta": 0.7434940527416201
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/11.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 994,
+    "model_bits": 4762.240969669245,
+    "bigram_bits": 5418.352416342801,
+    "model_bpb": 4.790986891015337,
+    "bigram_bpb": 5.45105876895654,
+    "delta": 0.6600718779412035
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/12.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 678,
+    "model_bits": 3289.801574311977,
+    "bigram_bits": 3643.1526546570904,
+    "model_bpb": 4.8522147113745975,
+    "bigram_bpb": 5.373381496544381,
+    "delta": 0.5211667851697834
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/13.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 641,
+    "model_bits": 3158.7115704140347,
+    "bigram_bits": 3511.756888145905,
+    "model_bpb": 4.927787161332347,
+    "bigram_bpb": 5.4785598879031285,
+    "delta": 0.5507727265707807
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/14.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 882,
+    "model_bits": 4374.198795627966,
+    "bigram_bits": 4788.217464511626,
+    "model_bpb": 4.95940906533783,
+    "bigram_bpb": 5.428817986974632,
+    "delta": 0.4694089216368019
+   },
+   {
+    "doc_id": "src7-euclid-heath#heath/II/front.md",
+    "source_id": "src7-euclid-heath",
+    "ood": false,
+    "tokens": 146,
+    "model_bits": 759.7332209322782,
+    "bigram_bits": 796.5703743236716,
+    "model_bpb": 5.203652198166289,
+    "bigram_bpb": 5.455961467970353,
+    "delta": 0.2523092698040642
+   }
+  ]
+ },
+ "out_of_distribution": {
+  "label": "out_of_distribution",
+  "documents": 36,
+  "tokens": 114284,
+  "model_bpb": 13.1978,
+  "bigram_bpb": 10.0822,
+  "delta_bits": -3.1156,
+  "bootstrap": {
+   "observed_delta": -3.1156,
+   "ci95": [
+    -3.6212,
+    -2.7393
+   ],
+   "ci95_halfwidth": 0.441,
+   "p_delta_le_0": 1.0,
+   "n_documents": 36,
+   "n_tokens": 114284,
+   "n_bootstrap": 2000
+  },
+  "verdict": "BASELINE_WINS",
+  "by_source": {
+   "src7-dialogue-corpus": {
+    "docs": 36,
+    "tokens": 114284,
+    "model_bpb": 13.1978,
+    "bigram_bpb": 10.0822,
+    "delta": -3.1156
+   }
+  },
+  "documents_detail": [
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/ai.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 3719,
+    "model_bits": 53475.033977822786,
+    "bigram_bits": 37413.429972153244,
+    "model_bpb": 14.378874422646621,
+    "bigram_bpb": 10.060077970463363,
+    "delta": -4.31879645218326
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/botprofile.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 495,
+    "model_bits": 7102.684808198299,
+    "bigram_bits": 4906.832458710651,
+    "model_bpb": 14.348858198380402,
+    "bigram_bpb": 9.912792845880103,
+    "delta": -4.436065352500299
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 3141,
+    "model_bits": 45258.76895376163,
+    "bigram_bits": 30819.74616459321,
+    "model_bpb": 14.40903182227368,
+    "bigram_bpb": 9.812080918367784,
+    "delta": -4.596950903905897
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/emotion.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2181,
+    "model_bits": 31775.417059249885,
+    "bigram_bits": 21966.26281322663,
+    "model_bpb": 14.569196267423148,
+    "bigram_bpb": 10.071647323808634,
+    "delta": -4.497548943614515
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/gossip.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 761,
+    "model_bits": 11384.695951426864,
+    "bigram_bits": 7629.404576616935,
+    "model_bpb": 14.960178648392725,
+    "bigram_bpb": 10.025498786618837,
+    "delta": -4.934679861773889
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 670,
+    "model_bits": 9137.942247436751,
+    "bigram_bits": 6558.7319873885845,
+    "model_bpb": 13.638719772293658,
+    "bigram_bpb": 9.789152219982961,
+    "delta": -3.8495675523106967
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/humor.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 5543,
+    "model_bits": 82124.10415897201,
+    "bigram_bits": 55594.46675787883,
+    "model_bpb": 14.81582250748187,
+    "bigram_bpb": 10.029671073043266,
+    "delta": -4.7861514344386045
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/literature.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1850,
+    "model_bits": 27117.30508129607,
+    "bigram_bits": 18515.845019328084,
+    "model_bpb": 14.658002746646524,
+    "bigram_bpb": 10.008564875312478,
+    "delta": -4.649437871334046
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/money.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1705,
+    "model_bits": 25354.967310030475,
+    "bigram_bits": 17187.733942200117,
+    "model_bpb": 14.87094856893283,
+    "bigram_bpb": 10.080782370791857,
+    "delta": -4.790166198140973
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/movies.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1129,
+    "model_bits": 15765.773654017978,
+    "bigram_bits": 11014.423169479107,
+    "model_bpb": 13.964369932699714,
+    "bigram_bpb": 9.755910690415506,
+    "delta": -4.208459242284208
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/politics.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 859,
+    "model_bits": 12458.263703048488,
+    "bigram_bits": 8604.240919396441,
+    "model_bpb": 14.503217349299753,
+    "bigram_bpb": 10.01657848590971,
+    "delta": -4.486638863390042
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/psychology.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 4262,
+    "model_bits": 62695.65548663363,
+    "bigram_bits": 43158.07622082548,
+    "model_bpb": 14.710383736891982,
+    "bigram_bpb": 10.1262496998652,
+    "delta": -4.584134037026783
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/science.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2227,
+    "model_bits": 32735.884300045855,
+    "bigram_bits": 22331.733316716618,
+    "model_bpb": 14.69954391560209,
+    "bigram_bpb": 10.027720393676075,
+    "delta": -4.671823521926015
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/sports.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1374,
+    "model_bits": 20235.28804284218,
+    "bigram_bits": 13624.59612635685,
+    "model_bpb": 14.727283873975386,
+    "bigram_bpb": 9.916008825587227,
+    "delta": -4.8112750483881594
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/chinese/trivia.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 809,
+    "model_bits": 11956.151475989573,
+    "bigram_bits": 7901.569108228005,
+    "model_bpb": 14.778926422731239,
+    "bigram_bpb": 9.767081715980229,
+    "delta": -5.0118447067510115
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/ai.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 11931,
+    "model_bits": 149076.8710701578,
+    "bigram_bits": 121876.71216776219,
+    "model_bpb": 12.494918369806202,
+    "bigram_bpb": 10.21512967628549,
+    "delta": -2.279788693520711
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/botprofile.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1812,
+    "model_bits": 22336.99368481949,
+    "bigram_bits": 18413.66975129898,
+    "model_bpb": 12.327259207957775,
+    "bigram_bpb": 10.162069399171623,
+    "delta": -2.1651898087861516
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/computers.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 4816,
+    "model_bits": 62682.680709410866,
+    "bigram_bits": 48931.79249906103,
+    "model_bpb": 13.015506791821194,
+    "bigram_bpb": 10.160255917579118,
+    "delta": -2.855250874242075
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 5017,
+    "model_bits": 62001.16613875488,
+    "bigram_bits": 50904.62631239187,
+    "model_bpb": 12.358215295745442,
+    "bigram_bpb": 10.1464274092868,
+    "delta": -2.211787886458643
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/emotion.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 15106,
+    "model_bits": 187242.53627280323,
+    "bigram_bits": 153500.2889456969,
+    "model_bpb": 12.395242703085081,
+    "bigram_bpb": 10.161544349642321,
+    "delta": -2.2336983534427604
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/food.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1692,
+    "model_bits": 21321.740457684147,
+    "bigram_bits": 17121.047012703755,
+    "model_bpb": 12.601501452532002,
+    "bigram_bpb": 10.118822111527042,
+    "delta": -2.48267934100496
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/gossip.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2816,
+    "model_bits": 36200.09928003891,
+    "bigram_bits": 28600.128223741725,
+    "model_bpb": 12.85514889205927,
+    "bigram_bpb": 10.156295533999192,
+    "delta": -2.6988533580600786
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1402,
+    "model_bits": 16539.954489191572,
+    "bigram_bits": 14224.559585662751,
+    "model_bpb": 11.797399778310679,
+    "bigram_bpb": 10.145905553254458,
+    "delta": -1.6514942250562201
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/humor.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 7216,
+    "model_bits": 92129.31230267124,
+    "bigram_bits": 73506.02019822987,
+    "model_bpb": 12.767365895603,
+    "bigram_bpb": 10.18653273257066,
+    "delta": -2.5808331630323402
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/literature.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 5330,
+    "model_bits": 67799.44013050897,
+    "bigram_bits": 53901.64064737947,
+    "model_bpb": 12.720345240245585,
+    "bigram_bpb": 10.11287817024005,
+    "delta": -2.607467070005535
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/money.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2660,
+    "model_bits": 34189.034817250846,
+    "bigram_bits": 27134.876456201033,
+    "model_bpb": 12.85302060798904,
+    "bigram_bpb": 10.201081374511666,
+    "delta": -2.651939233477373
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/movies.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1841,
+    "model_bits": 22957.872115123046,
+    "bigram_bits": 18637.411503772513,
+    "model_bpb": 12.470327058730605,
+    "bigram_bpb": 10.123526074835695,
+    "delta": -2.3468009838949118
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/politics.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1725,
+    "model_bits": 22379.606090817917,
+    "bigram_bits": 17646.446324377343,
+    "model_bpb": 12.973684690329227,
+    "bigram_bpb": 10.229823956160779,
+    "delta": -2.743860734168449
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/psychology.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 6727,
+    "model_bits": 81052.33164989889,
+    "bigram_bits": 68881.35685949496,
+    "model_bpb": 12.048808034770163,
+    "bigram_bpb": 10.239535730562652,
+    "delta": -1.8092723042075107
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/science.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2783,
+    "model_bits": 36617.93354996814,
+    "bigram_bits": 28372.946520905523,
+    "model_bpb": 13.157719565205943,
+    "bigram_bpb": 10.19509397086077,
+    "delta": -2.962625594345173
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/sports.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 2655,
+    "model_bits": 33942.73198055339,
+    "bigram_bits": 26894.37245322005,
+    "model_bpb": 12.784456489850617,
+    "bigram_bpb": 10.129707138689284,
+    "delta": -2.6547493511613336
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/japanese/trivia.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1149,
+    "model_bits": 15326.310574949282,
+    "bigram_bits": 11608.63102148386,
+    "model_bpb": 13.338825565665172,
+    "bigram_bpb": 10.103247190151313,
+    "delta": -3.235578375513858
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/tamil/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 1889,
+    "model_bits": 26195.227851608935,
+    "bigram_bits": 18384.119135433564,
+    "model_bpb": 13.867246083435116,
+    "bigram_bpb": 9.732196471907658,
+    "delta": -4.135049611527459
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/tamil/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 3804,
+    "model_bits": 53191.42167643647,
+    "bigram_bits": 37187.12353494517,
+    "model_bpb": 13.983023574247232,
+    "bigram_bpb": 9.775794830427225,
+    "delta": -4.207228743820005
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/telugu/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 603,
+    "model_bits": 8601.264934051589,
+    "bigram_bits": 5616.930349194291,
+    "model_bpb": 14.264120951992686,
+    "bigram_bpb": 9.31497570347312,
+    "delta": -4.9491452485195655
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/urdu/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": true,
+    "tokens": 585,
+    "model_bits": 7931.765527153648,
+    "bigram_bits": 3658.8143129236496,
+    "model_bpb": 13.558573550689996,
+    "bigram_bpb": 6.254383440895127,
+    "delta": -7.3041901097948685
+   }
+  ]
+ },
+ "test_in_distribution": {
+  "label": "test_in_distribution",
+  "documents": 24,
+  "tokens": 294376,
+  "model_bpb": 5.67,
+  "bigram_bpb": 5.7266,
+  "delta_bits": 0.0565,
+  "bootstrap": {
+   "observed_delta": 0.0565,
+   "ci95": [
+    -0.0464,
+    0.0984
+   ],
+   "ci95_halfwidth": 0.0724,
+   "p_delta_le_0": 0.0875,
+   "n_documents": 24,
+   "n_tokens": 294376,
+   "n_bootstrap": 2000
+  },
+  "verdict": "INDISTINGUISHABLE",
+  "by_source": {
+   "src7-biology-textbook": {
+    "docs": 10,
+    "tokens": 272408,
+    "model_bpb": 5.4898,
+    "bigram_bpb": 5.612,
+    "delta": 0.1221
+   },
+   "src7-dialogue-corpus": {
+    "docs": 14,
+    "tokens": 21968,
+    "model_bpb": 7.9044,
+    "bigram_bpb": 7.1473,
+    "delta": -0.7571
+   }
+  },
+  "documents_detail": [
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/active_inference.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 28420,
+    "model_bits": 156174.6797563279,
+    "bigram_bits": 160006.62005754668,
+    "model_bpb": 5.495238555817308,
+    "bigram_bpb": 5.63007107873141,
+    "delta": 0.13483252291410164
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/complex_adaptive_systems.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 29363,
+    "model_bits": 161322.2207580557,
+    "bigram_bits": 164115.57659610957,
+    "model_bpb": 5.494064664988445,
+    "bigram_bpb": 5.589196492051547,
+    "delta": 0.09513182706310284
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/history_philosophy_biology.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 23639,
+    "model_bits": 129460.02435319472,
+    "bigram_bits": 131986.4937467066,
+    "model_bpb": 5.476544031185529,
+    "bigram_bpb": 5.5834211999960495,
+    "delta": 0.1068771688105201
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/systems_science.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 32350,
+    "model_bits": 177392.56007926038,
+    "bigram_bits": 180832.321123124,
+    "model_bpb": 5.4835412698380335,
+    "bigram_bpb": 5.589870822971376,
+    "delta": 0.1063295531333426
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_0/unit_intro.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 5837,
+    "model_bits": 30791.141066286946,
+    "bigram_bits": 31582.163485368634,
+    "model_bpb": 5.275165507330297,
+    "bigram_bpb": 5.410684167443659,
+    "delta": 0.13551866011336097
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/chromosomal_inheritance.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 51988,
+    "model_bits": 287290.11271096516,
+    "bigram_bits": 293212.16033028404,
+    "model_bpb": 5.526085110236307,
+    "bigram_bpb": 5.639996928719782,
+    "delta": 0.11391181848347466
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_extensions_and_human_genetics.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 44609,
+    "model_bits": 251406.7485144433,
+    "bigram_bits": 256188.7943912249,
+    "model_bpb": 5.635785346330186,
+    "bigram_bpb": 5.742984473788359,
+    "delta": 0.10719912745817216
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/mendelian_principles.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 15243,
+    "model_bits": 84309.70764921785,
+    "bigram_bits": 86650.6088594826,
+    "model_bpb": 5.531044259608859,
+    "bigram_bpb": 5.684616470477111,
+    "delta": 0.15357221086825126
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/population_genetics.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 35176,
+    "model_bits": 185824.62424647456,
+    "bigram_bits": 191957.10902757721,
+    "model_bpb": 5.282710491428092,
+    "bigram_bpb": 5.457047675334808,
+    "delta": 0.17433718390671638
+   },
+   {
+    "doc_id": "src7-biology-textbook#docs/manuscript/unit_V/unit_intro.md",
+    "source_id": "src7-biology-textbook",
+    "ood": false,
+    "tokens": 5783,
+    "model_bits": 31506.892993718397,
+    "bigram_bits": 32217.447352277537,
+    "model_bpb": 5.44819176789182,
+    "bigram_bpb": 5.571061274818872,
+    "delta": 0.12286950692705177
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/compliment.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 2080,
+    "model_bits": 16858.047273489705,
+    "bigram_bits": 15017.945929209289,
+    "model_bpb": 8.104830419946973,
+    "bigram_bpb": 7.220166312119851,
+    "delta": -0.8846641078271231
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 3238,
+    "model_bits": 24968.37311943907,
+    "bigram_bits": 22389.173752008024,
+    "model_bpb": 7.711047905941653,
+    "bigram_bpb": 6.914507026562083,
+    "delta": -0.7965408793795697
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/games.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1032,
+    "model_bits": 7853.224148213544,
+    "bigram_bits": 7099.178416250381,
+    "model_bpb": 7.609713321912349,
+    "bigram_bpb": 6.879048852955796,
+    "delta": -0.7306644689565536
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/greetings.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 923,
+    "model_bits": 7289.904183701284,
+    "bigram_bits": 6629.638835505892,
+    "model_bpb": 7.898054370207241,
+    "bigram_bpb": 7.182707297406166,
+    "delta": -0.7153470728010749
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/history_brasil.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 2968,
+    "model_bits": 22911.207661065,
+    "bigram_bits": 21075.92870375669,
+    "model_bpb": 7.719409589307615,
+    "bigram_bpb": 7.101054145470583,
+    "delta": -0.6183554438370317
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/linguistic_knowledge.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 2667,
+    "model_bits": 21500.103468867906,
+    "bigram_bits": 19103.41676236638,
+    "model_bpb": 8.061531109436785,
+    "bigram_bpb": 7.16288592514675,
+    "delta": -0.8986451842900356
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/money.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1549,
+    "model_bits": 12580.99086160778,
+    "bigram_bits": 11150.492518960966,
+    "model_bpb": 8.122008303168354,
+    "bigram_bpb": 7.198510341485452,
+    "delta": -0.9234979616829009
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/politics.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 542,
+    "model_bits": 4367.852770696087,
+    "bigram_bits": 3883.0448947117134,
+    "model_bpb": 8.058768949623776,
+    "bigram_bpb": 7.164289473637847,
+    "delta": -0.8944794759859287
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/proverbs.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1975,
+    "model_bits": 15719.775866626263,
+    "bigram_bits": 14603.966557143909,
+    "model_bpb": 7.9593801856335515,
+    "bigram_bpb": 7.394413446655144,
+    "delta": -0.5649667389784073
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/suggestions.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1075,
+    "model_bits": 8353.671885040356,
+    "bigram_bits": 7554.71905815641,
+    "model_bpb": 7.770857567479401,
+    "bigram_bpb": 7.027645635494335,
+    "delta": -0.7432119319850659
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/trivia.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1425,
+    "model_bits": 10952.342709085156,
+    "bigram_bits": 9956.08045794665,
+    "model_bpb": 7.685854532691338,
+    "bigram_bpb": 6.9867231283836135,
+    "delta": -0.6991314043077242
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/portuguese/unilab.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 1003,
+    "model_bits": 8011.054359848096,
+    "bigram_bits": 7242.871380651304,
+    "model_bpb": 7.987093080606278,
+    "bigram_bpb": 7.221207757379167,
+    "delta": -0.7658853232271108
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/turkish/food.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 672,
+    "model_bits": 5963.20259783383,
+    "bigram_bits": 5479.291590308793,
+    "model_bpb": 8.873813389633675,
+    "bigram_bpb": 8.153707723673799,
+    "delta": -0.7201056659598757
+   },
+   {
+    "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/yoruba/conversations.yml",
+    "source_id": "src7-dialogue-corpus",
+    "ood": false,
+    "tokens": 819,
+    "model_bits": 6314.422809833914,
+    "bigram_bits": 5826.830222870068,
+    "model_bpb": 7.7099179607251696,
+    "bigram_bpb": 7.11456681669117,
+    "delta": -0.5953511440339998
+   }
+  ],
+  "note": "held out; not used for checkpoint selection"
+ }
+}

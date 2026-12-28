@@ -1,0 +1,24 @@
+{
+ "oracle_acc": 1.0,
+ "phaseA_m31_full_train": {
+  "full_3000": 0.4846666666666667,
+  "first_400": 0.4475,
+  "test_400": 0.4225
+ },
+ "exp3_fixed_key_interleaved": {
+  "n": 400,
+  "mode1_acc": 0.41,
+  "mode2_cand_acc": 0.465,
+  "mode1_both_correct_switch": 0.005,
+  "mode2_both_correct_switch": 0.005,
+  "train_loss": 1.605448765039865
+ },
+ "exp3_fixed_key_grouped": {
+  "n": 400,
+  "mode1_acc": 0.4,
+  "mode2_cand_acc": 0.4575,
+  "mode1_both_correct_switch": 0.0,
+  "mode2_both_correct_switch": 0.0,
+  "train_loss": 1.4729487609154912
+ }
+}

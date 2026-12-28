@@ -1,0 +1,210 @@
+{
+ "run_id": "nvspm-q50-1024-s1",
+ "tokenizer": "nvspm-q50-1024",
+ "seed": 1,
+ "tokenizer_fingerprint": "2f0568188a199b57e36a9f838a311bd0342dc4dc41f4b1fe23908be24e4ec327",
+ "vocab_size": 1024,
+ "parameters": {
+  "vocab_size": 1024,
+  "total": 290368,
+  "embedding": 66560,
+  "non_embedding": 223808
+ },
+ "architecture": {
+  "d": 64,
+  "L": 3,
+  "T": 128
+ },
+ "data": {
+  "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+  "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+  "exposure_bytes": 3000000,
+  "train_text_sha256": "366af1fc328e1f7e2068e88340b8d66d6cb2de6f443578698bacf728409220f5",
+  "regime": "A: equal original-text exposure"
+ },
+ "training": {
+  "tokens_in_stream": 1452158,
+  "tokens_consumed": 1452032,
+  "steps": 1418,
+  "batch_size": 8,
+  "ctx": 128,
+  "optimizer_updates": 1418,
+  "epochs": 1.0,
+  "lr": 0.05,
+  "schedule": "cosine"
+ },
+ "compute": {
+  "wall_clock_s": 427.6,
+  "tokens_per_s": 3395.7,
+  "token_positions_processed": 1452032
+ },
+ "eval": {
+  "val_loss": 6.018546412066451
+ },
+ "final_weights_sha256": "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66",
+ "history": {
+  "spec": {
+   "model_id": "nvspm-q50-1024-s1",
+   "seed": 1,
+   "steps": 1418,
+   "batch_size": 8,
+   "ctx": 128,
+   "lr": 0.05,
+   "warmup": 28,
+   "schedule": "cosine",
+   "min_lr_ratio": 0.1,
+   "momentum": 0.9,
+   "nesterov": false,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "eval_every": 177,
+   "eval_batches": 10,
+   "dataset": "m14-split-v1 train, truncated to exposure bytes",
+   "split_fingerprint": "b37a12d1e86b25553e66d44ecdcd455b07898e9dcb7d26b8af2a73a8d42ccff1",
+   "tokenizer_fingerprint": "2f0568188a199b57e36a9f838a311bd0342dc4dc41f4b1fe23908be24e4ec327",
+   "notes": "M16 regime A: equal original-text exposure"
+  },
+  "params": 290368,
+  "history": [
+   {
+    "step": 1,
+    "tokens": 1024,
+    "epochs": 0.0007051574277730109,
+    "train_loss": 6.9475357874715264,
+    "val_loss": 6.94033418469092,
+    "grad_norm": 0.8463541665767513,
+    "update_to_weight": 0.00012978095736206698,
+    "lr": 0.0035714285714285718,
+    "elapsed_s": 0.4414363260148093,
+    "tok_per_s": 2319.7003500922733,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 177,
+    "tokens": 181248,
+    "epochs": 0.12481286471582294,
+    "train_loss": 5.962846885872051,
+    "val_loss": 6.804377461014164,
+    "grad_norm": 0.21630338161766488,
+    "update_to_weight": 0.0015204869582662775,
+    "lr": 0.04873617496088997,
+    "elapsed_s": 53.17238393801381,
+    "tok_per_s": 3408.686738802073,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 354,
+    "tokens": 362496,
+    "epochs": 0.24962572943164588,
+    "train_loss": 5.792282309514475,
+    "val_loss": 6.831041225206922,
+    "grad_norm": 0.8681009218154048,
+    "update_to_weight": 0.002291376932490877,
+    "lr": 0.04416392778106114,
+    "elapsed_s": 107.0179829900153,
+    "tok_per_s": 3387.243805873454,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 531,
+    "tokens": 543744,
+    "epochs": 0.37443859414746883,
+    "train_loss": 5.671861064981815,
+    "val_loss": 6.534959736887279,
+    "grad_norm": 1.4026861939613562,
+    "update_to_weight": 0.002320373622608732,
+    "lr": 0.036960234821193476,
+    "elapsed_s": 159.21787575399503,
+    "tok_per_s": 3415.0939234997086,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 708,
+    "tokens": 724992,
+    "epochs": 0.49925145886329175,
+    "train_loss": 5.136526479843693,
+    "val_loss": 6.451150212359904,
+    "grad_norm": 1.081944213459001,
+    "update_to_weight": 0.0016996394276148966,
+    "lr": 0.028262650665595912,
+    "elapsed_s": 212.4972209050029,
+    "tok_per_s": 3411.7716782945995,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 885,
+    "tokens": 906240,
+    "epochs": 0.6240643235791147,
+    "train_loss": 5.029919751759747,
+    "val_loss": 6.2457516008735325,
+    "grad_norm": 1.783708921243776,
+    "update_to_weight": 0.0011244776936789511,
+    "lr": 0.01944463428645578,
+    "elapsed_s": 265.26271809701575,
+    "tok_per_s": 3416.3866166392695,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1062,
+    "tokens": 1087488,
+    "epochs": 0.7488771882949377,
+    "train_loss": 4.908165505663946,
+    "val_loss": 6.281030953111072,
+    "grad_norm": 1.4254608083648688,
+    "update_to_weight": 0.0007669347543204343,
+    "lr": 0.011898662433196658,
+    "elapsed_s": 319.3953272390063,
+    "tok_per_s": 3404.8337820115426,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1239,
+    "tokens": 1268736,
+    "epochs": 0.8736900530107605,
+    "train_loss": 4.654673366088519,
+    "val_loss": 6.101209211108109,
+    "grad_norm": 0.9940523939216753,
+    "update_to_weight": 0.0005492188023004266,
+    "lr": 0.006816339873340307,
+    "elapsed_s": 373.50559733298724,
+    "tok_per_s": 3396.8326286390243,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1416,
+    "tokens": 1449984,
+    "epochs": 0.9985029177265835,
+    "train_loss": 4.761516133221893,
+    "val_loss": 6.118352980047024,
+    "grad_norm": 1.2367155356627622,
+    "update_to_weight": 0.00040424834558089014,
+    "lr": 0.005000229869800635,
+    "elapsed_s": 426.8770147759933,
+    "tok_per_s": 3396.7254028912503,
+    "peak_rss_mb": 617.2890625
+   },
+   {
+    "step": 1418,
+    "tokens": 1452032,
+    "epochs": 0.9999132325821295,
+    "train_loss": 4.6921775614206735,
+    "val_loss": 6.161187078097885,
+    "grad_norm": 1.0828624152981379,
+    "update_to_weight": 0.0004124443658921905,
+    "lr": 0.005000000000000001,
+    "elapsed_s": 427.60266707401024,
+    "tok_per_s": 3395.7505689474096,
+    "peak_rss_mb": 617.2890625
+   }
+  ],
+  "tokens_processed": 1452032,
+  "epochs": 0.9999132325821295,
+  "duration_s": 427.6026971770043,
+  "tok_per_s": 3395.750329888442,
+  "peak_rss_mb": 617.2890625,
+  "stopped_early": false,
+  "final_train_loss": 4.6921775614206735,
+  "final_val_loss": 6.161187078097885,
+  "weights_sha256": "23ca5ff6e2f6667b952c31c4f9bed804dbd1616d896cf3165df239521247de66"
+ }
+}

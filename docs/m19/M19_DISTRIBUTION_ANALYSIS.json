@@ -1,0 +1,72 @@
+{
+ "schema": "m19-distribution-analysis-v1",
+ "corpus_fingerprint": "1bedd64ab9ed0a7ff31a6ba6682e8d68ca228bdb08a3ca9eb3ad212041a52189",
+ "tokens": {
+  "train": 2144294,
+  "val_in_distribution": 212059,
+  "val_ood": 114320,
+  "test": 346686
+ },
+ "by_source": [
+  {
+   "source": "src7-algorithms-python",
+   "train_share": 0.0323,
+   "val_share": 0.1209,
+   "test_share": 0,
+   "share_delta_val_minus_train": 0.0886,
+   "model_bits": 5.8789,
+   "bigram_bits": 6.0943,
+   "hardness_rank": 2
+  },
+  {
+   "source": "src7-biology-textbook",
+   "train_share": 0.7307,
+   "val_share": 0.7682,
+   "test_share": 0.7858,
+   "share_delta_val_minus_train": 0.0376,
+   "model_bits": 5.6087,
+   "bigram_bits": 5.7178,
+   "hardness_rank": 3
+  },
+  {
+   "source": "src7-dialogue-corpus",
+   "train_share": 0.207,
+   "val_share": 0.0484,
+   "test_share": 0.2142,
+   "share_delta_val_minus_train": -0.1586,
+   "model_bits": 7.2898,
+   "bigram_bits": 6.9845,
+   "hardness_rank": 1
+  },
+  {
+   "source": "src7-euclid-heath",
+   "train_share": 0.0301,
+   "val_share": 0.0625,
+   "test_share": 0,
+   "share_delta_val_minus_train": 0.0324,
+   "model_bits": 4.7394,
+   "bigram_bits": 5.4078,
+   "hardness_rank": 4
+  }
+ ],
+ "composition_effect_bits": -0.2708,
+ "composition_effect_nats": -0.3907,
+ "expected_bits_under_train_mix": 5.9391,
+ "expected_bits_under_val_mix": 5.6683,
+ "explains_observed_negative_gap": {
+  "observed_train_minus_val_bits": -0.2,
+  "predicted_by_composition_bits": 0.2708,
+  "agreement": "the composition effect is the right magnitude and sign to account for the observed negative train/val gap"
+ },
+ "invalid_inferences": [
+  "comparing train loss to validation loss directly in this corpus",
+  "claiming the model 'generalises' because val < train",
+  "claiming there is no overfitting because val < train"
+ ],
+ "still_valid": [
+  "validation loss as a relative measure across checkpoints (same population)",
+  "the paired model-vs-bigram comparison (same windows, composition cancels)",
+  "per-source deltas, which are computed within a single source"
+ ],
+ "direction_of_bias": "the model trains on a dialogue-heavier mix than it is evaluated on, and dialogue is the hardest source, so held-out scores are flattered relative to the training distribution - the known bias runs against over-claiming, not for it"
+}

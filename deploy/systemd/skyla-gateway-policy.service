@@ -1,0 +1,48 @@
+[Unit]
+Description=SKYLA gateway firewall policy convergence
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+# Policy cannot be installed before the namespace it lives in exists, and it must
+# not be installed before pending transactions are resolved: a rollback after
+# convergence would silently discard the policy this unit just applied.
+After=skyla-topology.service skyla-recovery.service
+Requires=skyla-topology.service skyla-recovery.service
+ConditionPathExists=/etc/skyla/skyla.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=skyla
+ExecStart=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf policy
+ExecStartPost=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf policy-verify
+TimeoutStartSec=120s
+KillMode=control-group
+
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=256M
+TasksMax=64
+# The lock directory is shared with the recovery watchdog, which is why the
+# service runs with Group=skyla rather than its own private group.
+ReadWritePaths=/run/skyla /var/lib/skyla
+ReadOnlyPaths=/etc/skyla
+
+[Install]
+WantedBy=multi-user.target

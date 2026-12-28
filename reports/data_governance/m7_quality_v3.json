@@ -1,0 +1,358 @@
+{
+  "completeness": {
+    "fraction_fully_attributed": 1.0,
+    "fully_attributed": true,
+    "n_documents": 454,
+    "n_sources": 4,
+    "provenance_problems": {}
+  },
+  "coverage": {
+    "areas": [
+      {
+        "area": "language",
+        "documents": 213,
+        "empty_leaves": [
+          "language.grammar",
+          "language.vocabulary",
+          "language.writing",
+          "language.reading",
+          "language.dialogue"
+        ],
+        "leaves": 8,
+        "leaves_covered": 3,
+        "name": "Language and communication",
+        "share_of_corpus": 0.4692
+      },
+      {
+        "area": "mathematics",
+        "documents": 43,
+        "empty_leaves": [
+          "mathematics.probability",
+          "mathematics.logic",
+          "mathematics.problem_solving"
+        ],
+        "leaves": 8,
+        "leaves_covered": 5,
+        "name": "Mathematics and formal reasoning",
+        "share_of_corpus": 0.0947
+      },
+      {
+        "area": "science",
+        "documents": 2,
+        "empty_leaves": [
+          "science.chemistry",
+          "science.biology",
+          "science.computer_science",
+          "science.engineering",
+          "science.method"
+        ],
+        "leaves": 6,
+        "leaves_covered": 1,
+        "name": "Science",
+        "share_of_corpus": 0.0044
+      },
+      {
+        "area": "programming",
+        "documents": 118,
+        "empty_leaves": [
+          "programming.algorithms",
+          "programming.architecture",
+          "programming.testing",
+          "programming.security"
+        ],
+        "leaves": 8,
+        "leaves_covered": 4,
+        "name": "Programming",
+        "share_of_corpus": 0.2599
+      },
+      {
+        "area": "general_knowledge",
+        "documents": 11,
+        "empty_leaves": [
+          "general_knowledge.institutions",
+          "general_knowledge.everyday"
+        ],
+        "leaves": 6,
+        "leaves_covered": 4,
+        "name": "General knowledge",
+        "share_of_corpus": 0.0242
+      },
+      {
+        "area": "instruction_following",
+        "documents": 57,
+        "empty_leaves": [
+          "instruction_following.qa",
+          "instruction_following.summarization",
+          "instruction_following.task_planning"
+        ],
+        "leaves": 6,
+        "leaves_covered": 3,
+        "name": "Instruction following",
+        "share_of_corpus": 0.1256
+      },
+      {
+        "area": "multilingual",
+        "documents": 10,
+        "empty_leaves": [
+          "multilingual.english"
+        ],
+        "leaves": 4,
+        "leaves_covered": 3,
+        "name": "Multilingual capability",
+        "share_of_corpus": 0.022
+      }
+    ],
+    "n_documents": 454,
+    "note": "Counts of labelled documents per area. This measures how much of the taxonomy the corpus touches, not how well it covers any domain's content, and not factual accuracy.",
+    "schema": "skyla-domain-coverage/1",
+    "taxonomy_version": "1"
+  },
+  "dataset": "skyla-knowledge-v7",
+  "documents": {
+    "by_area": {
+      "general_knowledge": 11,
+      "instruction_following": 57,
+      "language": 213,
+      "mathematics": 43,
+      "multilingual": 10,
+      "programming": 118,
+      "science": 2
+    },
+    "by_domain": {
+      "general_knowledge.culture": 6,
+      "general_knowledge.economics": 2,
+      "general_knowledge.geography": 2,
+      "general_knowledge.history": 1,
+      "instruction_following.multi_step": 54,
+      "instruction_following.step_by_step": 1,
+      "instruction_following.structured_output": 2,
+      "language.explanation": 22,
+      "language.general": 190,
+      "language.translation": 1,
+      "mathematics.algebra": 1,
+      "mathematics.arithmetic": 3,
+      "mathematics.geometry": 36,
+      "mathematics.reasoning": 1,
+      "mathematics.statistics": 2,
+      "multilingual.french": 3,
+      "multilingual.german": 2,
+      "multilingual.spanish": 5,
+      "programming.data_structures": 1,
+      "programming.debugging": 5,
+      "programming.documentation": 59,
+      "programming.languages": 53,
+      "science.physics": 2
+    },
+    "by_licence": {
+      "by_licence": {
+        "BSD-3-Clause": 226,
+        "CC-BY-4.0": 55,
+        "MIT": 71,
+        "PD-US": 102
+      },
+      "n_unverified": 0,
+      "unverified_fraction": 0.0
+    },
+    "by_source": {
+      "by_source": {
+        "src7-algorithms-python": {
+          "documents": 71,
+          "share": 0.1564
+        },
+        "src7-biology-textbook": {
+          "documents": 55,
+          "share": 0.1211
+        },
+        "src7-dialogue-corpus": {
+          "documents": 226,
+          "share": 0.4978
+        },
+        "src7-euclid-heath": {
+          "documents": 102,
+          "share": 0.2247
+        }
+      },
+      "n_sources": 4
+    },
+    "bytes": 4926405,
+    "labelling_confidence_fraction": 0.1674,
+    "language": {
+      "caveat": "Scripts present is not multilingual competency. Only English can be claimed for this corpus, and only because every document is English.",
+      "documents_with_letters": 454,
+      "dominant_script_per_document": {
+        "arabic": 18,
+        "cyrillic": 21,
+        "devanagari": 5,
+        "han": 30,
+        "hangul": 18,
+        "hiragana": 16,
+        "katakana": 1,
+        "latin": 330,
+        "other": 15
+      },
+      "method": "Unicode script profile per document; approximate, cannot separate languages sharing a script",
+      "script_share_percent": {
+        "arabic": 3.71,
+        "cyrillic": 4.34,
+        "devanagari": 0.94,
+        "greek": 0.0,
+        "han": 6.15,
+        "hangul": 3.42,
+        "hiragana": 1.95,
+        "katakana": 0.57,
+        "latin": 76.07,
+        "other": 2.85
+      }
+    },
+    "length": {
+      "buckets": {
+        "200-599": 209,
+        "50-199": 114,
+        "600-1999": 69,
+        "<50": 10,
+        ">=2000": 52
+      },
+      "bytes": {
+        "max": 131116,
+        "mean": 10851.11,
+        "median": 2085.5,
+        "min": 281
+      },
+      "bytes_total": 4926405,
+      "n": 454,
+      "words": {
+        "max": 17291,
+        "mean": 1430.22,
+        "median": 276.0,
+        "min": 40
+      },
+      "words_total": 649320
+    },
+    "n": 454
+  },
+  "duplication": {
+    "exact": {
+      "n_duplicate_groups": 0,
+      "n_redundant_documents": 0,
+      "n_unique_texts": 454,
+      "redundant_fraction": 0.0
+    },
+    "near": {
+      "largest_cluster": 2,
+      "n_clusters": 453,
+      "n_clusters_multi": 1,
+      "n_documents": 454,
+      "num_perm": 128,
+      "redundant_documents": 1,
+      "redundant_fraction": 0.0022,
+      "schema": "skyla-duplication/1",
+      "shingle_k": 5,
+      "threshold_jaccard": 0.8
+    }
+  },
+  "fingerprint": "497fabc5fd923b5886e82490601284a38b8c5be3735accaa952e8bdc5ae6ecb4",
+  "governance_score": {
+    "composite": {
+      "assessed": [
+        "language",
+        "diversity",
+        "document",
+        "duplication",
+        "formatting",
+        "completeness",
+        "source",
+        "licence",
+        "contamination"
+      ],
+      "method": "weighted geometric mean over assessed dimensions",
+      "not_assessed": [
+        "technical_accuracy",
+        "domain_expertise"
+      ],
+      "score": 0.9131,
+      "status": "SCORED",
+      "weights": {
+        "completeness": 0.08,
+        "contamination": 0.15,
+        "diversity": 0.12,
+        "document": 0.12,
+        "duplication": 0.16,
+        "formatting": 0.06,
+        "language": 0.08,
+        "licence": 0.15,
+        "source": 0.08
+      }
+    },
+    "note": "This score measures automated governance and data-quality properties: licence clarity, provenance completeness, duplication, secret contamination, formatting. It says nothing about semantic correctness, factual accuracy or general intelligence, and must not be read as if it did."
+  },
+  "human_review": {
+    "n_reviews": 0,
+    "reason": "no qualified reviewer or factual oracle is available in this environment; semantic correctness, pedagogical value and factual accuracy are therefore unmeasured",
+    "status": "NOT_ASSESSED"
+  },
+  "quarantine": {
+    "documents": [
+      {
+        "disposition": null,
+        "doc_id": "src7-dialogue-corpus#chatterbot_corpus/data/english/coding.yml",
+        "lines": [
+          184,
+          190,
+          199
+        ],
+        "path": "chatterbot_corpus/data/english/coding.yml",
+        "reviewed": false,
+        "rules": [
+          "assignment_unquoted",
+          "env_example_value",
+          "ini_secret"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "src7-algorithms-python#maths/euclidean_distance.py",
+        "lines": [
+          19
+        ],
+        "path": "maths/euclidean_distance.py",
+        "reviewed": false,
+        "rules": [
+          "card_number_like"
+        ],
+        "trainable": false
+      },
+      {
+        "disposition": null,
+        "doc_id": "src7-algorithms-python#maths/weddles_rule.py",
+        "lines": [
+          124
+        ],
+        "path": "maths/weddles_rule.py",
+        "reviewed": false,
+        "rules": [
+          "card_number_like"
+        ],
+        "trainable": false
+      }
+    ],
+    "excluded_from_training": [
+      "src7-algorithms-python#maths/euclidean_distance.py",
+      "src7-algorithms-python#maths/weddles_rule.py",
+      "src7-dialogue-corpus#chatterbot_corpus/data/english/coding.yml"
+    ],
+    "n_documents": 3,
+    "n_findings": 5,
+    "n_reviewed": 0,
+    "n_unreviewed": 3,
+    "note": "A document appears here if its scan produced any REVIEW finding. `trainable` is true only when a named reviewer recorded an `accepted` disposition binding this exact text."
+  },
+  "schema": "skyla-data-quality-v2/1",
+  "taxonomy_id": "tax-e9c6235dc371",
+  "taxonomy_version": "1",
+  "version": "skyla-knowledge-v7-497fabc5fd92",
+  "volume_is_not_quality": {
+    "bytes_total": 4926405,
+    "note": "Byte and token counts are reported as cost. No quality dimension in this report is a volume measure, and the composite score does not contain one."
+  }
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "d_model": 64,
+  "n_layer": 3,
+  "ctx": 128,
+  "params": 224320,
+  "steps": 8000,
+  "elapsed_s": 1246,
+  "train_bits": 5.6752,
+  "heldout_id_bits": 5.5875,
+  "heldout_ood_bits": 11.3712
+ },
+ {
+  "d_model": 128,
+  "n_layer": 3,
+  "ctx": 128,
+  "params": 743040,
+  "steps": 8000,
+  "elapsed_s": 4126,
+  "train_bits": 5.4456,
+  "heldout_id_bits": 5.3767,
+  "heldout_ood_bits": 10.6094
+ },
+ {
+  "d_model": 128,
+  "n_layer": 6,
+  "ctx": 128,
+  "params": 1337856,
+  "steps": 8000,
+  "elapsed_s": 7748,
+  "train_bits": 5.5009,
+  "heldout_id_bits": 5.4447,
+  "heldout_ood_bits": 10.3245
+ }
+]

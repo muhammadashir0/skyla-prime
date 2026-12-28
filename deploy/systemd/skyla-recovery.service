@@ -1,0 +1,53 @@
+[Unit]
+Description=SKYLA boot-time firewall recovery (resolve pending transactions)
+Documentation=file:///opt/skyla/app/V027_PHASE4_SYSTEMD_ARCHITECTURE.md
+# Runs after the topology exists (rollback targets a namespace) and BEFORE any
+# workload is permitted. Proxy and API both Require= this unit, so a failure here
+# stops the boot from reaching workload activation.
+After=skyla-topology.service
+Requires=skyla-topology.service
+Before=skyla-egress-proxy.service skyla-api.service
+ConditionPathExists=/etc/skyla/skyla.conf
+# The key must be present, or recovery cannot authenticate a snapshot and must
+# not pretend it "had nothing to do". A missing key fails the unit explicitly.
+ConditionPathExists=/etc/skyla/secrets/snapshot.key
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=skyla
+ExecStart=/opt/skyla/venv/bin/python -m skyla.deploy_cli --config /etc/skyla/skyla.conf recovery
+# A hung sweep must be killed and counted as a failure, not left running while
+# dependents start. The directive requires a recovery command timeout.
+TimeoutStartSec=120s
+KillMode=control-group
+Restart=no
+
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+RestrictRealtime=yes
+PrivateMounts=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=512M
+TasksMax=64
+# The HMAC key is readable only by root:skyla and only here and in the watchdog.
+ReadOnlyPaths=/etc/skyla
+ReadWritePaths=/run/skyla /var/lib/skyla
+
+[Install]
+WantedBy=multi-user.target
