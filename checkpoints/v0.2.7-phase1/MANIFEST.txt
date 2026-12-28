@@ -1,0 +1,7 @@
+v0.2.7 Phase 1 checkpoint
+HEAD 709ab4e0034ef30ad2747973ecc9735aa8a6a3af
+Baseline cc24bb1; patches = 2 phase-0 + 3 phase-1 commits.
+Restore: tar -xzf skyla-prime-v027-phase1-tree.tar.gz -C <target>
+     or: git am 00*.patch   (against a repo at cc24bb1)
+Verified at this commit: focused 36 passed as root (25 mocked + 11 kernel);
+full suite 412 passed / 53 skipped.

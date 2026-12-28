@@ -1,0 +1,7 @@
+v0.2.7 Phase 2 checkpoint
+HEAD 6f33b48cb56d09ff2ecf44ebedd5e81c3ba9ca84
+Baseline cc24bb1; patches = phase 0 (2) + phase 1 (5) + phase 2 (2) commits.
+Restore: tar -xzf skyla-prime-v027-phase2-tree.tar.gz -C <target>
+     or: git am 00*.patch   (against a repo at cc24bb1)
+Verified at this commit: focused 43 passed as root (29 mocked + 14 kernel);
+full suite 441 passed / 67 skipped. Host firewall + live namespaces unchanged.

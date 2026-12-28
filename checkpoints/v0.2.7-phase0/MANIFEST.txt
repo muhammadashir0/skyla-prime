@@ -1,0 +1,15 @@
+v0.2.7 Phase 0 checkpoint — durable, independent of git history depth.
+
+Contains:
+  skyla-prime-v027-phase0-tree.tar.gz   complete working tree at commit 20365d8
+  0001-*.patch                          the phase-0 commit as a reviewable patch
+
+Why this exists: the git repository is a shallow clone, so `git bundle` cannot
+produce a self-contained artifact (its parent cb4cfce is truncated). `git archive`
+records file content rather than history, so it is depth-independent and restores
+correctly. Verified by extracting and comparing SHA-256 of V027_REWRITE_DESIGN.md
+against the working tree: both b3eae8703f5c02f98c1474c74cb673f435961a1486bb9852d8e6711fb8e44e3f.
+
+Restore:
+  tar -xzf skyla-prime-v027-phase0-tree.tar.gz -C <target>
+  (or) git am 0001-*.patch   against a repo already at cc24bb1

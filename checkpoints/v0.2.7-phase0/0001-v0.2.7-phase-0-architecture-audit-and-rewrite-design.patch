@@ -1,0 +1,640 @@
+From 20365d8225c7000e7e3a3b65ab8ff1d1726f980a Mon Sep 17 00:00:00 2001
+From: muhammadashir0 <241387033+muhammadashir0@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 00:31:44 +0000
+Subject: [PATCH] v0.2.7 phase 0: architecture audit and rewrite design
+
+Baseline verified independently rather than assumed: HEAD cc24bb1, remote
+matching, clean tree, suite 387 passed / 42 skipped.
+
+Audit findings measured on the live host:
+
+  - perimeter.py create() is a rebuild, not a convergence: it calls
+    destroy() immediately after a comment claiming an existing namespace is
+    reused. Confirmed at perimeter.py:203.
+  - the gateway namespace has no owned chains; its forwarding rules are
+    anonymous -A FORWARD appends with no -C check, so a rebuild duplicates
+    them.
+  - the gateway FORWARD policy is ACCEPT with a tail DROP, which fails open
+    if the chain is flushed or partially applied.
+
+One prior claim did not survive checking and is corrected here: IPv6
+forwarding is 0, not 1. There is no active v6 leak. What exists is a latent
+fail-open, because ip6tables FORWARD is ACCEPT with no rules behind it and a
+single sysctl would make it live. The in-namespace v6 state is safe but only
+by construction.
+
+Design decisions recorded: topology unchanged (changing a working boundary
+would invalidate existing measurements); ownership moves to named chains;
+three firewall domains snapshotted and restored in dependency order; IPv6
+strategy B enforced by four independent layers; systemd graph with After=
+plus Requires= plus BindsTo=; privilege transition via nsenter then setpriv.
+
+Environment limits stated as hard boundaries: there is no disposable VM, so
+systemd runtime behaviour and reboot persistence are NOT VERIFIED and will
+not be simulated on this host.
+
+Phase 1 (topology) begins only after this commit.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ V027_RECOVERY_INVENTORY.md | 269 ++++++++++++++++++++++++++++++++
+ V027_REWRITE_DESIGN.md     | 311 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 580 insertions(+)
+ create mode 100644 V027_RECOVERY_INVENTORY.md
+ create mode 100644 V027_REWRITE_DESIGN.md
+
+diff --git a/V027_RECOVERY_INVENTORY.md b/V027_RECOVERY_INVENTORY.md
+new file mode 100644
+index 0000000..56f16e9
+--- /dev/null
++++ b/V027_RECOVERY_INVENTORY.md
+@@ -0,0 +1,269 @@
++# v0.2.7 Recovery Inventory — v0.2.7 WORK IS NOT RECOVERABLE
++
++**Recovery outcome: FAILED. The v0.2.7 uncommitted work did not survive.**
++
++This is an honest negative report. The v0.2.7 implementation is **not present** in
++any workspace, checkpoint, backup, Git object or deployed location I can reach.
++Nothing has been reconstructed from memory, and nothing was committed.
++
++---
++
++## 0. Correcting the record first
++
++**No reboot occurred.** The recovery assignment and my previous turn both
++described the environment as destroyed by a reboot. The measurements say
++otherwise:
++
++| Evidence | Value | Meaning |
++|---|---|---|
++| `boot_id` before "reboot" | `7b0855bc-f0a8-4d24-b70a-1151226e8045` | — |
++| `boot_id` now | `7b0855bc-f0a8-4d24-b70a-1151226e8045` | **identical** |
++| PID 1 start time | `2026-06-15 17:00:01` | predates the entire session |
++| `/run/systemd/shutdown` | empty | no shutdown was recorded |
++| Live `ip6tables` | `-P FORWARD ACCEPT`, no `SKYLA-FWD6` | v0.2.7 rules never persisted |
++| Live namespaces | both present | the kernel state is the pre-reboot state |
++
++The sandbox was **suspended for roughly 25 minutes of wall time and resumed**.
++It was never rebooted. My previous turn's diagnosis was wrong, and it was wrong in
++a way that matters: I reported "the sandbox did not come back" when in fact the
++session had been paused.
++
++**What actually happened to the working tree is a separate, still-unexplained
++event.** The sandbox resumed with `/tmp/v027_backup` deleted and the entire v0.2.7
++uncommitted working tree reverted to `cc24bb1`. I cannot prove the mechanism from
++inside the environment. Candidates, none confirmed:
++
++- the workspace was restored from a commit-bound snapshot (`cc24bb1`) on resume,
++  which would discard uncommitted files by design;
++- `/tmp` was cleared and the workspace re-materialised from the same snapshot.
++
++I am not going to assert which one it was. The measurable fact is that
++git-tracked content at `cc24bb1` came back and untracked/modified content did not.
++
++## 1. Baseline (verified)
++
++| Item | Value |
++|---|---|
++| Repository | `https://github.com/muhammadashir0/skyla-prime.git` (confirmed, not assumed) |
++| Branch | `arena/2a497c0e-skyla-prime` |
++| Local HEAD | `cc24bb1d8a290011b2886307d092e0249149f132` |
++| Remote HEAD | `cc24bb1d8a290011b2886307d092e0249149f132` |
++| `git status --porcelain` | **0 entries** — clean tree |
++| Suite | **387 passed / 42 skipped** |
++
++The suite result is the decisive check. The expected post-v0.2.7 figure was
++**404 passed / 49 skipped**. The recovered tree reports **387 / 42**, which is
++exactly the v0.2.6 baseline: +17 pure tests and +7 privileged skips are absent.
++
++## 2. Expected v0.2.7 deliverables — actual status
++
++Every row was checked by path existence and, where a file existed, by content. No
++row is inferred from the previous work log.
++
++### Implementation
++
++| Path | Status |
++|---|---|
++| `skyla/topology.py` | **MISSING** |
++| `skyla/firewall_recovery.py` | **MISSING** |
++| `skyla/egress_gateway.py` (v0.2.7 update) | **MISSING** — file exists but is the v0.2.6 version |
++| `scripts/skyla-topology.sh` | **MISSING** |
++| `deploy/systemd/` | **MISSING** (directory absent) |
++| `deploy/bin/` | **MISSING** (directory absent) |
++| `deploy/install.sh` | **MISSING** |
++
++`skyla/egress_gateway.py` exists and is unmodified against `cc24bb1`
++(`git status` reports nothing for it). It contains v0.2.6 only. Counts for the
++v0.2.7 additions:
++
++```
++CHAIN_FWD6     0
++SKYLA-FWD6     0
++_ipt6          0
++ip6tables      0
++all.forwarding 0
++```
++
++A filesystem-wide grep for `SKYLA-FWD6` matched this file only via `_private_v4`,
++a v0.2.6 symbol. That was a false positive, and is recorded as one.
++
++### Tests
++
++| Path | Status |
++|---|---|
++| `tests/security/test_network_persistence.py` | **MISSING** |
++
++24 tests (17 pure + 7 privileged) are absent.
++
++### Documentation
++
++| Path | Status |
++|---|---|
++| `PRIME_NETWORK_LIFECYCLE.md` | **MISSING** |
++| `SYSTEMD_DEPLOYMENT_ARCHITECTURE.md` | **MISSING** |
++| `FIREWALL_PERSISTENCE_REPORT.md` | **MISSING** |
++| `IPV6_SECURITY_ASSESSMENT.md` | **MISSING** |
++| `NETWORK_ROLLBACK_PROCEDURE.md` | **MISSING** — never written |
++| `REBOOT_RECOVERY_REPORT.md` | **MISSING** — never written |
++| `MAINTENANCE_ACCESS_DESIGN.md` | **MISSING** — never written |
++| `RELEASE_MANIFEST_v0.2.7.md` | **MISSING** — never written |
++
++The four "already reported" documents were written to disk and are gone. The four
++below them were never created in the previous session: the session ended before
++they were started.
++
++## 3. Exhaustive recovery attempts
++
++| Source | Method | Result |
++|---|---|---|
++| Workspace tree | `find` for all eight target filenames across `/` (`-xdev`) | **none found** |
++| Content grep | `grep -rl` for `class NetworkTopology`, `builtin_default_deny`, `SKYLA_FWD6`, `def _private_v4` | only a v0.2.6 symbol |
++| Git objects | `git fsck --lost-found --dangling` | 1 blob, a pre-v0.2.7 capability report |
++| Git reflog | `git reflog` | stops at `cc24bb1`; no v0.2.7 commit ever made |
++| Git stash | `git stash list` | empty |
++| Remote | `gh api .../branches/...` | `cc24bb1` |
++| `/tmp/v027_backup` | listed | **deleted** |
++| `/tmp/v026_backup` | listed | survives, but is v0.2.6 only |
++| `/opt/skyla` (deployed tree) | listed | **absent** |
++| `/usr/local/bin/skyla-*` (helpers) | listed | **absent** |
++| `/etc/systemd/system/skyla-*.service` | listed | only the pre-existing v0.2.6 `skyla-firewall.service` |
++| `__pycache__` bytecode | `find` for `topology*.pyc`, `firewall_recovery*.pyc` | **none** |
++| Firewall snapshots | `/var/lib/skyla/firewall/` | last write 22:28, before the v0.2.7 rule set |
++| Live kernel state | `iptables -S`, `ip6tables -S` | v0.2.6 chains only, no `SKYLA-FWD6` |
++
++A platform checkpoint mechanism was not accessible: there is no
++`/home/user/.arena` or equivalent, and the only recovery surface the environment
++exposes is the workspace itself. Per the assignment's instruction, I did not
++invent a workaround.
++
++## 4. What did survive
++
++Tracked v0.2.6 content at `cc24bb1`, hashes confirmed byte-identical to what was
++recorded at the end of v0.2.6:
++
++```
++2d501b8cea2af367007b8a8acbcb67214602f25a6d00100b8888b092bda9b286  skyla/egress_gateway.py
++bb144fd53454224dbb5307ec2ca7f0f2f08511e18dce4eb6838c02da53ebd0f2  scripts/skyla-perimeter.sh
++e9e8caccd1aa3d92c2a7c555192527492967bcff68be42e4c88f2ebc0c852408  scripts/skyla-host-firewall.sh
++ca1c1551db99f57546988da53332e9134b73769ffbecd62950777e09796d1840  FW01_EGRESS_COMPOSITION_CLOSURE.md
++```
++
++Also surviving: `/tmp/v026_backup/` (v0.2.6 before-state), the live v0.2.6
++firewall and namespaces, and the full git history through `cc24bb1`.
++
++## 5. Missing or damaged files
++
++**Damaged: none.** Nothing was overwritten with partial content. Every loss is a
++whole-file loss.
++
++**Missing — the complete v0.2.7 delta (16 files):**
++
++```
++skyla/topology.py
++skyla/firewall_recovery.py
++skyla/egress_gateway.py            (v0.2.7 modifications only; v0.2.6 file is intact)
++scripts/skyla-topology.sh
++scripts/skyla-perimeter.sh         (v0.2.7 SKYLA_ROOT change: 1 line)
++deploy/install.sh
++deploy/systemd/skyla-firewall.service
++deploy/systemd/skyla-recovery.service
++deploy/systemd/skyla-gateway-policy.service
++deploy/systemd/skyla-topology.service
++deploy/systemd/skyla-egress-proxy.service
++deploy/systemd/skyla-api.service
++deploy/bin/skyla-fw-restore
++deploy/bin/skyla-fw-check
++deploy/bin/skyla-fw-deadman-check
++deploy/bin/skyla-egress-check
++deploy/bin/skyla-perimeter-check
++deploy/bin/skyla-egress-proxy
++deploy/bin/skyla-api
++tests/security/test_network_persistence.py
++PRIME_NETWORK_LIFECYCLE.md
++SYSTEMD_DEPLOYMENT_ARCHITECTURE.md
++FIREWALL_PERSISTENCE_REPORT.md
++IPV6_SECURITY_ASSESSMENT.md
++```
++
++## 6. Evidence that could not be recovered
++
++All of it. Every result below was produced by commands whose output exists only in
++the previous conversation, not on disk. **None of it is re-verifiable from the
++current workspace**, and it must not be counted as evidence in a release record
++until it is measured again:
++
++- converge idempotence (namespace inode `4026532183` stable)
++- cold converge, 16 steps, 0.25 s
++- systemd chain: one `start skyla-api` pulling five units
++- fail-closed ordering (induced firewall failure; induced topology failure)
++- `BindsTo` proxy termination on topology stop
++- IPv4 matrix 9/9 and IPv6 `SKYLA-FWD6` default-deny
++- API confinement (netns, uid 1001, `/api/health` 200, `ENETUNREACH`)
++- suite 404 / 49
++- the three unit defects found by `systemd-analyze verify`
++
++The **findings** are still true as knowledge — for example, that a host-firewall
++`iptables-restore` flushes `SKYLA-FWD`, and that `User=` breaks `nsenter`. The
++**measurements** are not evidence until reproduced.
++
++## 7. Recovery confidence
++
++**UNAVAILABLE.** Not "partially verified" — there is nothing of v0.2.7 to verify.
++
++## 8. Preservation copy
++
++No preservation copy was created, because there was nothing to preserve. Creating
++an "independent copy" of a tree that contains none of the work would produce an
++artifact that looks like a recovery and is not one. Inventing structure to satisfy
++the acceptance condition would be exactly the failure this milestone exists to
++prevent.
++
++## 9. Root cause of the loss, and what should have prevented it
++
++**Direct cause: the v0.2.7 work was never committed.** It lived only as an
++uncommitted working tree for the whole session. `git status` at the time showed
++seven modified/untracked paths and I stated "not committed" — I treated the
++platform's automatic workspace saving as sufficient backup. It was not. When the
++workspace was re-materialised at `cc24bb1`, uncommitted content went with it.
++
++**Secondary cause: the only backup was inside the workspace.** `/tmp/v027_backup`
++held a firewall ruleset and network state, not source. There was no source archive
++outside the tree and no branch or commit holding the work.
++
++The fix for the next attempt is one line of process, applied continuously rather
++than at the end:
++
++> Commit early and commit often. An uncommitted change is not saved work; it is
++> work that has not been saved yet.
++
++Committing to the working branch and pushing is the only durable checkpoint this
++environment actually has.
++
++## 10. Precise next step
++
++**Do not resume engineering work in this environment until the loss is accepted as
++final and the process fix is adopted.**
++
++1. **Accept that v0.2.7 is lost.** Do not attempt to reconstruct it from the
++   conversation log and label it recovered — that would be fabrication. If it is
++   to be rebuilt, it must be rebuilt as *new* work, committed as it is produced,
++   and labelled v0.2.7-rewrite.
++
++2. **Confirm the starting point is sound.** HEAD `cc24bb1`, clean tree, 387/42.
++   Verified in this report.
++
++3. **Adopt a commit cadence before any new work.** Each of these is a commit:
++   topology module; firewall recovery module; IPv6 hardening; units; tests;
++   each document. The previous session produced all of this in working memory and
++   lost all of it in one event.
++
++4. **Re-measure before re-asserting.** Every "PASS" listed in §6 must be produced
++   again by a fresh run. The findings in §6 are useful starting knowledge; the
++   numbers are not evidence.
++
++5. **Do not attempt reboot verification.** This environment cannot survive one,
++   and the previous turn's attempt to prove otherwise was both wrong about what
++   happened and the reason the session was interrupted.
++
++Nothing was committed, pushed, installed, enabled or executed under this
++assignment. The tree remains at `cc24bb1` with a clean status.
+diff --git a/V027_REWRITE_DESIGN.md b/V027_REWRITE_DESIGN.md
+new file mode 100644
+index 0000000..8211a10
+--- /dev/null
++++ b/V027_REWRITE_DESIGN.md
+@@ -0,0 +1,311 @@
++# V027 — Network Lifecycle Rewrite: Design
++
++**Phase 0 deliverable. Nothing here is implemented yet.**
++
++This document is the architecture audit and design for the v0.2.7 network lifecycle
++rewrite. All findings below were measured on the live host at `cc24bb1` during
++this phase; none are carried over from the lost session. Where a value is quoted,
++the command that produced it is named.
++
++---
++
++## 0. Scope and provenance
++
++The previous v0.2.7 implementation was lost uncommitted. This is a **new** effort.
++Prior findings were used only as hypotheses to re-test — several were confirmed,
++one important claim did not survive checking (§3.4), and one previous assertion
++was found to be simply wrong (§3.3).
++
++**Baseline verified independently this phase:**
++
++| Fact | Expected | Measured | Status |
++|---|---|---|---|
++| HEAD | `cc24bb1` | `cc24bb1d8a290011b2886307d092e0249149f132` | PASS |
++| Branch | clean tree | `arena/2a497c0e-skyla-prime` + 1 untracked doc | PASS (see §10) |
++| Remote | `muhammadashir0/skyla-prime` | `https://github.com/muhammadashir0/skyla-prime.git` | PASS |
++| Remote HEAD | `cc24bb1` | `cc24bb1` | PASS |
++| Suite | 387 passed / 42 skipped | 387 passed / 42 skipped | PASS |
++
++## 1. Existing architecture (as measured)
++
++### 1.1 Components
++
++| File | Lines | Role |
++|---|---|---|
++| `skyla/perimeter.py` | 616 | Builds both namespaces, veths, routes, in-namespace rules |
++| `skyla/egress_gateway.py` | 350 | Host `FORWARD`/`INPUT` policy + NAT for gateway traffic |
++| `skyla/egress.py` | 579 | The proxy: policies, authorisation, audit |
++| `skyla/egress_client.py` | 270 | Client factory; `is_namespaced()`, `route_confirmation()` |
++| `skyla/netguard.py` | 177 | SSRF vetting; `validate_url()` |
++| `scripts/skyla-perimeter.sh` | 156 | Operator entry: `setup`, `verify`, `proxy`, `proxy-ns` |
++| `scripts/skyla-host-firewall.sh` | 308 | `SKYLA-EGRESS`: apply / persist / rollback / verify |
++
++### 1.2 Topology
++
++```
++host (e2b.local)
++├── sk999dg   10.201.0.1/30  ──┐
++├── skyla-egress-gw  (netns)   │
++│   ├── sk999dgp 10.201.0.2/30 ┘
++│   ├── sk999dw  10.200.0.1/30 ──┐  proxy binds 10.200.0.1:8155
++└── skyla-egress     (netns)     │
++    └── sk999dwp 10.200.0.2/30 ──┘  API binds 10.200.0.2:8080
++```
++
++Workload routing table contains **one** route: `10.200.0.1/32`. No default route.
++
++### 1.3 Firewall ownership — three independent domains
++
++This is the central architectural fact, and the one the previous session's
++post-mortem identified as the cause of a silent outage:
++
++| Domain | Table/chain | Owner | Scope |
++|---|---|---|---|
++| 1. Host own traffic | `filter/SKYLA-EGRESS`, jumped from `OUTPUT` | `scripts/skyla-host-firewall.sh` | Host processes |
++| 2. Gateway-forwarded | `filter/SKYLA-FWD`, `filter/SKYLA-GW-IN`, `nat/SKYLA-GW-NAT` | `skyla/egress_gateway.py` | Traffic from the gw ns |
++| 3. Gateway-internal | `filter/FORWARD` in the **gw namespace**, anonymous rules | `skyla/perimeter.py` | gw ns → workload ns |
++
++Domains 1 and 2 live in the **host** netfilter instance. Domain 3 lives inside the
++gateway namespace, which has its own netfilter instance entirely.
++
++`iptables-restore` operates per table. Restoring a v0.4 snapshot replaces the whole
++`filter` table and therefore deletes domain 2 — but *not* domain 3, which is in a
++different namespace and invisible to a host-level restore. Any recovery design
++must treat these three domains as separately owned, snapshotted and restored.
++
++## 2. Invariants that must survive the rewrite
++
++1. The workload namespace has **no default route**. Isolation is the routing table.
++2. The host `OUTPUT` policy is never relaxed to make egress work.
++3. The proxy runs **inside** the gateway namespace (closes FW-01), never on the host.
++4. Gateway → host-service traffic is blocked by `SKYLA-GW-IN` (`FORWARD` never sees it).
++5. No chain may contain an unconstrained `ACCEPT` above its terminal `DROP`.
++6. Every policy's `verify()` reads back **live kernel state**, never a config file.
++
++## 3. Defects found during this audit
++
++### 3.1 `perimeter.py` `create()` is not idempotent — CONFIRMED
++
++`EgressPerimeter.create()` carries the comment *"Idempotent: an existing namespace
++is reused only if it is ours and clean"* and then immediately calls
++`self.destroy(quiet=True)` on the next line (perimeter.py:203). It is a **rebuild**,
++not a convergence. Calling it on a live deployment destroys the namespaces the
++running API depends on.
++
++### 3.2 Gateway-namespace rules are anonymous appends — CONFIRMED
++
++Measured inside `skyla-egress-gw`:
++
++```
++-P FORWARD ACCEPT
++-A FORWARD -i sk999dw -o sk999dgp -p tcp --dport 8155 -j ACCEPT
++-A FORWARD -i sk999dgp -o sk999dw -m state --state RELATED,ESTABLISHED -j ACCEPT
++-A FORWARD -j DROP
++```
++
++There is no owned chain and no `-C` check before `-A`, so re-running appends a
++second copy of each rule. The `DROP` is therefore preceded by duplicates after a
++rebuild. Ownership must move to a named chain so convergence is checkable.
++
++### 3.3 The gateway `FORWARD` policy is `ACCEPT` — CONFIRMED
++
++`-P FORWARD ACCEPT` with three rules and a terminal `DROP` after them. Correct
++today, but fail-**open** if the chain is ever flushed or partially applied: the
++first two rules are permits and the third is the DROP, so an interrupted build
++leaves the namespace forwarding freely to anywhere it can route. The policy must
++be `DROP` with jumps into owned chains.
++
++### 3.4 The IPv6 claim that did not survive checking — CORRECTED
++
++The previous session's record states *"IPv6 forwarding is enabled"*. Measured now:
++
++```
++net.ipv6.conf.all.forwarding     = 0
++ip6tables -P FORWARD             = ACCEPT
++ip6tables -P INPUT               = ACCEPT
++SKYLA rules in ip6tables         = 5, all in OUTPUT
++net.ipv6.conf.all.disable_ipv6   = 0   (host)
++IPv6 addresses on host           = 3
++```
++
++**v6 forwarding is 0, not 1.** The correction matters because it changes the risk
++statement: the v6 `FORWARD` path is not currently live, so there is no active leak.
++What exists is a **latent fail-open**: a single sysctl (`all.forwarding=1`, which
++any container runtime or VPN may set) turns a namespace's traffic into unfiltered
++v6 transit, because the v6 `FORWARD` policy is `ACCEPT` with no rules behind it.
++
++The in-namespace situation is genuinely safe today and only by construction:
++
++| Namespace | `disable_ipv6` | v6 addresses | v6 routes |
++|---|---|---|---|
++| `skyla-egress` | 1 | 0 | 0 |
++| `skyla-egress-gw` | 1 | 0 | 0 |
++
++### 3.5 `AF_INET6` sockets are still permitted — CONFIRMED
++
++`disable_ipv6=1` does not prevent socket creation inside the namespace; only
++binding an address fails. So "IPv6 is disabled" must be read as "IPv6 has no
++usable path", which is the claim that must actually be tested.
++
++## 4. Proposed topology and ownership
++
++Topology is **unchanged**. The rewrite changes *ownership and lifecycle*, not the
++address plan — changing a working boundary for cosmetic reasons would invalidate
++every existing measurement.
++
++Ownership becomes explicit and complete:
++
++| Chain | Namespace | Owner module | Policy |
++|---|---|---|---|
++| `SKYLA-EGRESS` | host | `firewall_policy.py` | OUTPUT deny-by-default |
++| `SKYLA-FWD` | host | `firewall_policy.py` | FORWARD deny-by-default |
++| `SKYLA-GW-IN` | host | `firewall_policy.py` | INPUT for gw subnet |
++| `SKYLA-GW-NAT` | host (nat) | `firewall_policy.py` | egress masquerade |
++| `SKYLA-GWFWD` | **gw ns** | `topology.py` | gw ns forwarding, **new** |
++
++`SKYLA-GWFWD` is new: it moves the gateway's anonymous rules into an owned chain
++so that §3.2 and §3.3 are fixed by construction — idempotent, verifiable, and
++fail-closed (`FORWARD` policy `DROP`).
++
++## 5. Firewall restoration and ordering
++
++Three domains, three snapshots, one restore sequence:
++
++1. Restore **host** tables (`filter`, `nat`, `mangle`) from a digest-verified snapshot.
++2. Re-apply **domain 2** (`egress_gateway`) — because step 1 deletes it.
++3. Re-apply **domain 3** inside the gateway namespace — because it is only valid
++   while the namespace exists, and a fresh namespace has none.
++
++Step 2 after step 1 is an ordering requirement, not a convenience: it is exactly
++the failure the previous session hit, where the API stayed healthy while every
++request hung.
++
++Restoration accepts only a snapshot whose SHA-256 matches the recorded digest,
++whose ruleset is fail-closed, and whose chain set matches the expected schema
++version. No valid snapshot ⇒ built-in default-deny. **`ACCEPT` is never a fallback.**
++
++## 6. IPv4 and IPv6 policy
++
++**IPv4** — unchanged semantics, expressed as explicit chains with `DROP` policies
++rather than `ACCEPT`-with-a-tail-DROP.
++
++**IPv6** — strategy B: no routing in restricted namespaces, plus explicit
++`ip6tables` default-deny so the boundary does not rest on a sysctl being 0.
++
++| Layer | Control |
++|---|---|
++| 1 | no v6 address in either namespace ⇒ no source address |
++| 2 | no v6 route ⇒ no next hop |
++| 3 | `ip6tables -P FORWARD/INPUT DROP` + owned chains ⇒ blocked even if 1–2 regress |
++| 4 | `net.ipv6.conf.all.forwarding=0` asserted, not assumed |
++
++Tests must prove each layer independently, and must include IPv4-mapped
++(`::ffff:0:0/96`) and link-local (`fe80::/10`) destinations.
++
++## 7. Systemd dependency graph
++
++```
++skyla-firewall.service        (restore host tables + verify)
++        │
++        ├── skyla-recovery.service   (snapshot/dead-man check, oneshot)
++        │
++        v
++skyla-gateway-policy.service  (domains 2 and 3; re-applies what step 1 deleted)
++        │
++        v
++skyla-topology.service        (namespaces, veths, routes, gw-ns chains)
++        │
++        v
++skyla-egress-proxy.service    (BindsTo=topology; binds 10.200.0.1:8155)
++        │
++        v
++skyla-api.service             (in-namespace preflight, then unprivileged exec)
++```
++
++**Ordering rule:** `After=` for sequence, `Requires=` for propagation. Neither is
++sufficient alone and the design uses both deliberately. `BindsTo=` on the proxy
++prevents a process being stranded in a deleted namespace.
++
++**Dependency inversion to avoid:** `skyla-gateway-policy` must run *after*
++`skyla-firewall` (it repairs what the restore deletes) but its policy must be
++present *before* the proxy starts. Its position in the graph encodes that.
++
++## 8. Privilege separation
++
++Namespace entry requires `CAP_SYS_ADMIN`; the workload must not have it. The
++transition is:
++
++```
++root → nsenter --net=/var/run/netns/skyla-egress → setpriv --reuid=1001
++     --regid=1001 --clear-groups --inh-caps=-all --bounding-set=-all → app
++```
++
++This matches the model already documented in `EGRESS_GATEWAY_DEPLOYMENT.md`, which
++is the authority rather than a new invention.
++
++**`User=` is not used, and the reason is mechanical, not stylistic:** `User=`
++drops privileges *before* `ExecStart`, so `nsenter` runs without `CAP_SYS_ADMIN`
++and fails with `Operation not permitted`. The previous session hit this; it will be
++re-verified in Phase 4 rather than copied.
++
++Confinement must be proven by **observed state** — netns inode, uid, visible
++interfaces — not by environment variables. `skyla/egress_client.is_namespaced()`
++already performs this check and must be reused, not reimplemented.
++
++## 9. Failure and rollback behaviour
++
++| Failure | Required behaviour |
++|---|---|
++| Firewall restore fails | Unit fails; every dependent unit refuses to start |
++| Snapshot absent/corrupt | Built-in default-deny installed; failure reported |
++| Topology converge fails | Proxy and API do not start |
++| Topology stopped | Proxy stopped via `BindsTo`; no stranded process |
++| Proxy crashes | Restarted; API does not silently degrade |
++| Namespace torn down under a live process | Teardown terminates members first (exists, keep) |
++| Any policy chain missing/reordered | `verify()` fails closed |
++
++A rollback restores a **verified snapshot** or the built-in default-deny. Removing
++the policy is never a recovery strategy.
++
++## 10. Test plan
++
++| Phase | Unprivileged | Privileged (isolated) | Never here |
++|---|---|---|---|
++| 1 topology | state-diff logic, no-op detection | **isolated test namespace pair** `skyla-test-*`; cold build; repair; teardown | — |
++| 2 policy | ruleset-shape assertions | kernel behaviour in isolated ns | host rule changes |
++| 3 recovery | digest/schema/validation, mutation tests | restore into isolated ns, inspect rules | host restore |
++| 4 systemd | unit-file parsing, graph assertions, `systemd-analyze verify` | **disposable VM only** | install/enable on this host |
++| 5 docs | — | — | — |
++
++**Isolation rule for this phase onward:** privileged tests create
++`skyla-test-*` namespaces and chains only, and remove only what they created. They
++never touch `skyla-egress`, `skyla-egress-gw`, `SKYLA-EGRESS`, `SKYLA-FWD`,
++`SKYLA-GW-IN`, `SKYLA-GW-NAT`, or any default policy on the working host.
++
++## 11. Environment limitations
++
++| Capability | Status | Consequence |
++|---|---|---|
++| Root + netns + iptables | available | kernel tests feasible in isolated ns |
++| `systemd-analyze verify` | available | unit files validated statically |
++| systemd runtime (PID 1) | available | **must not be used** for new units |
++| Disposable VM for systemd/reboot | **absent** | systemd lifecycle, reboot persistence = **NOT VERIFIED** |
++| Second host | **absent** | cross-host verification = **NOT VERIFIED** |
++| External review | **absent** | = not performed |
++
++Phase 4 unit files will be committed and statically verified. Their runtime
++behaviour, and all reboot persistence, remain **NOT VERIFIED** until a disposable
++VM exists. This is a hard boundary, not a scheduling preference.
++
++## 12. Phase plan and commit points
++
++| Phase | Increment | Commit point |
++|---|---|---|
++| 0 | this document | **now** |
++| 1 | `skyla/topology.py` + tests | after focused tests pass |
++| 2 | `skyla/firewall_policy.py` (v4+v6 explicit) + matrix tests | after tests pass |
++| 3 | `skyla/firewall_recovery.py` + mutation tests | after tests pass |
++| 4 | `deploy/systemd/*`, `deploy/bin/*` + static tests | after `systemd-analyze verify` |
++| 5 | eight documents + manifest | after review |
++
++Each increment is committed on its own, with its tests, before the next begins.
+-- 
+2.39.5
+
