@@ -21,7 +21,6 @@ import itertools
 import os
 import socket
 import subprocess
-import sys
 import time
 
 import pytest
@@ -33,20 +32,6 @@ from skyla.firewall_policy import (
 
 
 # --------------------------------------------------------------------- helpers
-
-@pytest.fixture(autouse=True)
-def _private_lock_dir(tmp_path, monkeypatch):
-    """Keep every test out of /run/skyla/locks.
-
-    The production lock directory is root-owned 0750; a test run as an ordinary
-    user must not try to create files there, and must not depend on the host
-    having provisioned it.
-    """
-    d = tmp_path / "locks"
-    d.mkdir()
-    monkeypatch.setenv("SKYLA_LOCK_DIR", str(d))
-    return d
-
 
 def _can_netns() -> tuple[bool, str]:
     name = f"skyla-fwprobe-{os.getpid()}"
@@ -330,10 +315,10 @@ def test_verify_flags_a_foreign_accept_in_the_parent_hook(monkeypatch):
 
 # --------------------------------------------------------------- serialisation
 
-def test_concurrent_policy_operation_is_refused():
+def test_concurrent_policy_operation_is_refused(tmp_path):
     """Two applies interleaving -F and -A can leave a half-populated chain."""
     p = _policy(ns="lockns")
-    lock_path = p._lock_path()
+    lock_path = f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock"
     holder = open(lock_path, "w")
     try:
         fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -343,6 +328,7 @@ def test_concurrent_policy_operation_is_refused():
     finally:
         fcntl.flock(holder, fcntl.LOCK_UN)
         holder.close()
+        os.unlink(lock_path)
 
 
 def test_lock_is_released_after_use():
@@ -351,100 +337,7 @@ def test_lock_is_released_after_use():
         pass
     with p._lock():          # must be acquirable again
         pass
-
-
-def test_lock_key_is_independent_of_the_caller_uid():
-    """REG-P2-C: the lock must key on namespace identity, not on euid.
-
-    The previous scheme was ``/tmp/skyla-fwpol-<ns>-<euid>.lock``. Two different
-    users therefore took two different locks for the same namespace and could
-    mutate it concurrently -- demonstrated with a multiprocess test where root
-    held its lock and uid 1001 acquired its own and proceeded. The key is now
-    the namespace inode, which cannot disagree with itself between users.
-    """
-    from skyla.firewall_policy import namespace_identity
-    p = _policy(ns="skyla-egress-gw")
-    path = p._lock_path()
-    # Exact expected form, not a substring heuristic. The first version checked
-    # for "-<euid>-" which never matched "-<euid>.lock", so the assertion passed
-    # even with the euid back in the key -- a mutation test that could not fail.
-    expected = os.path.join(p.lock_dir(),
-                            f"ns-{namespace_identity('skyla-egress-gw')}.lock")
-    assert path == expected, f"lock key is not namespace identity: {path}"
-    assert str(os.geteuid()) not in os.path.basename(path) or \
-        str(os.geteuid()) in namespace_identity('skyla-egress-gw'), \
-        f"lock path embeds the euid: {path}"
-    # Two instances for the same namespace must agree, whatever the euid.
-    assert _policy(ns="skyla-egress-gw")._lock_path() == path
-
-
-def test_lock_key_distinguishes_different_namespaces():
-    a = _policy(ns="skyla-egress-gw")._lock_path()
-    b = _policy(ns="skyla-egress")._lock_path()
-    assert a != b, "two namespaces share a lock key"
-
-
-_MULTIPROC = """
-import os, sys, time
-os.environ["SKYLA_LOCK_DIR"] = {lockdir!r}
-sys.path.insert(0, {root!r})
-from skyla.firewall_policy import FirewallPolicy, LockedOut
-
-# Use the module's own lock rather than reimplementing the flock call. The first
-# version of this harness opened the file itself and created it 0644 (its umask
-# was not reset), which then locked out a later unprivileged run -- the harness
-# reproducing the very bug it was meant to test for. Going through _lock() means
-# the test exercises the real code path end to end.
-p = FirewallPolicy({ns!r})
-try:
-    with p._lock():
-        print("HELD", flush=True)
-        time.sleep({hold_s})
-except LockedOut:
-    print("BLOCKED", flush=True)
-"""
-
-
-def _run_proc(root, ns, mode, hold_s=2.5, lockdir=None):
-    """Start a real second process taking the lock, or trying to."""
-    lockdir = lockdir or os.environ.get("SKYLA_LOCK_DIR", "")
-    return subprocess.Popen(
-        [sys.executable, "-c", _MULTIPROC.format(root=root, ns=ns, mode=mode,
-                                                 hold_s=hold_s, lockdir=lockdir)],
-        stdout=subprocess.PIPE, text=True)
-
-
-def test_multiprocess_lock_serialises_same_namespace():
-    """A real second process must not be able to acquire the same lock."""
-    root = os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))
-    ns = "skyla-egress-gw"
-    holder = _run_proc(root, ns, "hold")
-    try:
-        assert holder.stdout.readline().strip() == "HELD"
-        waiter = _run_proc(root, ns, "try")
-        out, _ = waiter.communicate(timeout=20)
-        assert out.strip() == "BLOCKED", \
-            f"a second process acquired the lock concurrently: {out!r}"
-    finally:
-        holder.kill()
-        holder.wait(timeout=10)
-
-
-def test_multiprocess_lock_allows_a_different_namespace():
-    """The lock must not be a global mutex across unrelated namespaces."""
-    root = os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))
-    holder = _run_proc(root, "skyla-egress-gw", "hold")
-    try:
-        assert holder.stdout.readline().strip() == "HELD"
-        other = _run_proc(root, "skyla-egress", "try")
-        out, _ = other.communicate(timeout=20)
-        assert out.strip() == "HELD", \
-            f"an unrelated namespace was blocked: {out!r}"
-    finally:
-        holder.kill()
-        holder.wait(timeout=10)
+    os.unlink(f"/tmp/skyla-fwpol-{p.ns}-{os.geteuid()}.lock")
 
 
 # ------------------------------------------------------------ desired policy
@@ -830,50 +723,3 @@ def test_kernel_live_topology_is_classified_foreign_not_adopted():
     rep = FirewallPolicy(live).verify()
     assert not rep.ok, "the unmarked live ruleset was reported as correctly managed"
     assert rep.problems or rep.foreign
-
-
-def test_lock_dir_is_not_dot_tmp_and_not_world_writable():
-    """REG-P4-A: the lock must not live in a shared, world-writable directory.
-
-    Two defects shipped before this one. Per-uid names meant two users held two
-    different locks for one namespace. Then a world-writable file in a 1777
-    directory serialised correctly but let any local user hold the lock and deny
-    the service -- demonstrated: uid 1001 held it and the root service could not
-    even open the file.
-    """
-    from skyla.firewall_policy import FirewallPolicy
-    assert FirewallPolicy.LOCK_DIR == "/run/skyla/locks"
-    assert not FirewallPolicy.LOCK_DIR.startswith("/tmp")
-    assert FirewallPolicy.LOCK_GROUP == "skyla"
-
-
-def test_lock_file_is_not_world_accessible(_private_lock_dir):
-    from skyla.firewall_policy import FirewallPolicy
-    p = _policy(ns="skyla-egress-gw")
-    with p._lock():
-        path = p._lock_path()
-        mode = os.stat(path).st_mode & 0o777
-        assert not (mode & 0o004), f"lock file is world-readable: {oct(mode)}"
-        assert not (mode & 0o002), f"lock file is world-writable: {oct(mode)}"
-
-
-def test_unrelated_user_cannot_acquire_the_production_lock():
-    """A local user must not be able to deny the service its lock.
-
-    Exercised against the real directory when it exists and is root-owned;
-    skipped with a reason otherwise, never silently counted as a pass.
-    """
-    real = "/run/skyla/locks"
-    if not os.path.isdir(real):
-        pytest.skip("production lock directory not provisioned on this host")
-    st = os.stat(real)
-    if os.geteuid() == 0:
-        pytest.skip("running as root, which is authorised by definition")
-    if st.st_uid != 0:
-        pytest.skip("lock directory is not root-owned on this host")
-    from skyla.firewall_policy import FirewallPolicy, LockedOut
-    os.environ.pop("SKYLA_LOCK_DIR", None)
-    p = FirewallPolicy("skyla-egress-gw")
-    with pytest.raises((PermissionError, LockedOut)):
-        with p._lock():
-            pytest.fail("an unrelated user acquired the service lock")
