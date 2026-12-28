@@ -1,0 +1,62 @@
+[
+ {
+  "seed": 1,
+  "train_loss": 0.17325039466819112,
+  "secs": 284.3,
+  "pointer_acc": 0.7925,
+  "teacher_forced_value_acc": 1.0,
+  "autonomous_value_acc": 0.7925,
+  "autonomous_given_correct_ptr": 1.0,
+  "autonomous_both_correct_switch": 0.565,
+  "confusion_matrix": [
+   [
+    172,
+    37
+   ],
+   [
+    46,
+    145
+   ]
+  ]
+ },
+ {
+  "seed": 2,
+  "train_loss": 0.19998905807652653,
+  "secs": 284.8,
+  "pointer_acc": 0.5225,
+  "teacher_forced_value_acc": 1.0,
+  "autonomous_value_acc": 0.5225,
+  "autonomous_given_correct_ptr": 1.0,
+  "autonomous_both_correct_switch": 0.0,
+  "confusion_matrix": [
+   [
+    209,
+    0
+   ],
+   [
+    191,
+    0
+   ]
+  ]
+ },
+ {
+  "seed": 3,
+  "train_loss": 0.3516897687964487,
+  "secs": 277.5,
+  "pointer_acc": 0.7175,
+  "teacher_forced_value_acc": 1.0,
+  "autonomous_value_acc": 0.7175,
+  "autonomous_given_correct_ptr": 1.0,
+  "autonomous_both_correct_switch": 0.355,
+  "confusion_matrix": [
+   [
+    187,
+    22
+   ],
+   [
+    91,
+    100
+   ]
+  ]
+ }
+]

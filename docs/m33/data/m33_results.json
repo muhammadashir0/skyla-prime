@@ -1,0 +1,14 @@
+{
+ "task_a": {
+  "train_acc": 1.0,
+  "test_acc": 1.0,
+  "loss": 0.0003869214794563661
+ },
+ "task_b": {
+  "train_acc": 0.7406666666666667,
+  "test_acc": 0.7925,
+  "both_correct_switch": 0.585,
+  "chance": 0.5,
+  "loss": 0.659852110131695
+ }
+}

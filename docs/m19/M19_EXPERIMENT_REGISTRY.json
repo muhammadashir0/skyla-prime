@@ -1564,5 +1564,249 @@
       "docs/m29/data/m29_pilots.json"
     ],
     "n_approved": 0
+  },
+  "M30": {
+    "milestone": "M30",
+    "status": "FIXED-ASSOCIATION MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS_FIXED",
+      "G3": "PASS_FIXED",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m30/M30_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m30/data/m30_diagnostics.json"
+    ],
+    "n_approved": 0
+  },
+  "M31": {
+    "milestone": "M31",
+    "status": "FIXED-MAP MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m31/M31_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m31/data/m31_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M32": {
+    "milestone": "M32",
+    "status": "FIXED-MAP MEMORIZATION ONLY",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m32/M32_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m32/data/m32_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M33": {
+    "milestone": "M33",
+    "status": "QUERY-TO-KEY MATCHING DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m33/M33_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m33/data/m33_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M34": {
+    "milestone": "M34",
+    "status": "POINTER-CONDITIONED VALUE ROUTING DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "INCOMPLETE",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m34/M34_RESEARCH_REPORT.md",
+    "n_approved": 0
+  },
+  "M35": {
+    "milestone": "M35",
+    "status": "AUTONOMOUS POINTER-THEN-VALUE RETRIEVAL DEMONSTRATED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS_1SEED"
+    },
+    "report": "docs/m35/M35_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m35/data/m35_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M36": {
+    "milestone": "M36",
+    "status": "AUTONOMOUS POINTER-THEN-VALUE RETRIEVAL REPRODUCED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "FAIL",
+      "G2": "FAIL",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m36/M36_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m36/data/m36_3seed.json"
+    ],
+    "n_approved": 0
+  },
+  "M37": {
+    "milestone": "M37",
+    "status": "POINTER LEARNING NOT STABLE",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m37/M37_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m37/data/m37_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M38": {
+    "milestone": "M38",
+    "status": "POINTER COLLAPSE SOURCE IDENTIFIED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m38/M38_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m38/data/m38_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M39": {
+    "milestone": "M39",
+    "status": "TRANSIENT POINTER COLLAPSE CHARACTERIZED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "FAIL",
+      "G6": "FAIL",
+      "G7": "FAIL"
+    },
+    "report": "docs/m39/M39_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m39/data/m39_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M40": {
+    "milestone": "M40",
+    "status": "TRANSIENT COLLAPSE REPRODUCED",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PARTIAL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m40/M40_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m40/data/m40_results.json"
+    ],
+    "n_approved": 0
+  },
+  "M41": {
+    "milestone": "M41",
+    "status": "POINTER REPRESENTATION NOT SEPARABLE",
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "FAIL",
+      "G5": "FAIL",
+      "G6": "FAIL"
+    },
+    "report": "docs/m41/M41_RESEARCH_REPORT.md",
+    "data": [
+      "docs/m41/data/m41_results.json"
+    ],
+    "n_approved": 0
+  },
+  "m42": {
+    "status": "HIDDEN REPRESENTATIONS NOT SEPARABLE",
+    "n_approved": 0,
+    "trapped_seed3_probe_auroc": 0.4562,
+    "trapped_seed3_probe_bal_acc": 0.5,
+    "recovered_seed1_probe_auroc": 0.9288,
+    "recovered_seed1_probe_bal_acc": 0.8207,
+    "report": "docs/m42/M42_RESEARCH_REPORT.md",
+    "data": "docs/m42/data/m42_results.json"
+  },
+  "m43": {
+    "status": "HIDDEN REPRESENTATIONS NOT LINEARLY SEPARABLE",
+    "n_approved": 0,
+    "trapped_seed3_probe_auroc": 0.4502,
+    "trapped_seed3_probe_inv_auroc": 0.5498,
+    "recovered_seed1_probe_auroc": 0.9288,
+    "report": "docs/m43/M43_RESEARCH_REPORT.md",
+    "data": "docs/m43/data/m43_results.json"
+  },
+  "m44": {
+    "status": "NO MATCHING INFORMATION DETECTED",
+    "n_approved": 0,
+    "trapped_seed3_final_ptr_auroc": 0.4502,
+    "recovered_seed1_final_ptr_auroc": 0.9288,
+    "report": "docs/m44/M44_RESEARCH_REPORT.md",
+    "data": "docs/m44/data/m44_results.json"
   }
 }
